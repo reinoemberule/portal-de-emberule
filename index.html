@@ -106,6 +106,30 @@
   .card .meta{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 8px}
   .tag.lvtag{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  button.tag{font:inherit;cursor:pointer}
+  button.tag:hover{border-color:var(--gold);color:var(--gold-dark)}
+  button.tag:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .tag.zero{opacity:.6}
+  /* Janela de comentários do morador */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(31,26,18,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .modal-backdrop[hidden]{display:none}
+  @media(min-width:640px){.modal-backdrop{align-items:center;padding:24px}}
+  .modal{background:var(--panel);width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;border:1px solid var(--line-strong);box-shadow:var(--shadow-lg);overflow:hidden}
+  @media(min-width:640px){.modal{border-radius:20px}}
+  .modal-head{display:flex;gap:12px;align-items:center;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .modal-head .av{flex:0 0 48px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:"Cinzel",serif;font-weight:800;background:var(--accent-bg);color:var(--accent);border:1px solid var(--gold2)}
+  .modal-who{min-width:0}
+  .modal-who h3{margin:0;font-size:18px}
+  .modal-sub{color:var(--muted);font-size:13.5px}
+  .modal-close{margin-left:auto;flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;cursor:pointer}
+  .modal-close:hover{border-color:var(--gold);color:var(--gold-dark)}
+  .cmt-list{overflow-y:auto;padding:4px 18px 18px}
+  .cmt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--panel2)}
+  .cmt .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);font-weight:700}
+  .cmt .where{background:var(--accent-bg);border:1px solid var(--gold2);color:var(--gold-dark);border-radius:999px;padding:2px 8px;font-size:12px}
+  .cmt p{margin:8px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Alegreya",serif;font-size:16.5px}
+  .cmt a{font-size:13px;font-weight:700}
+  .modal-empty{color:var(--muted);font-family:"Alegreya",serif;font-size:16px;text-align:center;padding:18px 0 6px}
   .empty{display:none;text-align:center;padding:28px;color:var(--muted);font-family:"Alegreya",serif;font-size:17px}
   /* Missões */
   .missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -200,7 +224,7 @@
     <div class="sec-head">
       <div>
         <h2>🛡️ Moradores do Reino</h2>
-        <p>Todos os 43 habitantes registrados nos Anais de Emberule — do Fundador Magnus Ember aos aldeões que sustentam a vila. Encontre seu cartão:</p>
+        <p>Todos os 43 habitantes registrados nos Anais de Emberule — do Fundador Magnus Ember aos aldeões que sustentam a vila. Encontre seu cartão e toque no selo 💬 para ler tudo o que cada morador já comentou, do mais recente ao mais antigo:</p>
       </div>
     </div>
     <div class="orn"></div>
@@ -338,6 +362,21 @@
     </div>
   </section>
 
+  <!-- COMENTÁRIOS DO MORADOR -->
+  <div class="modal-backdrop" id="cmt-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cmt-title">
+      <div class="modal-head">
+        <div class="av" id="cmt-av" aria-hidden="true"></div>
+        <div class="modal-who">
+          <h3 id="cmt-title"></h3>
+          <div class="modal-sub" id="cmt-sub"></div>
+        </div>
+        <button type="button" class="modal-close" id="cmt-close" aria-label="Fechar comentários">✕</button>
+      </div>
+      <div class="cmt-list" id="cmt-list"></div>
+    </div>
+  </div>
+
   <footer>
     <p class="rule">“Em Emberule, ninguém é figurante: cada comentário move a história, cada morador tem nome, ofício e lugar nos Anais.”</p>
     <p>Portal de Emberule · Página do jogo de comunidade <a href="https://www.instagram.com/reinoemberule/" target="_blank" rel="noopener">@reinoemberule</a> no Instagram · Dados de 18/12/2026</p>
@@ -390,6 +429,7 @@ var MORADORES = [
  {o:41,nome:"C9",reino:"",handle:"@c9.av41",cargo:"Aldeão",extra:"Quer ser Arqueiro",c:1},
  {o:42,nome:"Gustavo Sodre",reino:"Majorz",handle:"@oficial.gustavosodre",cargo:"Especialista em Contenção",extra:"O Sombra de Ferro",c:5}
 ];
+var COMENTARIOS={"aleco._z":[{"d":"2026-12-16 11:33:09","v":"Vídeo de abertura","t":"Ember, mercador que viaja entre reinos trazendo os mais diversos itens","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18149460310609788/"},{"d":"2026-12-16 10:24:50","v":"Capítulo 2","t":"Sou um mercador que viaja entre reinos acumulando itens diversos para vender, queria saber se poderia vender meus produtos no seu reino","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18120408404584272/"}],"carloshunterofc":[{"d":"2026-12-17 07:56:11","v":"Capítulo 3","t":"@aleco._z  meu amigo mercador, saiu vídeo novo com nossa história","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/18352142407254929/"},{"d":"2026-12-16 11:32:36","v":"Vídeo de abertura","t":"Ember \nBatedor de arco curto e adaga embebida em veneno\nPossuo dois cães farejadores e conheço um reino nas proximidades","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/17975423043252828/"},{"d":"2026-12-16 10:23:16","v":"Capítulo 2","t":"@aleco._z  se liga man. Bora jogar","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18154467856559531/"},{"d":"2026-12-16 10:22:45","v":"Capítulo 2","t":"Serei o batedor do reino, chego com meu arco curto e uma adaga banhada em veneno. Trago comigo dois cães farejadores e conhecimento de um reino nas proximidades","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18029564630717557/"}],"dri_ps3087":[{"d":"2026-12-16 20:45:36","v":"Vídeo de abertura","t":"@reinoemberule Trairei emberule","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18020866493993837/"},{"d":"2026-12-16 20:38:22","v":"Vídeo de abertura","t":"Ember, eu era só um ferreiro comum nesse mundo medieval, passando os dias no calor da forja, moldando ferro e tentando sobreviver em meio a dragões, magos e chefões. Até que um dia eu forjei uma espada boa demais  uma lâmina tão perfeita e poderosa que despertou uma ganância absurda dentro de mim. Eu não me contentei em só ter aquela arma; eu queria ir além, melhorar tudo, superar qualquer limite e alcançar o topo a qualquer custo. Foi essa ganância que me consumiu e fez eu despertar o poder do Garou, transformando minha sede de evolução em algo implacável. Agora, com esse poder e essa ambição sem freio, eu virei um vilão espadachim que não recua, que evolui no meio da luta, lê e copia os golpes e magias dos próprios heróis e reage com reflexos absurdos em combate.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18656184133007279/"},{"d":"2026-12-16 10:44:18","v":"Capítulo 2","t":"Ember, como posso me tornar um vilão?? Com a profissão: Caçador de Lendas\nPoder: Evoluir no meio da luta, ler e copiar golpes e magias dos próprios heróis, e ter reflexos absurdos em combate.","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18123725909079498/"},{"d":"2026-12-16 10:40:43","v":"Vídeo de abertura","t":"Ember, como posso me tornar um vilão?? Com a profissão: Caçador de Lendas\nPoder: Evoluir no meio da luta, ler e copiar golpes e magias dos próprios heróis, e ter reflexos absurdos em combate.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18116725223154414/"},{"d":"2026-12-15 21:14:04","v":"Vídeo de abertura","t":"Ember ferreiro","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18128957209931032/"}],"leonard_izaque":[{"d":"2026-12-17 09:09:26","v":"Capítulo 3","t":"@reinoemberule posso entrar para carpintaria e ajudar na rápida expansão das construções.","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/17920734339499105/"},{"d":"2026-12-16 10:05:23","v":"Vídeo de abertura","t":"Por enquanto quero ser apenas um aldeão. Ember.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18204273058389724/"}],"thiagocostadiniz":[{"d":"2026-12-16 08:03:46","v":"Vídeo de abertura","t":"Ember, posso seguir o sobrenome da Família, Ferreiro","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18419317177083931/"}],"rafael_lopes.__":[{"d":"2026-12-17 06:14:31","v":"Capítulo 3","t":"Agora com tantas pessoas precisamos de mais recrutas ma carpintaria. Temos que aumentar a Taverna, criar um grande salão para encontros e reuniões. Também uma grande praça para eventos. Acelerar o crescimento da vila é importante nesse momento. E tambem logo precisaremos@iniciar nosso hospital, as batalhas necessitarão de leitos para os curandeiros trabalharem.","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/18022727555988510/"},{"d":"2026-12-16 08:52:42","v":"Capítulo 2","t":"Contem comigo, iremos fazer historia serrando e pregando cada tábua nesse inicio do @reinoemberule","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18345544921274707/"},{"d":"2026-12-15 21:34:05","v":"Vídeo de abertura","t":"@reinoemberule pronto EMBER","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18102543671456105/"},{"d":"2026-12-15 21:29:59","v":"Vídeo de abertura","t":"Ember\nPosso ser o carpinteiro? Vamos levantar nosso castelo de madeira kkk","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/17953055529359879/"}],"leusobatista":[{"d":"2026-12-17 12:16:44","v":"Convocação","t":"Desejo aprender mais sobre leitura e escrita pois a sabedoria e útil e quero também ser escritor","u":"https://www.instagram.com/p/DhDxzXkTDOQ/c/18409404448206472/"},{"d":"2026-12-17 12:10:36","v":"Convocação","t":"O ser que está sendo investigado no oráculo está possivelmente indo atrás desse trombone temos q guardá-lo para o ser não o pegar e sugar todo o poder que está nele","u":"https://www.instagram.com/p/DhDxzXkTDOQ/c/18394565818231597/"},{"d":"2026-12-17 11:47:28","v":"Capítulo 3","t":"E uma visão do poder que pode estar sendo na verdade uma magia muito mais forte uma entidade que viaja pelo mundo atrás de mais poder e possivelmente querendo invadir a cidade atrás de um item mágico futuro","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/18156012556548421/"},{"d":"2026-12-16 11:59:30","v":"Vídeo de abertura","t":"Ember mago real quero ajudar os outros e poder ajudar os reis se tiver","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18446089381197623/"}],"carloscoroneloficial":[{"d":"2026-12-16 19:54:49","v":"Vídeo de abertura","t":"Ember","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/17901744603682792/"},{"d":"2026-12-16 19:33:27","v":"Vídeo de abertura","t":"@reinoemberule Ember Caçador, artesão de arcos e lanças, ex aventureiro","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18124907596940856/"},{"d":"2026-12-16 17:45:10","v":"Vídeo de abertura","t":"Sou Thorstein o Caçador e batedor, eu cheguei de uma terra muito distante e perigosa, mas aqui sou apenas um bom artesão de arcos e lanças, tbm fui um aventureiro por um tempo antes de chegar a essa nova terra","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18345623266278501/"},{"d":"2026-12-16 17:40:40","v":"Capítulo 2","t":"Sou Thorstein o Caçador e batedor, eu cheguei de uma terra muito distante e perigosa, mas aqui sou apenas um bom artesão de arcos e lanças","u":"https://www.instagram.com/p/DhA_DF4psGp/c/17935652319427636/"}],"gustavojoner":[{"d":"2026-12-16 19:37:36","v":"Vídeo de abertura","t":"@reinoemberule curti todos os vídeos","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18104091002536985/"},{"d":"2026-12-16 17:10:55","v":"Vídeo de abertura","t":"Ember. Queria ser um ladino, híbrido de humano com pantera negra, que faz ataques e caçadas furtivas, com habilidade de ver no escuro.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18035747051879584/"}],"patricia._.souzah":[{"d":"2026-12-16 17:08:12","v":"Vídeo de abertura","t":"Ember Oráculo 🔮","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18038883155892189/"}],"cayn_segen":[{"d":"2026-12-16 21:01:06","v":"Vídeo de abertura","t":"Ember, gostaria de ser um ferreiro, meu sonho é criar uma arma lendária para um herói que mudará o mundo","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18215717398318324/"},{"d":"2026-12-16 17:06:35","v":"Capítulo 2","t":"Ember, um ferreiro especializado em armas, meu sonho é criar uma arma lendária para um herói","u":"https://www.instagram.com/p/DhA_DF4psGp/c/17894330427622316/"}],"danielelopes.jp":[{"d":"2026-12-16 20:46:15","v":"Capítulo 2","t":"Ember Estalajadeira administra uma hospedaria.","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18132873106645708/"}],"blader__gg":[{"d":"2026-12-17 08:18:31","v":"Vídeo de abertura","t":"@reinoemberule curtido e comentado 🔥🔥🔥","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18115757003182137/"},{"d":"2026-12-17 06:47:41","v":"Vídeo de abertura","t":"EMBER + Mestre Escudeiro Duplo/Professor de defesa com escudo. Professor de defesa física. Vou proteger a vila de todas as formas. Sendo professor, vou transformar meus alunos em muralhas impenetraveis. Seremos a defesa perfeita para a vila!","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18189848983444576/"},{"d":"2026-12-17 02:17:17","v":"Capítulo 2","t":"Eu sou Geelison, gostaria de ser um Mestre escudeiro, eu posso dar aulas de como usar o escudo e lutar com escudo também. Eu possuo escudo duplo.","u":"https://www.instagram.com/p/DhA_DF4psGp/c/17877900960696879/"}],"talysonsilva_15":[{"d":"2026-12-17 06:34:39","v":"Vídeo de abertura","t":"@reinoemberule obrigado, amigo! Vou trocar meu nome, pois percebi que já existe um parecido, se me permitir. Meu novo nome é Torriske.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18005127747040402/"},{"d":"2026-12-17 06:29:26","v":"Vídeo de abertura","t":"Ember","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/17961160554326018/"},{"d":"2026-12-17 05:22:27","v":"Vídeo de abertura","t":"@reinoemberule Ferreiro","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18114194567294757/"},{"d":"2026-12-17 05:21:36","v":"Vídeo de abertura","t":"Olho a distância, das montanhas, e vejo uma terra muito fértil. Sempre sonhei em explorar o mundo, mas meus pais, artesões de nossa terra sempre foram muitos cuidadosos comigo. Então, sempre respeitei e passei meus dias aprendendo os artifícios de ferraria e ajudava meu pai na forja de dia e aprendia com os livros sobre magia e histórias incríveis com minha mãe a noite, sonhando em usar magia e em como poderia usá-la nas armas, sobre poderes que saiam das mãos das pessoas em terras distantes. Até que fiz 16 anos e fui capaz de segurar uma lâmina incandescente com as mãos. Isso foi... Magia? Com a adolescência, também veio o desejo de ser adolescente. Agora, procuro um local para fazer minha própria casa. Me chamo Tortesten. Meu objetivo é me tornar um ferreiro, aprendendo a usar runas e magia.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18097617188202831/"}],"antunes_antony":[{"d":"2026-12-17 04:27:54","v":"Vídeo de abertura","t":"Ember,quero ser um taberneiro,que tbm faz os melhores pães da região","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18138216928790833/"}],"srah_soares":[{"d":"2026-12-17 03:48:43","v":"Capítulo 2","t":"Ember Apotecária, busco ervas na floresta pra fazer remédios e bebidas energéticas :)","u":"https://www.instagram.com/p/DhA_DF4psGp/c/17909853951354251/"}],"kimberlingjunor":[{"d":"2026-12-17 12:19:44","v":"Convocação","t":"Ember: Eu sou a dona da taverna, mas em segredo seu uma maga da criação, só utilizou meu poder quando a aldeia estiver em perigo. Será que que visão da profeta, ta querendo  mostrar o ser sombrio que quer a relíquia","u":"https://www.instagram.com/p/DhDxzXkTDOQ/c/18121238138042069/"},{"d":"2026-12-17 06:30:45","v":"Capítulo 3","t":"A visão do oráculo: é uma força sombria, não uma pessoa. O oráculo tem que investigar com calma primeiro, assim como alguém deve sair e procurar pista. Como sou a dona da taverna, ouço tudo que se fala na Vila, conheço todos os segredos de todos na Vila.","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/17921651292508699/"}],"zoe_ambiental":[{"d":"2026-12-17 08:09:59","v":"Vídeo de abertura","t":"Ember \nSerei o curandeiro do reino, tenho conhecimento ancestral sobre ervas medicinais e domino  alquimia. Será uma honra servir ao reino  porém preciso repor meus estoque que vem de itens coletados em missões de caça e reconhecimento.\n\nChego com poções de cura, caso precise é só me procurar","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/17976140003978877/"}],"mmatias_p":[{"d":"2026-12-17 09:51:25","v":"Vídeo de abertura","t":"@reinoemberule feito","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18148858387649430/"},{"d":"2026-12-17 09:23:32","v":"Vídeo de abertura","t":"Ember. Pescador/bardo. Canto sobre as \"minhas aventuras\" no mar. Sonha em realmente viver elas um dia e ser um grande lobo do mar, assim como foi sua avó","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18001179678028343/"}],"oficial.gustavosodre":[{"d":"2026-12-17 12:49:09","v":"Vídeo de abertura","t":"Ember+","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18383230180245673/"},{"d":"2026-12-17 12:31:31","v":"Vídeo de abertura","t":"@reinoemberule curtido","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/18243140992317734/"},{"d":"2026-12-17 12:26:38","v":"Vídeo de abertura","t":"Ember, sou o majorz conhecido como o sombra de ferro, será um prazer ser o especialista em contenção/anti ameaças do reino,tenho funções táticas para lidar com alvos específicos, feras, conjuradores, breaches, ou sabotadores, aprendi tudo isso em combate, venho trazendo o couro de uma pantera que carrego como troféu nas costas, por onde ando não vou sem ele, nas horas que mais preciso ele me abraça, e por onde passo as sombras crescem com formato dela e olhar sombrio da pantera em vermelho chamas, ela é a única pantera com um símbolo na testa, ainda não sei o motivo, mais sei que ela me faz bem.","u":"https://www.instagram.com/p/Dg_wLuiPvKk/c/17917243902566875/"},{"d":"2026-12-17 11:34:19","v":"Capítulo 3","t":"Sou o Majorz conhecido como o sombra de ferro, será um prazer ser o especialista em contenção/anti ameaça  do reino, tenho funções táticas para lidar com alvos específicos, feras, conjuradores,breaches ou sabotadores, aprendi tudo isso em combate, a sombra com olhos de pantera, e o couro que carrego nas costas como troféu, por onde ando não vou sem ela.","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/18219329914321507/"},{"d":"2026-12-17 11:28:59","v":"Capítulo 2","t":"Sou o Majorz conhecido como o sombra de ferro, será um prazer ser o especialista em contenção/anti ameaça  do reino, tenho funções táticas para lidar com alvos específicos, feras, conjuradores,breaches ou sabotadores, aprendi tudo isso em combate.","u":"https://www.instagram.com/p/DhA_DF4psGp/c/18148019572613931/"}],"c9.av41":[{"d":"2026-12-17 13:09:59","v":"Capítulo 3","t":"Quero ser arqueiro","u":"https://www.instagram.com/p/DhDV9hTuZPl/c/17885303754549175/"}]};
 function total(m){return m.c}
 function displayName(m){return m.reino? m.nome+" · "+m.reino : m.nome}
 function initials(m){var p=m.nome.replace(/[^A-Za-zÀ-ÿ ]/g,"").trim().split(/\s+/);return ((p[0]||"?")[0]+((p[1]||"")[0]||"")).toUpperCase()}
@@ -450,13 +490,53 @@ function renderMor(){
     return '<div class="card"><div class="av">'+esc(initials(m))+'</div><div><h3>'+esc(displayName(m))+'</h3>'
       +'<div class="h">'+esc(m.handle)+'</div><div class="meta"><span class="tag">'+esc(m.cargo)+'</span><span class="tag lvtag">LV 1</span>'
       +(m.extra?'<span class="tag">'+esc(m.extra)+'</span>':'')
-      +'<span class="tag">💬 '+m.c+(m.c===1?' comentário':' comentários')+'</span></div></div></div>';
+      +(m.c>0
+        ?'<button type="button" class="tag cmt-btn" data-handle="'+esc(m.handle)+'" aria-haspopup="dialog" title="Ver os comentários de '+esc(m.nome)+'">💬 '+m.c+(m.c===1?' comentário':' comentários')+' ›</button>'
+        :'<span class="tag zero">💬 0 comentários</span>')
+      +'</div></div></div>';
   }).join("");
   morEmpty.style.display=list.length?"none":"block";
 }
 document.getElementById("q-mor").addEventListener("input",renderMor);
 sel.addEventListener("change",renderMor);
 renderMor();
+/* Comentários do morador (Livro de Interações, 18/12/2026 — do mais recente ao mais antigo) */
+var MESES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function fmtData(d){
+  var p=String(d).split(" "),dt=p[0].split("-"),hm=(p[1]||"").slice(0,5);
+  return parseInt(dt[2],10)+" de "+MESES[parseInt(dt[1],10)-1]+" de "+dt[0]+(hm?" · "+hm:"");
+}
+var cmtModal=document.getElementById("cmt-modal"),cmtList=document.getElementById("cmt-list"),lastFocus=null;
+function openComments(handle,btn){
+  var m=null,i;
+  for(i=0;i<MORADORES.length;i++)if(MORADORES[i].handle===handle){m=MORADORES[i];break}
+  if(!m)return;
+  var list=(typeof COMENTARIOS!=="undefined"&&COMENTARIOS[handle.replace("@","").toLowerCase()])||[];
+  document.getElementById("cmt-av").textContent=initials(m);
+  document.getElementById("cmt-title").textContent=displayName(m);
+  document.getElementById("cmt-sub").textContent=m.handle+" · "+m.cargo+" · "+list.length+(list.length===1?" comentário":" comentários")+" — do mais recente ao mais antigo";
+  cmtList.innerHTML=list.length?list.map(function(c){
+    return '<article class="cmt"><div class="meta"><span>'+esc(fmtData(c.d))+'</span><span class="where">'+esc(c.v)+'</span></div><p>'+esc(c.t)+'</p><a href="'+esc(c.u)+'" target="_blank" rel="noopener">Ver no Instagram ↗</a></article>';
+  }).join(""):'<p class="modal-empty">Este morador ainda não comentou.</p>';
+  cmtList.scrollTop=0;
+  lastFocus=btn||null;
+  cmtModal.hidden=false;
+  document.body.style.overflow="hidden";
+  document.getElementById("cmt-close").focus();
+}
+function closeComments(){
+  cmtModal.hidden=true;
+  document.body.style.overflow="";
+  if(lastFocus)lastFocus.focus();
+}
+grid.addEventListener("click",function(e){
+  var t=e.target,b=null;
+  while(t&&t!==grid){if(t.classList&&t.classList.contains("cmt-btn")){b=t;break}t=t.parentNode}
+  if(b)openComments(b.getAttribute("data-handle"),b);
+});
+document.getElementById("cmt-close").addEventListener("click",closeComments);
+cmtModal.addEventListener("click",function(e){if(e.target===cmtModal)closeComments()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!cmtModal.hidden)closeComments()});
 /* Guias (abas) */
 var tabBtns=Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
 var panels={};
