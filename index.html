@@ -65,6 +65,9 @@
   .nav button{flex:0 0 auto;font:inherit;cursor:pointer;color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);min-height:44px;display:inline-flex;align-items:center;gap:6px}
   .nav button:hover{border-color:var(--gold)}
   .nav button[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold-dark);color:#fff;box-shadow:0 4px 12px rgba(154,107,18,.25)}
+  .nav a.nav-jogo{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--gold-dark);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(154,107,18,.28);white-space:nowrap}
+  .nav a.nav-jogo:hover{filter:brightness(1.06)}
+  .nav a.nav-jogo:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
   .tab-panel[hidden]{display:none}
   section{margin-top:36px;scroll-margin-top:84px}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
@@ -120,6 +123,7 @@
     /* Barra de guias: uma linha só, com rolagem horizontal suave no celular */
     .nav{padding:8px 10px}
     .nav button{padding:10px 14px;font-size:15px;white-space:nowrap}
+    .nav a.nav-jogo{padding:10px 14px;font-size:15px}
     /* Selects com 16px evitam o zoom automático do iOS ao tocar */
     .controls select,.book-cap-jump select{font-size:16px}
     .controls{gap:8px}
@@ -365,6 +369,7 @@
       <button type="button" role="tab" id="tab-missoes" data-tab="missoes" aria-controls="missoes" aria-selected="false" tabindex="-1">📜 Missões</button>
       <button type="button" role="tab" id="tab-jornal" data-tab="jornal" aria-controls="jornal" aria-selected="false" tabindex="-1">📰 Jornal da Vila</button>
       <button type="button" role="tab" id="tab-livro" data-tab="livro" aria-controls="livro" aria-selected="false" tabindex="-1">📖 O Livro</button>
+      <a class="nav-jogo" href="jogo.html" aria-label="Joguinho — jogar a demo de Emberule">🎮 Joguinho</a>
     </div>
   </nav>
 
