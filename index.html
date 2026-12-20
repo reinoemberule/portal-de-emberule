@@ -22,7 +22,9 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:#ffffff;background:linear-gradient(180deg,#ffffff 0%,#ffffff 420px,var(--bg2) 100%);color:var(--ink);font-family:"Alegreya Sans",system-ui,sans-serif;line-height:1.5}
+  html,body{overflow-x:clip}
+  img{max-width:100%}
+  body{margin:0;background:#ffffff;background:linear-gradient(180deg,#ffffff 0%,#ffffff 420px,var(--bg2) 100%);color:var(--ink);font-family:"Alegreya Sans",system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   h1,h2,h3,.cinzel{font-family:"Cinzel",serif;letter-spacing:.02em}
   a{color:var(--gold)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
@@ -58,7 +60,7 @@
   .legend-foot strong{color:var(--ink)}
   /* Nav */
   .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:22px -16px 0;padding:8px 16px}
-  .nav-inner{max-width:1080px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .nav-inner{max-width:1080px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .nav-inner::-webkit-scrollbar{display:none}
   .nav button{flex:0 0 auto;font:inherit;cursor:pointer;color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);min-height:44px;display:inline-flex;align-items:center;gap:6px}
   .nav button:hover{border-color:var(--gold)}
@@ -102,18 +104,29 @@
   .lv{display:inline-block;min-width:44px;text-align:center;background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 8px;font-weight:800;font-size:13px}
   @media(max-width:640px){
     table{font-size:13.5px}
-    thead th{padding:10px 6px;font-size:11px}
-    tbody td{padding:10px 6px}
+    thead th{padding:10px 4px;font-size:10.5px;line-height:1.25}
+    tbody td{padding:10px 5px}
     .hide-m{display:none}
     .who b{font-size:14px;overflow-wrap:anywhere}
-    .who span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+    .who span{display:block;white-space:normal;overflow-wrap:anywhere;max-width:none}
     table{table-layout:fixed}
-    thead th:nth-child(1){width:34px}
-    thead th:nth-child(5){width:56px}
-    thead th:nth-child(6){width:48px}
-    thead th:nth-child(7){width:60px}
+    thead th:nth-child(1){width:36px}
+    thead th:nth-child(5){width:60px}
+    thead th:nth-child(6){width:44px}
+    thead th:nth-child(7){width:72px}
+    .pos{font-size:13px}
+    .val-num,.recr-num{font-size:15px}
     .pod.first{order:-1}
-    .nav-inner{flex-wrap:wrap;overflow-x:visible}
+    /* Barra de guias: uma linha só, com rolagem horizontal suave no celular */
+    .nav{padding:8px 10px}
+    .nav button{padding:10px 14px;font-size:15px;white-space:nowrap}
+    /* Selects com 16px evitam o zoom automático do iOS ao tocar */
+    .controls select,.book-cap-jump select{font-size:16px}
+    .controls{gap:8px}
+    .controls input[type="search"]{flex:1 1 100%}
+    .controls select{flex:1 1 auto}
+    .paper{padding:8px 16px}
+    .sec-head p{font-size:16px}
   }
   .note{color:var(--muted);font-size:14px;margin-top:10px}
   /* Moradores grid */
@@ -136,7 +149,8 @@
   .cls-p{color:var(--gold-dark);border-color:var(--gold2);background:#fff7dd}
   .rec-who b{font-size:16px}
   .rec-who span{color:var(--muted);font-size:13.5px}
-  button.tag{font:inherit;cursor:pointer}
+  button.tag{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:38px;padding-top:5px;padding-bottom:5px}
+  .card>div:last-child{min-width:0}
   button.tag:hover{border-color:var(--gold);color:var(--gold-dark)}
   button.tag:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .tag.zero{opacity:.6}
@@ -144,16 +158,16 @@
   .modal-backdrop{position:fixed;inset:0;background:rgba(31,26,18,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
   .modal-backdrop[hidden]{display:none}
   @media(min-width:640px){.modal-backdrop{align-items:center;padding:24px}}
-  .modal{background:var(--panel);width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;border:1px solid var(--line-strong);box-shadow:var(--shadow-lg);overflow:hidden}
+  .modal{background:var(--panel);width:100%;max-width:560px;max-height:86vh;max-height:92dvh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;border:1px solid var(--line-strong);box-shadow:var(--shadow-lg);overflow:hidden}
   @media(min-width:640px){.modal{border-radius:20px}}
   .modal-head{display:flex;gap:12px;align-items:center;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
   .modal-head .av{flex:0 0 48px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:"Cinzel",serif;font-weight:800;background:var(--accent-bg);color:var(--accent);border:1px solid var(--gold2)}
   .modal-who{min-width:0}
   .modal-who h3{margin:0;font-size:18px}
   .modal-sub{color:var(--muted);font-size:13.5px}
-  .modal-close{margin-left:auto;flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;cursor:pointer}
+  .modal-close{margin-left:auto;flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;cursor:pointer}
   .modal-close:hover{border-color:var(--gold);color:var(--gold-dark)}
-  .cmt-list{overflow-y:auto;padding:4px 18px 18px}
+  .cmt-list{overflow-y:auto;padding:4px 18px max(18px,env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
   .cmt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--panel2)}
   .cmt .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);font-weight:700}
   .cmt .where{background:var(--accent-bg);border:1px solid var(--gold2);color:var(--gold-dark);border-radius:999px;padding:2px 8px;font-size:12px}
@@ -172,7 +186,7 @@
   .cmt-legend{padding:12px 18px 10px;border-bottom:1px solid var(--line);background:var(--panel2)}
   .cmt-legend-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .cmt-filters{display:flex;gap:6px;flex-wrap:wrap}
-  .cmt-filter{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:36px}
+  .cmt-filter{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:40px}
   .cmt-filter:hover{border-color:var(--gold)}
   .cmt-filter[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--gold);border-color:var(--gold-dark)}
   .cmt-filter .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
@@ -245,7 +259,12 @@
   .book-cap-jump{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
   .book-cap-jump label{font-size:14px;font-weight:700;color:var(--muted)}
   .book-cap-jump select{flex:1 1 220px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;min-height:44px}
-  @media(max-width:560px){.book-page{min-height:0}.book-page .body{padding:16px 18px 22px}.book-cover{min-height:440px}}
+  @media(max-width:560px){.book-page{min-height:0}.book-page .body{padding:16px 18px 22px}.book-cover{min-height:440px}
+    /* Navegação do Livro no celular: contador em linha própria e botões lado a lado, fáceis de tocar */
+    .book-count{flex:1 1 100%;order:-1}
+    .book-nav .pg-btn{flex:1 1 0;justify-content:center;padding:10px 8px}
+    .book-cap-jump select{flex:1 1 160px}
+  }
   @media(prefers-reduced-motion:reduce){.book-progress i{transition:none}}
   /* Faixa de atualização — topo da página */
   .update-strip{max-width:860px;margin:18px auto 0;background:var(--panel);border:1px solid var(--line-strong);border-top:3px solid var(--gold2);border-radius:16px;box-shadow:var(--shadow);padding:14px 18px;display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
@@ -253,6 +272,13 @@
   .update-strip .u-item b{color:var(--gold-dark)}
   .update-strip .u-count{font-family:"Cinzel",serif;font-weight:800;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
   .update-strip .u-note{flex:1 1 100%;margin:2px 0 0;font-size:13.5px;color:var(--muted);font-family:"Alegreya",serif}
+  @media(max-width:560px){
+    /* Faixa de atualização no celular: um item por linha, tudo legível */
+    .update-strip{flex-direction:column;flex-wrap:nowrap;gap:7px;padding:14px 14px 12px;align-items:center}
+    .update-strip .u-item{font-size:14.5px;line-height:1.45}
+    .update-strip .u-count{font-size:21px}
+    .update-strip .u-note{flex:none;font-size:13px}
+  }
   footer{margin-top:44px;text-align:center;color:var(--muted);font-size:14px}
   footer .rule{max-width:640px;margin:0 auto;font-family:"Alegreya",serif;font-size:16px}
 </style>
@@ -1075,11 +1101,17 @@ var panels={};
 tabBtns.forEach(function(b){panels[b.getAttribute("data-tab")]=document.getElementById(b.getAttribute("data-tab"))});
 function activateTab(id,focus){
   if(!panels[id])id="ranking";
+  var navInner=document.querySelector(".nav-inner");
   tabBtns.forEach(function(b){
     var on=b.getAttribute("data-tab")===id;
     b.setAttribute("aria-selected",on?"true":"false");
     b.tabIndex=on?0:-1;
     if(on&&focus)b.focus();
+    /* No celular a barra rola na horizontal: mantém a guia ativa sempre visível */
+    if(on&&navInner){
+      var alvo=b.offsetLeft-(navInner.clientWidth-b.offsetWidth)/2;
+      navInner.scrollTo({left:Math.max(0,alvo),behavior:"smooth"});
+    }
   });
   Object.keys(panels).forEach(function(k){panels[k].hidden=k!==id});
   if(history.replaceState)history.replaceState(null,"","#"+id);
