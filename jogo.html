@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v3.6</title>
+    <title>Joguinho de Emberule — Amostra v3.7</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -78,6 +78,13 @@
          estrelada); a volta completa do ponteiro = 1 dia do reino ---------- */
       #clockChip { padding: 4px; border-radius: 50%; display: grid; place-items: center; }
       #clockDial { width: 46px; height: 46px; display: block; }
+      /* v3.7: indicador discreto de presença online, junto ao relógio —
+         só aparece quando a conexão com a sala está ativa */
+      #onlineChip {
+        display: none; padding: 4px 10px; border-radius: 999px;
+        font-size: 12.5px; font-weight: 700; color: #d9f2c2; letter-spacing: .02em;
+      }
+      #onlineChip.on { display: block; }
 
       /* ---------- Equipamentos (v2.6 no topo; v3.4: BOTÃO ÚNICO + LISTA;
          v3.5: BOTÃO NO CANTO DIREITO, MEIO DA TELA + MENU EM ARCO) ----------
@@ -534,6 +541,7 @@
       <div class="chip" id="clockChip" title="Relógio do reino">
         <canvas id="clockDial" width="88" height="88" aria-label="Relógio do reino: o ponteiro dá uma volta completa a cada dia do reino"></canvas>
       </div>
+      <div class="chip" id="onlineChip" title="Moradores online na vila agora">🟢 1 online</div>
       <canvas id="minimap" width="296" height="208"></canvas>
       <div class="hud-btns">
         <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som">
@@ -629,7 +637,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v3.6</span></div>
+        <div><span class="ver-badge">v3.7</span></div>
       </div>
     </div>
 
@@ -1473,7 +1481,17 @@ function updateClock(nowMs) {
 /* ---------- áudio (sintetizado, sem arquivos) ---------- */
 var AC = null, masterGain = null, waterGain = null, ambT = 0, soundOn = true, musicTimer = null, musicStep = 0;
 function initAudio() {
-  if (AC) { if (AC.state === "suspended") AC.resume(); return; }
+  if (AC) {
+    /* contexto fechado não revive: descarta e cria outro no lugar */
+    if (AC.state === "closed") { AC = null; masterGain = null; waterGain = null; }
+    else {
+      /* "interrupted" é o estado que o iOS usa quando interrompe o áudio
+         (teclado virtual, troca de foco, ligação): sem tratar ele aqui,
+         o resume nunca era pedido e o jogo ficava mudo pra sempre */
+      if (AC.state === "suspended" || AC.state === "interrupted") { try { AC.resume(); } catch (e) {} }
+      return;
+    }
+  }
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     masterGain = AC.createGain(); masterGain.gain.value = 0.5; masterGain.connect(AC.destination);
@@ -1519,6 +1537,14 @@ function startMusic() {
     if (f) { pluck(f, 1.4, 0.055); if (musicStep % 7 === 0) pluck(f / 2, 1.8, 0.035, "sine"); }
   }, 330);
 }
+/* rede de segurança do áudio: QUALQUER toque na tela tenta acordar o
+   contexto. É o que iguala os dois caminhos de entrada — o visitante
+   cria o contexto no próprio clique de entrar; o morador logado entra
+   depois de uma espera no servidor, e se o navegador suspendeu ou
+   interrompeu o áudio nesse meio-tempo, o primeiro toque dele no jogo
+   (andar, falar, atacar) destrava o som na hora, em vez de ficar mudo */
+window.addEventListener("pointerdown", function () { initAudio(); }, { passive: true });
+window.addEventListener("touchstart", function () { initAudio(); }, { passive: true });
 
 /* ============================================================
    MUNDO PRÉ-RENDERIZADO (chão, prédios, árvores)
@@ -3982,6 +4008,13 @@ var pendingChave = null;
    o returnSpot do enterInterior é a porta da casa dele (ao sair,
    aparece lá). Quem ainda não tem casa nasce na praça, com aviso. */
 function enterMoradorGame(firstTime) {
+  /* a entrada do morador acontece FORA de um toque direto (depois da
+     resposta do servidor, ou do botão de criar o personagem), então o
+     áudio precisa ser (re)acordado AQUI, igual ao botão do visitante —
+     sem isso, o contexto criado no clique do login podia já ter sido
+     suspenso/interrompido pelo navegador durante a espera e o jogo
+     entrava mudo: nem música, nem ataque */
+  initAudio();
   document.getElementById("intro").classList.add("hidden");
   document.getElementById("createChar").classList.add("hidden");
   started = true;
@@ -3998,6 +4031,9 @@ function enterMoradorGame(firstTime) {
     player.x = 880; player.y = 1086; player.dir = "up";
     showToast(ola + identity.nome + "! Sua casa ainda será construída na vila.", 4600);
   }
+  /* v3.7: morador logado entrou no mundo → conecta na sala online.
+     O VISITANTE nunca passa por esta função, logo nunca conecta. */
+  salaConectar();
 }
 
 var loginFormEl = document.getElementById("loginForm");
@@ -4048,6 +4084,10 @@ function tryLogin() {
       var cargo = data.cargo || fallback.cargo || "";
       var lv = (data.lv != null ? data.lv : (fallback.lv != null ? fallback.lv : 1));
       identity = { at: at, nome: nome, cargo: cargo, lv: lv };
+      /* v3.7: a senha fica SÓ nesta variável de memória da sessão (nunca
+         em estado salvo/localStorage) — é ela que faz o handshake da
+         sala online quando o morador entra no mundo */
+      sessionPass = senha;
       loginMsgEl.textContent = "";
       var savedC = lsGet("emberule_custom_" + chave);
       if (savedC) {
@@ -4071,6 +4111,172 @@ function tryLogin() {
     loginMsgEl.textContent = "Não consegui falar com o servidor agora, tenta de novo em instantes.";
   });
 }
+/* ============================================================
+   v3.7 — PRESENÇA ONLINE (multiplayer, degrau 1)
+   O morador LOGADO entra na sala única da vila (WebSocket no
+   Cloudflare, máx. 50) e vê os outros moradores online andando pela
+   vila em tempo real, cada um com a aparência salva e a plaquinha
+   do @. O VISITANTE não conecta: segue jogando solo, como sempre.
+   A senha digitada no login fica SÓ na variável de memória
+   sessionPass (nunca em estado salvo/localStorage) e é reusada no
+   handshake da sala. Sala cheia, erro ou queda de conexão = segue
+   offline em silêncio, com no máximo 2 reconexões (após 2s e 5s).
+   Remotos: sem colisão, sem toque/FALAR, sem card — só presença.
+   ============================================================ */
+var sessionPass = null; /* senha da sessão, só em memória (preenchida no tryLogin) */
+var SALA_URL = "wss://emberule-sala.reinoemberule.workers.dev/sala";
+var sala = {
+  ws: null, ativa: false, cheia: false, tentativas: 0,
+  remotos: {}, /* "@x" -> {u, nome, cargo, x, y, tx, ty, dir, andando, movendo, walk, aparencia} */
+  ultimoEnvio: 0, ultimoPing: 0, estavaAndando: false, estavaDentro: false
+};
+var onlineChipEl = document.getElementById("onlineChip");
+function salaAparencia() {
+  /* o MESMO objeto de customização que desenha o jogador local */
+  return { genero: custom.genero, estilo: custom.estilo, cabelo: custom.cabelo, cima: custom.cima, calca: custom.calca, sapato: custom.sapato };
+}
+function salaAtualizaChip() {
+  if (!onlineChipEl) return;
+  if (sala.ativa) {
+    var n = 1, k;
+    for (k in sala.remotos) n++;
+    onlineChipEl.textContent = "🟢 " + n + " online";
+    onlineChipEl.classList.add("on");
+  } else {
+    onlineChipEl.classList.remove("on");
+  }
+}
+function salaDir(d) {
+  /* o servidor guarda "baixo" como direção padrão de quem acabou de
+     entrar; normaliza qualquer variante pro vocabulário da drawPerson */
+  if (d === "baixo" || d === "down") return "down";
+  if (d === "cima" || d === "up") return "up";
+  if (d === "esquerda" || d === "left") return "left";
+  if (d === "direita" || d === "right") return "right";
+  return "down";
+}
+function salaAddRemoto(j) {
+  if (!j || !j.u) return;
+  if (identity && j.u === identity.at) return; /* eu mesmo não sou remoto */
+  sala.remotos[j.u] = {
+    u: j.u, nome: j.nome || j.u, cargo: j.cargo || "",
+    x: (typeof j.x === "number" ? j.x : 880), y: (typeof j.y === "number" ? j.y : 1086),
+    tx: (typeof j.x === "number" ? j.x : 880), ty: (typeof j.y === "number" ? j.y : 1086),
+    dir: salaDir(j.dir), andando: !!j.andando, movendo: false, walk: 0,
+    aparencia: j.aparencia || null
+  };
+}
+function salaEnviarPos(andando) {
+  if (!sala.ws || sala.ws.readyState !== 1 || interiorOpen) return;
+  try {
+    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando }));
+    sala.ultimoEnvio = performance.now();
+  } catch (e) {}
+}
+function salaReagendar() {
+  if (!identity || sala.cheia) return;
+  if (sala.tentativas >= 2) return; /* no máximo 2 reconexões, depois fica offline */
+  var espera = sala.tentativas === 0 ? 2000 : 5000;
+  sala.tentativas++;
+  setTimeout(function () { salaConectar(); }, espera);
+}
+function salaConectar() {
+  if (!identity || !sessionPass) return; /* SÓ morador logado entra na sala */
+  if (sala.cheia) return;
+  if (sala.ws && (sala.ws.readyState === 0 || sala.ws.readyState === 1)) return;
+  var ws;
+  try { ws = new WebSocket(SALA_URL); } catch (e) { salaReagendar(); return; }
+  sala.ws = ws;
+  ws.onopen = function () {
+    /* se nasceu dentro da própria casa, anuncia a posição da PORTA
+       (returnSpot) — coordenada de interior não significa nada na vila */
+    var sx = player.x, sy = player.y;
+    if (interiorOpen && returnSpot) { sx = returnSpot.x; sy = returnSpot.y; }
+    try {
+      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(sx), y: Math.round(sy), aparencia: salaAparencia() }));
+    } catch (e) {}
+    sala.ultimoPing = performance.now();
+    sala.ultimoEnvio = performance.now();
+  };
+  ws.onmessage = function (ev) {
+    var m;
+    try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (!m || !m.t) return;
+    if (m.t === "bemvindo") {
+      sala.ativa = true; sala.tentativas = 0; sala.remotos = {};
+      (m.jogadores || []).forEach(salaAddRemoto);
+      salaAtualizaChip();
+      if (!interiorOpen) salaEnviarPos(player.moving);
+    } else if (m.t === "entrou") {
+      salaAddRemoto(m.jogador);
+      salaAtualizaChip();
+    } else if (m.t === "pos") {
+      var r = sala.remotos[m.u];
+      if (r) {
+        if (typeof m.x === "number") r.tx = m.x;
+        if (typeof m.y === "number") r.ty = m.y;
+        if (m.dir) r.dir = salaDir(m.dir);
+        r.andando = !!m.andando;
+      }
+    } else if (m.t === "saiu") {
+      delete sala.remotos[m.u];
+      salaAtualizaChip();
+    } else if (m.t === "cheia") {
+      sala.cheia = true; sala.ativa = false; sala.remotos = {};
+      showToast("A vila online está cheia agora (" + (m.max || 50) + " moradores). Você entrou no modo solo.", 5200);
+      salaAtualizaChip();
+      try { ws.close(); } catch (e) {}
+    } else if (m.t === "erro") {
+      try { ws.close(); } catch (e) {} /* o onclose cuida da reconexão silenciosa */
+    }
+  };
+  ws.onclose = function () {
+    if (sala.ws === ws) sala.ws = null;
+    sala.ativa = false; sala.remotos = {};
+    salaAtualizaChip();
+    salaReagendar();
+  };
+  ws.onerror = function () { try { ws.close(); } catch (e) {} };
+}
+/* por quadro: interpola (lerp) os remotos até a última posição recebida
+   e cuida do envio ECONÔMICO da minha posição — só no EXTERIOR e
+   andando (throttle ~180ms), UMA última vez ao parar, e um "ping" de
+   texto a cada 25s parado no exterior pra manter a conexão viva */
+function salaUpdate(dt, now) {
+  var k, r, dx, dy, d;
+  for (k in sala.remotos) {
+    r = sala.remotos[k];
+    dx = r.tx - r.x; dy = r.ty - r.y;
+    d = Math.sqrt(dx * dx + dy * dy);
+    if (d > 280) { r.x = r.tx; r.y = r.ty; d = 0; } /* salto grande (respawn): encosta de uma vez */
+    else if (d > 1.5) {
+      var passo = Math.min(d, 200 * dt);
+      r.x += dx / d * passo; r.y += dy / d * passo;
+    }
+    r.movendo = r.andando || d > 3;
+    if (r.movendo) r.walk += dt * 11;
+  }
+  if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa) return;
+  if (interiorOpen) { sala.estavaDentro = true; sala.estavaAndando = false; return; }
+  if (sala.estavaDentro) {
+    /* acabou de sair do interior: retoma o envio com a posição atual */
+    sala.estavaDentro = false;
+    salaEnviarPos(player.moving);
+    sala.estavaAndando = player.moving;
+    return;
+  }
+  if (player.moving) {
+    if (now - sala.ultimoEnvio >= 180) salaEnviarPos(true);
+    sala.estavaAndando = true;
+  } else if (sala.estavaAndando) {
+    salaEnviarPos(false); /* parou: UMA última posição, com andando:false */
+    sala.estavaAndando = false;
+  } else if (now - sala.ultimoPing >= 25000 && now - sala.ultimoEnvio >= 25000) {
+    try { sala.ws.send("ping"); } catch (e) {}
+    sala.ultimoPing = now;
+  }
+}
+
 /* ============================================================
    v3.1 — VESTUÁRIO NO ARMÁRIO: o morador LOGADO, dentro da PRÓPRIA
    casa, interage com o armário e abre ESTE MESMO editor (modo
@@ -5037,6 +5243,16 @@ function draw(now) {
     if (drawNightOut) return;
     if (n.x > cam.x - 70 && n.x < vx1 + 70 && n.y > cam.y - 90 && n.y < vy1 + 70) ents.push({ y: n.y, npc: n });
   });
+  /* v3.7: jogadores REMOTOS online entram na MESMA ordenação por Y.
+     Este trecho só roda no EXTERIOR (dentro de interior o draw sai
+     antes) — por isso os remotos somem enquanto o jogador está dentro
+     e reaparecem ao sair. Sem colisão e sem interação: só presença. */
+  if (sala.ativa) {
+    for (var rk in sala.remotos) {
+      var rm0 = sala.remotos[rk];
+      if (rm0.x > cam.x - 70 && rm0.x < vx1 + 70 && rm0.y > cam.y - 90 && rm0.y < vy1 + 70) ents.push({ y: rm0.y, remoto: rm0 });
+    }
+  }
   TREES.forEach(function (tr, ti) {
     if (tr[0] > cam.x - 90 && tr[0] < vx1 + 90 && tr[1] > cam.y - 130 && tr[1] < vy1 + 60) ents.push({ y: tr[1], tree: tr, ti: ti });
   });
@@ -5055,6 +5271,16 @@ function draw(now) {
       }
     } else if (e.tree) {
       drawTree(ctx, e.tree[0] - cam.x, e.tree[1] - cam.y, t, e.ti);
+    } else if (e.remoto) {
+      /* v3.7: remoto desenhado com a MESMA drawPerson do jogador/NPCs,
+         a partir da aparência que ele mandou no handshake */
+      var rm = e.remoto, ap = rm.aparencia || {};
+      drawPerson(ctx, rm.x - cam.x, rm.y - cam.y, {
+        tunic: ap.cima || "#2f4a7a", trim: "#e0aa4e", hair: ap.cabelo || "#4a2c14", hairStyle: ap.estilo || "curto", skin: "#e8b98a",
+        pants: ap.calca || "#5a4030", shoes: ap.sapato || "#5a3a22", female: ap.genero === "F",
+        moving: rm.movendo, walk: rm.walk, idle: t * 2 + rm.x * 0.013,
+        face: rm.dir === "left" ? -1 : (rm.dir === "right" ? 1 : 0), dir: rm.dir
+      });
     } else {
       var n = e.npc;
       drawPerson(ctx, n.x - cam.x, n.y - cam.y, {
@@ -5149,6 +5375,18 @@ function draw(now) {
      barco — no barco o jogador está em player.x/player.y, que seguem o
      barco). Visitante não tem identity, logo não tem plaquinha. */
   if (identity) drawLabel(ctx, player.x - cam.x, player.y - cam.y - 40, identity.nome, identity.at, false);
+
+  /* v3.7: plaquinha dos moradores REMOTOS online, no mesmo estilo da
+     plaquinha do morador logado (nome + @). Desenhadas ANTES do
+     applyDayNight, então à noite seguem a mesma escuridão do resto. */
+  if (sala.ativa) {
+    for (var rk2 in sala.remotos) {
+      var rm2 = sala.remotos[rk2];
+      if (rm2.x > cam.x - 80 && rm2.x < vx1 + 80 && rm2.y > cam.y - 100 && rm2.y < vy1 + 80) {
+        drawLabel(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.nome, rm2.u, false);
+      }
+    }
+  }
 
   /* nome do morador próximo */
   if (nearest && nearest.kind === "npc") {
@@ -5450,6 +5688,7 @@ function frame(ts) {
   var dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
   lastTime = now;
   update(dt, now);
+  salaUpdate(dt, now); /* v3.7: presença online — interpola remotos e envia minha posição */
   updateLeaves(dt, now / 1000);
   draw(now);
   mmTimer += dt;
