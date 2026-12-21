@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v3.9.4</title>
+    <title>Joguinho de Emberule — Amostra v3.9.7</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -615,11 +615,6 @@
     <canvas id="game"></canvas>
     <div class="vignette"></div>
 
-    <div class="hud chip" id="objective">
-      <div class="obj-title">Missão da amostra</div>
-      <div class="obj-text" id="objectiveText">Fale com <b>6 moradores</b> do reino — <b>0/6</b></div>
-    </div>
-
     <div class="hud" id="topRight">
       <div class="chip" id="clockChip" title="Relógio do reino">
         <canvas id="clockDial" width="88" height="88" aria-label="Relógio do reino: o ponteiro dá uma volta completa a cada dia do reino"></canvas>
@@ -664,11 +659,6 @@
         <div class="nc-stat"><span>Poder</span><b id="ncPoder">—</b></div>
       </div>
       <p class="nc-feitos" id="ncFeitos"></p>
-    </div>
-
-    <div class="hud chip" id="banner">
-      <div class="b-title">O reino te conhece, viajante!</div>
-      <div class="b-sub">Missão da amostra cumprida. Continue explorando a vila — cada morador tem uma história.</div>
     </div>
 
     <div class="hud chip" id="toast"></div>
@@ -729,7 +719,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v3.9.4</span></div>
+        <div><span class="ver-badge">v3.9.7</span></div>
       </div>
     </div>
 
@@ -788,7 +778,7 @@
         <div class="era">Sobre</div>
         <h1 style="font-size: clamp(24px, 5.5vw, 34px);">Reino de Emberule</h1>
         <p>Amostra jogável da vila de Emberule, o reino fundado por <b>Magnus Ember</b> onde cada seguidor vira morador com ofício, nível e história.</p>
-        <p>Sua missão nesta amostra: <b>falar com 6 moradores</b>. Explore a vila inteira — agora com uma casa pra cada um dos 58 moradores, em distritos ao redor do centro, e a mina lá no canto noroeste — entre nas casas e nos estabelecimentos, e navegue pelo lago.</p>
+        <p>Explore a vila inteira no seu ritmo — agora com uma casa pra cada um dos 58 moradores, em distritos ao redor do centro, e a mina lá no canto noroeste — converse com os moradores, entre nas casas e nos estabelecimentos, e navegue pelo lago.</p>
         <p class="fine">Feito pra jogar no celular, com o aparelho em pé.</p>
         <button class="big-btn" id="aboutClose">Voltar</button>
       </div>
@@ -801,7 +791,6 @@
         <div class="controls-grid">
           <span>Andar</span><span>Arraste o dedo no lado esquerdo da tela — o joystick aparece sob o seu polegar</span>
           <span>Falar / avançar</span><span>Toque no botão <b>FALAR</b> ou toque direto no morador</span>
-          <span>Ir até um lugar</span><span>Toque no chão para caminhar até lá</span>
           <span>Lugares</span><span>Aproxime-se das portas para ler a placa de cada lugar</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
@@ -809,11 +798,11 @@
           <span>Manequim da casa</span><span>Dentro de qualquer casa, aproxime-se do <b>manequim de madeira</b> e toque em <b>VER</b>: ele guarda a ficha do morador dono da casa — nome, @, cargo e nível aparecem no cartão do morador. Vale pra visitante e pra morador logado, em todas as casas</span>
           <span>Navegar</span><span>No fim do píer, toque em <b>NAVEGAR</b> para embarcar; guie o barco pelo lago e volte ao píer para desembarcar</span>
           <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão de equipamento</b>, com o ícone do que está na mão do viajante: toque nele pra abrir o <b>menu em arco</b> dos equipamentos, que se abre pra esquerda, e toque num item pra equipar — o menu fecha sozinho. Ele só tem <b>duas mãos</b>: os conjuntos são <b>espada + escudo</b> (equipam juntos), <b>duas espadas</b> (toque em Espada de novo — aí não sobra mão pro escudo) ou o <b>arco sozinho</b>. A <b>tocha</b> também ocupa uma mão: na lista, toque em Tocha pra acender — a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele; toque de novo pra apagar, e o conjunto anterior volta pras mãos. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. Com <b>duas espadas</b>, cada toque no ATACAR golpeia com <b>uma mão só, alternando</b> entre a direita e a esquerda, e <b>sem espera</b> entre um golpe e outro. E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
-          <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. É só presença e visualização — sem dano e sem disputa</span>
+          <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
-          <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>10 minutos</b> — 5 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
+          <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
         </div>
-        <p>Sua missão: falar com <b>6 moradores</b>. O minimapa no canto mostra a vila inteira — os pontos dourados são os moradores.</p>
+        <p>O minimapa no canto mostra a vila inteira — os pontos dourados são os moradores.</p>
         <button class="big-btn" id="helpClose">Voltar ao reino</button>
       </div>
     </div>
@@ -1386,7 +1375,6 @@ var moveTarget = null;
 var started = false;
 var talked = {};
 var talkedCount = 0;
-var questDone = false;
 var dlg = null; /* {kind:'npc'|'place', ref, line, chars, done} */
 var nearest = null;
 var altNearest = null; /* v2.3: segunda opção simultânea (porta + NPC por perto) */
@@ -1455,16 +1443,18 @@ NPCS.forEach(function (n) {
 
 /* ---------- DIA E NOITE (v3.1; relógio contínuo na v3.4) ----------
    O TEMPO DO REINO anda sozinho: um ciclo completo de 24h do reino a
-   cada 10 minutos reais — 5 min de dia (0h–12h do reino) e 5 min de
-   noite (12h–24h), alternando sem parar. A escuridão limpa da noite e
+   cada 20 minutos reais — 15 min de dia (0h–12h do reino) e 5 min de
+   noite (12h–24h), alternando sem parar (v3.9.6, pedido do Rafael:
+   o dia dura QUINZE minutos e a noite CINCO). A escuridão limpa da noite e
    as luzes quentes seguem a fase noturna, com amanhecer/entardecer GRADUAIS em
    volta da 0h e das 12h (transição suave de 2h do reino, sem corte
    seco).
    v3.4 — CORREÇÃO DO RESET (o relógio recomeçava a cada abertura): a
    fase NÃO é mais tempo de sessão. Ela é uma função pura do tempo
    real, ancorada num marco persistente:
-     fase = ((Date.now() − âncora) mod 600000), resto negativo tratado;
-     hora do reino = fase / 600000 × 24.
+     fase = ((Date.now() − âncora) mod 1200000), resto negativo tratado;
+     os primeiros 900000 ms da fase são o DIA (hora do reino 0–12) e
+     os últimos 300000 ms são a NOITE (hora do reino 12–24).
    Recalculada de Date.now() a cada chamada — nada de contador
    acumulado por requestAnimationFrame ou por timer de sessão, então
    nem aba suspensa cria deriva. A âncora mora no estado durável do
@@ -1504,9 +1494,13 @@ var kingdomAnchor = KINGDOM_EPOCH; /* âncora vigente; substituída pela lida do
   } catch (e) {}
 })();
 function kingdomClock(nowMs) { /* nowMs (tempo de sessão) NÃO é mais usado: a fase vem de Date.now() − âncora */
-  var DAY_MS = 600000; /* 10 minutos reais = 24h do reino */
-  var cyc = (((Date.now() - kingdomAnchor) % DAY_MS) + DAY_MS) % DAY_MS;
-  var hf = (cyc / DAY_MS) * 24;  /* hora contínua do reino, 0–24 */
+  var CYCLE_MS = 1200000; /* v3.9.6: 20 minutos reais = 24h do reino */
+  var DAY_REAL_MS = 900000; /* 15 minutos reais de DIA (hora do reino 0–12) */
+  var NIGHT_REAL_MS = 300000; /* 5 minutos reais de NOITE (hora do reino 12–24) */
+  var cyc = (((Date.now() - kingdomAnchor) % CYCLE_MS) + CYCLE_MS) % CYCLE_MS;
+  /* a hora do reino anda DEVAGAR de dia (12h em 15 min) e RÁPIDO à
+     noite (12h em 5 min): é isso que faz o dia durar 15 e a noite 5 */
+  var hf = cyc < DAY_REAL_MS ? (cyc / DAY_REAL_MS) * 12 : 12 + ((cyc - DAY_REAL_MS) / NIGHT_REAL_MS) * 12;  /* hora contínua do reino, 0–24 */
   var h = Math.floor(hf), m = Math.floor((hf - h) * 60);
   /* escuridão: 0 = dia claro · 1 = noite fechada; smoothstep nas bordas */
   function ss(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
@@ -1557,9 +1551,10 @@ function curMannequin() {
    ponteiro: mostrador dividido ao meio (direita = DIA, metade clara e
    azulada, com solzinho; esquerda = NOITE, metade escura e estrelada,
    com lua). O ponteiro gira sem parar no ritmo do tempo do reino:
-   5 min reais em cada metade, volta completa em 10 min — e o ciclo
-   dia/noite do mundo segue a MESMA hora (kingdomClock), sincronizado
-   com a posição do ponteiro. */
+   15 min reais na metade do dia e 5 min na metade da noite (ele anda
+   mais devagar de dia e mais rápido à noite), volta completa em
+   20 min — e o ciclo dia/noite do mundo segue a MESMA hora
+   (kingdomClock), sincronizado com a posição do ponteiro. */
 var clockDialEl = document.getElementById("clockDial");
 var clockCtx = clockDialEl ? clockDialEl.getContext("2d") : null;
 var DIAL_STARS = [[26,20],[16,34],[30,44],[20,58],[32,66],[12,48],[36,28],[24,76],[14,66],[34,54]];
@@ -3482,7 +3477,19 @@ function drawPerson(c, x, y, o) {
       c.beginPath(); c.arc(x, yy + 1, 34, a0, a1); c.stroke();
       c.restore();
     }
-    /* escudo abaixado nas costas, quando ele está de costas */
+    /* escudo abaixado nas costas, quando ele está de costas.
+       v3.9.7 — REVERSÃO a pedido do Rafael (21/12): a v3.9.5 e a
+       v3.9.6 mudaram ESTE estado (escudo só EQUIPADO/carregado,
+       andando ou parado virado pra cima, SEM apertar o botão de
+       defesa) colocando o escudo na frente do corpo — e ele NÃO
+       pediu isso: "Do jeito que estava ele ficava meio que do lado
+       do corpo, estava bom." Volta EXATAMENTE o desenho da v3.9.4
+       (a versão do Portal): a frente do escudo nas costas, meio que
+       do lado do corpo, como sempre foi.
+       REGRA PERMANENTE: a correção do escudo "NA FRENTE do
+       personagem" vale SOMENTE pro estado de DEFESA com o botão
+       ESCUDO apertado (o.shieldUp — ver drawRaisedShield). O escudo
+       EQUIPADO andando/parado NÃO deve ser alterado. */
     if (gear.shield && dir === "up" && !o.shieldUp) drawShieldAt(x, yy - 1, 0.98);
     /* v3.9 — POSE DE DEFESA CORRIGIDA (defeitos apontados pelo Rafael):
        (a) o escudo LEVANTADO agora VIRA pra direção da defesa: pra
@@ -3518,7 +3525,12 @@ function drawPerson(c, x, y, o) {
          desenhado em camada SUPERIOR ao personagem, cobrindo cabeça
          e tronco, com os braços de repouso escondidos atrás
          (hideBaseArms em drawPerson). NUNCA trocar pela frente do
-         escudo (drawShieldAt) nessa pose. */
+         escudo (drawShieldAt) nessa pose.
+         ESCOPO (v3.9.7): esta regra do escudo "na frente" vale SÓ
+         pra DEFESA ATIVA, com o botão ESCUDO apertado (o.shieldUp).
+         O escudo apenas EQUIPADO (andando/parado, qualquer direção)
+         segue o desenho da v3.9.4 e NÃO entra nesta regra — a
+         v3.9.5/v3.9.6 erraram ao mexer nele e a v3.9.7 reverteu. */
       else if (dir === "up") drawShieldBackAt(x, yy - 12, 1.42);
     }
     function drawSwordHand() {
@@ -3729,7 +3741,6 @@ var dlgRole = document.getElementById("dlg-role");
 var dlgLv = document.getElementById("dlg-lv");
 var dlgText = document.getElementById("dlg-text");
 var dlgNext = document.getElementById("dlg-next");
-var objText = document.getElementById("objectiveText");
 var toastEl = document.getElementById("toast");
 var toastTimer = null;
 
@@ -3869,27 +3880,23 @@ function closeDialogue(finished) {
   dlg = null;
   dlgEl.classList.remove("show");
   document.body.classList.remove("dialogue-open");
+  /* v3.9.6: a MISSÃO de falar com 6 moradores SAIU (pedido do Rafael:
+     "pode tirar aquela missão por enquanto") — conversar segue livre,
+     sem contador, sem objetivo na tela e sem banner de conclusão; o
+     registro de quem já foi conhecido fica só pras plaquinhas e pro
+     cumprimento de quem o viajante acabou de conhecer */
   if (wasNpc && finished && !talked[ref.id]) {
     talked[ref.id] = true; talkedCount++;
-    if (!questDone && talkedCount >= 6) {
-      questDone = true;
-      objText.innerHTML = "Amostra concluída — <b>continue explorando a vila</b>";
-      document.getElementById("banner").classList.add("show");
-      chime();
-      setTimeout(function () { document.getElementById("banner").classList.remove("show"); }, 6500);
-    } else if (!questDone) {
-      objText.innerHTML = "Fale com <b>6 moradores</b> do reino — <b>" + talkedCount + "/6</b>";
-      showToast(ref.name + " · " + ref.role + " — " + talkedCount + " de 6 moradores");
-    } else {
-      showToast("Você já conheceu " + talkedCount + " moradores de Emberule");
-    }
+    showToast(ref.name + " · " + ref.role);
+  } else if (wasNpc && finished) {
+    showToast("Você já conheceu " + talkedCount + " moradores de Emberule");
   }
 }
 
 /* ============================================================
    INTERIORES NAVEGÁVEIS (v2.2.2) — entrar é entrar num CENÁRIO:
-   o personagem anda lá dentro com os mesmos controles (joystick /
-   tocar no chão), os móveis do ofício têm colisão (e a placa/quadro
+   o personagem anda lá dentro com os mesmos controles (só o joystick,
+   desde a v3.9.6), os móveis do ofício têm colisão (e a placa/quadro
    traz as informações), e a porta de volta leva pra vila. Vale pra
    casas E pra todos os estabelecimentos: salão, forja, mina, cura,
    taverna, estalagem, carpintaria, tecelagem e estaleiro.
@@ -4163,10 +4170,10 @@ canvas.addEventListener("pointerdown", function (e) {
   initAudio();
   if (!started) return;
   var p = canvasPoint(e.clientX, e.clientY);
-  if (sailing) { moveTarget = { x: clamp(p.x, 20, W - 20), y: clamp(p.y, 20, H - 20) }; return; }
+  if (sailing) return; /* v3.9.6: no barco também é SÓ joystick — tocar no mapa não guia mais o barco */
   if (interiorOpen && curInt) {
     /* dentro do cenário: tocar na porta sai; tocar num item com placa/morador
-       próximo lê/fala; tocar no chão caminha até lá */
+       próximo lê/fala; andar lá dentro é SÓ pelo joystick (v3.9.6) */
     if (dlg) { advanceDialogue(); return; }
     if (dist(p.x, p.y, INT_DOOR.x, INT_DOOR.y) < 46 && dist(player.x, player.y, INT_DOOR.x, INT_DOOR.y) < 110) { exitInterior(); return; }
     var ihit = null, ihd = 1e9;
@@ -4182,8 +4189,7 @@ canvas.addEventListener("pointerdown", function (e) {
       else if (ihit.vestir) openWardrobeEditor(); else openInfoDialogue(ihit.info);
       return;
     }
-    moveTarget = { x: clamp(p.x, 52, INT_W - 52), y: clamp(p.y, 108, INT_H - 30) };
-    return;
+    return; /* v3.9.6: tocar no chão do interior NÃO anda mais — só o joystick move */
   }
   /* tocar num morador/lugar próximo = interagir */
   var hit = null, hd = 1e9, hitPlace = null, hdPlace = 1e9;
@@ -4201,7 +4207,9 @@ canvas.addEventListener("pointerdown", function (e) {
   }
   if (dlg) { advanceDialogue(); return; }
   if (dist(p.x, p.y, boat.x, boat.y) < 46 && dist(player.x, player.y, boat.x, boat.y) < 90) { startSailing(); return; }
-  moveTarget = { x: clamp(p.x, 20, W - 20), y: clamp(p.y, 20, H - 20) };
+  /* v3.9.6: tocar no chão da vila NÃO anda mais (andar-por-clique
+     removido a pedido do Rafael) — o toque só serve pra interagir
+     com morador/lugar/barco e avançar conversa; andar é SÓ joystick */
 });
 
 /* joystick virtual */
@@ -4816,7 +4824,8 @@ var sala = {
   querida: false, /* v3.8: morador logado quer estar na sala (o selo mostra o estado até conectar) */
   retryTimer: null, /* v3.8: id do setTimeout da próxima reconexão */
   ultimoRosterReq: -10000, /* v3.8: trava anti-flood do pedido de roster (negativo: o 1º pedido passa direto) */
-  avisouQueda: false /* v3.8: caiu depois de estar online (pra avisar na volta) */
+  avisouQueda: false, /* v3.8: caiu depois de estar online (pra avisar na volta) */
+  ultimoLocal: null /* v3.9.6: último "local" (interior) anunciado — mudou, a posição sai na hora */
 };
 var onlineChipEl = document.getElementById("onlineChip");
 function salaAparencia() {
@@ -4856,11 +4865,25 @@ function salaDir(d) {
   if (d === "direita" || d === "right") return "right";
   return "down";
 }
+/* v3.9.6 — PRESENÇA DENTRO DOS INTERIORES (bug relatado pelo Rafael:
+   quem entrava numa casa SUMIA pros outros e, por fora, aparecia
+   travado correndo na porta). A posição agora carrega o campo
+   "local": o id ESTÁVEL do interior atual (o id do PLACE — "salao",
+   "forja", "casa-adri"…), ou null no exterior. O cliente envia
+   posição também DENTRO dos interiores (com as coordenadas do
+   interior) e só desenha o remoto onde ele está de verdade: no
+   exterior, só quem tem local null; dentro de um interior, só quem
+   está no MESMO local. O servidor repassa o campo nas mensagens de
+   posição e na lista de jogadores. */
+function salaLocalAtual() {
+  return (interiorOpen && curPlace && curPlace.id) ? curPlace.id : null;
+}
 function salaAddRemoto(j) {
   if (!j || !j.u) return;
   if (identity && j.u === identity.at) return; /* eu mesmo não sou remoto */
   sala.remotos[j.u] = {
     u: j.u, nome: j.nome || j.u, cargo: j.cargo || "",
+    local: (typeof j.local === "string" && j.local) ? j.local : null, /* v3.9.6: interior atual do remoto (null = exterior) */
     x: (typeof j.x === "number" ? j.x : 880), y: (typeof j.y === "number" ? j.y : 1086),
     tx: (typeof j.x === "number" ? j.x : 880), ty: (typeof j.y === "number" ? j.y : 1086),
     dir: salaDir(j.dir), andando: !!j.andando, movendo: false, walk: 0,
@@ -4873,9 +4896,12 @@ function salaAddRemoto(j) {
   };
 }
 function salaEnviarPos(andando) {
-  if (!sala.ws || sala.ws.readyState !== 1 || interiorOpen) return;
+  if (!sala.ws || sala.ws.readyState !== 1) return;
   try {
-    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando }));
+    /* v3.9.6: envia TAMBÉM de dentro dos interiores — as coordenadas
+       são as do interior e o campo local diz em qual interior é;
+       no exterior, local vai null e as coordenadas são as da vila */
+    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual() }));
     sala.ultimoEnvio = performance.now();
   } catch (e) {}
 }
@@ -4889,7 +4915,10 @@ function salaEnviarPos(andando) {
    Aqui é SÓ visualização: nada de dano, nada de PvP.
    ============================================================ */
 function salaEnviarAcao(obj) {
-  if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa || interiorOpen) return;
+  if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa) return;
+  /* v3.9.6: ação também vale dentro dos interiores — ela carrega o
+     meu local atual e só é reproduzida por quem está no MESMO local */
+  if (!("local" in obj)) obj.local = salaLocalAtual();
   try { sala.ws.send(JSON.stringify(obj)); } catch (e) {}
 }
 /* a flecha local parou (cravada ou fim do voo): avisa a sala UMA vez,
@@ -4910,6 +4939,10 @@ function salaAvisarFlecha(arw) {
 function salaReceberAcao(m) {
   var r = sala.remotos[m.u];
   if (!r) return;
+  /* v3.9.6: ação de outro local (ele dentro de uma casa e eu fora, ou
+     em interiores diferentes) não se reproduz aqui — as coordenadas
+     dela são do espaço dele, não do meu */
+  if ("local" in m && (m.local || null) !== salaLocalAtual()) return;
   if (m.dir) r.dir = salaDir(m.dir);
   if (m.acao === "espada") {
     r.atkDur = SWORD_DUR; r.atkT = SWORD_DUR;
@@ -4929,6 +4962,7 @@ function salaReceberAcao(m) {
     if (typeof m.x === "number" && typeof m.y === "number" && typeof m.fx === "number" && typeof m.fy === "number") {
       remoteArrows.push({
         x: m.x, y: m.y, fx: m.fx, fy: m.fy,
+        local: ("local" in m) ? (m.local || null) : null, /* v3.9.6: a flecha só aparece no espaço onde foi disparada */
         ang: Math.atan2(m.fy - m.y, m.fx - m.x), stuck: false, stuckT: 0
       });
     }
@@ -4970,12 +5004,11 @@ function salaConectar() {
   }, 10000);
   salaAtualizaChip();
   ws.onopen = function () {
-    /* se nasceu dentro da própria casa, anuncia a posição da PORTA
-       (returnSpot) — coordenada de interior não significa nada na vila */
-    var sx = player.x, sy = player.y;
-    if (interiorOpen && returnSpot) { sx = returnSpot.x; sy = returnSpot.y; }
+    /* v3.9.6: quem (re)conecta DENTRO de um interior anuncia a posição
+       real do interior JUNTO do campo local — nada de anunciar a porta
+       por fora (era isso que deixava o morador "correndo na porta") */
     try {
-      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(sx), y: Math.round(sy), aparencia: salaAparencia() }));
+      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual() }));
     } catch (e) {}
     sala.ultimoPing = performance.now();
     sala.ultimoEnvio = performance.now();
@@ -4991,7 +5024,8 @@ function salaConectar() {
       (m.jogadores || []).forEach(salaAddRemoto);
       salaAtualizaChip();
       if (reconectou) showToast("Você voltou pra vila online 🟢", 3200);
-      if (!interiorOpen) salaEnviarPos(player.moving);
+      sala.ultimoLocal = salaLocalAtual();
+      salaEnviarPos(player.moving); /* v3.9.6: anuncia onde estou de verdade — inclusive dentro de um interior */
     } else if (m.t === "roster") {
       salaMesclarRoster(m.jogadores); /* v3.8: resposta do pedido de ressincronização */
     } else if (m.t === "entrou") {
@@ -5000,6 +5034,18 @@ function salaConectar() {
     } else if (m.t === "pos") {
       var r = sala.remotos[m.u];
       if (r) {
+        /* v3.9.6: o local do remoto — quando ele TROCA de local (entrou
+           ou saiu de um interior), a posição dele ENCAIXA de uma vez no
+           ponto novo: os espaços de coordenadas são diferentes e
+           interpolar de um pro outro desenharia ele atravessando o mapa */
+        if ("local" in m) {
+          var novoLocal = (typeof m.local === "string" && m.local) ? m.local : null;
+          if (novoLocal !== r.local) {
+            r.local = novoLocal;
+            if (typeof m.x === "number") r.x = m.x;
+            if (typeof m.y === "number") r.y = m.y;
+          }
+        }
         if (typeof m.x === "number") r.tx = m.x;
         if (typeof m.y === "number") r.ty = m.y;
         if (m.dir) r.dir = salaDir(m.dir);
@@ -5069,6 +5115,16 @@ function salaMesclarRoster(jogadores) {
     if (ex) {
       ex.nome = j.nome || ex.nome;
       ex.cargo = j.cargo || ex.cargo;
+      /* v3.9.6: o roster também sincroniza o local — trocou de local,
+         a posição encaixa de uma vez (mesma regra do "pos") */
+      if ("local" in j) {
+        var jLocal = (typeof j.local === "string" && j.local) ? j.local : null;
+        if (jLocal !== ex.local) {
+          ex.local = jLocal;
+          if (typeof j.x === "number") ex.x = j.x;
+          if (typeof j.y === "number") ex.y = j.y;
+        }
+      }
       if (typeof j.x === "number") ex.tx = j.x;
       if (typeof j.y === "number") ex.ty = j.y;
       if (j.dir) ex.dir = salaDir(j.dir);
@@ -5109,9 +5165,12 @@ document.addEventListener("visibilitychange", function () {
 window.addEventListener("online", salaAoVoltar);
 
 /* por quadro: interpola (lerp) os remotos até a última posição recebida
-   e cuida do envio ECONÔMICO da minha posição — só no EXTERIOR e
-   andando (throttle ~180ms), UMA última vez ao parar, e um "ping" de
-   texto a cada 25s parado no exterior pra manter a conexão viva */
+   e cuida do envio ECONÔMICO da minha posição — andando (throttle
+   ~180ms), UMA última vez ao parar, e um "ping" de texto a cada 25s
+   parado pra manter a conexão viva. v3.9.6: o envio vale IGUAL dentro
+   dos interiores (com o campo local junto), e TROCAR de local (entrar
+   ou sair de um interior) força um envio imediato — é o que impede o
+   morador de ficar "travado correndo na porta" pros outros */
 function salaUpdate(dt, now) {
   var k, r, dx, dy, d;
   for (k in sala.remotos) {
@@ -5144,10 +5203,12 @@ function salaUpdate(dt, now) {
     else { ra.x += rdx / rd * rpasso; ra.y += rdy / rd * rpasso; }
   }
   if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa) return;
-  if (interiorOpen) { sala.estavaDentro = true; sala.estavaAndando = false; return; }
-  if (sala.estavaDentro) {
-    /* acabou de sair do interior: retoma o envio com a posição atual */
-    sala.estavaDentro = false;
+  /* v3.9.6: troquei de local (entrei num interior ou saí dele) → a
+     posição nova sai NA HORA, com o local novo: pros outros, eu sumo
+     de um espaço e apareço no outro, sem ficar correndo na porta */
+  var locAtual = salaLocalAtual();
+  if (locAtual !== sala.ultimoLocal) {
+    sala.ultimoLocal = locAtual;
     salaEnviarPos(player.moving);
     sala.estavaAndando = player.moving;
     return;
@@ -5177,7 +5238,8 @@ function salaUpdate(dt, now) {
    com o texto novo e o timer recomeçando). O balão só aparece pra
    quem está VENDO aquele personagem na tela (local ou remoto);
    texto longo é truncado com "…" (a mensagem completa fica no
-   histórico). Remoto dentro de interior não é renderizado: sem balão.
+   histórico). v3.9.6: remoto dentro de interior É renderizado pra
+   quem está no mesmo interior — balão dele aparece lá dentro também.
    ============================================================ */
 var chatHist = [];          /* [{quem, texto, meu}] — só da sessão atual */
 var chatUltimoEnvio = 0;    /* trava local de envio (~1,2s, igual ao servidor) */
@@ -5429,11 +5491,6 @@ function update(dt, now) {
     } else {
       var bvx = 0, bvy = 0;
       if (joy.active && (Math.abs(joy.dx) > 0.14 || Math.abs(joy.dy) > 0.14)) { bvx = joy.dx; bvy = joy.dy; }
-      if (!bvx && !bvy && moveTarget) {
-        var bd2 = dist(boat.x, boat.y, moveTarget.x, moveTarget.y);
-        if (bd2 < 10) moveTarget = null;
-        else { bvx = (moveTarget.x - boat.x) / bd2; bvy = (moveTarget.y - boat.y) / bd2; }
-      }
       var blen = Math.sqrt(bvx * bvx + bvy * bvy);
       player.moving = blen > 0.01;
       if (player.moving) {
@@ -5451,13 +5508,11 @@ function update(dt, now) {
     if (viewW >= W) cam.x = (W - viewW) / 2;
     if (viewH >= H) cam.y = (H - viewH) / 2;
   } else if (!dlg && started) {
-    if (joy.active && (Math.abs(joy.dx) > 0.14 || Math.abs(joy.dy) > 0.14)) { vx = joy.dx; vy = joy.dy; moveTarget = null; }
-    if ((vx || vy) && moveTarget) moveTarget = null;
-    if (!vx && !vy && moveTarget) {
-      var d = dist(player.x, player.y, moveTarget.x, moveTarget.y);
-      if (d < 8) moveTarget = null;
-      else { vx = (moveTarget.x - player.x) / d; vy = (moveTarget.y - player.y) / d; }
-    }
+    /* v3.9.6: andar é SÓ pelo joystick (pedido do Rafael: "tira essa
+       parte de clicar no mapa que ele vai andando, e deixa somente o
+       joystick") — o andar-por-toque foi removido das entradas e
+       daqui; tocar no mapa agora só interage e avança conversa */
+    if (joy.active && (Math.abs(joy.dx) > 0.14 || Math.abs(joy.dy) > 0.14)) { vx = joy.dx; vy = joy.dy; }
   }
   var len = Math.sqrt(vx * vx + vy * vy);
   if (!sailing) player.moving = len > 0.01;
@@ -5657,9 +5712,11 @@ function arrowHit(x, y) {
 function drawArrows(c, ox, oy) {
   arrows.forEach(function (ar) { drawOneArrow(c, ar, ox, oy); });
   /* v3.9: as flechas dos OUTROS moradores voam e cravam junto — a lista
-     é separada (o ponto final já veio pronto da sala, sem colisão aqui)
-     e só existe no exterior */
-  if (!interiorOpen) remoteArrows.forEach(function (ar) { drawOneArrow(c, ar, ox, oy); });
+     é separada (o ponto final já veio pronto da sala, sem colisão aqui).
+     v3.9.6: cada flecha guarda o local onde foi disparada e só aparece
+     nesse espaço (exterior ou o mesmo interior do jogador) */
+  var meuLocal = salaLocalAtual();
+  remoteArrows.forEach(function (ar) { if ((ar.local || null) === meuLocal) drawOneArrow(c, ar, ox, oy); });
 }
 function drawOneArrow(c, ar, ox, oy) {
     c.save();
@@ -6004,10 +6061,41 @@ function drawInteriorWorld(now) {
     .map(function (it) { return { y: it.y + it.h, it: it }; });
   if (nightNpc && nightMq) ents.push({ y: nightMq.y + nightMq.h, npcIn: nightNpc, mq: nightMq });
   ents.push({ y: player.y, player: true });
+  /* v3.9.6: os moradores REMOTOS que estão NESTE MESMO interior
+     (local === id deste lugar) entram na ordenação por Y junto —
+     "quando um entra numa casa, o outro também pode entrar e todos
+     se veem lá dentro". Quem está fora ou em outro interior, não. */
+  if (sala.ativa && curPlace) {
+    for (var irk in sala.remotos) {
+      var irm0 = sala.remotos[irk];
+      if (irm0.local === curPlace.id) ents.push({ y: irm0.y, remoto: irm0 });
+    }
+  }
   ents.sort(function (a, b) { return a.y - b.y; });
   ents.forEach(function (e) {
     if (e.player) {
       drawPerson(ctx, player.x + ox, player.y + oy, playerOpts(t, true));
+    } else if (e.remoto) {
+      /* v3.9.6: remoto dentro do interior, com a MESMA drawPerson e o
+         mesmo conjunto visual de ações do exterior (espadada, escudo
+         levantado, tocha acesa, pose de tiro) */
+      var irm = e.remoto, iap = irm.aparencia || {};
+      var irgear = null, iratkP = -1;
+      if (irm.bowT > 0) {
+        irgear = { sword: false, shield: !!irm.shieldUp, bow: true, dual: false, torch: !!irm.torchOn };
+        iratkP = clamp((BOW_DUR - irm.bowT) / BOW_DUR, 0, 1);
+      } else if (irm.atkT > 0 || irm.shieldUp || irm.torchOn) {
+        irgear = { sword: irm.atkT > 0 || !!irm.shieldUp, shield: !!irm.shieldUp, bow: false, dual: !!irm.atkDual && irm.atkT > 0, torch: !!irm.torchOn };
+        if (irm.atkT > 0) iratkP = clamp((irm.atkDur - irm.atkT) / irm.atkDur, 0, 1);
+      }
+      drawPerson(ctx, irm.x + ox, irm.y + oy, {
+        tunic: iap.cima || "#2f4a7a", trim: "#e0aa4e", hair: iap.cabelo || "#4a2c14", hairStyle: iap.estilo || "curto", skin: (iap.pele && SKIN_TONES.indexOf(iap.pele) >= 0) ? iap.pele : "#e8b98a",
+        beard: iap.barba, beardColor: iap.corBarba || iap.cabelo,
+        pants: iap.calca || "#5a4030", shoes: iap.sapato || "#5a3a22", female: iap.genero === "F",
+        moving: irm.movendo, walk: irm.walk, idle: t * 2 + irm.x * 0.013,
+        face: irm.dir === "left" ? -1 : (irm.dir === "right" ? 1 : 0), dir: irm.dir,
+        gear: irgear, shieldUp: !!irm.shieldUp, atkP: iratkP, atkHand: irm.atkHand
+      });
     } else if (e.npcIn) {
       var nn2 = e.npcIn, nx2 = e.mq.x + e.mq.w / 2 + ox, ny2 = e.mq.y + e.mq.h / 2 + 8 + oy;
       drawPerson(ctx, nx2, ny2, {
@@ -6050,13 +6138,17 @@ function drawInteriorWorld(now) {
   if (meuBalao && performance.now() < meuBalao.ate) {
     drawSpeechBubble(ctx, player.x + ox, player.y + oy - 40, meuBalao.texto);
   }
-  /* destino do toque */
-  if (moveTarget && !dlg) {
-    ctx.strokeStyle = "rgba(245,215,138," + (0.5 + 0.4 * Math.sin(t * 6)) + ")";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(moveTarget.x + ox, moveTarget.y + oy, 9 + Math.sin(t * 6) * 2, 0, 7); ctx.stroke();
-    ctx.fillStyle = "rgba(245,215,138,.9)";
-    ctx.beginPath(); ctx.arc(moveTarget.x + ox, moveTarget.y + oy, 2.2, 0, 7); ctx.fill();
+  /* v3.9.6: plaquinha (nome + @) e balão de fala dos remotos que estão
+     NESTE interior, no mesmo estilo do exterior */
+  if (sala.ativa && curPlace) {
+    for (var lrk in sala.remotos) {
+      var lrm = sala.remotos[lrk];
+      if (lrm.local !== curPlace.id) continue;
+      drawLabel(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.nome, lrm.u, false);
+      if (lrm.bubble && performance.now() < lrm.bubbleUntil) {
+        drawSpeechBubble(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.bubble);
+      }
+    }
   }
 }
 
@@ -6185,7 +6277,7 @@ function applyDayNight(now, indoor) {
   if (sala.ativa) {
     for (var ntk in sala.remotos) {
       var ntr = sala.remotos[ntk];
-      if (!ntr.torchOn) continue;
+      if (!ntr.torchOn || ntr.local) continue; /* v3.9.6: só a tocha de quem está no EXTERIOR recorta a noite da vila */
       var nsx = ntr.x - cam.x, nsy = ntr.y - cam.y - 14;
       if (nsx < -195 || nsy < -195 || nsx > viewW + 195 || nsy > viewH + 195) continue;
       lightCut(nc, nsx, nsy, 185, 0.94 * d);
@@ -6315,13 +6407,14 @@ function draw(now) {
     if (n.x > cam.x - 70 && n.x < vx1 + 70 && n.y > cam.y - 90 && n.y < vy1 + 70) ents.push({ y: n.y, npc: n });
   });
   /* v3.7: jogadores REMOTOS online entram na MESMA ordenação por Y.
-     Este trecho só roda no EXTERIOR (dentro de interior o draw sai
-     antes) — por isso os remotos somem enquanto o jogador está dentro
-     e reaparecem ao sair. Sem colisão e sem interação: só presença. */
+     v3.9.6: aqui no EXTERIOR só entra quem está no exterior (local
+     null) — quem entrou num interior é desenhado LÁ DENTRO, por quem
+     estiver no mesmo interior (ver drawInteriorWorld). Sem colisão
+     e sem interação: só presença. */
   if (sala.ativa) {
     for (var rk in sala.remotos) {
       var rm0 = sala.remotos[rk];
-      if (rm0.x > cam.x - 70 && rm0.x < vx1 + 70 && rm0.y > cam.y - 90 && rm0.y < vy1 + 70) ents.push({ y: rm0.y, remoto: rm0 });
+      if (!rm0.local && rm0.x > cam.x - 70 && rm0.x < vx1 + 70 && rm0.y > cam.y - 90 && rm0.y < vy1 + 70) ents.push({ y: rm0.y, remoto: rm0 });
     }
   }
   TREES.forEach(function (tr, ti) {
@@ -6430,7 +6523,7 @@ function draw(now) {
   if (sala.ativa) {
     for (var gtk in sala.remotos) {
       var grm = sala.remotos[gtk];
-      if (!grm.torchOn) continue;
+      if (!grm.torchOn || grm.local) continue; /* v3.9.6: tocha de quem está num interior não brilha na vila */
       var gtx = grm.x - cam.x, gty = grm.y - cam.y - 18;
       if (gtx < -70 || gty < -70 || gtx > viewW + 70 || gty > viewH + 70) continue;
       var gf = 0.8 + Math.sin(t * 11 + grm.x * 0.05) * 0.13 + Math.sin(t * 27) * 0.06;
@@ -6492,7 +6585,7 @@ function draw(now) {
   if (sala.ativa) {
     for (var rk2 in sala.remotos) {
       var rm2 = sala.remotos[rk2];
-      if (rm2.x > cam.x - 80 && rm2.x < vx1 + 80 && rm2.y > cam.y - 100 && rm2.y < vy1 + 80) {
+      if (!rm2.local && rm2.x > cam.x - 80 && rm2.x < vx1 + 80 && rm2.y > cam.y - 100 && rm2.y < vy1 + 80) {
         drawLabel(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.nome, rm2.u, false);
         /* v3.9: o balão de fala do remoto, sobre a plaquinha dele —
            só pra quem está VENDO ele na tela (fora da tela, a mensagem
@@ -6528,16 +6621,6 @@ function draw(now) {
   }
 
   applyDayNight(now, false);
-
-  /* destino do clique */
-  if (moveTarget && !dlg) {
-    var mx = moveTarget.x - cam.x, my = moveTarget.y - cam.y;
-    ctx.strokeStyle = "rgba(245,215,138," + (0.5 + 0.4 * Math.sin(t * 6)) + ")";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(mx, my, 9 + Math.sin(t * 6) * 2, 0, 7); ctx.stroke();
-    ctx.fillStyle = "rgba(245,215,138,.9)";
-    ctx.beginPath(); ctx.arc(mx, my, 2.2, 0, 7); ctx.fill();
-  }
 }
 
 /* ---------- minimapa ---------- */
