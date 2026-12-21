@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v3.7</title>
+    <title>Joguinho de Emberule — Amostra v3.9.4</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -85,6 +85,58 @@
         font-size: 12.5px; font-weight: 700; color: #d9f2c2; letter-spacing: .02em;
       }
       #onlineChip.on { display: block; }
+      /* v3.8: estado "sem conexão" do selo — amarelo e tocável, pra
+         ninguém ficar jogando solo achando que está online */
+      #onlineChip.off { color: #f5cf6a; cursor: pointer; }
+
+      /* ---------- v3.9: CHAT DA SALA — botão discreto no canto inferior
+         esquerdo e janelinha compacta acima dele, SEM cobrir o joystick
+         (que nasce sob o polegar), o ATACAR/ESCUDO (canto direito) nem
+         o botão de equipamento (meio da borda direita). Só aparece pra
+         morador logado E conectado na sala (visitante não vê nem usa). */
+      #chatBtn {
+        display: none; position: fixed; z-index: 6;
+        left: calc(12px + env(safe-area-inset-left, 0px));
+        bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
+        font-size: 19px; cursor: pointer; color: #f5d78a;
+        align-items: center; justify-content: center; line-height: 1;
+      }
+      #chatBtn.on { display: grid; place-items: center; }
+      #chatBtn:active { transform: scale(.94); }
+      #chatPanel {
+        display: none; position: fixed; z-index: 7;
+        left: calc(12px + env(safe-area-inset-left, 0px));
+        bottom: calc(70px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(302px, 76vw); padding: 9px;
+      }
+      #chatPanel.open { display: block; }
+      #chatList {
+        max-height: 168px; overflow-y: auto; display: flex; flex-direction: column;
+        gap: 3px; margin-bottom: 8px; font-size: 13px; line-height: 1.35;
+        -webkit-user-select: text; user-select: text;
+      }
+      #chatList .cl { word-break: break-word; overflow-wrap: anywhere; }
+      #chatList .cl b { color: #f5d78a; font-weight: 700; }
+      #chatList .cl.me b { color: #a8d97e; }
+      #chatList .cl-empty { color: #cdb287; font-style: italic; }
+      #chatRow { display: flex; gap: 6px; }
+      #chatInput {
+        flex: 1; min-width: 0; background: rgba(0,0,0,.38);
+        border: 1px solid rgba(224,170,78,.5); border-radius: 8px;
+        color: #f3e6c8; padding: 8px 10px; outline: none;
+        font-family: "Spectral", Georgia, serif; font-size: 14px;
+        -webkit-user-select: text; user-select: text;
+      }
+      #chatInput:focus { border-color: #e0aa4e; }
+      #chatInput::placeholder { color: #a98f5f; }
+      #chatSend {
+        cursor: pointer; border-radius: 8px; padding: 8px 12px; min-height: 36px;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .04em;
+        color: #171008; background: linear-gradient(180deg, #ffe9ad, #d99b35);
+        border: 1px solid #8a5f14;
+      }
+      #chatSend:active { transform: scale(.96); }
 
       /* ---------- Equipamentos (v2.6 no topo; v3.4: BOTÃO ÚNICO + LISTA;
          v3.5: BOTÃO NO CANTO DIREITO, MEIO DA TELA + MENU EM ARCO) ----------
@@ -311,6 +363,37 @@
       #prevCanvas {
         display: block; width: 120px; height: 118px; border-radius: 10px;
         border: 1px solid rgba(224,170,78,.55); background: #476b2c;
+      }
+      /* ---------- v3.9.1: EDITOR DE PERSONAGEM — PRÉVIA FIXA NO TOPO +
+         OPÇÕES COM ROLAGEM PRÓPRIA EMBAIXO (pedido do Rafael: não dava
+         pra ver o personagem enquanto editava, de tanta opção pra baixo).
+         O cartão do editor vira uma coluna flex de altura limitada à
+         tela: título, pré-visualização e botão de confirmar NUNCA rolam
+         nem saem da tela; só a área .editor-scroll (sexo, pele, cabelo,
+         barba e cores) rola, com a barrinha visível. Vale pros DOIS
+         editores — criação pós-login e armário-vestuário — porque os
+         dois usam ESTA mesma tela (#createChar). ---------- */
+      #createChar .scroll-card {
+        display: flex; flex-direction: column;
+        max-height: calc(100dvh - 20px);
+      }
+      #createChar .custom-box { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+      #createChar .prev-wrap { flex: none; }
+      #createChar .editor-scroll {
+        flex: 1 1 auto; min-height: 0;
+        overflow-y: auto; overflow-x: hidden;
+        padding-right: 6px; -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: rgba(224,170,78,.55) rgba(0,0,0,.25);
+      }
+      #createChar .editor-scroll::-webkit-scrollbar { width: 8px; }
+      #createChar .editor-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,.25); border-radius: 4px; }
+      #createChar .editor-scroll::-webkit-scrollbar-thumb { background: rgba(224,170,78,.55); border-radius: 4px; }
+      #createChar .big-btn { flex: none; align-self: center; }
+      /* telas bem baixinhas: a prévia encolhe um pouco pra sobrar
+         mais altura útil pra área de opções */
+      @media (max-height: 700px) {
+        #prevCanvas { width: 92px; height: 90px; }
+        #createChar .scroll-card p { margin: 6px 0; }
       }
       .gen-row { display: flex; gap: 8px; margin-top: 12px; }
       .gen-btn {
@@ -620,6 +703,15 @@
       </button>
     </div>
 
+    <button class="hud chip" id="chatBtn" aria-label="Abrir ou fechar o chat da vila">💬</button>
+    <div class="hud chip" id="chatPanel">
+      <div id="chatList" aria-live="polite"></div>
+      <div id="chatRow">
+        <input id="chatInput" type="text" maxlength="200" placeholder="Falar com a vila…" autocomplete="off" autocapitalize="sentences" />
+        <button id="chatSend" type="button">Enviar</button>
+      </div>
+    </div>
+
     <div class="overlay" id="intro">
       <div class="scroll-card intro-card">
         <svg class="flame-mark" viewBox="0 0 48 48"><path d="M24 3c2 8-6 12-6 20a6.5 6.5 0 0 0 13 0c0-3-2-5-2-8 5 3 9 8 9 14a14 14 0 1 1-28 0C10 16 21 11 24 3z" fill="#e8862a"/><path d="M24 22c1 4-3 5.5-3 9a3.2 3.2 0 0 0 6.4 0c0-3.4-3-5-3.4-9z" fill="#f5d78a"/></svg>
@@ -637,7 +729,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v3.7</span></div>
+        <div><span class="ver-badge">v3.9.4</span></div>
       </div>
     </div>
 
@@ -648,15 +740,20 @@
         <p id="createHello">Monte o seu personagem: ele fica salvo no seu @ e aparece assim toda vez que você entrar no reino.</p>
         <div class="custom-box">
           <div class="prev-wrap"><canvas id="prevCanvas" width="120" height="118" aria-label="Prévia do seu personagem"></canvas></div>
+          <div class="editor-scroll">
           <div class="gen-row">
             <button class="gen-btn" id="genF" type="button">Feminino</button>
             <button class="gen-btn on" id="genM" type="button">Masculino</button>
           </div>
+          <div class="pal-row"><div class="pal-label">Cor da pele</div><div class="swatches" id="palPele"></div></div>
           <div class="pal-row"><div class="pal-label">Estilo do cabelo</div><div class="hair-styles" id="hairStyles"></div></div>
+          <div class="pal-row"><div class="pal-label">Barba</div><div class="hair-styles" id="beardStyles"></div></div>
           <div class="pal-row"><div class="pal-label">Cor do cabelo</div><div class="swatches" id="palCabelo"></div></div>
+          <div class="pal-row" id="rowBarbaCor"><div class="pal-label">Cor da barba</div><div class="swatches" id="palBarba"></div></div>
           <div class="pal-row"><div class="pal-label">Cor da roupa</div><div class="swatches" id="palCima"></div></div>
           <div class="pal-row"><div class="pal-label">Cor da calça</div><div class="swatches" id="palCalca"></div></div>
           <div class="pal-row"><div class="pal-label">Cor do sapato</div><div class="swatches" id="palSapato"></div></div>
+          </div>
         </div>
         <button class="big-btn" id="createConfirmBtn" type="button">Entrar no reino</button>
       </div>
@@ -708,10 +805,12 @@
           <span>Lugares</span><span>Aproxime-se das portas para ler a placa de cada lugar</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
-          <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, roupa, calça e sapato. Nas casas dos outros o armário é só decoração</span>
+          <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
           <span>Manequim da casa</span><span>Dentro de qualquer casa, aproxime-se do <b>manequim de madeira</b> e toque em <b>VER</b>: ele guarda a ficha do morador dono da casa — nome, @, cargo e nível aparecem no cartão do morador. Vale pra visitante e pra morador logado, em todas as casas</span>
           <span>Navegar</span><span>No fim do píer, toque em <b>NAVEGAR</b> para embarcar; guie o barco pelo lago e volte ao píer para desembarcar</span>
-          <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão de equipamento</b>, com o ícone do que está na mão do viajante: toque nele pra abrir o <b>menu em arco</b> dos equipamentos, que se abre pra esquerda, e toque num item pra equipar — o menu fecha sozinho. Ele só tem <b>duas mãos</b>: os conjuntos são <b>espada + escudo</b> (equipam juntos), <b>duas espadas</b> (toque em Espada de novo — aí não sobra mão pro escudo) ou o <b>arco sozinho</b>. A <b>tocha</b> também ocupa uma mão: na lista, toque em Tocha pra acender — a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele; toque de novo pra apagar, e o conjunto anterior volta pras mãos. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
+          <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão de equipamento</b>, com o ícone do que está na mão do viajante: toque nele pra abrir o <b>menu em arco</b> dos equipamentos, que se abre pra esquerda, e toque num item pra equipar — o menu fecha sozinho. Ele só tem <b>duas mãos</b>: os conjuntos são <b>espada + escudo</b> (equipam juntos), <b>duas espadas</b> (toque em Espada de novo — aí não sobra mão pro escudo) ou o <b>arco sozinho</b>. A <b>tocha</b> também ocupa uma mão: na lista, toque em Tocha pra acender — a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele; toque de novo pra apagar, e o conjunto anterior volta pras mãos. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. Com <b>duas espadas</b>, cada toque no ATACAR golpeia com <b>uma mão só, alternando</b> entre a direita e a esquerda, e <b>sem espera</b> entre um golpe e outro. E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
+          <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. É só presença e visualização — sem dano e sem disputa</span>
+          <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>10 minutos</b> — 5 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
         </div>
         <p>Sua missão: falar com <b>6 moradores</b>. O minimapa no canto mostra a vila inteira — os pontos dourados são os moradores.</p>
@@ -1011,8 +1110,12 @@ PLACES.forEach(function (p) {
 var LAKE = { cx: 1600, cy: 950, rx: 240, ry: 170, ring: 24 };
 /* píer novo (v3.3): deque de x 1330 a 1652, y 928–974 — começa na areia
    (borda oeste da areia em x 1336 na altura do píer) e avança sobre a
-   água; o vão caminhável é y 918–982 até a ponta (PIER_TIP_X) */
-var PIER_TIP_X = 1652, PIER_GAP_Y0 = 918, PIER_GAP_Y1 = 982;
+   água. v3.9.2: o vão caminhável é EXATAMENTE o retângulo da madeira
+   desenhada (y 928–974, ponta em PIER_TIP_X) — antes era 918–982 com
+   folga, e o personagem passava do limite pra baixo e pra frente,
+   andando sobre o lago; a colisão (collide) testa o PÉ do personagem
+   contra estas bordas, pra ele parar NA LINHA da madeira */
+var PIER_TIP_X = 1652, PIER_GAP_Y0 = 928, PIER_GAP_Y1 = 974;
 
 /* ---------- colisões (retângulos sólidos) ---------- */
 var SOLIDS = [
@@ -1128,7 +1231,8 @@ var ctx = canvas.getContext("2d");
 var mm = document.getElementById("minimap").getContext("2d");
 var VW = 0, VH = 0, viewW = 0, viewH = 0, S = 1, DPR = 1;
 
-var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT: 0, atkT: 0, atkDur: 0.20, shieldUp: false };
+var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT: 0, atkT: 0, atkDur: 0.20, shieldUp: false,
+  atkHand: "main", nextHand: "main" }; /* v3.9.2: mão do golpe atual / da próxima vez (duas espadas alternadas) */
 /* v2.5 — EQUIPAMENTOS EM CONJUNTOS FECHADOS (correção do Rafa): ele só tem
    DUAS mãos, então nada de espada+escudo+arco ao mesmo tempo. Os conjuntos
    possíveis são: "swordShield" (espada numa mão, escudo na outra),
@@ -1156,6 +1260,7 @@ function syncEquip() {
 var ATK_DUR = 0.28;
 var SWORD_DUR = 0.20, BOW_DUR = 0.28;
 var arrows = [];      /* flechas de verdade, voando pelo mundo (e cravando no impacto) */
+var remoteArrows = []; /* v3.9: flechas dos outros moradores — voam da origem ao ponto final que a sala mandou e cravam por 3s, igual às minhas */
 function atkPOf() { return player.atkT > 0 ? clamp((player.atkDur - player.atkT) / player.atkDur, 0, 1) : -1; }
 var cam = { x: 0, y: 0 };
 
@@ -1170,9 +1275,20 @@ var MORADORES = {"dri_ps3087":{"nome":"Adri","cargo":"Ferreiro","lv":1},"rafael_
 /* v3.2 — PALETA ÚNICA de cores (15 cores): a MESMA paleta aparece em
    TODOS os itens do editor (cabelo, roupa, calça e sapato), na criação
    e no armário-vestuário. Inclui as 4 cores padrão do personagem, pra
-   nenhum visual antigo quebrar. */
-var PALETTE_UNICA = ["#1d1a16", "#4a2c14", "#8a5a2b", "#5a4030", "#5a3a22", "#d9a441", "#c9962e", "#b3541e", "#8e2f26", "#3f6b35", "#2f6b6b", "#2f4a7a", "#5b3a6e", "#9a958c", "#e8e4da"];
-var PALETTES = { cabelo: PALETTE_UNICA, cima: PALETTE_UNICA, calca: PALETTE_UNICA, sapato: PALETTE_UNICA };
+   nenhum visual antigo quebrar.
+   v3.9: as 15 cores originais ficam EXATAMENTE como estavam (mesmos
+   valores, mesma ordem — nenhuma cor salva muda) e 6 tons novos entram
+   NO FIM: rosa bebê, rosa, rosa vivo, rosa escuro, lilás e coral.
+   Total: 21 cores, a mesma paleta também pra cor da barba. */
+var PALETTE_UNICA = ["#1d1a16", "#4a2c14", "#8a5a2b", "#5a4030", "#5a3a22", "#d9a441", "#c9962e", "#b3541e", "#8e2f26", "#3f6b35", "#2f6b6b", "#2f4a7a", "#5b3a6e", "#9a958c", "#e8e4da", "#f7b1cd", "#ef7aa8", "#e75480", "#c94f7c", "#b79ced", "#ff8f7a"];
+/* v3.9.1 — COR DE PELE: faixa PRÓPRIA de 8 tons naturais, do mais claro
+   ao mais escuro (não é a paleta única: pele tem faixa dela). O tom
+   #e8b98a é o que o jogo SEMPRE usou em todo personagem: ele é o PADRÃO
+   de quem nunca escolheu — e de toda aparência antiga, salva sem o
+   campo pele, que carrega com ele sem mudar a aparência de ninguém. */
+var SKIN_TONES = ["#ffdfc4", "#f3cd9f", "#e8b98a", "#d9a066", "#c68642", "#9c6642", "#6f4423", "#472a12"];
+var SKIN_DEFAULT = "#e8b98a";
+var PALETTES = { cabelo: PALETTE_UNICA, cima: PALETTE_UNICA, calca: PALETTE_UNICA, sapato: PALETTE_UNICA, corBarba: PALETTE_UNICA, pele: SKIN_TONES };
 /* cores das paletas antigas (pré-v3.2): personagens já salvos com elas
    continuam válidos ao carregar — só não aparecem mais como opção nova */
 var LEGACY_COLORS = ["#6e2434", "#6b4a2a", "#5a5f66", "#2c3a55", "#4c5a3a", "#66625c", "#26231f", "#b39b72", "#5e2a30", "#211d19", "#8a6238", "#55524e"];
@@ -1181,7 +1297,10 @@ var LEGACY_COLORS = ["#6e2434", "#6b4a2a", "#5a5f66", "#2c3a55", "#4c5a3a", "#66
 var HAIR_STYLES = {
   M: [
     { id: "curto", label: "Curto" },
+    { id: "bemcurto", label: "Curtinho" },
     { id: "espetado", label: "Espetado" },
+    { id: "moicano", label: "Moicano" },
+    { id: "topete", label: "Topete" },
     { id: "franja", label: "Franja" },
     { id: "longo", label: "Longo" },
     { id: "coque", label: "Coque samurai" },
@@ -1193,10 +1312,21 @@ var HAIR_STYLES = {
     { id: "franja", label: "Franja" },
     { id: "coque", label: "Coque" },
     { id: "rabo", label: "Rabo de cavalo" },
+    { id: "tranca", label: "Trança" },
+    { id: "trancas2", label: "Tranças duplas" },
+    { id: "ondulado", label: "Ondulado" },
     { id: "careca", label: "Careca" }
   ]
 };
-var ALL_HAIR_IDS = ["curto", "longo", "espetado", "franja", "coque", "rabo", "careca"];
+var ALL_HAIR_IDS = ["curto", "longo", "espetado", "franja", "coque", "rabo", "careca", "tranca", "trancas2", "ondulado", "bemcurto", "moicano", "topete"];
+/* v3.9 — BARBA: opção nova do editor, pros dois sexos. 3 estados e a
+   cor escolhida na MESMA paleta única (linha "Cor da barba"). */
+var BEARD_STYLES = [
+  { id: "sem", label: "Sem barba" },
+  { id: "curta", label: "Barba curta" },
+  { id: "longa", label: "Barba longa" }
+];
+var beardColorPicked = false; /* v3.9: a cor da barba já foi escolhida (editor ou personagem salvo com barba) */
 function hairStylesFor(genero) { return HAIR_STYLES[genero] || HAIR_STYLES.M; }
 function hairStyleValidFor(id, genero) {
   var list = hairStylesFor(genero);
@@ -1204,10 +1334,10 @@ function hairStyleValidFor(id, genero) {
   return false;
 }
 /* customização atual do jogador (padrão = visual clássico do viajante) */
-var custom = { genero: "M", cabelo: "#4a2c14", estilo: "curto", cima: "#2f4a7a", calca: "#5a4030", sapato: "#5a3a22" };
+var custom = { genero: "M", cabelo: "#4a2c14", estilo: "curto", cima: "#2f4a7a", calca: "#5a4030", sapato: "#5a3a22", barba: "sem", corBarba: "#4a2c14", pele: "#e8b98a" };
 /* personagem padrão do reino: é com ele que o VISITANTE entra, e é o ponto
    de partida do editor quando um morador cria o personagem pela 1ª vez */
-var DEFAULT_CUSTOM = { genero: "M", cabelo: "#4a2c14", estilo: "curto", cima: "#2f4a7a", calca: "#5a4030", sapato: "#5a3a22" };
+var DEFAULT_CUSTOM = { genero: "M", cabelo: "#4a2c14", estilo: "curto", cima: "#2f4a7a", calca: "#5a4030", sapato: "#5a3a22", barba: "sem", corBarba: "#4a2c14", pele: "#e8b98a" };
 var identity = null; /* morador logado: {at, nome, cargo, lv} — visitante fica null (sem plaquinha) */
 function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -1223,17 +1353,33 @@ function applyCustom(c) {
   if (c.estilo && ALL_HAIR_IDS.indexOf(c.estilo) >= 0) custom.estilo = c.estilo;
   else custom.estilo = custom.genero === "F" ? "longo" : "curto";
   if (!hairStyleValidFor(custom.estilo, custom.genero)) custom.estilo = "curto";
+  /* v3.9: barba e cor da barba — aparência ANTIGA (pré-v3.9, sem os
+     campos) carrega EXATAMENTE igual: barba ausente/inválida = "sem" e
+     corBarba ausente/fora da paleta = a cor atual do cabelo */
+  if (c.barba === "curta" || c.barba === "longa") custom.barba = c.barba;
+  else custom.barba = "sem";
+  if (c.corBarba && (PALETTE_UNICA.indexOf(c.corBarba) >= 0 || LEGACY_COLORS.indexOf(c.corBarba) >= 0)) custom.corBarba = c.corBarba;
+  else custom.corBarba = custom.cabelo;
+  /* v3.9.1: cor de pele — aparência ANTIGA (pré-v3.9.1, sem o campo
+     pele) carrega com o tom padrão de sempre (#e8b98a), sem mudar a
+     aparência de ninguém; tom fora da faixa também cai no padrão */
+  if (c.pele && SKIN_TONES.indexOf(c.pele) >= 0) custom.pele = c.pele;
+  else custom.pele = SKIN_DEFAULT;
+  /* quem já salvou uma barba COM cor própria não perde a escolha: a
+     regra "cor da barba nasce = cor do cabelo" é só da PRIMEIRA vez */
+  beardColorPicked = !!(c.barba && c.barba !== "sem" && c.corBarba && (PALETTE_UNICA.indexOf(c.corBarba) >= 0 || LEGACY_COLORS.indexOf(c.corBarba) >= 0));
 }
 /* opções de desenho do JOGADOR com a customização atual — usadas na vila,
    no interior, no barco e na prévia da tela de criação */
 function playerOpts(t, withGear) {
   var o = {
-    tunic: custom.cima, trim: "#e0aa4e", hair: custom.cabelo, hairStyle: custom.estilo, skin: "#e8b98a",
+    tunic: custom.cima, trim: "#e0aa4e", hair: custom.cabelo, hairStyle: custom.estilo, skin: custom.pele,
+    beard: custom.barba, beardColor: custom.corBarba,
     pants: custom.calca, shoes: custom.sapato, female: custom.genero === "F",
     moving: player.moving, walk: player.walk, idle: t * 2,
     face: player.dir === "left" ? -1 : (player.dir === "right" ? 1 : 0), dir: player.dir
   };
-  if (withGear) { o.gear = equip; o.shieldUp = player.shieldUp; o.atkP = atkPOf(); }
+  if (withGear) { o.gear = equip; o.shieldUp = player.shieldUp; o.atkP = atkPOf(); o.atkHand = player.atkHand; }
   return o;
 }
 var moveTarget = null;
@@ -2010,8 +2156,9 @@ function buildGround() {
      SOBRE A AREIA (x 1330; a borda oeste da areia na altura do píer é
      x 1336 e a linha d'água, x 1360) e a ponta avança lago adentro até
      x 1652 (PIER_TIP_X). PONTE LARGA da v3.1 mantida: deque de 46px
-     (y 928–974), casado com o vão andável y 918–982 da colisão — dá pra
-     atravessar de ponta a ponta sem enroscar nas bordas. */
+     (y 928–974), casado com o vão andável da colisão — v3.9.2: o pé do
+     personagem para exatamente na linha das bordas da madeira (y 928
+     e 974, ponta x 1652), sem pisar na água além do deque. */
   g.fillStyle = "rgba(20,50,90,.35)"; g.fillRect(1334, 938, 318, 42);
   g.fillStyle = "#7a5a30"; g.fillRect(1330, 928, 322, 46);
   g.fillStyle = "rgba(255,220,160,.18)"; g.fillRect(1330, 928, 322, 3);
@@ -2636,6 +2783,17 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
       c.closePath(); c.fill();
     }
   }
+  /* v3.9: elos da TRANÇA — bolinhas alternadas (claro/escuro) descendo
+     em zigue-zague, com o amarrilho dourado e a pontinha no fim */
+  function braid(cxB, y0, n, step) {
+    for (var bi = 0; bi < n; bi++) {
+      c.fillStyle = bi % 2 ? shade(o.hair, 0.75) : hair;
+      c.beginPath(); c.arc(cxB + (bi % 2 ? 0.8 : -0.8), y0 + bi * step, 3.4, 0, 7); c.fill();
+    }
+    var ey = y0 + (n - 1) * step;
+    c.fillStyle = "#e0aa4e"; c.fillRect(cxB - 3, ey + 1.8, 6, 2.2);
+    c.fillStyle = hair; c.beginPath(); c.arc(cxB, ey + 5.6, 2.1, 0, 7); c.fill();
+  }
   if (dir === "up") {
     /* de costas: o cabelo cobre a cabeça inteira, sem rosto */
     c.fillStyle = hair; c.beginPath(); c.arc(x, hy - 1, 8.8, 0, 7); c.fill();
@@ -2652,8 +2810,45 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
       c.beginPath(); c.arc(x, hy - 12.4, 4.9, 0, 7); c.fill();
       c.fillStyle = light; c.beginPath(); c.arc(x - 1.6, hy - 13.8, 1.9, 0, 7); c.fill();
     } else if (style === "espetado") {
-      spikes(4, 6, 6.5);
+      spikes(4, 6, 7); /* v3.9.2: espetos de costas na mesma altura dos de frente */
       c.fillStyle = hair; c.fillRect(x - 8.4, hy + 1, 16.8, 3.4);
+    } else if (style === "tranca") {
+      /* v3.9: de costas, a trança única desce pelas costas, pro lado
+         do ombro direito — a mesma do desenho de frente */
+      c.fillStyle = hair; c.fillRect(x - 8.4, hy + 1, 16.8, 3.4);
+      braid(x + 6.2, hy + 4.5, 4, 4.6);
+    } else if (style === "trancas2") {
+      c.fillStyle = hair; c.fillRect(x - 8.4, hy + 1, 16.8, 3.4);
+      braid(x - 6.4, hy + 4.5, 4, 4.6);
+      braid(x + 6.4, hy + 4.5, 4, 4.6);
+    } else if (style === "ondulado") {
+      /* v3.9: longo de costas com a barra ONDULADA (voltinhas na ponta) */
+      c.fillStyle = hair; c.fillRect(x - 9.6, hy - 2, 19.2, 18.5);
+      for (var wi2 = 0; wi2 < 4; wi2++) { c.beginPath(); c.arc(x - 7.2 + wi2 * 4.8, hy + 16.8, 2.9, 0, 7); c.fill(); }
+      c.fillStyle = shade(o.hair, 1.35); c.fillRect(x - 9.6, hy + 11, 19.2, 2.2);
+    } else if (style === "bemcurto") {
+      /* v3.9.1: CURTINHO de costas refeito — o cabelo cobre o alto e as
+         laterais acompanhando o contorno da cabeça, mas a NUCA fica à
+         mostra (pele): some o círculo cheio de cabelo, entra o formato
+         com a linha da nuca curva terminando alta */
+      c.fillStyle = o.skin; c.beginPath(); c.arc(x, hy - 1, 8.8, 0, 7); c.fill();
+      c.fillStyle = hair;
+      c.beginPath();
+      c.arc(x, hy - 1, 8.8, Math.PI, Math.PI * 2);
+      c.quadraticCurveTo(x, hy + 7.6, x - 8.8, hy - 1);
+      c.closePath(); c.fill();
+      c.fillStyle = shade(o.hair, 1.4); c.beginPath(); c.arc(x - 2.6, hy - 4, 4.4, 0, 7); c.fill();
+    } else if (style === "moicano") {
+      /* v3.9.1: MOICANO de costas refeito — cabeça RASPADA (some o
+         círculo de cabelo: volta a pele dos dois lados) e só a faixa
+         da crista no meio, correndo de frente a trás */
+      c.fillStyle = o.skin; c.beginPath(); c.arc(x, hy - 1, 8.8, 0, 7); c.fill();
+      c.fillStyle = hair; c.fillRect(x - 2.7, hy - 9.4, 5.4, 16.5);
+      spikes(3, 1.9, 9.5); /* v3.9.2: crista de costas na altura da de frente (era baixinha, destoava) */
+    } else if (style === "topete") {
+      /* v3.9: de costas, o volume do topete aparece sobre o topo */
+      c.fillStyle = hair; c.fillRect(x - 8.4, hy + 1, 16.8, 3.4);
+      c.beginPath(); c.arc(x, hy - 6.2, 6.6, Math.PI, 0); c.fill();
     } else { /* curto e franja: costas iguais ao clássico */
       c.fillStyle = hair; c.fillRect(x - 8.4, hy + 1, 16.8, 3.4);
     }
@@ -2678,21 +2873,86 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
       c.beginPath(); c.arc(x - sgn * 2.4, hy - 12, 4.6, 0, 7); c.fill();
       c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 3.8, hy - 13.4, 1.7, 0, 7); c.fill();
     } else if (style === "espetado") {
-      c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 9);
-      spikes(3, 5, 6);
+      /* v3.9.2: o espetado de perfil NÃO é mais um "liso pra trás"
+         (era a placa lisa atrás + espetinhos fracos): os espetos
+         correm o topo da cabeça da testa à nuca, na altura dos de
+         frente, e atrás fica só um tufo curto espetado */
+      c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 5);
+      spikes(4, 5.5, 7.5);
     } else if (style === "franja") {
       c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 10);
       c.fillRect(x + sgn * 0.5, hy - 8.6, sgn * 7.5, 5.2); /* franja reta sobre a testa, até a frente */
+    } else if (style === "tranca") {
+      /* v3.9: de perfil, a trança única cai sobre o ombro da FRENTE */
+      c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 9);
+      braid(x + sgn * 7.4, hy + 1.5, 4, 4.4);
+    } else if (style === "trancas2") {
+      /* v3.9: de perfil, uma trança na frente e outra atrás do ombro */
+      c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 9);
+      braid(x + sgn * 7.4, hy + 1.5, 4, 4.4);
+      braid(x - sgn * 8.4, hy + 1.5, 4, 4.4);
+    } else if (style === "ondulado") {
+      /* v3.9: de perfil, o longo ganha ondas nas pontas e na lateral */
+      c.fillStyle = hair; c.fillRect(x - sgn * 10.4, hy - 3, 4.8, 19);
+      c.beginPath(); c.arc(x - sgn * 8, hy + 16.5, 3, 0, 7); c.fill();
+      c.beginPath(); c.arc(x - sgn * 8.8, hy + 11, 2.6, 0, 7); c.fill();
+    } else if (style === "bemcurto") {
+      /* v3.9.1: CURTINHO de perfil refeito — a linha do cabelo ganha a
+         ENTRADA na têmpora (recorte de pele no alto da testa, sem cara
+         de touca) e a costeleta curta desce na frente da orelha,
+         acompanhando o rosto */
+      c.fillStyle = o.skin; c.beginPath(); c.arc(x + sgn * 5.6, hy - 4.6, 3.1, 0, 7); c.fill();
+      c.fillStyle = hair; c.fillRect(x + (sgn > 0 ? 0.9 : -2.9), hy - 0.6, 2, 3.8);
+    } else if (style === "moicano") {
+      /* v3.9.1: MOICANO de perfil refeito — o lado da cabeça é RASPADO
+         (some o cabelo da base: volta a pele, e olho/nariz são
+         redesenhados por cima) e a crista vira uma lâmina espetada
+         correndo de frente a trás sobre o topo da cabeça */
+      c.fillStyle = o.skin; c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.8, 0, 7); c.fill();
+      c.fillStyle = "#241708";
+      c.fillRect(x + sgn * 3.6, hy - 1, 2.1, 2.7);
+      c.fillRect(x + sgn * 5, hy - 0.4, 2, 2.6);
+      c.fillStyle = o.skin; c.fillRect(x + sgn * 7.8, hy + 1.6, 2, 2.4);
+      /* v3.9.2: a crista de perfil ganha PRESENÇA de moicano de
+         verdade — corre o topo inteiro da cabeça, da testa à nuca,
+         com os picos na altura dos espetos de frente (antes era um
+         fiapo baixinho sobre a cabeça raspada) */
+      c.fillStyle = hair;
+      c.beginPath();
+      c.moveTo(x - sgn * 8.6, hy - 3.4);
+      c.lineTo(x - sgn * 7.2, hy - 12.8);
+      c.lineTo(x - sgn * 5.2, hy - 7);
+      c.lineTo(x - sgn * 3.2, hy - 15.2);
+      c.lineTo(x - sgn * 0.8, hy - 7.6);
+      c.lineTo(x + sgn * 1.6, hy - 16);
+      c.lineTo(x + sgn * 3.8, hy - 7.4);
+      c.lineTo(x + sgn * 5.8, hy - 13.6);
+      c.lineTo(x + sgn * 7.6, hy - 6.8);
+      c.lineTo(x + sgn * 8.4, hy - 3.2);
+      c.quadraticCurveTo(x, hy - 1.4, x - sgn * 8.6, hy - 3.4);
+      c.closePath(); c.fill();
+    } else if (style === "topete") {
+      /* v3.9: de perfil, o volume alto do topete fica na FRENTE */
+      c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 8);
+      c.beginPath(); c.arc(x + sgn * 3.2, hy - 7.4, 5.4, 0, 7); c.fill();
     } else { /* curto */
       c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 10);
     }
-    c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 1, hy - 5.6, 4.2, 0, 7); c.fill();
+    /* v3.9.1: o brilho de cabelo NÃO entra no moicano — o lado da
+       cabeça dele é raspado, brilho ali viraria uma mancha de cabelo */
+    if (style !== "moicano") { c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 1, hy - 5.6, 4.2, 0, 7); c.fill(); }
     if (style === "franja") { c.fillStyle = hair; c.fillRect(x + sgn * 0.5, hy - 8.6, sgn * 7.5, 3); }
     return;
   }
   /* de frente (down) */
-  c.fillStyle = hair;
-  c.beginPath(); c.arc(x, hy - 2.5, 8.6, Math.PI * 0.92, Math.PI * 2.08); c.fill();
+  /* v3.9.1: moicano e curtinho NÃO usam mais esta touca base — era ela
+     que fazia o curtinho parecer uma touca/capacete e escondia as
+     laterais raspadas do moicano; cada um desenha o próprio formato
+     na sua branch, mais abaixo */
+  if (style !== "moicano" && style !== "bemcurto") {
+    c.fillStyle = hair;
+    c.beginPath(); c.arc(x, hy - 2.5, 8.6, Math.PI * 0.92, Math.PI * 2.08); c.fill();
+  }
   if (style === "longo") {
     c.fillStyle = light;
     c.beginPath(); c.arc(x - 2.4, hy - 4.4, 4.6, Math.PI * 0.95, Math.PI * 1.75); c.fill();
@@ -2722,12 +2982,126 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
     c.fillRect(x - 8.7, hy - 7.8, 17.4, 5.6);          /* franja reta cobrindo a testa */
     c.fillRect(x - 8.6, hy - 3, 3.4, 8); c.fillRect(x + 5.2, hy - 3, 3.4, 8);
     c.fillStyle = light; c.fillRect(x - 6, hy - 7.8, 5, 2);
+  } else if (style === "tranca") {
+    /* v3.9: TRANÇA única caindo sobre o ombro direito, de frente */
+    c.fillStyle = light;
+    c.beginPath(); c.arc(x - 2.4, hy - 4.4, 4.6, Math.PI * 0.95, Math.PI * 1.75); c.fill();
+    c.fillStyle = hair;
+    c.fillRect(x - 8.6, hy - 3, 3.4, 8);              /* lado esquerdo curto */
+    c.fillRect(x + 5.2, hy - 3, 3.4, 5);              /* lado direito curto, até a trança nascer */
+    braid(x + 8.8, hy + 3.5, 4, 4.6);
+  } else if (style === "trancas2") {
+    /* v3.9: TRANÇAS DUPLAS — uma de cada lado, sobre os dois ombros */
+    c.fillStyle = light;
+    c.beginPath(); c.arc(x - 2.4, hy - 4.4, 4.6, Math.PI * 0.95, Math.PI * 1.75); c.fill();
+    c.fillStyle = hair;
+    c.fillRect(x - 8.6, hy - 3, 3.4, 5); c.fillRect(x + 5.2, hy - 3, 3.4, 5);
+    braid(x - 8.8, hy + 3.5, 4, 4.6);
+    braid(x + 8.8, hy + 3.5, 4, 4.6);
+  } else if (style === "ondulado") {
+    /* v3.9: ONDULADO — longo com volume e ondas nas pontas/laterais */
+    c.fillStyle = light;
+    c.beginPath(); c.arc(x - 2.4, hy - 4.4, 4.6, Math.PI * 0.95, Math.PI * 1.75); c.fill();
+    c.fillStyle = hair;
+    c.fillRect(x - 9.8, hy - 3, 4.8, 16); c.fillRect(x + 5, hy - 3, 4.8, 16);
+    c.beginPath(); c.arc(x - 7.4, hy + 13.5, 3.1, 0, 7); c.fill();
+    c.beginPath(); c.arc(x + 7.4, hy + 13.5, 3.1, 0, 7); c.fill();
+    c.beginPath(); c.arc(x - 8.4, hy + 7.5, 2.6, 0, 7); c.fill();
+    c.beginPath(); c.arc(x + 8.4, hy + 7.5, 2.6, 0, 7); c.fill();
+  } else if (style === "bemcurto") {
+    /* v3.9.1: CURTINHO refeito (pedido do Rafael: "parece uma toca") —
+       agora tem FORMATO de cabelo: o contorno acompanha a cabeça, a
+       LINHA DO CABELO é desenhada na testa com entradas suaves nas
+       têmporas e um leve pico no meio, e as laterais descem junto
+       às orelhas em vez de colar um capacete na cabeça */
+    c.fillStyle = hair;
+    c.beginPath();
+    c.moveTo(x - 8.3, hy + 1.4);
+    c.quadraticCurveTo(x - 9.1, hy - 5.2, x - 6.6, hy - 8.8);
+    c.quadraticCurveTo(x - 3.4, hy - 10.4, x, hy - 10.4);
+    c.quadraticCurveTo(x + 3.4, hy - 10.4, x + 6.6, hy - 8.8);
+    c.quadraticCurveTo(x + 9.1, hy - 5.2, x + 8.3, hy + 1.4);
+    c.lineTo(x + 6.4, hy - 2.6);
+    c.quadraticCurveTo(x + 5.2, hy - 5.8, x + 3.2, hy - 6.2);
+    c.quadraticCurveTo(x + 1.4, hy - 4.7, x, hy - 4.9);
+    c.quadraticCurveTo(x - 1.4, hy - 4.7, x - 3.2, hy - 6.2);
+    c.quadraticCurveTo(x - 5.2, hy - 5.8, x - 6.4, hy - 2.6);
+    c.closePath(); c.fill();
+    /* brilho rente acompanhando o contorno, pra dar textura de fio */
+    c.strokeStyle = light; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(x, hy - 2.4, 7.7, Math.PI * 1.18, Math.PI * 1.6); c.stroke();
+  } else if (style === "moicano") {
+    /* v3.9.1: MOICANO refeito (pedido do Rafael: "tipo um careca e só
+       o moicano no meio") — cabeça praticamente CARECA: laterais
+       raspadas, pele à mostra dos dois lados, e só a CRISTA no meio:
+       faixa central estreita da testa ao topo, bem espetada */
+    c.fillStyle = hair;
+    c.beginPath();
+    c.moveTo(x - 2.7, hy - 3);
+    c.quadraticCurveTo(x - 3, hy - 9.6, x, hy - 10.4);
+    c.quadraticCurveTo(x + 3, hy - 9.6, x + 2.7, hy - 3);
+    c.quadraticCurveTo(x, hy - 4.6, x - 2.7, hy - 3);
+    c.closePath(); c.fill();
+    spikes(3, 1.9, 10.5);
+    c.fillStyle = light; c.fillRect(x - 0.9, hy - 15.8, 1.8, 5);
+  } else if (style === "topete") {
+    /* v3.9: TOPETE — volume alto na frente, clássico */
+    c.fillStyle = hair;
+    c.beginPath(); c.ellipse(x + 0.8, hy - 8.4, 8.2, 5.4, -0.12, 0, 7); c.fill();
+    c.fillStyle = light;
+    c.beginPath(); c.ellipse(x - 1.8, hy - 10, 4.4, 2.6, -0.12, 0, 7); c.fill();
+    c.fillStyle = hair;
+    c.fillRect(x - 8.6, hy - 4.5, 17.2, 2.8);
+    c.fillRect(x - 8.6, hy - 3, 3.4, 7); c.fillRect(x + 5.2, hy - 3, 3.4, 7);
   } else { /* curto: o clássico de sempre */
     c.fillStyle = light;
     c.beginPath(); c.arc(x - 2.4, hy - 4.4, 4.6, Math.PI * 0.95, Math.PI * 1.75); c.fill();
     c.fillStyle = hair;
     c.fillRect(x - 8.6, hy - 3, 3.4, 8); c.fillRect(x + 5.2, hy - 3, 3.4, 8);
   }
+}
+/* v3.9 — BARBA (opção do editor, pros dois sexos): desenhada na cor
+   corBarba (o.beardColor, com o mesmo shade() do cabelo). De frente
+   cobre queixo e bochechas (curta = faixa rente ao queixo; longa =
+   desce além do queixo sobre o peito); de perfil aparece na frente do
+   rosto; de costas NÃO aparece (fica atrás da cabeça) — quem chama
+   (drawPerson) só invoca pra frente e perfil. */
+function drawBeard(c, x, hy, dir, sgn, o) {
+  var col = o.beardColor || o.hair;
+  var dark = shade(col, 0.72), light = shade(col, 1.3);
+  var longa = o.beard === "longa";
+  if (dir === "left" || dir === "right") {
+    /* perfil: a barba mora na frente do rosto, do queixo pra baixo */
+    var bx = sgn > 0 ? x + 1.6 : x - 7.1;
+    c.fillStyle = col;
+    c.fillRect(bx, hy + 1.6, 5.5, longa ? 13.5 : 6);
+    c.beginPath(); c.arc(bx + 2.75, hy + (longa ? 15.1 : 7.6), 2.75, 0, 7); c.fill();
+    c.fillStyle = dark;
+    c.fillRect(sgn > 0 ? bx + 3.6 : bx, hy + 1.6, 1.9, longa ? 11.5 : 5);
+    return;
+  }
+  /* de frente: costeletas + queixo cobertos, boca livre no meio */
+  c.fillStyle = col;
+  c.fillRect(x - 7.7, hy + 2.2, 3.4, longa ? 8.5 : 5.2);
+  c.fillRect(x + 4.3, hy + 2.2, 3.4, longa ? 8.5 : 5.2);
+  if (longa) {
+    c.beginPath();
+    c.moveTo(x - 7.2, hy + 3); c.lineTo(x + 7.2, hy + 3);
+    c.lineTo(x + 5.2, hy + 16.5);
+    c.quadraticCurveTo(x, hy + 20, x - 5.2, hy + 16.5);
+    c.closePath(); c.fill();
+    c.fillStyle = dark; c.fillRect(x - 1, hy + 6, 2, 10);
+    c.fillStyle = light; c.fillRect(x - 5.4, hy + 4.5, 2.2, 8.5);
+  } else {
+    c.beginPath();
+    c.moveTo(x - 7, hy + 3); c.lineTo(x + 7, hy + 3);
+    c.lineTo(x + 5.9, hy + 8.4);
+    c.quadraticCurveTo(x, hy + 10.4, x - 5.9, hy + 8.4);
+    c.closePath(); c.fill();
+    c.fillStyle = dark; c.fillRect(x - 1, hy + 5, 2, 3.6);
+  }
+  /* a boca segue visível, um tracinho de pele no meio da barba */
+  c.fillStyle = o.skin; c.fillRect(x - 1.9, hy + 3.3, 3.8, 1.7);
 }
 function drawPerson(c, x, y, o) {
   /* Sprites DIRECIONAIS (v2.1): estado = parado/andando x 4 direções.
@@ -2761,14 +3135,27 @@ function drawPerson(c, x, y, o) {
   }
   /* ---- braços ---- */
   var ap = o.moving ? sw * 3.4 : Math.sin((o.idle || 0) * 0.7) * 0.7;
-  c.fillStyle = shade(o.tunic, 0.8);
-  if (side) {
-    c.fillRect(x - 2.5, yy - 10 + ap, 5, 13);
-    c.fillStyle = o.skin; c.fillRect(x - 2.5, yy + 2 + ap, 5, 4);
-  } else {
-    c.fillRect(x - 13, yy - 10 + ap, 5, 13); c.fillRect(x + 8, yy - 10 - ap, 5, 13);
-    c.fillStyle = o.skin;
-    c.fillRect(x - 13, yy + 2 + ap, 5, 4); c.fillRect(x + 8, yy + 2 - ap, 5, 4);
+  /* v3.9.2 — os braços de REPOUSO do corpo somem em duas poses em que
+     as mãos estão longe do corpo: (a) no TIRO DE ARCO — é o defeito do
+     "terceiro braço" que o Rafael viu ao vivo: durante o gesto inteiro
+     ficam só os dois braços da pose de tiro (um no arco, outro puxando
+     a corda), desenhados no bloco de equipamentos, e o braço pendurado
+     do corpo some; ao fim do tiro, ele volta ao lugar; (b) DEFENDENDO
+     PRA CIMA — os braços estão NA FRENTE do corpo, segurando o escudo:
+     de costas eles ficam atrás do escudo, e é o escudo que cobre o
+     corpo (não o corpo aparecendo na frente do escudo). */
+  var hideBaseArms = !!((o.gear && o.gear.bow && typeof o.atkP === "number" && o.atkP >= 0) ||
+    (o.gear && o.gear.shield && o.shieldUp && dir === "up"));
+  if (!hideBaseArms) {
+    c.fillStyle = shade(o.tunic, 0.8);
+    if (side) {
+      c.fillRect(x - 2.5, yy - 10 + ap, 5, 13);
+      c.fillStyle = o.skin; c.fillRect(x - 2.5, yy + 2 + ap, 5, 4);
+    } else {
+      c.fillRect(x - 13, yy - 10 + ap, 5, 13); c.fillRect(x + 8, yy - 10 - ap, 5, 13);
+      c.fillStyle = o.skin;
+      c.fillRect(x - 13, yy + 2 + ap, 5, 4); c.fillRect(x + 8, yy + 2 - ap, 5, 4);
+    }
   }
   /* ---- corpo / túnica ---- */
   var bw2 = side ? 7 : 10;
@@ -2901,6 +3288,12 @@ function drawPerson(c, x, y, o) {
       c.beginPath(); c.arc(x + 3.8 + ex, hy - 0.4, 3.1, 0, 7); c.stroke();
     }
   }
+  /* v3.9: a BARBA entra logo depois do rosto/cabelo (e antes da coroa):
+     de frente e de perfil ela cobre o queixo; de costas (dir "up")
+     não aparece — fica atrás da cabeça */
+  if ((o.beard === "curta" || o.beard === "longa") && dir !== "up") {
+    drawBeard(c, x, hy, dir, sgn, o);
+  }
   /* coroa: frente completa · costas só a faixa · perfil com 3 pontas */
   if (o.crown) {
     c.fillStyle = "#e0aa4e";
@@ -2995,6 +3388,54 @@ function drawPerson(c, x, y, o) {
       c.fillStyle = "#c9ccd4"; c.beginPath(); c.arc(0, 0.4, 2.2, 0, 7); c.fill();
       c.restore();
     }
+    /* v3.9 — escudo LEVANTADO visto de PERFIL (defendendo pro lado):
+       o escudo vira JUNTO com a defesa — estreito, na vertical, na
+       frente do corpo, do lado pra onde ele olha. É a mesma tábua com
+       moldura e umbo, só que vista pela borda. */
+    function drawShieldSideAt(cx2, cy2, s) {
+      c.save(); c.translate(cx2, cy2); c.scale(s, s);
+      c.beginPath();
+      c.moveTo(-4.6, -13); c.lineTo(4.6, -13); c.lineTo(4.6, 1);
+      c.quadraticCurveTo(4.6, 9, 0, 14.5);
+      c.quadraticCurveTo(-4.6, 9, -4.6, 1); c.closePath();
+      c.fillStyle = "#8a5f33"; c.fill();
+      c.strokeStyle = "#54380f"; c.lineWidth = 2.2; c.stroke();
+      c.beginPath();
+      c.moveTo(-2.2, -10); c.lineTo(2.2, -10); c.lineTo(2.2, 0.6);
+      c.quadraticCurveTo(2.2, 6.6, 0, 10.6);
+      c.quadraticCurveTo(-2.2, 6.6, -2.2, 0.6); c.closePath();
+      c.strokeStyle = "#d9a83f"; c.lineWidth = 1.5; c.stroke();
+      /* a borda virada pra fora (pro golpe) com o filete de ferro */
+      c.strokeStyle = "rgba(201,204,212,.85)"; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(4.2, -11); c.lineTo(4.2, 0.6);
+      c.quadraticCurveTo(4.2, 7.6, 0.8, 12.4); c.stroke();
+      c.fillStyle = "#c9ccd4"; c.beginPath(); c.arc(0, 0.4, 1.9, 0, 7); c.fill();
+      c.restore();
+    }
+    /* v3.9 — escudo LEVANTADO visto de COSTAS (defendendo pra cima):
+       ele está NA FRENTE do viajante, longe da câmera — o que aparece
+       por cima da linha da cabeça/ombros é o VERSO do escudo: tábuas
+       com a travessa e as alças de couro, sem a chama pintada.
+       v3.9.4: VOLTOU a ser a arte da defesa pra cima (ver a REGRA
+       PERMANENTE em drawRaisedShield) — o verso é o lado correto
+       nessa pose e é desenhado POR CIMA do personagem. */
+    function drawShieldBackAt(cx2, cy2, s) {
+      c.save(); c.translate(cx2, cy2); c.scale(s, s);
+      c.beginPath();
+      c.moveTo(-11, -12); c.lineTo(11, -12); c.lineTo(11, 1);
+      c.quadraticCurveTo(11, 9, 0, 14);
+      c.quadraticCurveTo(-11, 9, -11, 1); c.closePath();
+      c.fillStyle = "#77512a"; c.fill();
+      c.strokeStyle = "#54380f"; c.lineWidth = 2.2; c.stroke();
+      c.strokeStyle = "rgba(0,0,0,.30)"; c.lineWidth = 1.1;
+      c.beginPath(); c.moveTo(-3.7, -9.4); c.lineTo(-3.7, 8.4); c.moveTo(3.7, -9.4); c.lineTo(3.7, 8.4); c.stroke();
+      /* travessa horizontal e as duas alças de couro do verso */
+      c.fillStyle = "#54380f"; c.fillRect(-9.5, -3.4, 19, 4.6);
+      c.fillStyle = "#3a2413";
+      c.fillRect(-6.4, -8.6, 3.4, 15); c.fillRect(3, -8.6, 3.4, 15);
+      c.fillStyle = "#c9ccd4"; c.beginPath(); c.arc(0, -1.1, 1.8, 0, 7); c.fill();
+      c.restore();
+    }
     function drawBowAt(cx2, cy2, ang, pull) {
       c.save(); c.translate(cx2, cy2); c.rotate(ang);
       /* corpo do arco com brilho na madeira e a corda ligando as pontas */
@@ -3043,17 +3484,44 @@ function drawPerson(c, x, y, o) {
     }
     /* escudo abaixado nas costas, quando ele está de costas */
     if (gear.shield && dir === "up" && !o.shieldUp) drawShieldAt(x, yy - 1, 0.98);
-    /* escudo LEVANTADO: bem na frente do corpo, pro lado que ele olha */
-    if (gear.shield && o.shieldUp) drawShieldAt(x + gfx * 9, yy - 1 + gfy * 6, 1.28);
-    if (gear.bow) {
-      /* arco na mão da frente, virado pra direção do corpo; no tiro, a
-         corda puxa pra trás e solta (a flecha voa de verdade pelo mundo) */
-      var bPull = atkP >= 0 ? (atkP < 0.45 ? atkP / 0.45 * 7 : Math.max(0, 7 - (atkP - 0.45) / 0.2 * 7)) : 0;
-      var bh2 = { x: mainH.x + gfx * 5, y: mainH.y + gfy * 5 };
-      drawArm(mainS, bh2);
-      drawBowAt(bh2.x + gfx * 6, bh2.y + gfy * 6, baseAng, bPull);
+    /* v3.9 — POSE DE DEFESA CORRIGIDA (defeitos apontados pelo Rafael):
+       (a) o escudo LEVANTADO agora VIRA pra direção da defesa: pra
+       BAIXO segue o frontal de sempre, sem mudar nada; pro LADO é o
+       escudo de PERFIL (estreito, na vertical, na frente do corpo, do
+       lado pra onde ele olha); pra CIMA é o VERSO do escudo aparecendo
+       além da linha da cabeça/ombros (ele está NA FRENTE dele, longe
+       da câmera — colado nas costas é só o escudo ABAIXADO);
+       (b) com o escudo LEVANTADO, a mão/braço da ESPADA é desenhado
+       ANTES (atrás) do escudo: a mão fica protegida do lado de dentro
+       e a espada recolhida atrás dele. O golpe normal (sem escudo
+       levantado) e o defender+atacar juntos da v2.6 não mudam. */
+    var shieldRaised = !!(gear.shield && o.shieldUp);
+    function drawRaisedShield() {
+      if (dir === "down") drawShieldAt(x + gfx * 9, yy - 1 + gfy * 6, 1.28); /* pra baixo: EXATAMENTE como sempre foi */
+      else if (side) drawShieldSideAt(x + sgn * 10, yy - 1, 1.18);
+      /* pra cima: o escudo POR CIMA da cabeça/corpo (ele é desenhado
+         DEPOIS do personagem inteiro, nesta função de equipamentos).
+         v3.9.4 — explicação do Rafael (sobre a foto da v3.9.3, com a
+         frente dourada): "ele estava pro lado certo só que ele ficava
+         atrás do personagem ao invés de ficar na frente. O escudo tem
+         que ficar na frente do personagem e o personagem atrás. O
+         escudo está ao contrário agora. O escudo tem que ficar
+         naquela posição que estava e o personagem na hora que
+         habilita o escudo tem que ficar pra trás do escudo."
+         Ou seja: a v3.9.3 errou ao TROCAR A ARTE pela frente dourada.
+         O erro da v3.9.2 era só a CAMADA (o escudo aparecia atrás do
+         personagem). O personagem está de costas olhando pra cima e
+         segura o escudo À FRENTE dele — quem vê de trás enxerga o
+         VERSO do escudo.
+         REGRA PERMANENTE: na defesa pra cima a arte correta é o VERSO
+         do escudo (drawShieldBackAt — tábuas, travessa e alças),
+         desenhado em camada SUPERIOR ao personagem, cobrindo cabeça
+         e tronco, com os braços de repouso escondidos atrás
+         (hideBaseArms em drawPerson). NUNCA trocar pela frente do
+         escudo (drawShieldAt) nessa pose. */
+      else if (dir === "up") drawShieldBackAt(x, yy - 12, 1.42);
     }
-    if (gear.sword) {
+    function drawSwordHand() {
       /* CORTE EM ARCO (v2.6): durante o golpe a mão ORBITA o corpo seguindo
          o ângulo da lâmina — ombro, braço e mão descrevem o mesmo arco da
          varredura, e o rastro luminoso marca o caminho do corte. Funciona
@@ -3069,14 +3537,92 @@ function drawPerson(c, x, y, o) {
         drawSwordAt(mainH.x, mainH.y, baseAng + swOff * atkBlend);
       }
     }
-    if (gear.dual) {
-      /* segunda espada: o mesmo arco, um instante atrás da primeira */
+    /* defesa ativa: a mão da espada vai PRIMEIRO (atrás) e o escudo
+       levantado cobre ela em seguida — a mão NÃO fica pra fora.
+       EXCEÇÃO de costas (v3.9.2, refino do Rafael com a foto do jogo
+       real): defendendo pra CIMA, a espada também vai pra FRENTE, do
+       mesmo lado do escudo — no golpe, a mão orbita POR CIMA do
+       escudo; em repouso, só a LÂMINA aparece além da borda de cima
+       do escudo, com a mão escondida atrás dele */
+    if (shieldRaised && gear.sword && dir !== "up") drawSwordHand();
+    /* v3.9.3 — defendendo pra CIMA em REPOUSO, a espada é desenhada
+       ANTES do escudo levantado: o cabo, a guarda e a mão ficam
+       ESCONDIDOS atrás dele e só a LÂMINA aparece, saindo além da
+       borda de cima do escudo (é a pose que o comentário da v3.9.2
+       descrevia, mas o código desenhava a espada DEPOIS do escudo —
+       o cabo inteiro ficava colado NA FRENTE da face do escudo, e a
+       leitura era "espada ao lado", como o Rafael apontou na foto) */
+    if (shieldRaised && gear.sword && dir === "up" && atkP < 0) drawSwordAt(x + 11, yy - 12, baseAng + 0.5);
+    if (shieldRaised) drawRaisedShield();
+    if (shieldRaised && gear.sword && dir === "up" && atkP >= 0) drawSwordHand(); /* no golpe, a mão orbita POR CIMA do escudo, como nas outras direções */
+    if (gear.bow) {
+      /* arco na mão da frente, virado pra direção do corpo; no tiro, a
+         corda puxa pra trás e solta (a flecha voa de verdade pelo mundo).
+         v3.9.1 (refino do Rafael): o arco estava MUITO pra frente do
+         corpo — recuou só UM POUQUINHO (3px na direção do tiro, nas
+         MESMAS direções de pose de sempre, sem redesenhar nada), e a
+         pose de tiro ganhou o gesto das DUAS MÃOS: a mão principal
+         segura o arco e a OUTRA mão puxa a corda, com a flecha
+         encaixada nela enquanto a corda está puxada. A mecânica do
+         tiro (velocidade, alcance, cravar, sala) não muda. */
+      var bPull = atkP >= 0 ? (atkP < 0.45 ? atkP / 0.45 * 7 : Math.max(0, 7 - (atkP - 0.45) / 0.2 * 7)) : 0;
+      var bh2 = { x: mainH.x + gfx * 3.5, y: mainH.y + gfy * 3.5 };
+      var bowCX = bh2.x + gfx * 4.5, bowCY = bh2.y + gfy * 4.5;
+      drawArm(mainS, bh2);
+      drawBowAt(bowCX, bowCY, baseAng, bPull);
       if (atkP >= 0) {
-        drawSlashTrail(atkP, 0.10);
-        var swp2 = swingAng(atkP, 0.10);
+        /* a outra mão na corda: o ponto de encaixe é o meio da corda
+           (a mesma conta do drawBowAt, trazida pro mundo). v3.9.2: a
+           mão acompanha o gesto INTEIRO — puxa, segura e segue a corda
+           ao soltar — pra que, somado ao some dos braços de repouso do
+           corpo (drawPerson), o tiro mostre EXATAMENTE dois braços do
+           primeiro ao último frame, sem terceiro braço em frame
+           nenhum. A flecha encaixada só aparece com a corda puxada. */
+        var nkX = bowCX + (2 - bPull) * gfx, nkY = bowCY + (2 - bPull) * gfy;
+        if (bPull >= 1) {
+          c.strokeStyle = "#a9743f"; c.lineWidth = 1.7; c.lineCap = "round";
+          c.beginPath(); c.moveTo(nkX - gfx * 3, nkY - gfy * 3); c.lineTo(bowCX + gfx * 15, bowCY + gfy * 15); c.stroke();
+          c.lineCap = "butt";
+          c.fillStyle = "#dfe5ee";
+          c.beginPath();
+          c.moveTo(bowCX + gfx * 19, bowCY + gfy * 19);
+          c.lineTo(bowCX + gfx * 13.5 - gfy * 2.2, bowCY + gfy * 13.5 + gfx * 2.2);
+          c.lineTo(bowCX + gfx * 13.5 + gfy * 2.2, bowCY + gfy * 13.5 - gfx * 2.2);
+          c.closePath(); c.fill();
+          c.strokeStyle = "#c94f7c"; c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(nkX - gfx * 1, nkY - gfy * 1); c.lineTo(nkX - gfx * 4 - gfy * 2, nkY - gfy * 4 + gfx * 2);
+          c.moveTo(nkX - gfx * 1, nkY - gfy * 1); c.lineTo(nkX - gfx * 4 + gfy * 2, nkY - gfy * 4 - gfx * 2);
+          c.stroke();
+        }
+        drawArm(offS, { x: nkX, y: nkY });
+      }
+    }
+    /* v3.9.2 — DUAS ESPADAS: o golpe é de UMA mão só, ALTERNANDO
+       (o.atkHand diz a mão da vez: quem golpeia orbita com a lâmina;
+       a outra mão fica em repouso, com a espada dela na mão). Sem
+       golpe, as duas espadas em repouso, uma em cada mão, como sempre */
+    var dualSwing = !!(gear.dual && atkP >= 0);
+    if (gear.sword && !shieldRaised && !dualSwing) drawSwordHand();
+    if (gear.dual) {
+      if (dualSwing && o.atkHand === "off") {
+        /* vez da mão esquerda: a direita descansa, a esquerda golpeia */
+        drawArm(mainS, mainH);
+        drawSwordAt(mainH.x, mainH.y, baseAng + swOff * atkBlend);
+        drawSlashTrail(atkP, 0);
+        var swp2 = swingAng(atkP, 0);
         var oh2 = { x: x + Math.cos(swp2.ang) * 14, y: yy + 2 + Math.sin(swp2.ang) * 14 };
         drawArm(offS, oh2);
         drawSwordAt(oh2.x, oh2.y, swp2.ang);
+      } else if (dualSwing) {
+        /* vez da mão direita: a esquerda descansa, a direita golpeia */
+        drawArm(offS, offH);
+        drawSwordAt(offH.x, offH.y, baseAng - swOff * atkBlend);
+        drawSlashTrail(atkP, 0);
+        var swp3 = swingAng(atkP, 0);
+        var mh3 = { x: x + Math.cos(swp3.ang) * 15, y: yy + 1 + Math.sin(swp3.ang) * 15 };
+        drawArm(mainS, mh3);
+        drawSwordAt(mh3.x, mh3.y, swp3.ang);
       } else {
         drawArm(offS, offH);
         drawSwordAt(offH.x, offH.y, baseAng - swOff * atkBlend);
@@ -3667,7 +4213,8 @@ window.addEventListener("touchstart", function (e) {
   initAudio();
   for (var i = 0; i < e.changedTouches.length; i++) {
     var t = e.changedTouches[i];
-    if (t.clientX < window.innerWidth * 0.55 && t.clientY > window.innerHeight * 0.35 && !joy.active) {
+    if (t.clientX < window.innerWidth * 0.55 && t.clientY > window.innerHeight * 0.35 && !joy.active
+      && !(t.target && t.target.closest && t.target.closest("#chatPanel, #chatBtn"))) { /* v3.9: toque no chat não vira joystick */
       joy.active = true; joy.id = t.identifier; joy.bx = t.clientX; joy.by = t.clientY; joy.dx = 0; joy.dy = 0;
       joyBase.style.left = (t.clientX - 55) + "px"; joyBase.style.top = (t.clientY - 55) + "px";
       joyStick.style.left = (t.clientX - 24) + "px"; joyStick.style.top = (t.clientY - 24) + "px";
@@ -3713,7 +4260,7 @@ function refreshEquipUI() {
   document.getElementById("eqTorch").classList.toggle("on", equip.torch);
   document.getElementById("atkBtn").classList.toggle("show", started && (equip.sword || equip.bow));
   document.getElementById("defBtn").classList.toggle("show", started && equip.shield);
-  if (!equip.shield) player.shieldUp = false;
+  if (!equip.shield) setShieldUp(false);
   syncEquipButton(); /* v3.4: o botão único de equipamento mostra o ícone do item da mão */
 }
 function setEquipMode(mode) { equipMode = mode; syncEquip(); refreshEquipUI(); }
@@ -3772,6 +4319,9 @@ document.getElementById("eqTorch").addEventListener("click", function () {
     setEquipMode("torch");
     showToast("Tocha acesa numa mão — ela ilumina o caminho, principalmente à noite.");
   }
+  /* v3.9: acender/apagar a tocha avisa a sala — os outros veem a chama
+     e o halo no meu personagem enquanto ela estiver acesa */
+  salaEnviarAcao({ t: "acao", acao: "tocha", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y), ativo: equipMode === "torch" });
   talkSound();
 });
 /* v3.4 — BOTÃO ÚNICO DE EQUIPAMENTO + LISTA (pedido do Rafael): a barra
@@ -3823,6 +4373,7 @@ document.getElementById("equipBtn").addEventListener("click", function () { init
 function updateReadingFade() {
   var dlgOpen = document.getElementById("dialogue").classList.contains("show");
   var cardOpen = npcCardEl.classList.contains("show");
+  var chatOpen = document.getElementById("chatPanel").classList.contains("open"); /* v3.9: chat aberto também é "texto aberto" */
   var ovOpen = false, ovs = document.querySelectorAll(".overlay"), i;
   for (i = 0; i < ovs.length; i++) if (!ovs[i].classList.contains("hidden")) { ovOpen = true; break; }
   if ((dlgOpen || cardOpen || ovOpen) && equipListOpen) {
@@ -3831,10 +4382,10 @@ function updateReadingFade() {
     document.getElementById("equipList").classList.remove("open");
     document.getElementById("equipBtn").setAttribute("aria-expanded", "false");
   }
-  document.body.classList.toggle("reading-open", dlgOpen || cardOpen || ovOpen || equipListOpen);
+  document.body.classList.toggle("reading-open", dlgOpen || cardOpen || ovOpen || equipListOpen || chatOpen);
 }
 var readingObs = new MutationObserver(updateReadingFade);
-["dialogue", "npcCard", "intro", "createChar", "fullmap", "about", "help", "equipList"].forEach(function (id) {
+["dialogue", "npcCard", "intro", "createChar", "fullmap", "about", "help", "equipList", "chatPanel"].forEach(function (id) {
   var el = document.getElementById(id);
   if (el) readingObs.observe(el, { attributes: true, attributeFilter: ["class"] });
 });
@@ -3845,7 +4396,25 @@ updateReadingFade();
 var lastAtkFire = 0;
 function doAttack() {
   initAudio();
-  if (!started || dlg || sailing || player.atkT > 0) return;
+  if (!started || dlg || sailing) return;
+  if (equip.dual) {
+    /* v3.9.2 — DUAS ESPADAS (pedido do Rafael): SEM DELAY entre os
+       golpes e ALTERNANDO a mão a cada toque — um toque golpeia com
+       a direita, o próximo com a esquerda, e cada toque golpeia NA
+       HORA (o único limite é a própria animação do golpe). O evento
+       da sala carrega QUAL mão golpeou (mao: "d"/"e") pra quem vê de
+       fora ver a mesma alternância no personagem remoto. Com uma
+       espada só, o ritmo segue EXATAMENTE o de sempre (abaixo). */
+    lastAtkFire = performance.now();
+    player.atkHand = player.nextHand;
+    player.nextHand = player.nextHand === "main" ? "off" : "main";
+    player.atkDur = SWORD_DUR; player.atkT = SWORD_DUR;
+    salaEnviarAcao({ t: "acao", acao: "espada", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y), mao: player.atkHand === "main" ? "d" : "e" });
+    pluck(190, 0.14, 0.14, "sawtooth");
+    golpeNpcChecar();
+    return;
+  }
+  if (player.atkT > 0) return;
   lastAtkFire = performance.now();
   if (equip.bow) {
     player.atkDur = BOW_DUR; player.atkT = BOW_DUR;
@@ -3856,9 +4425,13 @@ function doAttack() {
     var afy = player.dir === "down" ? 1 : (player.dir === "up" ? -1 : 0);
     var side2 = (player.dir === "left" || player.dir === "right");
     var handX = side2 ? (player.dir === "left" ? -10 : 10) : 10;
-    var bowX = player.x + handX + afx * 11, bowY = player.y + 2 + afy * 11;
+    var bowX = player.x + handX + afx * 8, bowY = player.y + 2 + afy * 8; /* v3.9.1: acompanha o recuo de 3px do arco desenhado — a flecha continua nascendo exatamente no arco */
     arrows.push({
       x: bowX + afx * 9, y: bowY + afy * 9,
+      /* v3.9: a flecha guarda a ORIGEM e a direção do tiro — quando ela
+         parar (cravada ou fim do alcance), a sala é avisada com o ponto
+         exato da parada pra os outros verem a flecha voar e cravar */
+      ox: bowX + afx * 9, oy: bowY + afy * 9, dir: player.dir, avisou: false,
       vx: afx * 540, vy: afy * 540,
       ang: Math.atan2(afy, afx), life: 0.8, stuck: false, stuckT: 0
     });
@@ -3866,8 +4439,60 @@ function doAttack() {
     setTimeout(function () { pluck(720, 0.08, 0.07, "sine"); }, 40);
   } else if (equip.sword) {
     player.atkDur = SWORD_DUR; player.atkT = SWORD_DUR;
+    /* v3.9: a sala vê a minha espadada — evento discreto, só visual */
+    salaEnviarAcao({ t: "acao", acao: "espada", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y) });
     pluck(190, 0.14, 0.14, "sawtooth");
+    golpeNpcChecar(); /* v3.9.2: espadada que conecta num NPC faz ele reclamar */
   }
+}
+/* ============================================================
+   v3.9.2 — NPC RECLAMA QUANDO APANHA (flechada ou espadada)
+   O NPC atingido ganha o balãozinho de fala do chat sobre a cabeça
+   por ~3,5s, com uma frase sorteada da lista do reino — NUNCA a
+   mesma duas vezes seguidas. Pela REGRA GERAL do online (tudo que
+   um jogador provoca é visível pra quem está do lado), o acerto vai
+   pra sala como evento {acao:"reclama", npc, frase}: quem recebe
+   mostra o MESMO balão, com a MESMA frase, no mesmo NPC.
+   ============================================================ */
+var NPC_RECLAMAS = ["Qual é?!", "Ei! Isso dói!", "Quem atirou isso?!", "Tá maluco?!", "Vou contar pro Magnus!", "Minha nossa!", "Para com isso!", "Isso é crime no reino!", "Ai! Doeu!", "Vai acertar alguém assim!"];
+var ultimaReclama = -1; /* trava anti-repetição: o sorteio nunca repete a frase imediatamente anterior */
+function fraseReclama() {
+  var i = ultimaReclama;
+  while (i === ultimaReclama) i = Math.floor(Math.random() * NPC_RECLAMAS.length);
+  ultimaReclama = i;
+  return NPC_RECLAMAS[i];
+}
+function npcMostrarReclama(n, frase) {
+  if (!n || !frase) return;
+  n.reclamaTexto = frase;
+  n.reclamaAte = performance.now() + 3500;
+}
+function npcReclamar(n, avisarSala) {
+  var f = fraseReclama();
+  npcMostrarReclama(n, f);
+  if (avisarSala) salaEnviarAcao({ t: "acao", acao: "reclama", npc: n.id, frase: f });
+  return f;
+}
+function npcPorId(id) {
+  for (var i = 0; i < NPCS.length; i++) if (NPCS[i].id === id) return NPCS[i];
+  return null;
+}
+/* a espadada conecta? o arco da lâmina (mão orbitando a 15px + lâmina
+   de 25px) alcança quem está a até ~44px, no rumo do olhar */
+function golpeNpcChecar() {
+  if (interiorOpen || isKingdomNight()) return;
+  var fx = player.dir === "left" ? -1 : (player.dir === "right" ? 1 : 0);
+  var fy = player.dir === "down" ? 1 : (player.dir === "up" ? -1 : 0);
+  var best = null, bestD = 1e9;
+  for (var i = 0; i < NPCS.length; i++) {
+    var n = NPCS[i];
+    var dx = n.x - player.x, dy = (n.y - 8) - player.y;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (d > 44 || d < 0.01) continue;
+    if ((dx * fx + dy * fy) / d < 0.15) continue; /* tem que estar no arco, na frente */
+    if (d < bestD) { bestD = d; best = n; }
+  }
+  if (best) npcReclamar(best, true);
 }
 document.getElementById("atkBtn").addEventListener("pointerdown", function (e) { e.preventDefault(); doAttack(); });
 document.getElementById("atkBtn").addEventListener("click", function () {
@@ -3875,9 +4500,17 @@ document.getElementById("atkBtn").addEventListener("click", function () {
   doAttack();
 });
 var defBtnEl = document.getElementById("defBtn");
-defBtnEl.addEventListener("pointerdown", function (e) { e.preventDefault(); initAudio(); if (started && equip.shield) { player.shieldUp = true; defBtnEl.classList.add("held"); } });
+/* v3.9: levantar/abaixar o escudo avisa a sala (só muda por aqui e pelo
+   refreshEquipUI, quando o escudo sai da mão) — os outros moradores
+   veem o escudo subir e descer no meu personagem */
+function setShieldUp(v) {
+  if (player.shieldUp === v) return;
+  player.shieldUp = v;
+  salaEnviarAcao({ t: "acao", acao: "escudo", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y), ativo: v });
+}
+defBtnEl.addEventListener("pointerdown", function (e) { e.preventDefault(); initAudio(); if (started && equip.shield) { setShieldUp(true); defBtnEl.classList.add("held"); } });
 ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
-  defBtnEl.addEventListener(ev, function () { player.shieldUp = false; defBtnEl.classList.remove("held"); });
+  defBtnEl.addEventListener(ev, function () { setShieldUp(false); defBtnEl.classList.remove("held"); });
 });
 document.getElementById("altBtn").addEventListener("click", function () { initAudio(); if (started) interactAlt(); });
 dlgEl.addEventListener("pointerdown", function () { if (started && dlg) advanceDialogue(); });
@@ -3925,7 +4558,8 @@ function drawPreview() {
   /* a prévia usa EXATAMENTE o mesmo desenho do jogador em jogo: em pé,
      virado pra baixo, com a customização escolhida */
   drawPerson(g, 0, 0, {
-    tunic: custom.cima, trim: "#e0aa4e", hair: custom.cabelo, hairStyle: custom.estilo, skin: "#e8b98a",
+    tunic: custom.cima, trim: "#e0aa4e", hair: custom.cabelo, hairStyle: custom.estilo, skin: custom.pele,
+    beard: custom.barba, beardColor: custom.corBarba,
     pants: custom.calca, shoes: custom.sapato, female: custom.genero === "F",
     moving: false, walk: 0, idle: 1.1, face: 0, dir: "down"
   });
@@ -3946,6 +4580,14 @@ function refreshCustomUI() {
   for (var j = 0; j < hbs.length; j++) {
     hbs[j].classList.toggle("on", hbs[j].getAttribute("data-style") === custom.estilo);
   }
+  /* v3.9: botões da barba marcados + a linha "Cor da barba" só aparece
+     com a barba ligada (sem barba, a cor não tem onde entrar) */
+  var bbs = document.querySelectorAll(".beard-btn");
+  for (var k2 = 0; k2 < bbs.length; k2++) {
+    bbs[k2].classList.toggle("on", bbs[k2].getAttribute("data-beard") === custom.barba);
+  }
+  var rowBC = document.getElementById("rowBarbaCor");
+  if (rowBC) rowBC.style.display = custom.barba === "sem" ? "none" : "";
 }
 /* v3.2: monta os botões de ESTILO de cabelo da lista do sexo atual
    (a lista muda entre Feminino e Masculino onde o estilo difere) */
@@ -3974,8 +4616,30 @@ function setGenero(g) {
   buildHairButtons();
   refreshCustomUI(); drawPreview();
 }
+/* v3.9: monta os botões da BARBA (sem/curta/longa) — a mesma tela serve
+   pra criação pós-login e pro armário-vestuário */
+function buildBeardButtons() {
+  var box = document.getElementById("beardStyles");
+  if (!box) return;
+  box.innerHTML = "";
+  BEARD_STYLES.forEach(function (bs) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "hair-btn beard-btn";
+    b.textContent = bs.label;
+    b.setAttribute("data-beard", bs.id);
+    b.setAttribute("aria-label", "Barba: " + bs.label);
+    b.addEventListener("click", function () {
+      /* ao LIGAR a barba pela primeira vez, a cor dela nasce igual à
+         cor atual do cabelo (depois dá pra trocar na paleta dela) */
+      if (custom.barba === "sem" && bs.id !== "sem" && !beardColorPicked) custom.corBarba = custom.cabelo;
+      custom.barba = bs.id;
+      refreshCustomUI(); drawPreview();
+    });
+    box.appendChild(b);
+  });
+}
 (function buildCustomUI() {
-  var rows = [["cabelo", "palCabelo"], ["cima", "palCima"], ["calca", "palCalca"], ["sapato", "palSapato"]];
+  var rows = [["pele", "palPele"], ["cabelo", "palCabelo"], ["cima", "palCima"], ["calca", "palCalca"], ["sapato", "palSapato"], ["corBarba", "palBarba"]];
   rows.forEach(function (row) {
     var box = document.getElementById(row[1]);
     PALETTES[row[0]].forEach(function (col) {
@@ -3986,6 +4650,7 @@ function setGenero(g) {
       b.setAttribute("aria-label", "Cor " + col);
       b.addEventListener("click", function () {
         custom[row[0]] = col;
+        if (row[0] === "corBarba") beardColorPicked = true; /* v3.9: cor da barba escolhida à mão */
         refreshCustomUI(); drawPreview();
       });
       box.appendChild(b);
@@ -3996,6 +4661,7 @@ function setGenero(g) {
   /* o editor mora na tela "Crie seu personagem" (pós-login do morador);
      aqui ele só é montado, já com o personagem padrão na prévia */
   buildHairButtons();
+  buildBeardButtons();
   refreshCustomUI();
   drawPreview();
 })();
@@ -4119,21 +4785,45 @@ function tryLogin() {
    do @. O VISITANTE não conecta: segue jogando solo, como sempre.
    A senha digitada no login fica SÓ na variável de memória
    sessionPass (nunca em estado salvo/localStorage) e é reusada no
-   handshake da sala. Sala cheia, erro ou queda de conexão = segue
-   offline em silêncio, com no máximo 2 reconexões (após 2s e 5s).
+   handshake da sala. Sala cheia = segue solo, com aviso na tela.
    Remotos: sem colisão, sem toque/FALAR, sem card — só presença.
+
+   v3.8 — CORREÇÃO DO TESTE REAL (2026-12-21): o segundo morador não
+   aparecia pra quem já estava na sala. Causas encontradas e corrigidas:
+   (1) no SERVIDOR, quando um morador reconectava, o fechamento do
+   socket antigo gerava um "saiu" DEPOIS do "entrou" do socket novo —
+   quem estava na sala apagava o morador da lista e os "pos" seguintes
+   dele eram ignorados pra sempre (contador voltava pra 1 e ele sumia
+   do mapa). Corrigido no worker emberule-sala (só avisa "saiu" se
+   nenhum outro socket daquele @ continuar na sala) e republicado.
+   (2) NESTE cliente: pos de alguém fora da lista agora pede a lista
+   atual da sala ({t:"roster"}) e ressincroniza, em vez de ignorar a
+   pessoa pra sempre; a reconexão NÃO desiste mais após 2 tentativas
+   (insiste com espera crescente enquanto o morador estiver logado);
+   socket travado em "conectando" é fechado após 10s sem bemvindo;
+   o fechamento de um socket antigo substituído não derruba mais a
+   conexão atual; voltar pra aba/app ou a rede voltar reconecta na
+   hora; e o selo de presença mostra o estado (🟡 conectando/
+   reconectando, tocável pra tentar de novo) em vez de sumir em
+   silêncio — ninguém mais joga solo achando que está online.
    ============================================================ */
 var sessionPass = null; /* senha da sessão, só em memória (preenchida no tryLogin) */
 var SALA_URL = "wss://emberule-sala.reinoemberule.workers.dev/sala";
 var sala = {
   ws: null, ativa: false, cheia: false, tentativas: 0,
   remotos: {}, /* "@x" -> {u, nome, cargo, x, y, tx, ty, dir, andando, movendo, walk, aparencia} */
-  ultimoEnvio: 0, ultimoPing: 0, estavaAndando: false, estavaDentro: false
+  ultimoEnvio: 0, ultimoPing: 0, estavaAndando: false, estavaDentro: false,
+  querida: false, /* v3.8: morador logado quer estar na sala (o selo mostra o estado até conectar) */
+  retryTimer: null, /* v3.8: id do setTimeout da próxima reconexão */
+  ultimoRosterReq: -10000, /* v3.8: trava anti-flood do pedido de roster (negativo: o 1º pedido passa direto) */
+  avisouQueda: false /* v3.8: caiu depois de estar online (pra avisar na volta) */
 };
 var onlineChipEl = document.getElementById("onlineChip");
 function salaAparencia() {
-  /* o MESMO objeto de customização que desenha o jogador local */
-  return { genero: custom.genero, estilo: custom.estilo, cabelo: custom.cabelo, cima: custom.cima, calca: custom.calca, sapato: custom.sapato };
+  /* o MESMO objeto de customização que desenha o jogador local
+     (v3.9: incluindo barba e cor da barba — remoto antigo, sem os
+     campos, desenha sem barba, como sempre) */
+  return { genero: custom.genero, estilo: custom.estilo, cabelo: custom.cabelo, cima: custom.cima, calca: custom.calca, sapato: custom.sapato, barba: custom.barba, corBarba: custom.corBarba, pele: custom.pele };
 }
 function salaAtualizaChip() {
   if (!onlineChipEl) return;
@@ -4142,9 +4832,20 @@ function salaAtualizaChip() {
     for (k in sala.remotos) n++;
     onlineChipEl.textContent = "🟢 " + n + " online";
     onlineChipEl.classList.add("on");
+    onlineChipEl.classList.remove("off");
+    onlineChipEl.title = "Moradores online na vila agora";
+  } else if (sala.querida && !sala.cheia) {
+    /* v3.8: o selo NUNCA some em silêncio pra morador logado — ele vê
+       que está sem conexão e pode tocar pra tentar reconectar na hora */
+    onlineChipEl.textContent = sala.ws ? "🟡 conectando…" : "🟡 reconectando…";
+    onlineChipEl.classList.add("on");
+    onlineChipEl.classList.add("off");
+    onlineChipEl.title = "Sem conexão com a vila online — toque para tentar de novo";
   } else {
     onlineChipEl.classList.remove("on");
+    onlineChipEl.classList.remove("off");
   }
+  chatAtualizaVis(); /* v3.9: o botão do chat só existe com a sala ativa */
 }
 function salaDir(d) {
   /* o servidor guarda "baixo" como direção padrão de quem acabou de
@@ -4163,7 +4864,12 @@ function salaAddRemoto(j) {
     x: (typeof j.x === "number" ? j.x : 880), y: (typeof j.y === "number" ? j.y : 1086),
     tx: (typeof j.x === "number" ? j.x : 880), ty: (typeof j.y === "number" ? j.y : 1086),
     dir: salaDir(j.dir), andando: !!j.andando, movendo: false, walk: 0,
-    aparencia: j.aparencia || null
+    aparencia: j.aparencia || null,
+    /* v3.9: estado das AÇÕES do remoto (espadada, escudo, tocha) e o
+       balão de fala do chat — tudo só visual, sem dano nem PvP */
+    atkT: 0, atkDur: SWORD_DUR, bowT: 0, shieldUp: false, torchOn: false, /* v3.9.1: bowT = relógio da pose de tiro do remoto */
+    atkHand: "main", atkDual: false, /* v3.9.2: mão da vez e se o golpe é de duas espadas (alternância remota) */
+    bubble: null, bubbleUntil: 0
   };
 }
 function salaEnviarPos(andando) {
@@ -4173,20 +4879,96 @@ function salaEnviarPos(andando) {
     sala.ultimoEnvio = performance.now();
   } catch (e) {}
 }
+/* ============================================================
+   v3.9 — AÇÕES VISÍVEIS NA SALA + CHAT COM BALÃO DE FALA
+   O servidor da sala (worker emberule-sala, já no ar com o protocolo
+   novo) retransmite dois eventos novos: {t:"acao"} (espadada, flecha
+   com o ponto exato onde cravou, escudo e tocha dos outros moradores)
+   e {t:"chat"} (texto de até 200 caracteres, mínimo de 1,2s entre
+   mensagens do mesmo jogador — o flood é descartado no servidor).
+   Aqui é SÓ visualização: nada de dano, nada de PvP.
+   ============================================================ */
+function salaEnviarAcao(obj) {
+  if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa || interiorOpen) return;
+  try { sala.ws.send(JSON.stringify(obj)); } catch (e) {}
+}
+/* a flecha local parou (cravada ou fim do voo): avisa a sala UMA vez,
+   com a origem do tiro e o ponto exato da parada */
+function salaAvisarFlecha(arw) {
+  if (!arw || arw.avisou) return;
+  arw.avisou = true;
+  salaEnviarAcao({
+    t: "acao", acao: "flecha", dir: arw.dir || player.dir,
+    x: Math.round(arw.ox != null ? arw.ox : arw.x), y: Math.round(arw.oy != null ? arw.oy : arw.y),
+    fx: Math.round(arw.x), fy: Math.round(arw.y)
+  });
+}
+/* uma ação chegou de um morador remoto: reproduz NA HORA no personagem
+   dele — a espadada com a mesma animação/duração do golpe local, a
+   flecha voando da origem ao ponto final e cravando por 3s, o escudo
+   e a tocha refletindo o estado enquanto durarem */
+function salaReceberAcao(m) {
+  var r = sala.remotos[m.u];
+  if (!r) return;
+  if (m.dir) r.dir = salaDir(m.dir);
+  if (m.acao === "espada") {
+    r.atkDur = SWORD_DUR; r.atkT = SWORD_DUR;
+    /* v3.9.2: golpe de DUAS ESPADAS carrega a mão da vez (mao) — o
+       remoto golpeia com a MESMA mão e alterna igual a quem golpeou */
+    r.atkDual = (m.mao === "d" || m.mao === "e");
+    r.atkHand = m.mao === "e" ? "off" : "main";
+  } else if (m.acao === "reclama") {
+    /* v3.9.2: um jogador acertou um NPC (flecha ou espada) — o balão
+       de reclamação sobe AQUI também, no mesmo NPC, com a MESMA
+       frase que o autor do golpe sorteou (regra geral do online:
+       quem está perto vê tudo que o outro provoca) */
+    var nn = (typeof m.npc === "string") ? npcPorId(m.npc) : null;
+    if (nn && typeof m.frase === "string" && m.frase) npcMostrarReclama(nn, m.frase);
+  } else if (m.acao === "flecha") {
+    r.bowT = BOW_DUR; /* v3.9.1: o remoto também faz a POSE DE TIRO (arco + duas mãos) enquanto a flecha dele voa */
+    if (typeof m.x === "number" && typeof m.y === "number" && typeof m.fx === "number" && typeof m.fy === "number") {
+      remoteArrows.push({
+        x: m.x, y: m.y, fx: m.fx, fy: m.fy,
+        ang: Math.atan2(m.fy - m.y, m.fx - m.x), stuck: false, stuckT: 0
+      });
+    }
+  } else if (m.acao === "escudo") {
+    r.shieldUp = !!m.ativo;
+  } else if (m.acao === "tocha") {
+    r.torchOn = !!m.ativo;
+  }
+}
 function salaReagendar() {
-  if (!identity || sala.cheia) return;
-  if (sala.tentativas >= 2) return; /* no máximo 2 reconexões, depois fica offline */
-  var espera = sala.tentativas === 0 ? 2000 : 5000;
+  if (!identity || sala.cheia || !sala.querida) return;
+  if (sala.retryTimer) return; /* já tem uma tentativa agendada */
+  /* v3.8: NÃO desiste mais depois de 2 tentativas (na v3.7 era assim, e
+     foi o que deixou morador em solo eterno e silencioso: no celular a
+     conexão cai com a tela apagada/app em segundo plano e as 2
+     tentativas queimavam sem ninguém perceber). Agora insiste com
+     espera crescente (2s, 5s, 10s, 20s, 30s…) enquanto o morador
+     estiver logado, e o selo amarelo mostra o estado o tempo todo. */
+  var esperas = [2000, 5000, 10000, 20000, 30000];
+  var espera = esperas[Math.min(sala.tentativas, esperas.length - 1)];
   sala.tentativas++;
-  setTimeout(function () { salaConectar(); }, espera);
+  sala.retryTimer = setTimeout(function () { sala.retryTimer = null; salaConectar(); }, espera);
+  salaAtualizaChip();
 }
 function salaConectar() {
   if (!identity || !sessionPass) return; /* SÓ morador logado entra na sala */
   if (sala.cheia) return;
   if (sala.ws && (sala.ws.readyState === 0 || sala.ws.readyState === 1)) return;
+  sala.querida = true; /* a partir daqui o selo mostra o estado da conexão até entrar */
   var ws;
   try { ws = new WebSocket(SALA_URL); } catch (e) { salaReagendar(); return; }
   sala.ws = ws;
+  /* v3.8: socket travado em "conectando" ou servidor sem responder o
+     bemvindo em 10s = fecha pra reconexão tentar de novo (antes, um
+     socket travado bloqueava TODAS as tentativas futuras pra sempre,
+     porque a guarda acima via readyState 0/1 e desistia em silêncio) */
+  setTimeout(function () {
+    if (sala.ws === ws && !ws._salaOk) { try { ws.close(); } catch (e) {} }
+  }, 10000);
+  salaAtualizaChip();
   ws.onopen = function () {
     /* se nasceu dentro da própria casa, anuncia a posição da PORTA
        (returnSpot) — coordenada de interior não significa nada na vila */
@@ -4203,10 +4985,15 @@ function salaConectar() {
     try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (!m || !m.t) return;
     if (m.t === "bemvindo") {
-      sala.ativa = true; sala.tentativas = 0; sala.remotos = {};
+      ws._salaOk = true;
+      var reconectou = sala.avisouQueda;
+      sala.ativa = true; sala.tentativas = 0; sala.remotos = {}; sala.avisouQueda = false;
       (m.jogadores || []).forEach(salaAddRemoto);
       salaAtualizaChip();
+      if (reconectou) showToast("Você voltou pra vila online 🟢", 3200);
       if (!interiorOpen) salaEnviarPos(player.moving);
+    } else if (m.t === "roster") {
+      salaMesclarRoster(m.jogadores); /* v3.8: resposta do pedido de ressincronização */
     } else if (m.t === "entrou") {
       salaAddRemoto(m.jogador);
       salaAtualizaChip();
@@ -4217,10 +5004,20 @@ function salaConectar() {
         if (typeof m.y === "number") r.ty = m.y;
         if (m.dir) r.dir = salaDir(m.dir);
         r.andando = !!m.andando;
+      } else if (m.u && (!identity || m.u !== identity.at)) {
+        /* v3.8: posição de alguém que NÃO está na minha lista (perdi o
+           "entrou" dele ou um "saiu" indevido o apagou): pede a lista
+           atual da sala e ressincroniza — antes esse pos era ignorado
+           e a pessoa ficava invisível pra sempre */
+        salaPedirRoster();
       }
     } else if (m.t === "saiu") {
       delete sala.remotos[m.u];
       salaAtualizaChip();
+    } else if (m.t === "acao") {
+      salaReceberAcao(m); /* v3.9: espadada/flecha/escudo/tocha do remoto, na hora */
+    } else if (m.t === "chat") {
+      chatReceber(m); /* v3.9: mensagem da sala — histórico + balão sobre quem mandou */
     } else if (m.t === "cheia") {
       sala.cheia = true; sala.ativa = false; sala.remotos = {};
       showToast("A vila online está cheia agora (" + (m.max || 50) + " moradores). Você entrou no modo solo.", 5200);
@@ -4231,13 +5028,86 @@ function salaConectar() {
     }
   };
   ws.onclose = function () {
-    if (sala.ws === ws) sala.ws = null;
+    /* v3.8: se este socket já foi substituído por um mais novo, o
+       fechamento dele NÃO pode derrubar a conexão atual (antes ele
+       apagava os remotos e marcava offline com a sala viva) */
+    if (sala.ws !== ws) return;
+    sala.ws = null;
+    var estavaAtiva = sala.ativa;
     sala.ativa = false; sala.remotos = {};
+    if (estavaAtiva && !sala.cheia) {
+      sala.avisouQueda = true;
+      showToast("A conexão com a vila online caiu — tentando reconectar…", 4200);
+    }
     salaAtualizaChip();
     salaReagendar();
   };
   ws.onerror = function () { try { ws.close(); } catch (e) {} };
 }
+/* v3.8: pede ao servidor a lista atual da sala (ressincronização),
+   no máximo 1 pedido a cada 4s pra não virar flood */
+function salaPedirRoster() {
+  if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa) return;
+  var agora = performance.now();
+  if (agora - sala.ultimoRosterReq < 4000) return;
+  sala.ultimoRosterReq = agora;
+  try { sala.ws.send(JSON.stringify({ t: "roster" })); } catch (e) {}
+}
+/* v3.8: funde a lista recebida nos remotos SEM apagar quem já está na
+   tela: atualiza alvo/nome/aparência de quem continua, adiciona quem
+   faltava e remove só quem realmente não está mais na sala */
+function salaMesclarRoster(jogadores) {
+  if (!sala.ativa) return;
+  var vistos = {}, i, j, ex, k;
+  var lista = jogadores || [];
+  for (i = 0; i < lista.length; i++) {
+    j = lista[i];
+    if (!j || !j.u) continue;
+    if (identity && j.u === identity.at) continue; /* eu mesmo não sou remoto */
+    vistos[j.u] = true;
+    ex = sala.remotos[j.u];
+    if (ex) {
+      ex.nome = j.nome || ex.nome;
+      ex.cargo = j.cargo || ex.cargo;
+      if (typeof j.x === "number") ex.tx = j.x;
+      if (typeof j.y === "number") ex.ty = j.y;
+      if (j.dir) ex.dir = salaDir(j.dir);
+      ex.andando = !!j.andando;
+      if (j.aparencia) ex.aparencia = j.aparencia;
+    } else {
+      salaAddRemoto(j);
+    }
+  }
+  for (k in sala.remotos) if (!vistos[k]) delete sala.remotos[k];
+  salaAtualizaChip();
+}
+/* v3.8: tocar no selo offline força uma tentativa imediata de reconexão */
+if (onlineChipEl) onlineChipEl.addEventListener("click", function () {
+  if (!identity || sala.ativa || sala.cheia || !sala.querida) return;
+  if (sala.retryTimer) { clearTimeout(sala.retryTimer); sala.retryTimer = null; }
+  sala.tentativas = 0;
+  showToast("Tentando conectar à vila online…", 2600);
+  salaConectar();
+  salaAtualizaChip();
+});
+/* v3.8: voltou pra aba/app ou a rede voltou → reconecta NA HORA se o
+   socket morreu em segundo plano (o celular mata a conexão com a tela
+   apagada; antes o morador voltava e ficava solo sem saber). Se a
+   conexão parece viva, confere a lista da sala pra ressincronizar. */
+function salaAoVoltar() {
+  if (!identity || !sala.querida || sala.cheia) return;
+  if (!sala.ws || sala.ws.readyState > 1) {
+    if (sala.retryTimer) { clearTimeout(sala.retryTimer); sala.retryTimer = null; }
+    salaConectar();
+  } else if (sala.ativa) {
+    salaPedirRoster();
+  }
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible") salaAoVoltar();
+});
+window.addEventListener("online", salaAoVoltar);
+
 /* por quadro: interpola (lerp) os remotos até a última posição recebida
    e cuida do envio ECONÔMICO da minha posição — só no EXTERIOR e
    andando (throttle ~180ms), UMA última vez ao parar, e um "ping" de
@@ -4255,6 +5125,23 @@ function salaUpdate(dt, now) {
     }
     r.movendo = r.andando || d > 3;
     if (r.movendo) r.walk += dt * 11;
+    if (r.atkT > 0) r.atkT = Math.max(0, r.atkT - dt); /* v3.9: o golpe do remoto anda no mesmo relógio do local */
+    if (r.bowT > 0) r.bowT = Math.max(0, r.bowT - dt); /* v3.9.1: a pose de tiro do remoto anda no mesmo relógio */
+  }
+  /* v3.9: as flechas remotas voam a 540 px/s da origem ao ponto final
+     que a sala mandou (sem colisão própria — o ponto já vem pronto) e
+     ao chegar CRAVAM por 3 segundos, igual às flechas locais */
+  for (var rai = remoteArrows.length - 1; rai >= 0; rai--) {
+    var ra = remoteArrows[rai];
+    if (ra.stuck) {
+      ra.stuckT -= dt;
+      if (ra.stuckT <= 0) remoteArrows.splice(rai, 1);
+      continue;
+    }
+    var rdx = ra.fx - ra.x, rdy = ra.fy - ra.y;
+    var rd = Math.sqrt(rdx * rdx + rdy * rdy), rpasso = 540 * dt;
+    if (rd <= rpasso || rd < 0.01) { ra.x = ra.fx; ra.y = ra.fy; ra.stuck = true; ra.stuckT = 3; }
+    else { ra.x += rdx / rd * rpasso; ra.y += rdy / rd * rpasso; }
   }
   if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa) return;
   if (interiorOpen) { sala.estavaDentro = true; sala.estavaAndando = false; return; }
@@ -4275,6 +5162,150 @@ function salaUpdate(dt, now) {
     try { sala.ws.send("ping"); } catch (e) {}
     sala.ultimoPing = now;
   }
+}
+
+/* ============================================================
+   v3.9 — CHAT DE TEXTO DA SALA + BALÃO DE FALA
+   Só pra morador LOGADO e CONECTADO na sala (o visitante não vê nem
+   usa). O histórico guarda as últimas ~30 mensagens SÓ na memória da
+   sessão — nada de estado durável/localStorage: fechou o jogo, apagou.
+   O cliente casa com as regras do servidor: texto de até 200
+   caracteres (maxlength no campo) e trava local de ~1,2s entre envios.
+   BALÃO DE FALA: quem manda mensagem ganha um balãozinho sobre a
+   cabeça do PRÓPRIO personagem por 7 SEGUNDOS — some sozinho ou na
+   hora se a mesma pessoa mandar outra mensagem (a nova substitui,
+   com o texto novo e o timer recomeçando). O balão só aparece pra
+   quem está VENDO aquele personagem na tela (local ou remoto);
+   texto longo é truncado com "…" (a mensagem completa fica no
+   histórico). Remoto dentro de interior não é renderizado: sem balão.
+   ============================================================ */
+var chatHist = [];          /* [{quem, texto, meu}] — só da sessão atual */
+var chatUltimoEnvio = 0;    /* trava local de envio (~1,2s, igual ao servidor) */
+var chatAberto = false;
+var meuBalao = null;        /* {texto, ate} — balão de fala do jogador local */
+var chatBtnEl = document.getElementById("chatBtn");
+var chatPanelEl = document.getElementById("chatPanel");
+var chatListEl = document.getElementById("chatList");
+var chatInputEl = document.getElementById("chatInput");
+function chatAtualizaVis() {
+  var v = !!(identity && sala.ativa);
+  chatBtnEl.classList.toggle("on", v);
+  if (!v && chatAberto) chatSetAberto(false);
+}
+function chatSetAberto(open) {
+  chatAberto = open;
+  chatPanelEl.classList.toggle("open", open);
+  chatBtnEl.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) {
+    chatRenderHist();
+    setTimeout(function () { try { chatInputEl.focus(); } catch (e) {} }, 60);
+  }
+  updateReadingFade();
+}
+function chatRenderHist() {
+  chatListEl.innerHTML = "";
+  if (!chatHist.length) {
+    var vazio = document.createElement("div");
+    vazio.className = "cl-empty";
+    vazio.textContent = "Nenhuma mensagem ainda nesta sessão. Fala aí! 👋";
+    chatListEl.appendChild(vazio);
+    return;
+  }
+  chatHist.forEach(function (h) {
+    var linha = document.createElement("div");
+    linha.className = "cl" + (h.meu ? " me" : "");
+    var b = document.createElement("b");
+    b.textContent = h.quem;
+    linha.appendChild(b);
+    linha.appendChild(document.createTextNode(" " + h.texto));
+    chatListEl.appendChild(linha);
+  });
+  chatListEl.scrollTop = chatListEl.scrollHeight;
+}
+function chatAddLinha(quem, texto, meu) {
+  chatHist.push({ quem: quem, texto: texto, meu: !!meu });
+  while (chatHist.length > 30) chatHist.shift();
+  if (chatAberto) chatRenderHist();
+}
+function chatEnviar() {
+  if (!identity || !sala.ativa) return;
+  var texto = chatInputEl.value.replace(/\s+/g, " ").trim();
+  if (!texto) return; /* envio vazio é ignorado */
+  var agora = performance.now();
+  if (agora - chatUltimoEnvio < 1200) return; /* trava local anti-flood, igual à do servidor */
+  if (!sala.ws || sala.ws.readyState !== 1) return;
+  chatUltimoEnvio = agora;
+  try { sala.ws.send(JSON.stringify({ t: "chat", texto: texto.slice(0, 200) })); } catch (e) { return; }
+  chatInputEl.value = "";
+  /* o servidor NÃO devolve a minha própria mensagem: ela entra no MEU
+     histórico na hora do envio, e o MEU balão sobe na mesma hora */
+  chatAddLinha(identity.at, texto, true);
+  meuBalao = { texto: texto, ate: performance.now() + 7000 };
+}
+function chatReceber(m) {
+  if (!m || typeof m.texto !== "string" || !m.texto) return;
+  chatAddLinha(m.u || "", m.texto, false);
+  var r = sala.remotos[m.u];
+  if (r) { r.bubble = m.texto; r.bubbleUntil = performance.now() + 7000; } /* balão novo substitui o anterior na hora */
+}
+chatBtnEl.addEventListener("click", function () { initAudio(); chatSetAberto(!chatAberto); });
+document.getElementById("chatSend").addEventListener("click", function () { chatEnviar(); });
+chatInputEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); chatEnviar(); } });
+/* quebra o texto do balão em até 2 linhas de ~124px, truncando com "…"
+   o que não couber (a mensagem COMPLETA fica no histórico do chat) */
+function bubbleLines(c, texto) {
+  var maxW = 124;
+  var words = String(texto).split(/\s+/).filter(function (w) { return !!w; });
+  var lines = [], cur = "", truncated = false, i, w, test;
+  for (i = 0; i < words.length; i++) {
+    w = words[i];
+    test = cur ? cur + " " + w : w;
+    if (c.measureText(test).width <= maxW) { cur = test; continue; }
+    if (!cur) {
+      /* uma palavra só maior que a linha inteira: corta por caracteres */
+      var t2 = w;
+      while (t2.length > 1 && c.measureText(t2 + "…").width > maxW) t2 = t2.slice(0, -1);
+      lines.push(t2 + "…");
+      truncated = true; cur = "";
+      break;
+    }
+    lines.push(cur); cur = w;
+    if (lines.length === 2) { truncated = true; cur = ""; break; }
+  }
+  if (cur) {
+    if (lines.length < 2) lines.push(cur);
+    else truncated = true;
+  }
+  if (truncated && lines.length === 2) {
+    var l2 = lines[1];
+    while (l2.length > 1 && c.measureText(l2 + "…").width > maxW) l2 = l2.slice(0, -1);
+    lines[1] = l2.replace(/\s+$/, "") + "…";
+  }
+  if (!lines.length) lines = [""];
+  var wmax = 0;
+  for (var j = 0; j < lines.length; j++) wmax = Math.max(wmax, c.measureText(lines[j]).width);
+  return { lines: lines, w: wmax };
+}
+/* o balãozinho de fala: caixinha clara no estilo do jogo, ACIMA da
+   plaquinha de nome/@ (labelY = o y passado pra drawLabel daquele
+   personagem), com o rabinho apontando pra plaquinha */
+function drawSpeechBubble(c, sx, labelY, texto) {
+  c.save();
+  c.font = "600 11.5px Spectral, serif";
+  var bl = bubbleLines(c, texto);
+  var bw = bl.w + 16, bh = bl.lines.length * 14 + 10;
+  var bx = clamp(sx - bw / 2, 4, Math.max(4, viewW - bw - 4));
+  var by = labelY - 38 - bh;
+  c.fillStyle = "rgba(250,244,226,.97)";
+  rr(c, bx, by, bw, bh, 8); c.fill();
+  c.strokeStyle = "rgba(122,90,40,.8)"; c.lineWidth = 1.1;
+  rr(c, bx, by, bw, bh, 8); c.stroke();
+  c.beginPath();
+  c.moveTo(sx - 5, by + bh - 1); c.lineTo(sx + 5, by + bh - 1); c.lineTo(sx, by + bh + 6);
+  c.closePath(); c.fill();
+  c.fillStyle = "#2c1d0e"; c.textAlign = "center";
+  for (var i = 0; i < bl.lines.length; i++) c.fillText(bl.lines[i], bx + bw / 2, by + 15 + i * 14);
+  c.restore();
 }
 
 /* ============================================================
@@ -4345,11 +5376,18 @@ function collide(px, py) {
     /* v3.3 — ÁGUA DO LAGO NOVO: bloqueio EXATO na elipse da água (as
        mesmas constantes LAKE do desenho e da navegação), expandida de
        10px pro corpo do personagem parar com o pé na linha d'água —
-       igual ao comportamento dos retângulos. O vão do píer (y 918–982,
-       até a ponta em PIER_TIP_X) fica livre: a ponte é caminhável de
-       ponta a ponta. Fora do vão, nem um passo dentro da água; na areia
-       (fora da elipse) não há bloqueio nenhum. */
-    var inPierGap = py > PIER_GAP_Y0 && py < PIER_GAP_Y1 && px <= PIER_TIP_X + 6;
+       igual ao comportamento dos retângulos. O vão do píer fica livre:
+       a ponte é caminhável de ponta a ponta. Fora do vão, nem um passo
+       dentro da água; na areia (fora da elipse) não há bloqueio nenhum.
+       v3.9.2 — o vão é o retângulo EXATO da madeira desenhada (deque
+       y 928–974, ponta x 1652) e o teste é feito com a SOLA DO
+       SAPATO do personagem (py + 15, onde o sprite pisa) nas bordas
+       norte/sul e com o pé da frente (px + 11) na ponta: ele para
+       com o pé DENTRO da madeira em todas as direções, sem um pixel
+       de sola sobre a água — antes o vão era 918–982 com +6px na
+       ponta e ele passava do limite pra baixo e pra frente,
+       pisando no lago além da ponte. */
+    var inPierGap = (py + 15) > PIER_GAP_Y0 && (py + 15) < PIER_GAP_Y1 && px <= PIER_TIP_X - 11;
     if (!inPierGap) {
       var lex = (px - LAKE.cx) / (LAKE.rx + 10), ley = (py - LAKE.cy) / (LAKE.ry + 10);
       if (lex * lex + ley * ley < 1) return true;
@@ -4568,10 +5606,13 @@ function update(dt, now) {
       continue;
     }
     var anx = arw.x + arw.vx * dt, any = arw.y + arw.vy * dt;
-    var hitNpc = false;
+    var hitNpc = false, hitNpcRef = null;
     if (!interiorOpen && !isKingdomNight()) { /* v3.5: à noite não há morador na rua pra flecha achar */
       for (var ni = 0; ni < NPCS.length; ni++) {
-        if (dist(anx, any, NPCS[ni].x, NPCS[ni].y - 8) < 14) { hitNpc = true; break; }
+        /* v3.9.2: o teste é contra o TRECHO do voo neste frame (e não
+           só contra a ponta nova) — em aparelho lento, com frame
+           longo, a flecha não "atravessa" o morador sem acertar */
+        if (segPointDist(arw.x, arw.y, anx, any, NPCS[ni].x, NPCS[ni].y - 8) < 14) { hitNpc = true; hitNpcRef = NPCS[ni]; break; }
       }
     }
     if (hitNpc || arrowHit(anx, any)) {
@@ -4580,15 +5621,26 @@ function update(dt, now) {
       var alen = Math.sqrt(arw.vx * arw.vx + arw.vy * arw.vy) || 1;
       arw.x = anx - (arw.vx / alen) * 3; arw.y = any - (arw.vy / alen) * 3;
       arw.vx = 0; arw.vy = 0; arw.stuck = true; arw.stuckT = 3;
+      salaAvisarFlecha(arw); /* v3.9: parou cravada — a sala reproduz o voo até ESTE ponto */
+      if (hitNpcRef) npcReclamar(hitNpcRef, true); /* v3.9.2: flechada em NPC = balão de reclamação (e a sala vê a mesma frase) */
     } else {
       arw.x = anx; arw.y = any; arw.life -= dt;
-      if (arw.life <= 0) arrows.splice(ai, 1);
+      if (arw.life <= 0) { salaAvisarFlecha(arw); arrows.splice(ai, 1); } /* v3.9: fim do alcance também avisa */
     }
   }
 }
 
 /* ---------- flechas (v2.5): projéteis de verdade, lançados pra direção
    pra onde o viajante está virado; voam até bater num sólido ou perder o fôlego ---------- */
+/* v3.9.2: distância de um ponto ao segmento de reta (pro teste de
+   acerto da flecha em NPC não furar em frames longos) */
+function segPointDist(x1, y1, x2, y2, px, py) {
+  var dx = x2 - x1, dy = y2 - y1;
+  var l2 = dx * dx + dy * dy;
+  var t = l2 > 0 ? clamp(((px - x1) * dx + (py - y1) * dy) / l2, 0, 1) : 0;
+  var ex = x1 + dx * t - px, ey = y1 + dy * t - py;
+  return Math.sqrt(ex * ex + ey * ey);
+}
 function arrowHit(x, y) {
   var list = (interiorOpen && curInt) ? curInt.items : SOLIDS;
   for (var i = 0; i < list.length; i++) {
@@ -4603,7 +5655,13 @@ function arrowHit(x, y) {
   return x < 44 || x > W - 44 || y < 44 || y > H - 44;
 }
 function drawArrows(c, ox, oy) {
-  arrows.forEach(function (ar) {
+  arrows.forEach(function (ar) { drawOneArrow(c, ar, ox, oy); });
+  /* v3.9: as flechas dos OUTROS moradores voam e cravam junto — a lista
+     é separada (o ponto final já veio pronto da sala, sem colisão aqui)
+     e só existe no exterior */
+  if (!interiorOpen) remoteArrows.forEach(function (ar) { drawOneArrow(c, ar, ox, oy); });
+}
+function drawOneArrow(c, ar, ox, oy) {
     c.save();
     /* flecha cravada some suavemente só no último meio segundo dos 3s */
     if (ar.stuck && ar.stuckT < 0.5) c.globalAlpha = Math.max(0, ar.stuckT / 0.5);
@@ -4617,7 +5675,6 @@ function drawArrows(c, ox, oy) {
     c.beginPath(); c.moveTo(-11, 0); c.lineTo(-6, -4); c.lineTo(-4.6, 0); c.closePath(); c.fill();
     c.beginPath(); c.moveTo(-11, 0); c.lineTo(-6, 4); c.lineTo(-4.6, 0); c.closePath(); c.fill();
     c.restore();
-  });
 }
 
 /* ---------- barquinho ao vivo: ancorado no píer ou navegando ---------- */
@@ -4989,6 +6046,10 @@ function drawInteriorWorld(now) {
   }
   /* v2.9: plaquinha do morador logado também dentro dos interiores */
   if (identity) drawLabel(ctx, player.x + ox, player.y + oy - 40, identity.nome, identity.at, false);
+  /* v3.9: o meu balão de fala também aparece dentro dos interiores */
+  if (meuBalao && performance.now() < meuBalao.ate) {
+    drawSpeechBubble(ctx, player.x + ox, player.y + oy - 40, meuBalao.texto);
+  }
   /* destino do toque */
   if (moveTarget && !dlg) {
     ctx.strokeStyle = "rgba(245,215,138," + (0.5 + 0.4 * Math.sin(t * 6)) + ")";
@@ -5119,6 +6180,16 @@ function applyDayNight(now, indoor) {
        (janelas, postes, tochinhas de parede/porta) ficam como estavam. */
     var tf = 0.93 + Math.sin(now / 110) * 0.04 + Math.sin(now / 43) * 0.03;
     lightCut(nc, player.x - cam.x, player.y - cam.y - 14, 195, 0.97 * d * tf);
+  }
+  /* v3.9: a tocha acesa dos outros moradores também recorta a noite */
+  if (sala.ativa) {
+    for (var ntk in sala.remotos) {
+      var ntr = sala.remotos[ntk];
+      if (!ntr.torchOn) continue;
+      var nsx = ntr.x - cam.x, nsy = ntr.y - cam.y - 14;
+      if (nsx < -195 || nsy < -195 || nsx > viewW + 195 || nsy > viewH + 195) continue;
+      lightCut(nc, nsx, nsy, 185, 0.94 * d);
+    }
   }
   /* 3) a camada de escuridão já recortada cobre o mundo */
   ctx.drawImage(nightCv, 0, 0, viewW, viewH);
@@ -5273,13 +6344,32 @@ function draw(now) {
       drawTree(ctx, e.tree[0] - cam.x, e.tree[1] - cam.y, t, e.ti);
     } else if (e.remoto) {
       /* v3.7: remoto desenhado com a MESMA drawPerson do jogador/NPCs,
-         a partir da aparência que ele mandou no handshake */
+         a partir da aparência que ele mandou no handshake.
+         v3.9: a aparência agora inclui a BARBA, e as AÇÕES dele entram
+         junto: a espadada roda com o atkT/atkDur próprios do remoto, o
+         escudo levantado e a tocha acesa viram o conjunto visual dele
+         enquanto durarem (só visualização — sem dano nem PvP) */
       var rm = e.remoto, ap = rm.aparencia || {};
+      var rgear = null, ratkP = -1;
+      if (rm.bowT > 0) {
+        /* v3.9.1: a flecha do remoto mostra a POSE DE TIRO dele também
+           (arco recuado + as duas mãos puxando — a MESMA drawPerson) */
+        rgear = { sword: false, shield: !!rm.shieldUp, bow: true, dual: false, torch: !!rm.torchOn };
+        ratkP = clamp((BOW_DUR - rm.bowT) / BOW_DUR, 0, 1);
+      } else if (rm.atkT > 0 || rm.shieldUp || rm.torchOn) {
+        /* v3.9.2: dual SÓ durante o golpe (atkDual vem do evento com a
+           mão da vez) — fora do golpe o remoto de espada+escudo segue
+           com o conjunto normal dele */
+        rgear = { sword: rm.atkT > 0 || !!rm.shieldUp, shield: !!rm.shieldUp, bow: false, dual: !!rm.atkDual && rm.atkT > 0, torch: !!rm.torchOn };
+        if (rm.atkT > 0) ratkP = clamp((rm.atkDur - rm.atkT) / rm.atkDur, 0, 1);
+      }
       drawPerson(ctx, rm.x - cam.x, rm.y - cam.y, {
-        tunic: ap.cima || "#2f4a7a", trim: "#e0aa4e", hair: ap.cabelo || "#4a2c14", hairStyle: ap.estilo || "curto", skin: "#e8b98a",
+        tunic: ap.cima || "#2f4a7a", trim: "#e0aa4e", hair: ap.cabelo || "#4a2c14", hairStyle: ap.estilo || "curto", skin: (ap.pele && SKIN_TONES.indexOf(ap.pele) >= 0) ? ap.pele : "#e8b98a",
+        beard: ap.barba, beardColor: ap.corBarba || ap.cabelo,
         pants: ap.calca || "#5a4030", shoes: ap.sapato || "#5a3a22", female: ap.genero === "F",
         moving: rm.movendo, walk: rm.walk, idle: t * 2 + rm.x * 0.013,
-        face: rm.dir === "left" ? -1 : (rm.dir === "right" ? 1 : 0), dir: rm.dir
+        face: rm.dir === "left" ? -1 : (rm.dir === "right" ? 1 : 0), dir: rm.dir,
+        gear: rgear, shieldUp: !!rm.shieldUp, atkP: ratkP, atkHand: rm.atkHand
       });
     } else {
       var n = e.npc;
@@ -5336,6 +6426,21 @@ function draw(now) {
     ctx.fillStyle = pg;
     ctx.beginPath(); ctx.arc(ptx, pty, 56, 0, 7); ctx.fill();
   }
+  /* v3.9: o brilho da tocha ACESA dos outros moradores, no mesmo tom */
+  if (sala.ativa) {
+    for (var gtk in sala.remotos) {
+      var grm = sala.remotos[gtk];
+      if (!grm.torchOn) continue;
+      var gtx = grm.x - cam.x, gty = grm.y - cam.y - 18;
+      if (gtx < -70 || gty < -70 || gtx > viewW + 70 || gty > viewH + 70) continue;
+      var gf = 0.8 + Math.sin(t * 11 + grm.x * 0.05) * 0.13 + Math.sin(t * 27) * 0.06;
+      var gg = ctx.createRadialGradient(gtx, gty, 2, gtx, gty, 44 * gf + 12);
+      gg.addColorStop(0, "rgba(255,170,60,.30)");
+      gg.addColorStop(1, "rgba(255,140,40,0)");
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(gtx, gty, 56, 0, 7); ctx.fill();
+    }
+  }
   ctx.restore();
   TORCHES.forEach(function (tc, idx) {
     var x = tc[0] - cam.x, y = tc[1] - cam.y;
@@ -5376,6 +6481,11 @@ function draw(now) {
      barco). Visitante não tem identity, logo não tem plaquinha. */
   if (identity) drawLabel(ctx, player.x - cam.x, player.y - cam.y - 40, identity.nome, identity.at, false);
 
+  /* v3.9: o MEU balão de fala, sobre a minha plaquinha, por 7s */
+  if (meuBalao && performance.now() < meuBalao.ate) {
+    drawSpeechBubble(ctx, player.x - cam.x, player.y - cam.y - 40, meuBalao.texto);
+  }
+
   /* v3.7: plaquinha dos moradores REMOTOS online, no mesmo estilo da
      plaquinha do morador logado (nome + @). Desenhadas ANTES do
      applyDayNight, então à noite seguem a mesma escuridão do resto. */
@@ -5384,6 +6494,25 @@ function draw(now) {
       var rm2 = sala.remotos[rk2];
       if (rm2.x > cam.x - 80 && rm2.x < vx1 + 80 && rm2.y > cam.y - 100 && rm2.y < vy1 + 80) {
         drawLabel(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.nome, rm2.u, false);
+        /* v3.9: o balão de fala do remoto, sobre a plaquinha dele —
+           só pra quem está VENDO ele na tela (fora da tela, a mensagem
+           fica só no histórico do chat) */
+        if (rm2.bubble && performance.now() < rm2.bubbleUntil) {
+          drawSpeechBubble(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.bubble);
+        }
+      }
+    }
+  }
+
+  /* v3.9.2: balão de RECLAMAÇÃO dos NPCs atingidos por flechada ou
+     espadada — minha ou de outro morador (a frase é a mesma pra toda
+     a sala, sorteada por quem acertou e espalhada pelo evento) */
+  if (!drawNightOut) {
+    for (var rci = 0; rci < NPCS.length; rci++) {
+      var rn = NPCS[rci];
+      if (!rn.reclamaTexto || performance.now() > rn.reclamaAte) continue;
+      if (rn.x > cam.x - 80 && rn.x < vx1 + 80 && rn.y > cam.y - 100 && rn.y < vy1 + 80) {
+        drawSpeechBubble(ctx, rn.x - cam.x, rn.y - cam.y - 34, rn.reclamaTexto);
       }
     }
   }
