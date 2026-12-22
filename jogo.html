@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v4.6</title>
+    <title>Joguinho de Emberule — Amostra v5.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -37,10 +37,37 @@
         box-shadow: 0 4px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.35);
         backdrop-filter: blur(3px);
       }
+      /* v4.9 (pedido do Rafael, 2026-12-22 00:48): as ESCRITAS/avisos
+         SAÍRAM do canto esquerdo (ficavam em cima do analógico) e
+         moram agora na coluna do topo DIREITO, um pouco ABAIXO DO
+         MINIMAPA (a "bússola" dele), DEPOIS dos ícones de som/ajuda:
+         o objetivo da missão e os avisos (toast) empilham ali dentro
+         de #noticeCol, sem atropelar ícone nenhum */
+      #noticeCol {
+        display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+      }
       #objective {
-        top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px;
-        max-width: 57vw;
+        position: static;
+        max-width: 232px;
         padding: 7px 10px 8px;
+      }
+      /* v4.7 (adendo 2): cluster do topo ESQUERDO — corações da vida no
+         topo e, logo abaixo, as pílulas de moedas e de flechas */
+      #topLeft {
+        top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+      }
+      /* a VIDA do personagem: 3 corações cheios por padrão — base pras
+         batalhas futuras; nesta versão nada tira vida */
+      #hearts { display: flex; gap: 4px; padding: 2px 2px 0; }
+      #hearts svg {
+        width: 24px; height: 24px; display: block;
+        filter: drop-shadow(0 2px 3px rgba(0,0,0,.55));
+      }
+      /* v4.7 (adendo 2): o relógio do reino mora no TOPO CENTRO */
+      #topCenter {
+        top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%;
+        transform: translateX(-50%);
       }
       #objective .obj-title {
         font-family: "Cinzel", serif; font-weight: 700; font-size: 11px;
@@ -152,18 +179,14 @@
       }
       #chatSend:active { transform: scale(.96); }
 
-      /* ---------- Equipamentos (v2.6 no topo; v3.4: BOTÃO ÚNICO + LISTA;
-         v3.5: BOTÃO NO CANTO DIREITO, MEIO DA TELA + MENU EM ARCO) ----------
-         A barra de slots exposta SAIU (v3.4, pedido do Rafael): no lugar,
-         UM botão discreto com o ÍCONE do item que está na mão.
-         v3.5 (pedido do Rafael, 13:19–13:20 — posição FINAL, anulando o
-         canto esquerdo e o menu vertical cogitados na mesma ligação):
-         o botão mora na BORDA DIREITA, centrado na vertical; tocar nele
-         abre um ARCO (menu radial em leque) com os 4 equipamentos,
-         abrindo PRO LADO ESQUERDO, pra dentro da tela (pro direito
-         estouraria pra fora); tocar num item equipa e o arco fecha
-         sozinho; tocar no botão de novo fecha sem trocar. A lógica de
-         conjuntos/mãos é a mesma de sempre. */
+      /* ---------- Equipamentos: BOTÃO DA MOCHILA (v4.9) ----------
+         O menu em arco/radial SAIU (pedido do Rafael, 2026-12-22):
+         no lugar fica UM botão de MOCHILA na borda direita, centrado
+         na vertical (mesmo lugar do botão antigo). Tocar abre o PAINEL
+         DA MOCHILA (#backpack): tela de equipar estilo RPG com o
+         personagem, os slots das duas mãos e os de armadura, a seção
+         ARMAS (só o que o jogador JÁ conquistou — arma não conquistada
+         não aparece, nem com cadeado, nem com dica) e a seção ITENS. */
       #equipBtn {
         top: 50%; right: calc(10px + env(safe-area-inset-right, 0px)); left: auto;
         transform: translateY(-50%);
@@ -173,47 +196,84 @@
       #equipBtn:active { transform: translateY(-50%) scale(.94); }
       #equipBtnIcon { display: grid; place-items: center; pointer-events: none; }
       #equipBtnIcon svg { width: 24px; height: 24px; }
-      /* o contêiner do arco é só um ponto de ancoragem no centro do
-         botão (sem caixa visível): cada item se posiciona ao longo do
-         leque por nth-child, em volta desse ponto, pra esquerda */
-      #equipList {
-        top: 50%; right: calc(33px + env(safe-area-inset-right, 0px)); left: auto;
-        transform: translateY(-50%);
-        width: 0; height: 0; padding: 0; display: none;
-        background: transparent; border: none; box-shadow: none; backdrop-filter: none;
+      /* ---------- v4.9: PAINEL DA MOCHILA + TELA DE EQUIPAR (RPG) ---------- */
+      .backpack-card { max-width: 430px; }
+      .pack-stage {
+        display: flex; flex-direction: column; align-items: center; gap: 6px;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.35);
+        border-radius: 12px; padding: 10px 8px 12px; margin-bottom: 12px;
       }
-      #equipList.open { display: block; }
-      #equipList .equip-btn { position: absolute; left: 0; top: 0; }
-      #equipList .equip-btn:nth-child(1) { transform: translate(-50%, -50%) translate(-62px, -102px); }
-      #equipList .equip-btn:nth-child(2) { transform: translate(-50%, -50%) translate(-114px, -40px); }
-      #equipList .equip-btn:nth-child(3) { transform: translate(-50%, -50%) translate(-114px, 40px); }
-      #equipList .equip-btn:nth-child(4) { transform: translate(-50%, -50%) translate(-62px, 102px); }
-      #equipList.open .equip-btn { animation: eqPop .16s ease both; }
-      #equipList.open .equip-btn:nth-child(2) { animation-delay: .03s; }
-      #equipList.open .equip-btn:nth-child(3) { animation-delay: .06s; }
-      #equipList.open .equip-btn:nth-child(4) { animation-delay: .09s; }
-      @keyframes eqPop { from { opacity: 0; } to { opacity: 1; } }
+      .pack-mid { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+      #packCanvas {
+        width: 104px; height: 102px; border-radius: 10px; flex: none;
+        background: linear-gradient(180deg, #476b2c, #38541f);
+        border: 1px solid rgba(224,170,78,.4);
+      }
+      .pack-slot {
+        width: 74px; min-height: 58px; padding: 5px 4px 4px; flex: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        border-radius: 10px; cursor: pointer; text-align: center;
+        background: rgba(0,0,0,.32); border: 1.5px dashed rgba(224,170,78,.4);
+        color: #a98f5f; font-family: "Cinzel", serif;
+      }
+      .pack-slot .ps-label { font-size: 8.5px; font-weight: 700; letter-spacing: .05em; line-height: 1.15; }
+      .pack-slot .ps-item { font-size: 10.5px; font-weight: 700; color: #cdb287; line-height: 1.15; }
+      .pack-slot .ps-item svg { width: 20px; height: 20px; }
+      .pack-slot.filled { border-style: solid; border-color: #f5c542; color: #f5d78a; background: rgba(60,42,8,.5); }
+      .pack-slot.filled .ps-item { color: #ffe9ad; }
+      .pack-slot.armor { cursor: default; }
+      .pack-slot:active { transform: scale(.96); }
+      .pack-slot.armor:active { transform: none; }
+      .pack-sec {
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 13px; letter-spacing: .14em;
+        color: #f5d78a; text-align: left; margin: 12px 0 7px;
+        border-bottom: 1px solid rgba(224,170,78,.3); padding-bottom: 4px;
+      }
+      .pack-weapon {
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
+        border-radius: 9px; padding: 8px 10px; margin-bottom: 6px; text-align: left;
+      }
+      .pack-weapon .pw-top { display: flex; align-items: center; gap: 9px; }
+      .pack-weapon .pw-ico { display: grid; place-items: center; color: #f5d78a; flex: none; }
+      .pack-weapon .pw-ico svg { width: 24px; height: 24px; }
+      .pack-weapon .pw-name { font-weight: 700; font-size: 15.5px; color: #f3e6c8; }
+      .pack-weapon .pw-seal {
+        font-size: 9.5px; font-family: "Cinzel", serif; font-weight: 900;
+        letter-spacing: .06em; color: #f5c542; margin-left: 6px;
+      }
+      .pack-weapon .pw-status { margin-left: auto; font-size: 12.5px; color: #cdb287; flex: none; text-align: right; }
+      .pack-weapon .pw-status b { color: #ffe9ad; }
+      .pack-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+      .pack-act {
+        cursor: pointer; border-radius: 8px; padding: 8px 11px; min-height: 36px; flex: 1;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 11.5px; letter-spacing: .03em;
+        color: #f5d78a; background: rgba(0,0,0,.35);
+        border: 1px solid rgba(224,170,78,.55); white-space: nowrap;
+      }
+      .pack-act.on { color: #171008; background: linear-gradient(180deg, #ffe9ad, #d99b35); border-color: #8a5f14; }
+      .pack-act:active { transform: scale(.96); }
+      .pack-item {
+        display: flex; align-items: center; gap: 9px;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
+        border-radius: 9px; padding: 8px 10px; margin-bottom: 6px; text-align: left;
+      }
+      .pack-item .pi-ico { display: grid; place-items: center; color: #f5d78a; flex: none; }
+      .pack-item .pi-ico svg { width: 21px; height: 21px; }
+      .pack-item .pi-name { font-weight: 600; font-size: 15px; color: #f3e6c8; }
+      .pack-item .pi-meta { font-size: 12.5px; color: #cdb287; }
+      .pack-item .pi-qtd { margin-left: auto; font-weight: 700; font-size: 16px; color: #ffe9ad; flex: none; }
+      .pack-hint { font-size: 12.5px; color: #a98f5f; text-align: center; margin-top: 8px; line-height: 1.4; }
       /* ---------- v3.4: botões de ação SEMITRANSPARENTES com texto aberto ----------
          Enquanto qualquer texto/painel de leitura está aberto (diálogo,
          ficha do morador, editor/armário, ajuda, mapa, sobre, abertura —
-         e a própria lista de equipamentos), ATACAR/ESCUDO e o botão de
-         equipamento ficam "meio invisíveis" em vez de sólidos na frente
+         e a própria mochila), ATACAR/ESCUDO e o botão da
+         mochila ficam "meio invisíveis" em vez de sólidos na frente
          do texto. NÃO somem: mesmo lugar, mesmo tamanho, ainda tocáveis.
          Ao fechar o texto/painel, voltam à opacidade normal sozinhos.
          Minimapa e relógio NÃO mudam. */
       #actionBtns, #equipBtn { transition: opacity .18s ease; }
       body.reading-open #actionBtns,
       body.reading-open #equipBtn { opacity: .18; }
-      .equip-btn {
-        cursor: pointer; min-height: 40px; min-width: 46px; padding: 3px 7px 2px;
-        display: flex; flex-direction: column; align-items: center; gap: 0;
-        font-family: "Cinzel", serif; font-weight: 700; font-size: 8.5px; letter-spacing: .05em;
-        color: #cdb287; background: rgba(0,0,0,.3);
-        border: 1px solid rgba(224,170,78,.35); border-radius: 8px;
-      }
-      .equip-btn svg { width: 18px; height: 18px; }
-      .equip-btn.on { color: #171008; background: linear-gradient(180deg, #ffe9ad, #d99b35); border-color: #8a5f14; }
-      .equip-btn:active { transform: scale(.94); }
       @media (max-width: 760px) {
         /* v3.5: no celular o botão de equipamento NÃO fica mais no topo
            (fica no canto direito, no meio da altura, como no desktop) —
@@ -242,6 +302,9 @@
         right: 0; bottom: 0; width: 86px; height: 86px; min-height: 86px; font-size: 12.5px;
         color: #171008; background: radial-gradient(circle at 35% 30%, #ffe9ad, #d99b35 78%);
         border-color: #8a5f14;
+        /* v4.9 (pedido do Rafael, 2026-12-22 00:47): ATACAR meio
+           transparente — aparece, mas sem tampar o cenário atrás */
+        opacity: .55;
       }
       #defBtn { right: 96px; bottom: 30px; width: 62px; height: 62px; min-height: 62px; font-size: 10.5px; }
       .act-btn.show { display: block; }
@@ -318,6 +381,9 @@
       }
       #joyBase { width: 110px; height: 110px; border: 2px solid rgba(245,215,138,.4); background: rgba(22,15,7,.35); }
       #joyStick { width: 48px; height: 48px; background: radial-gradient(circle at 35% 30%, #ffe9ad, #b9822e 75%); border: 2px solid rgba(23,16,8,.6); }
+      /* v4.9 (pedido do Rafael, 2026-12-22 00:47): o ANALÓGICO inteiro
+         (base + manete) meio transparente, no mesmo espírito do ATACAR */
+      #joyBase, #joyStick { opacity: .6; }
       #joyBase.on, #joyStick.on { display: block; }
 
       /* ---------- Banner / overlays ---------- */
@@ -509,16 +575,20 @@
       }
 
       #toast {
-        /* v2.6: canto inferior esquerdo (livre com a saída da barra de equipar),
-           sem disputar espaço com o cluster de ataque do polegar */
-        left: 10px;
-        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        max-width: calc(100vw - 210px);
-        padding: 8px 18px; font-size: 15px; z-index: 7;
-        opacity: 0; pointer-events: none; transition: opacity .3s;
+        /* v4.9: o aviso mora na coluna do topo direito, abaixo do
+           minimapa e dos ícones de som/ajuda (dentro de #noticeCol) —
+           NADA de texto em cima do analógico. Sem .show, ele some da
+           pilha (display:none) pra não deixar buraco na coluna */
+        position: static;
+        display: none;
+        max-width: 232px;
+        padding: 8px 12px; font-size: 14px; z-index: 7;
+        pointer-events: none;
       }
-      #toast.show { opacity: 1; }
-      body.dialogue-open #toast { bottom: auto; top: calc(64px + env(safe-area-inset-top, 0px)); }
+      #toast.show { display: block; }
+      /* v4.9: aviso em VERMELHO (regra dos equipamentos únicos: "Você já
+         tem este equipamento.") */
+      #toast.warn { color: #ffb9a6; border-color: rgba(255,96,64,.85); background: linear-gradient(160deg, rgba(96,20,8,.96), rgba(52,10,4,.96)); }
 
       #dlg-text { font-size: 16.5px; }
 
@@ -706,6 +776,58 @@
       .fish-actions { display: flex; gap: 8px; margin-top: 9px; }
       .fish-actions .big-btn, .fish-actions .ghost-btn { flex: 1; }
       .fish-hint { font-size: 12.5px; color: #a98f5f; font-style: italic; margin: 8px 2px 0; line-height: 1.4; }
+      /* ---------- v4.8 — PESCA EM TELA CHEIA (relato do Rafael: os
+         botões de lançar/recolher ficavam abaixo da dobra e era
+         preciso caçar uma barrinha de rolagem pra alcançá-los).
+         A tela da pesca agora ocupa a viewport INTEIRA, sem rolagem
+         da página e sem rolagem interna na aba Pescar: o cartão vira
+         uma coluna flex de 100dvh, cada bloco fixo (cabeçalho, abas,
+         HUD de 58px, linha de nível, ações, dica) tem seu tamanho e
+         quem absorve a altura que sobra é o LAGO. Nas abas de
+         conteúdo longo (Missão, Encomendas, Pescador, Livro,
+         Ranking) a rolagem é só dentro da área da aba (.fish-view).
+         As regras são TODAS com escopo #fishing: as lojas (#shop)
+         seguem com o cartão antigo, de rolagem própria. O canvas
+         mantém o miolo 720×1040 e a lógica de coordenadas intactos:
+         a caixa dele guarda a proporção do lago (aspect-ratio) e o
+         object-fit:contain só enquadra a apresentação. */
+      #fishing { overflow: hidden; padding: 0; }
+      #fishing .fish-card {
+        width: 100%; max-width: 460px; height: 100dvh; max-height: 100dvh;
+        overflow: hidden; border-radius: 0; border-left: none; border-right: none;
+      }
+      #fishing .fish-head, #fishing .fish-tabs { flex: none; }
+      #fishing .fish-view { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+      #fishing #fishViewPlay { display: flex; flex-direction: column; overflow: hidden; }
+      #fishViewPlay .fish-hud,
+      #fishViewPlay .fish-lvl-line,
+      #fishViewPlay .fish-mission-chip,
+      #fishViewPlay .fish-actions { flex: none; }
+      #fishViewPlay .fish-canvas-wrap {
+        flex: 1 1 auto; min-height: 0; align-self: center; max-width: 100%;
+        aspect-ratio: 720 / 1040;
+        display: flex; align-items: center; justify-content: center;
+      }
+      #fishCanvas { width: 100%; height: 100%; object-fit: contain; }
+      #fishViewPlay .fish-result { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+      #fishViewPlay .fish-hint { flex: none; }
+      /* v4.8: telas de celular (≤880px de altura, o que cobre os
+         aparelhos de 740 a 880px) — abas numa linha só (rolagem
+         horizontal da própria fileira de abas) e a dica longa
+         resumida a 2 linhas; tocando nela, o texto completo abre
+         (o lago encolhe, os botões NÃO saem da tela). */
+      @media (max-height: 880px) {
+        #fishing .fish-card { padding-top: 8px; }
+        #fishing .fish-tabs { flex-wrap: nowrap; overflow-x: auto; margin-top: 6px; scrollbar-width: none; }
+        #fishing .fish-tabs::-webkit-scrollbar { display: none; }
+        #fishing .fish-tab { flex: 0 0 auto; min-height: 32px; padding: 4px 11px; font-size: 11.5px; }
+        #fishing .fish-view { margin-top: 6px; }
+        #fishHint {
+          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+          overflow: hidden; cursor: pointer;
+        }
+        #fishHint.hint-open { display: block; overflow: visible; }
+      }
       .fish-result h3, .fish-sec-title {
         font-family: "Cinzel", serif; font-weight: 900; color: #f5d78a;
         font-size: 17px; margin: 2px 0 8px;
@@ -762,36 +884,81 @@
       .fish-mission-status { font-family: "Cinzel", serif; font-weight: 700; font-size: 13px; letter-spacing: .05em; color: #f5d78a; }
       .fish-records { display: flex; gap: 8px; margin-top: 10px; }
       .fish-records .nc-stat { flex: 1; }
-      /* selo do Escudo do Lago no botão do escudo, quando conquistado */
-      .eq-tag {
-        display: none; font-size: 9.5px; font-family: "Cinzel", serif; font-weight: 900;
-        letter-spacing: .06em; color: #f5c542; line-height: 1; margin-top: 1px;
+      /* v4.9: os selos de conquista (DO LAGO, DA FORJA, DA MINA) agora
+         vivem nas linhas das armas dentro da mochila (.pw-seal) — o
+         radial com cadeados e dicas foi removido por completo */
+
+      /* ---------- v4.7: HUD de MOEDAS (e de flechas, com o arco na mão) —
+         pílulas discretas na coluna do canto superior direito, junto do
+         relógio e do minimapa, sem cobrir controle nenhum ---------- */
+      #coinChip, #arrowChip {
+        display: flex; align-items: center; gap: 6px;
+        padding: 4px 11px; border-radius: 999px;
+        font-size: 14px; font-weight: 700; color: #f5d78a; letter-spacing: .02em;
       }
-      #eqShield.lake { border-color: #f5c542; box-shadow: 0 0 0 1px rgba(245,197,66,.55), 0 4px 14px rgba(0,0,0,.4); }
-      #eqShield.lake .eq-tag { display: block; }
-      /* v4.1 — escudo BLOQUEADO enquanto não for resgatado no lago:
-         cadeado no canto do botão, visual apagado e a dica de onde ele está */
-      .eq-lock {
-        display: none; position: absolute; top: -7px; right: -7px;
-        width: 17px; height: 17px; border-radius: 50%;
-        background: #241708; border: 1px solid rgba(224,170,78,.75);
-        color: #f5d78a; place-items: center;
+      #coinChip .coin-ico { display: grid; place-items: center; flex: none; }
+      #coinChip .coin-ico svg { width: 16px; height: 16px; }
+      #arrowChip { display: none; color: #e6d7b4; font-size: 13px; }
+      #arrowChip.on { display: flex; }
+      #arrowChip svg { width: 15px; height: 15px; flex: none; }
+      #arrowChip.low { color: #ff9d7a; border-color: rgba(255,157,122,.7); }
+
+      /* ---------- v4.7: TELAS DE COMÉRCIO (feira, barraca e forja) —
+         mesmo cartão pergaminho da pesca, com linhas de mercadoria ---------- */
+      .shop-card { max-width: 430px; }
+      .shop-saldo {
+        display: flex; align-items: center; gap: 7px;
+        font-size: 15px; font-weight: 700; color: #f5d78a;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.4);
+        border-radius: 9px; padding: 7px 11px; margin-bottom: 10px;
       }
-      .eq-lock svg { width: 10px; height: 10px; }
-      .eq-hint {
-        display: none; font-size: 8px; font-family: "Spectral", serif; font-weight: 600;
-        letter-spacing: .02em; color: #a98f5f; line-height: 1.05; margin-top: 1px;
-        max-width: 52px; text-align: center;
+      .shop-saldo svg { width: 17px; height: 17px; flex: none; }
+      .shop-saldo .ss-extra { margin-left: auto; font-weight: 600; color: #cdb287; font-size: 13.5px; }
+      .shop-row {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
+        border-radius: 9px; padding: 7px 10px; margin-bottom: 6px;
       }
-      #eqShield.locked { opacity: .62; filter: grayscale(.55); }
-      #eqShield.locked .eq-lock { display: grid; }
-      #eqShield.locked .eq-hint { display: block; }
-      #eqShield.locked .eq-tag { display: none; }
+      .shop-row canvas { flex: none; width: 74px; height: 42px; }
+      /* v4.9: FOTINHA do item à venda (espada na forja, flechas na
+         barraca) — o desenho do próprio item, no estilo do jogo, ao
+         lado do nome e do preço; a foto das flechas acompanha a
+         quantidade da opção (1×, 10×, 20×) */
+      .shop-row .sr-thumb {
+        flex: none; width: 74px; height: 52px; display: grid; place-items: center;
+        background: rgba(224,170,78,.1); border: 1px solid rgba(224,170,78,.35);
+        border-radius: 8px; color: #f5d78a; position: relative;
+      }
+      .shop-row .sr-thumb svg { width: 62px; height: 44px; }
+      .shop-row .sr-thumb .sr-qtd {
+        position: absolute; right: 3px; bottom: 2px;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 10.5px; color: #ffe9ad;
+        text-shadow: 0 1px 3px rgba(0,0,0,.8);
+      }
+      .shop-row .sr-name { font-weight: 600; font-size: 15px; color: #f3e6c8; }
+      .shop-row .sr-meta { font-size: 12.5px; color: #cdb287; }
+      .shop-row .sr-buy { margin-left: auto; flex: none; }
+      .shop-btn {
+        cursor: pointer; border-radius: 8px; padding: 8px 13px; min-height: 38px;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .03em;
+        color: #171008; background: linear-gradient(180deg, #ffe9ad, #d99b35);
+        border: 1px solid #8a5f14; white-space: nowrap;
+      }
+      .shop-btn:active { transform: scale(.96); }
+      .shop-btn:disabled { opacity: .45; cursor: default; }
+      .shop-msg {
+        border-radius: 9px; padding: 8px 11px; margin-bottom: 8px;
+        font-size: 14.5px; line-height: 1.4;
+        background: rgba(124,179,66,.16); border: 1px solid rgba(140,200,90,.55); color: #dcf2c2;
+      }
+      .shop-msg.warn { background: rgba(224,120,60,.14); border-color: rgba(255,157,122,.55); color: #ffd9c4; }
+      /* v4.9: aviso em VERMELHO nas lojas — "Você já tem este equipamento." */
+      .shop-msg.erro { background: rgba(150,30,16,.28); border-color: rgba(255,96,64,.8); color: #ffc9ba; font-weight: 700; }
 
       @media (prefers-reduced-motion: reduce) {
         #dlg-next, #interactBtn.pulse { animation: none; }
         #npcCard.show { animation: none; }
-        #equipList.open .equip-btn { animation: none; }
+        .pack-slot, .pack-act { transition: none; }
       }
     </style>
   </head>
@@ -799,10 +966,29 @@
     <canvas id="game"></canvas>
     <div class="vignette"></div>
 
-    <div class="hud" id="topRight">
+    <!-- v4.7 (adendo 2 do Rafael, 23:49 — layout FINAL do topo):
+         ESQUERDO = vida em corações (+ moedas logo abaixo);
+         CENTRO = relógio do reino; DIREITO = online sobre o minimapa,
+         com som e ajuda logo abaixo do minimapa -->
+    <div class="hud" id="topLeft">
+      <div id="hearts" role="img" aria-label="Sua vida: 3 de 3 corações"></div>
+      <div class="chip" id="coinChip" title="Suas moedas — a única fonte é vender peixes na Feira de Alimentos, na quadra leste">
+        <span class="coin-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#d99b35" stroke="#8a5f14" stroke-width="1.6"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#ffe9ad" stroke-width="1.6"/></svg></span>
+        <span id="coinNum">0</span>
+      </div>
+      <div class="chip" id="arrowChip" title="Suas flechas — compre na barraca de bugigangas, na quadra oeste">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20 17 7"/><path d="M13 4h7v7"/><path d="M4 20l1-5M4 20l5-1"/></svg>
+        <span id="arrowNum">0</span>
+      </div>
+    </div>
+
+    <div class="hud" id="topCenter">
       <div class="chip" id="clockChip" title="Relógio do reino">
         <canvas id="clockDial" width="88" height="88" aria-label="Relógio do reino: o ponteiro dá uma volta completa a cada dia do reino"></canvas>
       </div>
+    </div>
+
+    <div class="hud" id="topRight">
       <div class="chip" id="onlineChip" title="Moradores online na vila agora — toque pra ver quem está online">🟢 1 online</div>
       <div class="chip" id="onlineList" aria-label="Pessoas online agora"></div>
       <canvas id="minimap" width="296" height="208"></canvas>
@@ -815,11 +1001,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.4c-.9.5-1.6 1-1.6 2.1"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg>
         </button>
       </div>
-    </div>
-
-    <div class="hud chip" id="objective" style="display:none">
-      <div class="obj-title">Missão · O Escudo do Lago</div>
-      <div class="obj-text" id="objectiveText"></div>
+      <!-- v4.9: as escritas/avisos moram AQUI — abaixo do minimapa e dos
+           ícones de som/ajuda, na coluna do topo direito (antes o
+           objetivo ficava no topo esquerdo e o aviso no canto inferior
+           esquerdo, bem em cima do analógico) -->
+      <div id="noticeCol">
+        <div class="chip" id="objective" style="display:none">
+          <div class="obj-title">Missão · O Escudo do Lago</div>
+          <div class="obj-text" id="objectiveText"></div>
+        </div>
+        <div class="chip" id="toast"></div>
+      </div>
     </div>
 
     <div class="hud chip" id="banner">
@@ -856,8 +1048,6 @@
       <p class="nc-feitos" id="ncFeitos"></p>
     </div>
 
-    <div class="hud chip" id="toast"></div>
-
     <div id="joyBase"></div>
     <div id="joyStick"></div>
     <button id="interactBtn" aria-label="Falar ou interagir">FALAR</button>
@@ -866,30 +1056,9 @@
       <button class="act-btn" id="atkBtn" aria-label="Atacar com a arma equipada">ATACAR</button>
       <button class="act-btn" id="defBtn" aria-label="Levantar o escudo equipado">ESCUDO</button>
     </div>
-    <button class="hud chip" id="equipBtn" aria-label="Equipamento atual: espada — tocar pra abrir o menu em arco de equipamentos" aria-expanded="false">
-      <span id="equipBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 17.5 6.5"/><path d="M14 4l6 6-3.5 1L14 8z" fill="currentColor" stroke="none"/><path d="M3.5 16.5 7.5 20.5"/></svg></span>
+    <button class="hud chip" id="equipBtn" aria-label="Mochila — tocar pra abrir a mochila e equipar suas armas" aria-expanded="false">
+      <span id="equipBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><rect x="9.6" y="13.5" width="4.8" height="4" rx="1"/></svg></span>
     </button>
-    <div class="hud chip" id="equipList" role="group" aria-label="Escolher equipamento">
-      <button class="equip-btn on" id="eqSword" aria-label="Equipar ou tirar a espada">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 17.5 6.5"/><path d="M14 4l6 6-3.5 1L14 8z" fill="currentColor" stroke="none"/><path d="M3.5 16.5 7.5 20.5"/></svg>
-        Espada
-      </button>
-      <button class="equip-btn locked" id="eqShield" aria-label="Escudo bloqueado: ele está no fundo do lago — resgate na pesca pra liberar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/></svg>
-        Escudo
-        <span class="eq-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="1.6" fill="currentColor" stroke="none"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span>
-        <span class="eq-tag" id="eqShieldTag">DO LAGO</span>
-        <span class="eq-hint">no fundo do lago</span>
-      </button>
-      <button class="equip-btn" id="eqBow" aria-label="Equipar ou tirar o arco">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3c5 3.4 5 14.6 0 18"/><path d="M7 3v18" stroke-width="1.2"/><path d="M7 12h11M15 8.5 18.5 12 15 15.5"/></svg>
-        Arco
-      </button>
-      <button class="equip-btn" id="eqTorch" aria-label="Acender ou apagar a tocha">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.2 3-2.2 4.6-2.2 7.3a2.2 2.2 0 0 0 4.4 0c0-1.1-.7-1.9-.7-3 1.7 1.1 2.9 2.9 2.9 4.9a4.4 4.4 0 1 1-8.8 0C7.6 7.3 11 5.4 12 2.5z" fill="currentColor" stroke="none"/><path d="M10.8 15.5 9.6 21h2.6l-.7-5.5"/></svg>
-        Tocha
-      </button>
-    </div>
 
     <button class="hud chip" id="chatBtn" aria-label="Abrir ou fechar o chat da vila">💬</button>
     <div class="hud chip" id="chatPanel">
@@ -917,7 +1086,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v4.6</span></div>
+        <div><span class="ver-badge">v5.1</span></div>
       </div>
     </div>
 
@@ -1005,7 +1174,7 @@
             <button class="ghost-btn hidden" id="fishReelBtn" type="button">Recolher a linha</button>
           </div>
           <div class="fish-result hidden" id="fishResult"></div>
-          <p class="fish-hint" id="fishHint">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim.</p>
+          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim.</p>
         </div>
 
         <div class="fish-view hidden" id="fishViewMissao"></div>
@@ -1013,6 +1182,51 @@
         <div class="fish-view hidden" id="fishViewPescador"></div>
         <div class="fish-view hidden" id="fishViewLivro"></div>
         <div class="fish-view hidden" id="fishViewRanking"></div>
+      </div>
+    </div>
+
+    <!-- v4.9: MOCHILA + TELA DE EQUIPAR (RPG) — o personagem com os
+         slots das duas mãos e os de armadura (capacete, peitoral e
+         pernas, vazios por enquanto), a seção ARMAS (só as armas já
+         conquistadas, com o selo de origem) e a seção ITENS. O corpo
+         das seções é montado pelo JS (renderBackpack) -->
+    <div class="overlay hidden" id="backpack">
+      <div class="fish-card backpack-card">
+        <div class="fish-head">
+          <div class="fish-title">Mochila</div>
+          <button class="icon-btn" id="packClose" aria-label="Fechar a mochila e voltar ao jogo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <div class="pack-stage" aria-label="Seu personagem e os espaços de equipamento">
+          <button class="pack-slot armor" id="slotHelmet" type="button" aria-label="Capacete: nenhum equipado"></button>
+          <div class="pack-mid">
+            <button class="pack-slot" id="slotHandL" type="button" aria-label="Mão esquerda: livre — tocar pra guardar o que estiver nela"></button>
+            <canvas id="packCanvas" width="120" height="118" aria-label="Seu personagem com o equipamento atual"></canvas>
+            <button class="pack-slot" id="slotHandR" type="button" aria-label="Mão direita: livre — tocar pra guardar o que estiver nela"></button>
+          </div>
+          <button class="pack-slot armor" id="slotChest" type="button" aria-label="Peitoral: nenhum equipado"></button>
+          <button class="pack-slot armor" id="slotLegs" type="button" aria-label="Pernas: nenhum equipado"></button>
+        </div>
+        <div class="pack-sec">Armas</div>
+        <div id="packWeapons"></div>
+        <div class="pack-sec">Itens</div>
+        <div id="packItems"></div>
+        <p class="pack-hint">Toque numa arma pra equipar na mão que você escolher. Toque num espaço da mão pra guardar o que estiver nele.</p>
+      </div>
+    </div>
+
+    <!-- v4.7: tela de comércio — feira (vender peixe), barraca (flechas)
+         e forja (espada) usam o mesmo cartão, montado pelo JS -->
+    <div class="overlay hidden" id="shop">
+      <div class="fish-card shop-card">
+        <div class="fish-head">
+          <div class="fish-title" id="shopTitle">Comércio</div>
+          <button class="icon-btn" id="shopClose" aria-label="Fechar e voltar ao jogo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <div id="shopBody"></div>
       </div>
     </div>
 
@@ -1035,14 +1249,15 @@
           <span>Andar</span><span>Arraste o dedo no lado esquerdo da tela — o joystick aparece sob o seu polegar</span>
           <span>Falar / avançar</span><span>Toque no botão <b>FALAR</b> ou toque direto no morador</span>
           <span>Lugares</span><span>Aproxime-se das portas para ler a placa de cada lugar</span>
-          <span>Missão</span><span><b>O Escudo do Lago:</b> quem passa a missão é a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b> — o <b>!</b> dourado sobre a cabeça dela marca quem tem missão. Ela conta que o escudo de um antigo guarda caiu no <b>lago</b> na noite da fundação e nunca foi resgatado. O <b>objetivo</b>, no canto da tela, acompanha o estado da missão: <b>não iniciada</b> (ainda não falou com a Kim), <b>em andamento</b> (escudo no fundo do lago) e <b>concluída</b> (escudo resgatado). Pra cumprir: vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o <b>fundo do lago (30 m)</b> pra resgatar o escudo. Ele é o <b>único escudo do jogo</b>: resgatado, vira seu equipamento com o selo <b>DO LAGO</b> — antes do resgate, ele fica <b>bloqueado, com cadeado</b>, na lista de equipamentos. E se você resgatar o escudo antes mesmo de falar com a Kim, a missão se cumpre do mesmo jeito — ela reconhece o feito quando você aparecer na taverna</span>
+          <span>Missão</span><span><b>O Escudo do Lago:</b> quem passa a missão é a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b> — o <b>!</b> dourado sobre a cabeça dela marca quem tem missão. Ela conta que o escudo de um antigo guarda caiu no <b>lago</b> na noite da fundação e nunca foi resgatado. O <b>objetivo</b>, no canto da tela, acompanha o estado da missão: <b>não iniciada</b> (ainda não falou com a Kim), <b>em andamento</b> (escudo no fundo do lago) e <b>concluída</b> (escudo resgatado). Pra cumprir: vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o <b>fundo do lago (30 m)</b> pra resgatar o escudo. Ele é o <b>único escudo do jogo</b>: resgatado, ele aparece na sua <b>mochila</b> com o selo <b>DO LAGO</b>, pronto pra equipar. E equipamento único não se pega duas vezes: se o escudo <b>está no seu inventário</b> e você pescar até o fundo de novo, o anzol passa direto por ele e o jogo avisa em vermelho: <b>“Você já tem este equipamento.”</b> A conta é sempre a do inventário de verdade: se o escudo não estiver na sua mochila, o resgate continua valendo — desça e pegue. E se você resgatar o escudo antes mesmo de falar com a Kim, a missão se cumpre do mesmo jeito — ela reconhece o feito quando você aparecer na taverna</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
           <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
           <span>Manequim da casa</span><span>Dentro de qualquer casa, aproxime-se do <b>manequim de madeira</b> e toque em <b>VER</b>: ele guarda a ficha do morador dono da casa — nome, @, cargo e nível aparecem no cartão do morador. Vale pra visitante e pra morador logado, em todas as casas</span>
           <span>Navegar</span><span>No fim do píer, toque em <b>NAVEGAR</b> para embarcar; guie o barco pelo lago e volte ao píer para desembarcar</span>
-          <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos no aparelho e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora e cada encomenda completa vale <b>+80 XP</b> de pescador, <b>sem moeda</b> nenhuma. E o <b>Dourado de Magnus</b> virou <b>troféu</b>: quem fisga ganha o selo dourado <b>★</b> com o contador de capturas junto da plaquinha do personagem, na vila e no online, pros outros moradores verem; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
-          <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão de equipamento</b>, com o ícone do que está na mão do viajante: toque nele pra abrir o <b>menu em arco</b> dos equipamentos, que se abre pra esquerda, e toque num item pra equipar — o menu fecha sozinho. Ele só tem <b>duas mãos</b>: os conjuntos são <b>espada + escudo</b> (equipam juntos), <b>duas espadas</b> (toque em Espada de novo — aí não sobra mão pro escudo) ou o <b>arco sozinho</b>. E atenção: <b>ninguém começa com escudo</b> — o único escudo do jogo está no <b>fundo do lago</b>; na lista ele aparece <b>bloqueado, com cadeado</b>, até você resgatá-lo na <b>missão da pesca</b> (30 m). Só depois do resgate ele equipa, com o selo <b>DO LAGO</b>, e o botão <b>ESCUDO</b> de defesa passa a funcionar. A <b>tocha</b> também ocupa uma mão: na lista, toque em Tocha pra acender — a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele; toque de novo pra apagar, e o conjunto anterior volta pras mãos. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. Com <b>duas espadas</b>, cada toque no ATACAR golpeia com <b>uma mão só, alternando</b> entre a direita e a esquerda, e <b>sem espera</b> entre um golpe e outro. E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
+          <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos no aparelho e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora pra encomenda e cada encomenda completa vale <b>+80 XP</b> de pescador. Todo peixe que <b>não</b> entra numa encomenda vai pro seu <b>cesto</b> — e cesto cheio vira <b>moeda</b> na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça (veja a linha Moedas e compras). E o <b>Dourado de Magnus</b> virou <b>troféu</b> — ele <b>não</b> entra no cesto e <b>não</b> se vende: quem fisga ganha o selo dourado <b>★</b> com o contador de capturas junto da plaquinha do personagem, na vila e no online, pros outros moradores verem; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
+          <span>Moedas e compras</span><span>O reino tem <b>uma moeda só: Moedas</b> — o saldo fica no <b>topo esquerdo da tela</b>, logo abaixo dos corações da vida, e salvo no seu @. E moeda só se ganha de <b>um jeito</b>: <b>vendendo peixe</b>. Todo peixe pescado que não entra numa Encomenda da Kim vai pro seu <b>cesto</b>; na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça, você vende o cesto por espécie (Lambari 2 · Tilápia 3 · Carpa 5 · Truta 5 · Bagre 6 · Traíra 10 · Lúcio 14 moedas). O <b>Dourado de Magnus</b> é troféu: não entra no cesto e não se vende. Com as moedas dá pra comprar <b>flechas</b> na <b>Barraca de Bugigangas</b>, na quadra oeste ao norte da praça (siga a trilhinha de pedra): <b>1 flecha por 10 moedas · 10 flechas por 90 · 20 flechas por 170</b> — flecha é contável: cada tiro de arco gasta 1, e sem flecha o arco não atira. E a <b>espada</b> se compra na <b>forja</b>, por <b>500 moedas</b></span>
+          <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão da mochila</b>: toque nele pra abrir a sua <b>mochila</b>, onde mora a <b>tela de equipar</b> — o seu personagem no meio, com os espaços das <b>duas mãos</b> (os espaços de arma) e os de <b>armadura</b>: <b>capacete</b>, <b>peitoral</b> e <b>pernas</b> (por enquanto não há peça de armadura no reino: os espaços ficam vazios, esperando). A mochila tem duas seções: <b>Armas</b> e <b>Itens</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>) — e a forja vende também a <b>segunda espada</b>, pelo mesmo preço, pra quem quer uma em cada mão; a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da quadra oeste; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. <b>Regras das mãos:</b> cada arma ocupa <b>uma mão</b> — dá pra ter <b>espada + escudo</b> ou <b>tocha + espada</b>; <b>duas espadas</b>, uma em cada mão, só com <b>duas espadas no inventário</b>: com uma espada só, a outra mão não equipa espada — a segunda se compra na <b>forja</b> ou se encontra numa missão. O <b>arco ocupa as duas mãos</b> e fica sozinho. Pra equipar, toque na arma na mochila e escolha a mão; toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. Com <b>duas espadas</b>, cada toque no ATACAR golpeia com <b>uma mão só, alternando</b> entre a direita e a esquerda, e <b>sem espera</b> entre um golpe e outro. E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
@@ -1211,8 +1426,12 @@ var NPCS = [
 var HOUSES = [
   { id: "marcio", casa: "Casa do Marcio Luiz", name: "Marcio Luiz", at: "@marcioluizluiz", cargo: "Canteiro", lv: 1, x: 450, y: 205, w: 150, h: 105, fence: false, dist: "Quadra norte", feitos: "Nomeado por decreto de Magnus para comandar a futura pedreira do reino. Mora na quadra norte, no lote em frente à rua norte.", desc: "Lote certinho na quadra norte, com a plaquinha do morador na porta. O Marcio comanda a futura pedreira do reino." },
   { id: "antony", casa: "Casa do Antony", name: "Antony Antunes", at: "@antunes_antony", cargo: "Taverneiro", lv: 2, x: 400, y: 428, w: 150, h: 105, fence: false, dist: "Quadra oeste", feitos: "Divide a Taverna do Ember Dourado com a Kimberling e recebe o reino no fim do dia. Mora na quadra oeste, com caminho de pedras até a porta.", desc: "Lote certinho na quadra oeste, caminho de pedras até a porta. O Antony divide a taverna com a Kimberling." },
-  { id: "victor", casa: "Casa do Victor Mano", name: "Victor Mano", at: "@victoormanooo", cargo: "Cordoeiro", lv: 1, x: 575, y: 428, w: 150, h: 105, fence: false, dist: "Quadra oeste", feitos: "Nomeado Cordoeiro por decreto de Magnus, de entre os aldeões. Dele saem as cordas dos barcos, das torres e das cercas do reino.", desc: "Lote certinho na quadra oeste. Do Victor saem as cordas dos barcos, das torres e das cercas do reino." },
-  { id: "leuso", casa: "Casa do Leuso", name: "Leuso Batista", at: "@leusobatista", cargo: "Fazendeiro", lv: 1, x: 1040, y: 428, w: 150, h: 105, fence: false, dist: "Quadra leste", feitos: "Cuida da terra e das plantações do reino. Seu grande sonho é o cargo de Mago Real — honrado por menção de Magnus, à espera de a magia despertar.", desc: "Lote certinho na quadra leste, de frente pra rua da praça. O Leuso sonha com o cargo de Mago Real — por enquanto, cuida da terra." },
+  /* v4.9 — MUDANÇA DE MAPA (Rafael, 2026-12-22): as casas do Victor e do
+     Leuso SAÍRAM das quadras oeste/leste (os lotes viraram as duas
+     barracas) e ganharam lotes livres no Distrito Sul — a casa continua
+     sendo de cada um: mesmo interior, manequim, plaquinha e dados por @ */
+  { id: "victor", casa: "Casa do Victor Mano", name: "Victor Mano", at: "@victoormanooo", cargo: "Cordoeiro", lv: 1, x: 1750, y: 1524, w: 150, h: 105, fence: true, dist: "Distrito Sul, quadra 2", feitos: "Nomeado Cordoeiro por decreto de Magnus, de entre os aldeões. Dele saem as cordas dos barcos, das torres e das cercas do reino. Mudou-se pro Distrito Sul quando o lote antigo virou a Barraca de Bugigangas.", desc: "Lote certinho no Distrito Sul, quadra 2, encostado na rua. Do Victor saem as cordas dos barcos, das torres e das cercas do reino." },
+  { id: "leuso", casa: "Casa do Leuso", name: "Leuso Batista", at: "@leusobatista", cargo: "Fazendeiro", lv: 1, x: 1750, y: 1799, w: 150, h: 105, fence: true, dist: "Distrito Sul, quadra 3", feitos: "Cuida da terra e das plantações do reino. Seu grande sonho é o cargo de Mago Real — honrado por menção de Magnus, à espera de a magia despertar. Mudou-se pro Distrito Sul quando o lote antigo virou a Feira de Alimentos.", desc: "Lote certinho no Distrito Sul, quadra 3, encostado na rua. O Leuso sonha com o cargo de Mago Real — por enquanto, cuida da terra." },
   { id: "xanky", casa: "Casa do Xanky", name: "Xanky", at: "@aleexandjr", cargo: "Soldado", lv: 2, x: 975, y: 895, w: 140, h: 100, fence: false, dist: "Quadra sul", feitos: "Nomeado Soldado por decreto de Magnus, no caminho provisório rumo ao cargo de Guerreiro. Guarda a vila a partir da quadra sul.", desc: "Lote certinho na quadra sul, encostado na rua. O Xanky guarda a vila a caminho de virar Guerreiro." },
   { id: "hudson", casa: "Casa do Hudson", name: "Hudson Martins", at: "@dominusworkshop", cargo: "Patrulheiro", lv: 3, x: 1125, y: 895, w: 140, h: 100, fence: false, dist: "Quadra sul", feitos: "O Mistran: completou o ritual de entrada e já era LV 3 no mesmo dia. Patrulha os arredores do reino a partir da quadra sul, vizinho do Xanky.", desc: "Lote certinho na quadra sul, vizinho do Xanky. O Hudson — o Mistran — patrulha os arredores do reino." },
   { id: "adri", casa: "Casa de Adri", name: "Adri", at: "@dri_ps3087", cargo: "Ferreiro", lv: 1, x: 1860, y: 118, w: 150, h: 105, fence: true, dist: "Distrito do Lago, na rua norte", feitos: "O primeiro Ferreiro do reino, nomeado no dia da fundação. A segunda casa de Emberule foi levantada pra ele, e a forja nunca apaga sob seus cuidados." },
@@ -1277,6 +1496,16 @@ var PLACES = [
     desc: "Um palanquinho de madeira colado na borda da praça quadrada — cabe o Magnus em pé e nada mais. Daqui o fundador anuncia os decretos, os novos cargos e os rumos da história, e a vila inteira para pra ouvir." },
   { id: "praca", x: 880, y: 528, r: 52, name: "Praça do Ember", who: "O coração da vila",
     desc: "A praça quadrada de pedra onde o reino se encontra: feira, avisos, fofoca de taverna e a chama do Ember que nunca apaga. Toda história grande de Emberule já passou por esta praça." },
+  /* v4.9 — as duas barracas SAÍRAM da praça (estavam tampando o
+     quadrado de pedra): a Barraca de Bugigangas ocupa o antigo lote do
+     Victor Mano, na quadra oeste, com uma trilhinha de pedra até o
+     balcão; a Feira de Alimentos ocupa o antigo lote do Leuso Batista,
+     na quadra leste. A praça fica livre e aberta de novo. O ponto de
+     interação fica na frente do balcão (lado sul) de cada uma */
+  { id: "barraca", x: 650, y: 560, r: 56, name: "Barraca de Bugigangas", who: "Flechas e curiosidades", shop: "barraca",
+    desc: "A barraca de bugigangas da quadra oeste, ao norte da praça, no antigo lote do Victor Mano — siga a trilhinha de pedra até o balcão. Flechas, lamparinas, cordas e curiosidades de todo o reino: é aqui que se compram as flechas." },
+  { id: "feira", x: 1115, y: 560, r: 56, name: "Feira de Alimentos", who: "Compro seu peixe fresco", shop: "feira",
+    desc: "A feira de alimentos da quadra leste, ao norte da praça, no antigo lote do Leuso Batista. Ela compra o peixe fresco do seu cesto — é a única fonte de moedas do reino. Pesque no lago e traga o cesto pra cá." },
   { id: "carpintaria", x: 232, y: 1002, r: 48, name: "Carpintaria", who: "Rafael · Carpinteiro LV 6", enter: "carpintaria",
     desc: "Serragem, martelo e troncos bons. Daqui saem as casas, os barcos e as torres de vigia que fazem a vila crescer a cada capítulo." },
   { id: "forja", x: 1268, y: 290, r: 48, name: "Forja de Emberule", who: "Adri, o Ferreiro · Torriske, Erudito da Forja", enter: "forja",
@@ -1372,6 +1601,12 @@ var SOLIDS = [
   /* Casas dos moradores: retângulos gerados da lista HOUSES, logo abaixo */
   /* Palanquinho do Magnus: um quadradinho só, integrado na borda sudoeste da praça quadrada */ { x: 752, y: 678, w: 48, h: 48 },
   /* Fonte da praça */{ x: 834, y: 574, w: 92, h: 92 },
+  /* v4.9: os balcões das barracas nos lotes novos (desenho em
+     buildGround nas MESMAS medidas, deslocado por translate): a
+     Barraca no antigo lote do Victor (quadra oeste) e a Feira no
+     antigo lote do Leuso (quadra leste) — a praça ficou livre */
+  /* Barraca de Bugigangas */ { x: 612, y: 480, w: 66, h: 46 },
+  /* Feira de Alimentos */    { x: 1077, y: 480, w: 66, h: 46 },
   /* v3.3: os sólidos retangulares do lago antigo SAÍRAM TODOS — a água
      do lago novo bloqueia a pé pelo teste exato da elipse em collide()
      (derivado das constantes LAKE, com o vão do píer livre). Areia não
@@ -1467,34 +1702,178 @@ var VW = 0, VH = 0, viewW = 0, viewH = 0, S = 1, DPR = 1;
 
 var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT: 0, atkT: 0, atkDur: 0.20, shieldUp: false,
   atkHand: "main", nextHand: "main" }; /* v3.9.2: mão do golpe atual / da próxima vez (duas espadas alternadas) */
-/* v2.5 — EQUIPAMENTOS EM CONJUNTOS FECHADOS (correção do Rafa): ele só tem
-   DUAS mãos, então nada de espada+escudo+arco ao mesmo tempo. Os conjuntos
-   possíveis são: "swordShield" (espada numa mão, escudo na outra),
-   "sword" (espada sozinha, a outra mão livre), "dual" (duas espadas, uma
-   em cada mão — sem mão livre pro escudo) e "bow" (arco sozinho, ocupando
-   as duas mãos). Equipar um conjunto guarda o anterior automaticamente. */
-/* v4.1 — ninguém COMEÇA com escudo: o único escudo do jogo é o do
-   fundo do lago, liberado só pelo resgate na pesca (por @, ver
-   pescaSave.shield). O conjunto inicial é a espada sozinha. */
-var equipMode = "sword";
-var equip = { sword: true, shield: false, bow: false, dual: false, torch: false };
-/* v3.3 — TOCHA USÁVEL: modo "torch" no mesmo sistema de conjuntos.
-   A tocha ocupa UMA mão (nada de tocha + arco/espada ao mesmo tempo):
-   ao acender, o conjunto atual é guardado em torchPrevMode; ao apagar,
-   ele volta exatamente como estava. */
-var torchPrevMode = "sword";
-/* v4.1 — o escudo só existe pra quem resgatou o seu no lago: sem o
-   resgate salvo (pescaSave.shield, por @), NENHUM caminho equipa o
-   escudo — nem conjunto antigo, nem tocha guardada, nem visitante.
+/* v4.7 — VIDA DO PERSONAGEM (adendo 2 do Rafael): 3 corações cheios
+   por padrão, no topo esquerdo da tela. É a BASE pras batalhas que
+   virão: nesta versão NADA tira vida (nenhuma fonte de dano existe),
+   então os corações ficam sempre cheios — vidaDano/vidaCura já
+   nascem prontos e renderVida redesenha os corações do estado. */
+var vida = { atual: 3, max: 3 };
+var HEART_SVG_FULL = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\" fill=\"#e23b3b\" stroke=\"#7a1420\" stroke-width=\"1.4\"/></svg>";
+var HEART_SVG_EMPTY = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\" fill=\"rgba(10,6,4,.45)\" stroke=\"rgba(243,230,200,.35)\" stroke-width=\"1.4\"/></svg>";
+function renderVida() {
+  var el = document.getElementById("hearts");
+  if (!el) return;
+  var html = "";
+  for (var i = 0; i < vida.max; i++) html += i < vida.atual ? HEART_SVG_FULL : HEART_SVG_EMPTY;
+  el.innerHTML = html;
+  el.setAttribute("aria-label", "Sua vida: " + vida.atual + " de " + vida.max + " corações");
+}
+function vidaDano(n) { vida.atual = clamp(vida.atual - (n || 1), 0, vida.max); renderVida(); }
+function vidaCura(n) { vida.atual = clamp(vida.atual + (n || 1), 0, vida.max); renderVida(); }
+renderVida();
+
+/* v4.9 — MOCHILA E SISTEMA DE EQUIPAR ESTILO RPG (desenho do Rafael,
+   ligação 2026-12-22 00:36–00:38): o menu em arco/radial SAIU. No lugar,
+   o personagem tem DUAS MÃOS — os slots de arma — e cada arma conquistada
+   mora na MOCHILA, de onde se equipa na mão escolhida:
+     · ESPADA: uma mão. Pode uma espada em CADA mão (duas espadas).
+     · ESCUDO: uma mão. Combina espada + escudo, uma em cada mão.
+     · TOCHA: uma mão. Combina tocha + espada (e ilumina de verdade).
+     · ARCO: ocupa AS DUAS mãos — equipado, fica sozinho e desequipa
+       o que estiver nas mãos.
+   Arma NÃO conquistada não aparece em lugar nenhum: sem ícone, sem
+   cadeado, sem dica. As conquistas seguem as da v4.7 (pescaSave, por @):
+   espada comprada na forja (pescaSave.espada), escudo resgatado no fundo
+   do lago (pescaSave.shield), tocha do baú da mina (pescaSave.tocha) e o
+   arco numa missão futura (pescaSave.arco — ninguém tem ainda, então o
+   arco simplesmente não aparece na mochila de ninguém).
+   As mãos equipadas ficam SALVAS no mesmo caderno (pescaSave.maoE/maoD):
+   MIGRAÇÃO v4.0–v4.8 — as conquistas aparecem na mochila; as mãos nascem
+   como o save novo guardar (nas versões antigas o equipado era só de
+   sessão e nascia livre, então ninguém perde item nenhum).
+   O objeto `equip` (booleans) segue existindo, DERIVADO das mãos: é ele
+   que o desenho do personagem, as ações (atacar/defender/atirar/luz da
+   tocha) e o protocolo da sala leem — compatibilidade total. */
+var handL = null, handR = null; /* "sword" | "shield" | "torch" | "bow" | null (arco = as duas mãos) */
+var equip = { sword: false, shield: false, bow: false, dual: false, torch: false };
+/* v5.0 — INVENTÁRIO É A ÚNICA VERDADE (correção pedida pelo Rafael,
+   2026-12-22): ele foi pescar o escudo, o jogo disse "você já tem"
+   e o escudo NÃO estava na mochila dele — a posse tinha se perdido
+   numa atualização e a pesca consultava uma marca velha em vez do
+   inventário de verdade. Duas causas corrigidas aqui:
+     1) shieldUnlocked EXIGIA morador logado (!!identity): o caderno
+        do VISITANTE (chave "visitante") podia ter shield:true — e a
+        pesca bloqueava o resgate com "já tem" — mas a mochila NUNCA
+        liberava o escudo pro visitante. A trava de login SAIU: a
+        posse vale pelo caderno de quem está jogando, logado ou não.
+     2) Missão concluída NÃO é posse: quem tem pescaSave.shield é
+        quem tem o escudo, e só ele. pescaLoad reconcilia os saves
+        desencontrados (missão "concluída" sem escudo volta a ficar
+        em andamento, e o resgate volta a ser possível).
    pescaSave é declarado mais abaixo no mesmo script; o typeof cobre
    as chamadas feitas antes da declaração executar. */
-function shieldUnlocked() { return (typeof pescaSave !== "undefined") && !!pescaSave && !!pescaSave.shield && !!identity; }
+function hasShield() { return (typeof pescaSave !== "undefined") && !!pescaSave && pescaSave.shield === true; }
+function shieldUnlocked() { return hasShield(); }
+/* v5.0 — ESPADA É ITEM CONTÁVEL: o inventário guarda QUANTAS espadas
+   o jogador tem (pescaSave.espadas). Uma espada em cada mão exige
+   DUAS espadas de verdade: com uma só, a segunda mão NÃO equipa
+   espada — é preciso comprar a segunda na forja (ou achá-la numa
+   missão futura). Saves antigos (só o boolean espada) migram pra 1. */
+function swordCount() {
+  if (typeof pescaSave === "undefined" || !pescaSave) return 0;
+  if (typeof pescaSave.espadas === "number") return Math.max(0, Math.floor(pescaSave.espadas));
+  return pescaSave.espada ? 1 : 0;
+}
+function canDualSword() { return swordCount() >= 2; }
+/* v4.7/v4.9 — as conquistas de cada equipamento (a trava é checada em
+   TODO caminho que equipa: gearSanitize é a porteira única) */
+function swordUnlocked() { return swordCount() >= 1; }
+function torchUnlocked() { return (typeof pescaSave !== "undefined") && !!pescaSave && !!pescaSave.tocha; }
+function bowUnlocked() { return (typeof pescaSave !== "undefined") && !!pescaSave && !!pescaSave.arco; } /* v4.9: o arco vem numa missão futura — sem a conquista salva, ele nem aparece */
+function itemUnlocked(id) {
+  if (id === "sword") return swordUnlocked();
+  if (id === "shield") return shieldUnlocked();
+  if (id === "torch") return torchUnlocked();
+  if (id === "bow") return bowUnlocked();
+  return false;
+}
 function syncEquip() {
-  equip.sword = equipMode === "sword" || equipMode === "swordShield" || equipMode === "dual";
-  equip.shield = equipMode === "swordShield" && shieldUnlocked();
-  equip.bow = equipMode === "bow";
-  equip.dual = equipMode === "dual";
-  equip.torch = equipMode === "torch";
+  equip.sword = (handL === "sword" || handR === "sword") && swordUnlocked();
+  equip.dual = handL === "sword" && handR === "sword" && canDualSword();
+  equip.shield = (handL === "shield" || handR === "shield") && shieldUnlocked();
+  equip.bow = handL === "bow" && handR === "bow" && bowUnlocked();
+  equip.torch = (handL === "torch" || handR === "torch") && torchUnlocked();
+  /* v5.1 — O EQUIP CARREGA AS MÃOS DE VERDADE (correção pedida pelo
+     Rafael, 2026-12-22): equipar o escudo na mão esquerda fazia ele
+     aparecer na mão direita (e o mesmo valia pra espada e pra tocha).
+     A causa: o `equip` era só booleans — dizia QUE item estava na
+     mão, nunca EM QUAL mão — e o desenho do personagem usava lados
+     FIXOS por item (espada sempre na mão principal, escudo sempre
+     na outra, tocha idem), ignorando a escolha feita na mochila.
+     Agora o equip carrega handL/handR junto dos booleans e a
+     drawPerson desenha CADA item na mão em que ele foi equipado:
+     colocou na esquerda, aparece na esquerda; colocou na direita,
+     aparece na direita — no mundo e na prévia da mochila, que usam
+     o mesmo desenho. */
+  equip.handL = handL;
+  equip.handR = handR;
+}
+/* v4.9: mão que pede item ainda não conquistado (save antigo, troca de
+   @, etc.) é esvaziada com segurança — sem erro e sem item fantasma.
+   v5.0: espada nas DUAS mãos com menos de 2 espadas no inventário é
+   o mesmo tipo de fantasma — a mão direita devolve a "segunda"
+   espada que não existe (a única fica na mão esquerda). */
+function gearSanitize() {
+  if (handL && !itemUnlocked(handL)) handL = null;
+  if (handR && !itemUnlocked(handR)) handR = null;
+  if (handL === "sword" && handR === "sword" && !canDualSword()) handR = null;
+  if ((handL === "bow") !== (handR === "bow")) { handL = null; handR = null; } /* arco é as duas mãos ou nenhuma */
+  syncEquip();
+}
+/* v4.9: carrega as mãos salvas do caderno (chamado a cada (re)leitura
+   do save: boot, login, pescaReload) e grava quando elas mudam */
+function gearLoad() {
+  if (typeof pescaSave === "undefined" || !pescaSave) { handL = null; handR = null; syncEquip(); return; }
+  var ok = { sword: 1, shield: 1, torch: 1, bow: 1 };
+  handL = ok[pescaSave.maoE] ? pescaSave.maoE : null;
+  handR = ok[pescaSave.maoD] ? pescaSave.maoD : null;
+  gearSanitize();
+}
+function gearSave() {
+  if (typeof pescaSave === "undefined" || !pescaSave) return;
+  pescaSave.maoE = handL; pescaSave.maoD = handR;
+  pescaStore();
+}
+/* v4.9 — O ÚNICO caminho que muda o que está nas mãos: aplica a regra
+   das duas mãos, sincroniza o `equip`, salva, atualiza HUD/mochila e
+   avisa a sala quando a tocha acende/apaga (os outros veem a chama) */
+function applyHands() {
+  var torchAntes = equip.torch;
+  gearSanitize();
+  gearSave();
+  refreshEquipUI();
+  if (equip.torch !== torchAntes && typeof salaEnviarAcao === "function") {
+    salaEnviarAcao({ t: "acao", acao: "tocha", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y), ativo: equip.torch });
+  }
+}
+/* equipar um item numa mão ("L" ou "R"): o arco toma as duas mãos e
+   desequipa o resto; qualquer outro item, ao entrar, tira o arco.
+   O que estava na mão escolhida volta pra mochila (desequipa).
+   v5.0: devolve true/false — quem chama só anuncia sucesso quando
+   equipou de verdade. E a ESPADA respeita o inventário: equipar
+   espada na mão livre com a outra mão já de espada exige a SEGUNDA
+   espada (swordCount >= 2); com uma só, o jogo NÃO duplica a lâmina
+   e avisa em vermelho onde conseguir a segunda. */
+function equipItemHand(item, hand) {
+  if (!itemUnlocked(item)) return false;
+  if (item === "sword") {
+    var outra = hand === "L" ? handR : handL;
+    if (outra === "sword" && !canDualSword()) {
+      showToast("Você só tem 1 espada. Pra usar uma em cada mão, compre a segunda na forja ou encontre uma numa missão.", 4200, true);
+      return false;
+    }
+  }
+  if (item === "bow") { handL = "bow"; handR = "bow"; }
+  else if (hand === "L") { if (handL === "bow" || handR === "bow") { handL = null; handR = null; } handL = item; }
+  else { if (handL === "bow" || handR === "bow") { handL = null; handR = null; } handR = item; }
+  applyHands();
+  return true;
+}
+/* guardar o que está numa mão (o arco sai das duas de uma vez) */
+function clearHand(hand) {
+  if (hand === "L") { if (handL === "bow") handR = null; handL = null; }
+  else { if (handR === "bow") handL = null; handR = null; }
+  applyHands();
 }
 /* v2.6: golpe RÁPIDO e responsivo — a espada varre em 0.20s (era 0.34s e
    parecia travada); o arco mantém 0.28s só pro gesto de puxar/soltar, mas a
@@ -1672,7 +2051,10 @@ function showBanner(title, sub, ms) {
    não falado com a Kim antes */
 function lakeQuestState() {
   if (typeof pescaSave === "undefined" || !pescaSave) return "oferecida";
-  if (pescaSave.shield || pescaSave.mission === "concluida") return "concluida";
+  /* v5.0: concluída é ter o ESCUDO no inventário — a marca de missão
+     sozinha não conclui nada (era ela que prendia quem perdeu o
+     escudo numa atualização: missão "concluída", mochila vazia) */
+  if (pescaSave.shield) return "concluida";
   return pescaSave.mission === "aceita" ? "aceita" : "oferecida";
 }
 /* o objetivo no canto da tela reflete o estado da missão: NÃO
@@ -2968,6 +3350,132 @@ function buildGround() {
   /* v2.2.1: barraquinhas de fruta/lojinhas do mapa antigo REMOVIDAS — uma
      estava sob a casa do Leuso e a outra sob a casa do Victor Mano. */
 
+  /* v4.7 — AS BARRACAS (pedido do Rafael: "faz ela bem produzida"):
+     duas barraquinhas de madeira com toldo listrado, balcão de tábuas
+     e mercadoria exposta. v4.9 — MUDANÇA DE MAPA: elas SAÍRAM da praça
+     (tampavam o quadrado de pedra) pros antigos lotes do Victor Mano
+     (oeste, Bugigangas) e do Leuso Batista (leste, Feira). O desenho é
+     o mesmo de sempre, só DESLOCADO por translate até o lote novo; o
+     balcão colide nas medidas de SOLIDS já deslocadas (612/1077, 480,
+     66×46); o toldo é só visual, por cima. */
+  function stall47(x, awnA, awnB, goods) {
+    /* sombra no chão */
+    g.fillStyle = "rgba(24,36,12,.28)"; rr(g, x + 1, 594, 78, 9, 4); g.fill();
+    /* postes de sustentação do toldo */
+    g.fillStyle = "#5d421f"; g.fillRect(x - 1, 518, 6, 80); g.fillRect(x + 71, 518, 6, 80);
+    g.fillStyle = "rgba(255,220,160,.14)"; g.fillRect(x - 1, 518, 2, 80); g.fillRect(x + 71, 518, 2, 80);
+    /* corpo do balcão: frente de tábuas verticais com travessas */
+    g.fillStyle = "#7a5a30"; g.fillRect(x, 552, 76, 46);
+    g.fillStyle = "rgba(0,0,0,.22)";
+    for (var sb = x + 12; sb < x + 74; sb += 13) g.fillRect(sb, 554, 2, 42);
+    g.fillStyle = "#5d421f"; g.fillRect(x, 552, 76, 6); g.fillRect(x, 590, 76, 8);
+    g.fillStyle = "rgba(255,220,160,.13)"; g.fillRect(x, 553, 76, 2);
+    /* tampo do balcão, um pouco mais largo que o corpo */
+    g.fillStyle = "#a8703a"; g.fillRect(x - 4, 543, 84, 10);
+    g.fillStyle = "rgba(255,220,160,.22)"; g.fillRect(x - 4, 543, 84, 3);
+    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(x - 4, 551, 84, 2);
+    goods(x);
+    /* toldo listrado: trapézio com listras verticais alternadas e
+       franja recortada na borda de baixo */
+    g.save();
+    g.beginPath();
+    g.moveTo(x - 9, 532); g.lineTo(x + 3, 500); g.lineTo(x + 73, 500); g.lineTo(x + 85, 532); g.closePath();
+    g.clip();
+    for (var st2 = 0; st2 < 8; st2++) { g.fillStyle = st2 % 2 ? awnB : awnA; g.fillRect(x - 9 + st2 * 12, 498, 12, 36); }
+    g.fillStyle = "rgba(0,0,0,.16)"; g.fillRect(x - 9, 524, 103, 8);
+    g.fillStyle = "rgba(255,255,255,.10)"; g.fillRect(x - 9, 500, 103, 4);
+    g.restore();
+    g.fillStyle = awnB;
+    for (var sf = 0; sf < 7; sf++) {
+      var fx2 = x - 6 + sf * 14;
+      g.beginPath(); g.moveTo(fx2, 531); g.lineTo(fx2 + 7, 538); g.lineTo(fx2 + 14, 531); g.closePath(); g.fill();
+    }
+    g.strokeStyle = "rgba(46,22,6,.4)"; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(x - 9, 532); g.lineTo(x + 3, 500); g.lineTo(x + 73, 500); g.lineTo(x + 85, 532); g.stroke();
+  }
+  /* v4.9: TRILHINHA DE PEDRA até o balcão da Barraca de Bugigangas,
+     no antigo lote do Victor — da rua, ao sul, até a frente do balcão */
+  (function () {
+    g.fillStyle = "#a49a86";
+    for (var psy = 536; psy <= 570; psy += 11) {
+      g.beginPath(); g.ellipse(650 + ((Math.round(psy / 11) % 2) ? 5 : -5), psy, 9, 5, 0, 0, 7); g.fill();
+    }
+    g.fillStyle = "rgba(255,255,255,.14)";
+    g.beginPath(); g.ellipse(648, 540, 4.4, 2.2, 0, 0, 7); g.fill();
+  })();
+  /* BARRACA DE BUGIGANGAS (quadra oeste, antigo lote do Victor Mano):
+     flechas, lamparina, corda, potes e bugigangas penduradas no toldo.
+     Desenha nas medidas originais, deslocada por translate (-138, -72) */
+  g.save(); g.translate(-138, -72);
+  stall47(750, "#a33327", "#e8dcc0", function (x) {
+    /* feixe de flechas encostado no balcão */
+    g.strokeStyle = "#c9a86a"; g.lineWidth = 2.4;
+    for (var fa2 = 0; fa2 < 4; fa2++) { g.beginPath(); g.moveTo(x + 8 + fa2 * 4, 544); g.lineTo(x + 12 + fa2 * 4, 522); g.stroke(); }
+    g.fillStyle = "#d7dee2";
+    for (var fh = 0; fh < 4; fh++) { g.beginPath(); g.moveTo(x + 12 + fh * 4, 518); g.lineTo(x + 9 + fh * 4, 524); g.lineTo(x + 15 + fh * 4, 524); g.closePath(); g.fill(); }
+    g.fillStyle = "#7a1f1f";
+    for (var ff = 0; ff < 4; ff++) g.fillRect(x + 6 + ff * 4, 538, 4, 5);
+    /* lamparina acesa sobre o balcão */
+    g.fillStyle = "#2e2a26"; g.fillRect(x + 58, 532, 10, 12);
+    g.fillStyle = "#f5c542"; g.fillRect(x + 60.5, 535, 5, 6);
+    g.fillStyle = "#171008"; g.fillRect(x + 61, 529, 4, 3); g.fillRect(x + 57, 543, 12, 2);
+    /* potinhos e caixinha de bugigangas */
+    g.fillStyle = "#3f6b8a"; g.fillRect(x + 30, 534, 9, 10);
+    g.fillStyle = "#7a9a4d"; g.fillRect(x + 41, 536, 8, 8);
+    g.fillStyle = "#8a3b5e"; g.fillRect(x + 24, 538, 6, 6);
+    g.fillStyle = "#5d421f"; g.fillRect(x + 48, 537, 10, 7);
+    g.fillStyle = "#e0aa4e"; g.fillRect(x + 51.5, 539.5, 3, 3);
+    /* rolo de corda pendurado no poste */
+    g.strokeStyle = "#b57e46"; g.lineWidth = 3.4; g.beginPath(); g.arc(x + 74, 540, 6, 0, 7); g.stroke();
+    g.strokeStyle = "#96622f"; g.lineWidth = 2.4; g.beginPath(); g.arc(x + 74, 540, 2.6, 0, 7); g.stroke();
+    /* bugigangas penduradas na franja do toldo: sininhos e contas */
+    g.strokeStyle = "rgba(46,22,6,.55)"; g.lineWidth = 1.2;
+    [[x + 16, "#e0aa4e"], [x + 38, "#7ab8f5"], [x + 60, "#e0aa4e"]].forEach(function (bg2) {
+      g.beginPath(); g.moveTo(bg2[0], 534); g.lineTo(bg2[0], 541); g.stroke();
+      g.fillStyle = bg2[1]; g.beginPath(); g.arc(bg2[0], 544, 3, 0, 7); g.fill();
+    });
+    /* caixote ao lado da barraca (lado oeste do lote) */
+    g.fillStyle = "#8a6a38"; g.fillRect(x - 36, 572, 26, 24);
+    g.strokeStyle = "#54380f"; g.lineWidth = 2; g.strokeRect(x - 35, 573, 24, 22);
+    g.beginPath(); g.moveTo(x - 36, 584); g.lineTo(x - 10, 584); g.stroke();
+  });
+  g.restore();
+  /* FEIRA DE ALIMENTOS (quadra leste, antigo lote do Leuso Batista):
+     peixes no gelo, cestos de maçã e cenoura, pães e verdura — a banca
+     que compra o peixe do lago. Deslocada por translate (+133, -72) */
+  g.save(); g.translate(133, -72);
+  stall47(944, "#3f6b35", "#e8dcc0", function (x) {
+    /* peixes expostos sobre o balcão (corpo + rabo + olho) */
+    [[x + 12, "#7fa8c9"], [x + 30, "#d7dee2"], [x + 48, "#8fbf6f"]].forEach(function (fp) {
+      g.fillStyle = fp[1];
+      g.beginPath(); g.ellipse(fp[0] + 7, 539, 8, 3.6, 0, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(fp[0] + 14, 539); g.lineTo(fp[0] + 19, 535); g.lineTo(fp[0] + 19, 543); g.closePath(); g.fill();
+      g.fillStyle = "#171008"; g.beginPath(); g.arc(fp[0] + 3, 538, 1.2, 0, 7); g.fill();
+    });
+    /* cesto de maçãs */
+    g.fillStyle = "#8a6a38"; g.beginPath(); g.moveTo(x + 60, 534); g.lineTo(x + 74, 534); g.lineTo(x + 72, 544); g.lineTo(x + 62, 544); g.closePath(); g.fill();
+    g.fillStyle = "#c23b2e";
+    g.beginPath(); g.arc(x + 64, 533, 3.4, 0, 7); g.arc(x + 70, 533, 3.4, 0, 7); g.arc(x + 67, 530, 3.4, 0, 7); g.fill();
+    g.fillStyle = "#4c8a34"; g.fillRect(x + 66.4, 525, 1.8, 4);
+    /* pãezinhos sobre uma tábua */
+    g.fillStyle = "#caa06a"; g.fillRect(x + 4, 528, 20, 4);
+    g.fillStyle = "#d99b35";
+    g.beginPath(); g.ellipse(x + 9, 527, 5, 3, 0, 0, 7); g.ellipse(x + 19, 527, 5, 3, 0, 0, 7); g.fill();
+    /* verdura pendurada na franja do toldo */
+    g.strokeStyle = "rgba(46,22,6,.55)"; g.lineWidth = 1.2;
+    [[x + 20], [x + 42], [x + 62]].forEach(function (vd) {
+      g.beginPath(); g.moveTo(vd[0], 534); g.lineTo(vd[0], 540); g.stroke();
+      g.fillStyle = "#7a9a4d"; g.beginPath(); g.arc(vd[0], 543, 3.6, 0, 7); g.fill();
+      g.fillStyle = "#5d8a44"; g.beginPath(); g.arc(vd[0] - 2.6, 545, 2.4, 0, 7); g.fill();
+    });
+    /* cesto grande de peixe ao lado da banca (lado leste do lote) */
+    g.fillStyle = "#8a6a38"; g.beginPath(); g.moveTo(x + 82, 570); g.lineTo(x + 108, 570); g.lineTo(x + 104, 596); g.lineTo(x + 86, 596); g.closePath(); g.fill();
+    g.strokeStyle = "#54380f"; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 82, 580); g.lineTo(x + 108, 580); g.moveTo(x + 84, 588); g.lineTo(x + 106, 588); g.stroke();
+    g.fillStyle = "#7fa8c9"; g.beginPath(); g.ellipse(x + 95, 569, 8, 3.4, -0.5, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(x + 102, 566); g.lineTo(x + 107, 562); g.lineTo(x + 106, 570); g.closePath(); g.fill();
+  });
+  g.restore();
+
   /* v2.3.1 — MURALHA DE MADEIRA NO PERÍMETRO (mapa oficial): paliçada de
      troncos cercando o reino inteiro pela BORDA do mapa, torres de vigia de
      madeira ao longo dela e o portão no lado sul, sobre a estrada. O antigo
@@ -3685,6 +4193,28 @@ function drawPerson(c, x, y, o) {
       mainH = { x: x + 10, y: yy + 2 }; offH = { x: x - 10, y: yy + 2 };
       mainS = { x: x + 8, y: yy - 9 }; offS = { x: x - 8, y: yy - 9 };
     }
+    /* v5.1 — EM QUAL MÃO ESTÁ CADA ITEM (correção do Rafael): a mão
+       DIREITA do personagem é a posição "main" (mainH/mainS) e a
+       ESQUERDA é a "off" (offH/offS) — a mesma convenção do golpe de
+       duas espadas e do protocolo da sala (mao "d" = main/direita,
+       "e" = off/esquerda). O gear do jogador local carrega
+       handL/handR (via syncEquip) e cada item é desenhado NA MÃO
+       ESCOLHIDA NA MOCHILA: escudo na esquerda aparece na esquerda,
+       espada/tocha na direita aparecem na direita. Sem handL/handR
+       no gear (personagem REMOTO, cujo protocolo só manda as ações,
+       não as mãos), vale o padrão antigo de cada item. */
+    var gHandL = gear.handL || null, gHandR = gear.handR || null;
+    function handSideOf(item, defMain) {
+      if (gHandR === item) return "main";
+      if (gHandL === item) return "off";
+      return defMain ? "main" : "off";
+    }
+    var swordSide = handSideOf("sword", true);
+    var shieldSide = handSideOf("shield", false);
+    var torchSide = handSideOf("torch", !gear.sword);
+    function handPt(sd) { return sd === "main" ? mainH : offH; }
+    function handSh(sd) { return sd === "main" ? mainS : offS; }
+    function handAng(sd) { return sd === "main" ? baseAng + swOff * atkBlend : baseAng - swOff * atkBlend; }
     function drawArm(s2, h2) {
       var mx2 = s2.x + (h2.x - s2.x) * 0.55, my2 = s2.y + (h2.y - s2.y) * 0.55;
       c.strokeStyle = shade(o.tunic, 0.8); c.lineWidth = 5.4; c.lineCap = "round";
@@ -3889,16 +4419,20 @@ function drawPerson(c, x, y, o) {
       /* CORTE EM ARCO (v2.6): durante o golpe a mão ORBITA o corpo seguindo
          o ângulo da lâmina — ombro, braço e mão descrevem o mesmo arco da
          varredura, e o rastro luminoso marca o caminho do corte. Funciona
-         igual com o escudo levantado: escudo numa mão, golpe na outra. */
+         igual com o escudo levantado: escudo numa mão, golpe na outra.
+         v5.1: ombro, mão e ângulo de repouso são os da MÃO QUE SEGURA
+         a espada (swordSide) — espada equipada na esquerda golpeia e
+         descansa na esquerda; na direita, na direita. */
+      var swS = handSh(swordSide), swH = handPt(swordSide);
       if (atkP >= 0) {
         drawSlashTrail(atkP, 0);
         var swp = swingAng(atkP, 0);
         var mh2 = { x: x + Math.cos(swp.ang) * 15, y: yy + 1 + Math.sin(swp.ang) * 15 };
-        drawArm(mainS, mh2);
+        drawArm(swS, mh2);
         drawSwordAt(mh2.x, mh2.y, swp.ang);
       } else {
-        drawArm(mainS, mainH);
-        drawSwordAt(mainH.x, mainH.y, baseAng + swOff * atkBlend);
+        drawArm(swS, swH);
+        drawSwordAt(swH.x, swH.y, handAng(swordSide));
       }
     }
     /* defesa ativa: a mão da espada vai PRIMEIRO (atrás) e o escudo
@@ -3916,7 +4450,7 @@ function drawPerson(c, x, y, o) {
        descrevia, mas o código desenhava a espada DEPOIS do escudo —
        o cabo inteiro ficava colado NA FRENTE da face do escudo, e a
        leitura era "espada ao lado", como o Rafael apontou na foto) */
-    if (shieldRaised && gear.sword && dir === "up" && atkP < 0) drawSwordAt(x + 11, yy - 12, baseAng + 0.5);
+    if (shieldRaised && gear.sword && dir === "up" && atkP < 0) drawSwordAt(x + (swordSide === "main" ? 11 : -11), yy - 12, baseAng + (swordSide === "main" ? 0.5 : -0.5)); /* v5.1: a lâmina desponta do lado da mão que segura a espada */
     if (shieldRaised) drawRaisedShield();
     if (shieldRaised && gear.sword && dir === "up" && atkP >= 0) drawSwordHand(); /* no golpe, a mão orbita POR CIMA do escudo, como nas outras direções */
     if (gear.bow) {
@@ -3992,17 +4526,28 @@ function drawPerson(c, x, y, o) {
         drawSwordAt(offH.x, offH.y, baseAng - swOff * atkBlend);
       }
     } else if (gear.shield && dir !== "up" && !o.shieldUp) {
-      /* escudo abaixado: pendurado no braço livre, ao lado do corpo */
-      drawArm(offS, offH);
-      drawShieldAt(offH.x - gfx * 1, offH.y + 6 + gfy * 1, 0.82);
+      /* escudo abaixado: pendurado no braço da MÃO QUE O SEGURA
+         (shieldSide, v5.1), ao lado do corpo — equipou na esquerda,
+         ele fica na esquerda; na direita, na direita */
+      var shH = handPt(shieldSide);
+      drawArm(handSh(shieldSide), shH);
+      drawShieldAt(shH.x - gfx * 1, shH.y + 6 + gfy * 1, 0.82);
     }
     if (gear.torch) {
       /* TOCHA (v3.3): na mão principal, cabo de madeira inclinado pra
          cima com a faixa embebida e a CHAMA tremulante na ponta. O
          brilho quente ao redor (discreto de dia, furando o véu à noite)
-         é desenhado nas passagens de luz de draw()/applyDayNight(). */
-      var thH = { x: mainH.x + gfx * 2, y: mainH.y - 1 };
-      drawArm(mainS, thH);
+         é desenhado nas passagens de luz de draw()/applyDayNight().
+         v4.9: com a ESPADA na mão principal (tocha + espada, uma em
+         cada mão), a tocha vai pra OUTRA mão — o desenho acompanha
+         os slots da mochila.
+         v5.1: a mão da tocha é a MÃO ESCOLHIDA NA MOCHILA (torchSide),
+         não mais "a outra" por padrão: tocha na esquerda fica na
+         esquerda, tocha na direita fica na direita, com ou sem
+         espada na outra mão. */
+      var tH0 = handPt(torchSide);
+      var thH = { x: tH0.x + gfx * 2, y: tH0.y - 1 };
+      drawArm(handSh(torchSide), thH);
       var tipX = thH.x + gfx * 3, tipY = thH.y - 14;
       c.strokeStyle = "#6b4423"; c.lineWidth = 3.6; c.lineCap = "round";
       c.beginPath(); c.moveTo(thH.x, thH.y + 3); c.lineTo(tipX, tipY + 5); c.stroke();
@@ -4146,11 +4691,12 @@ document.getElementById("npcCardClose").addEventListener("click", function () {
   if (dlg) closeDialogue(true); else hideNpcCard();
 });
 
-function showToast(msg, ms) {
+function showToast(msg, ms, warn) {
   toastEl.textContent = msg;
+  toastEl.classList.toggle("warn", !!warn); /* v4.9: warn = aviso em VERMELHO */
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, ms || 3400);
+  toastTimer = setTimeout(function () { toastEl.classList.remove("show"); toastEl.classList.remove("warn"); }, ms || 3400);
 }
 
 function findNearest() {
@@ -4174,7 +4720,7 @@ function findNearest() {
   PLACES.forEach(function (p) {
     var d = dist(player.x, player.y, p.x, p.y);
     if (d < p.r) {
-      var k = (p.resident || p.enter) ? "enter" : "place";
+      var k = p.shop ? "shop" : (p.resident || p.enter) ? "enter" : "place"; /* v4.7: barraquinhas da praça abrem a tela de comércio */
       if (k === "enter" && d < bdEnter) { bdEnter = d; bestEnter = { kind: "enter", ref: p, d: d }; }
       if (d < bd) { bd = d; best = { kind: k, ref: p, d: d }; }
     }
@@ -4336,7 +4882,9 @@ var INTERIORS = {
   ] },
   forja: { title: "Forja de Emberule", floor: "#5a4632", wall: "#3a2c1e", spawn: { x: 420, y: 496 }, items: [
     I("furnace", 84, 116, 96, 74, { label: "Fornalha" }),
-    I("anvil", 268, 190, 52, 34, { label: "Bigorna" }),
+    /* v4.7: a bigorna é o ponto de COMPRA DA ESPADA (500 moedas desde a v4.9) — item
+       de AÇÃO: interagir abre a tela da forja; comprada, a oferta some */
+    I("anvil", 268, 190, 52, 34, { label: "Bigorna", acao: "espada", btn: "COMPRAR", prompt: "Comprar a <b>espada</b> na <b>bigorna</b>" }),
     I("barrel", 356, 176, 34, 40, { label: "Barril de têmpera" }),
     I("coal", 470, 130, 74, 44, { label: "Pilha de carvão" }),
     I("rack", 566, 112, 84, 40, { label: "Suporte de espadas" }),
@@ -4352,6 +4900,16 @@ var INTERIORS = {
     I("support", 180, 240, 20, 64, { label: "Escora de madeira" }),
     I("support", 500, 300, 20, 64, { label: "Escora de madeira" }),
     I("barrel", 130, 350, 34, 40, { label: "Barril de ferramentas" }),
+    /* v4.7: LAMPARINAS no caminho da galeria — a luz MÍNIMA de quem
+       ainda não tem a tocha (s:0, decoração/luz, sem colisão) */
+    I("lamp", 356, 420, 18, 26, { s: 0 }),
+    I("lamp", 238, 268, 18, 26, { s: 0 }),
+    I("lamp", 470, 196, 18, 26, { s: 0 }),
+    I("lamp", 622, 330, 18, 26, { s: 0 }),
+    /* v4.7: O BAÚ DA TOCHA — no fundo nordeste da galeria, depois da
+       pilha de minério. Item de AÇÃO com colisão de móvel: abrir
+       libera a tocha pra sempre (selo DA MINA); aberto, fica vazio */
+    I("bau", 664, 138, 56, 42, { label: "Baú antigo", acao: "bau", btn: "ABRIR", prompt: "Abrir o <b>baú antigo</b>" }),
     I("plaque", 420, 108, 54, 36, { s: 0, label: "Aviso da galeria", info: plaqueInfo("Mina de Ferro", "Leonardo · Minerador", ["Galeria principal da mina: trilhos, escoras de madeira e o veio de ferro que alimenta a forja.", "Lá no fundo, onde a luz não chega, o Leonardo jura que tem barulho onde não devia ter..."]) })
   ] },
   hospital: { title: "Casa de Cura", floor: "#77603c", wall: "#4a3a22", spawn: { x: 420, y: 496 }, items: [
@@ -4528,8 +5086,8 @@ function findInteriorNearest() {
   }
   curInt.items.forEach(function (it) {
     if (nn && it.k === "mannequin") return;
-    if (!it.info && !it.vestir) return;
-    var kk = it.vestir ? "wardrobe" : "intinfo"; /* v3.1: armário da própria casa = ponto de vestuário */
+    if (!it.info && !it.vestir && !it.acao) return;
+    var kk = it.vestir ? "wardrobe" : (it.acao ? "intacao" : "intinfo"); /* v3.1: armário = vestuário · v4.7: itens de AÇÃO (bigorna da espada, baú da mina) */
     var d = dist(player.x, player.y, it.x + it.w / 2, it.y + it.h / 2);
     if (d < 62) {
       if (d < bd) { if (best) { alt = best; ad = bd; } bd = d; best = { kind: kk, ref: it, d: d }; }
@@ -4556,7 +5114,7 @@ function intInfoDe(it) {
       "Senta, viajante! Kimberling, da Taverna do Ember Dourado.",
       kimMissaoLinha(),
       kimEncLinha(),
-      "Pesque as espécies do pedido e elas contam na hora — sem guardar nada. Completou, eu já anoto a próxima encomenda. E nada de moeda: a Kim paga em XP de pescador."
+      "Pesque as espécies do pedido e elas contam na hora pra encomenda — a Kim paga em XP de pescador. O que sobrar vai pro seu cesto: vende na Feira de Alimentos, na quadra leste ao norte da praça, que é onde o peixe vira moeda neste reino."
     ]);
     lakeQuestAccept();
     return fichaKim;
@@ -4573,6 +5131,8 @@ function interact() {
   if (nearest.kind === "exit") { exitInterior(); return; }
   if (nearest.kind === "wardrobe") { openWardrobeEditor(); return; }
   if (nearest.kind === "intinfo") { openInfoDialogue(intInfoDe(nearest.ref)); return; }
+  if (nearest.kind === "intacao") { runIntAcao(nearest.ref); return; }
+  if (nearest.kind === "shop") { openShop(nearest.ref.shop); return; }
   if (nearest.kind === "enter") { enterInterior(nearest.ref); return; }
   openDialogue(nearest.kind, nearest.ref);
 }
@@ -4589,6 +5149,8 @@ function interactAlt() {
   if (a.kind === "exit") { exitInterior(); return; }
   if (a.kind === "wardrobe") { openWardrobeEditor(); return; }
   if (a.kind === "intinfo") { openInfoDialogue(intInfoDe(a.ref)); return; }
+  if (a.kind === "intacao") { runIntAcao(a.ref); return; }
+  if (a.kind === "shop") { openShop(a.ref.shop); return; }
   if (a.kind === "npc") { openDialogue("npc", a.ref); return; }
 }
 
@@ -4611,7 +5173,7 @@ canvas.addEventListener("pointerdown", function (e) {
     if (dist(p.x, p.y, INT_DOOR.x, INT_DOOR.y) < 46 && dist(player.x, player.y, INT_DOOR.x, INT_DOOR.y) < 110) { exitInterior(); return; }
     var ihit = null, ihd = 1e9;
     curInt.items.forEach(function (it) {
-      if (!it.info && !it.vestir) return;
+      if (!it.info && !it.vestir && !it.acao) return;
       var d = dist(p.x, p.y, it.x + it.w / 2, it.y + it.h / 2);
       if (d < 48 && d < ihd) { ihd = d; ihit = it; }
     });
@@ -4619,7 +5181,9 @@ canvas.addEventListener("pointerdown", function (e) {
       /* v3.5: à noite, tocar no lugar do manequim é falar com o morador que está em casa */
       var tapNpc = (ihit.k === "mannequin") ? interiorNightNpc() : null;
       if (tapNpc) openDialogue("npc", tapNpc);
-      else if (ihit.vestir) openWardrobeEditor(); else openInfoDialogue(intInfoDe(ihit));
+      else if (ihit.vestir) openWardrobeEditor();
+      else if (ihit.acao) runIntAcao(ihit);
+      else openInfoDialogue(intInfoDe(ihit));
       return;
     }
     return; /* v3.9.6: tocar no chão do interior NÃO anda mais — só o joystick move */
@@ -4627,7 +5191,7 @@ canvas.addEventListener("pointerdown", function (e) {
   /* tocar num morador/lugar próximo = interagir */
   var hit = null, hd = 1e9, hitPlace = null, hdPlace = 1e9;
   if (!isKingdomNight()) NPCS.forEach(function (n) { var d = dist(p.x, p.y, n.x, n.y - 10); if (d < 44 && d < hd) { hd = d; hit = { kind: "npc", ref: n }; } }); /* v3.5: à noite, rua vazia */
-  PLACES.forEach(function (pl) { var d = dist(p.x, p.y, pl.x, pl.y); if (d < 40 && d < hdPlace) { hdPlace = d; hitPlace = { kind: (pl.resident || pl.enter) ? "enter" : "place", ref: pl }; } });
+  PLACES.forEach(function (pl) { var d = dist(p.x, p.y, pl.x, pl.y); if (d < 40 && d < hdPlace) { hdPlace = d; hitPlace = { kind: pl.shop ? "shop" : (pl.resident || pl.enter) ? "enter" : "place", ref: pl }; } });
   /* v2.3: toque bem em cima da porta = a porta tem prioridade no seu próprio
      tile, mesmo com um NPC colado nela; longe da porta, vale o alvo mais
      próximo do toque, como sempre foi */
@@ -4635,6 +5199,7 @@ canvas.addEventListener("pointerdown", function (e) {
   if (hit && dist(player.x, player.y, hit.ref.x, hit.ref.y) < 120) {
     if (dlg) advanceDialogue();
     else if (hit.kind === "enter") enterInterior(hit.ref);
+    else if (hit.kind === "shop") openShop(hit.ref.shop);
     else openDialogue(hit.kind, hit.ref);
     return;
   }
@@ -4651,6 +5216,7 @@ var joyBase = document.getElementById("joyBase"), joyStick = document.getElement
 window.addEventListener("touchstart", function (e) {
   if (mapOpen) return; /* mapa completo aberto: o toque é do mapa, não do joystick */
   if (fishingOpen) return; /* v4.0: com a tela da pesca aberta, o toque é do anzol, não do joystick */
+  if (shopOpen) return; /* v4.7: com a tela de comércio aberta, o toque é da loja, não do joystick */
   document.body.classList.add("touch");
   initAudio();
   for (var i = 0; i < e.changedTouches.length; i++) {
@@ -4691,156 +5257,168 @@ window.addEventListener("touchcancel", joyEnd);
 
 document.getElementById("interactBtn").addEventListener("click", function () { initAudio(); if (started) interact(); });
 
-/* v2.5 — equipamentos em CONJUNTOS: tocar num botão monta o conjunto
-   inteiro (espada já vem com o escudo; o arco vai sozinho) e guarda o que
-   não cabe nas mãos. ATACAR surge com arma equipada; ESCUDO surge com o
-   escudo equipado e funciona segurando o botão */
+/* v4.9 — MOCHILA: o botão da mochila (mesmo lugar do antigo botão de
+   equipamento) abre o PAINEL DA MOCHILA. ATACAR surge com espada ou
+   arco na mão; ESCUDO surge com o escudo na mão e funciona segurando
+   o botão — as ações leem o `equip` derivado das mãos, como sempre */
 function refreshEquipUI() {
-  document.getElementById("eqSword").classList.toggle("on", equip.sword);
-  document.getElementById("eqShield").classList.toggle("on", equip.shield);
-  document.getElementById("eqBow").classList.toggle("on", equip.bow);
-  document.getElementById("eqTorch").classList.toggle("on", equip.torch);
   document.getElementById("atkBtn").classList.toggle("show", started && (equip.sword || equip.bow));
   document.getElementById("defBtn").classList.toggle("show", started && equip.shield);
   if (!equip.shield) setShieldUp(false);
-  syncEquipButton(); /* v3.4: o botão único de equipamento mostra o ícone do item da mão */
+  refreshCoinHud(); /* v4.7: o indicador de flechas acompanha o arco equipado */
+  if (backpackOpen) renderBackpack();
 }
-function setEquipMode(mode) { equipMode = mode; syncEquip(); refreshEquipUI(); }
-document.getElementById("eqSword").addEventListener("click", function () {
-  initAudio();
-  if (equipMode === "swordShield") {
-    setEquipMode("dual");
-    showToast("Duas espadas — uma em cada mão. O escudo voltou pra mochila.");
-  } else if (equipMode === "dual") {
-    setEquipMode("none");
-    showToast("Espadas guardadas na mochila.");
-  } else if (equipMode === "sword" && !shieldUnlocked()) {
-    /* v4.1: sem o resgate, o ciclo da espada NÃO passa pelo escudo */
-    setEquipMode("dual");
-    showToast("Duas espadas — uma em cada mão. O escudo espera no fundo do lago.");
-  } else if (shieldUnlocked()) {
-    setEquipMode("swordShield");
-    showToast("Espada e escudo equipados juntos — um em cada mão.");
+/* ---------- v4.9: o catálogo das armas da mochila ----------
+   Ícone, nome e selo de origem de cada arma. A mochila só LISTA o que
+   itemUnlocked() libera: arma não conquistada não aparece — nem com
+   cadeado, nem com dica (regra do Rafael, 2026-12-22). */
+var WEAPON_INFO = {
+  sword: { nome: "Espada", selo: "DA FORJA", svg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 19 17.5 6.5\"/><path d=\"M14 4l6 6-3.5 1L14 8z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M3.5 16.5 7.5 20.5\"/></svg>" },
+  shield: { nome: "Escudo", selo: "DO LAGO", svg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z\"/></svg>" },
+  bow: { nome: "Arco", selo: "", svg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M7 3c5 3.4 5 14.6 0 18\"/><path d=\"M7 3v18\" stroke-width=\"1.2\"/><path d=\"M7 12h11M15 8.5 18.5 12 15 15.5\"/></svg>" },
+  torch: { nome: "Tocha", selo: "DA MINA", svg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.5c1.2 3-2.2 4.6-2.2 7.3a2.2 2.2 0 0 0 4.4 0c0-1.1-.7-1.9-.7-3 1.7 1.1 2.9 2.9 2.9 4.9a4.4 4.4 0 1 1-8.8 0C7.6 7.3 11 5.4 12 2.5z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10.8 15.5 9.6 21h2.6l-.7-5.5\"/></svg>" }
+};
+var WEAPON_ORDER = ["sword", "shield", "bow", "torch"];
+var ARROW_SVG = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 20 19 5\"/><path d=\"M13 4l7 1-1 7\"/><path d=\"M4 20l1.2-4.2L9.4 14.6z\" fill=\"currentColor\" stroke=\"none\"/></svg>";
+var backpackOpen = false;
+function packSlotHtml(el, label, item) {
+  if (item && WEAPON_INFO[item]) {
+    el.classList.add("filled");
+    el.innerHTML = "<span class=\"ps-item\">" + WEAPON_INFO[item].svg + "</span><span class=\"ps-label\">" + label + "<br>" + WEAPON_INFO[item].nome + "</span>";
   } else {
-    setEquipMode("sword");
-    showToast("Espada equipada. O escudo só vem depois do resgate no lago.");
+    el.classList.remove("filled");
+    el.innerHTML = "<span class=\"ps-label\">" + label + "</span><span class=\"ps-item\">vazio</span>";
   }
-  talkSound();
-});
-document.getElementById("eqShield").addEventListener("click", function () {
-  initAudio();
-  if (!shieldUnlocked()) {
-    /* v4.1 — bloqueado: o escudo está no fundo do lago, e é lá que se libera */
-    showToast("Escudo bloqueado: ele está no fundo do lago. Pesque no píer, desça os 30 m e resgate o seu pra liberar.");
-    talkSound();
-    return;
-  }
-  if (equipMode === "swordShield") {
-    setEquipMode("sword");
-    showToast("Escudo guardado. A outra mão ficou livre.");
-  } else if (equipMode === "sword") {
-    setEquipMode("swordShield");
-    showToast("Escudo equipado na mão que estava livre.");
-  } else if (equipMode === "dual") {
-    showToast("Sem mão livre: as duas mãos estão com espadas — o escudo não equipa.");
-  } else if (equipMode === "bow") {
-    showToast("Com o arco nas duas mãos, não dá pra segurar o escudo.");
-  } else {
-    showToast("Equipe a espada primeiro — o escudo acompanha o conjunto.");
-  }
-  talkSound();
-});
-document.getElementById("eqBow").addEventListener("click", function () {
-  initAudio();
-  if (equipMode === "bow") {
-    setEquipMode("none");
-    showToast("Arco guardado na mochila.");
-  } else {
-    setEquipMode("bow");
-    showToast("Arco equipado sozinho — ele ocupa as duas mãos.");
-  }
-  talkSound();
-});
-/* v3.3 — TOCHA: tocar acende (guarda o conjunto atual e segura a tocha
-   numa mão, com chama e luz de verdade à noite); tocar de novo apaga e
-   devolve o conjunto guardado, sem perder nada */
-document.getElementById("eqTorch").addEventListener("click", function () {
-  initAudio();
-  if (equipMode === "torch") {
-    setEquipMode(torchPrevMode);
-    showToast("Tocha apagada e guardada. Seu conjunto anterior voltou pras mãos.");
-  } else {
-    torchPrevMode = equipMode;
-    setEquipMode("torch");
-    showToast("Tocha acesa numa mão — ela ilumina o caminho, principalmente à noite.");
-  }
-  /* v3.9: acender/apagar a tocha avisa a sala — os outros veem a chama
-     e o halo no meu personagem enquanto ela estiver acesa */
-  salaEnviarAcao({ t: "acao", acao: "tocha", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y), ativo: equipMode === "torch" });
-  talkSound();
-});
-/* v3.4 — BOTÃO ÚNICO DE EQUIPAMENTO + LISTA (pedido do Rafael): a barra
-   de slots exposta virou UM botão discreto, com o ÍCONE do item
-   que está na mão. Tocar no botão abre a LISTA com os mesmos 4 slots;
-   tocar num item equipa (a lógica de conjuntos/mãos é a MESMA da v3.3,
-   nos handlers acima) e a lista fecha sozinha; tocar no botão de novo
-   fecha a lista sem trocar nada.
-   v3.5 — POSIÇÃO E FORMATO FINAIS (pedido do Rafael, 13:19–13:20): o
-   botão saiu do topo pro CANTO DIREITO, no meio da altura da tela, e a
-   lista virou um MENU EM ARCO que abre pra esquerda (só CSS — a lógica
-   daqui pra baixo é a mesma da v3.4). */
-var equipListOpen = false;
-var EQUIP_MODE_LABEL = { swordShield: "espada e escudo", dual: "duas espadas", sword: "espada", bow: "arco", torch: "tocha acesa", none: "mochila vazia" };
-var EQUIP_MODE_ICON = { swordShield: "eqSword", dual: "eqSword", sword: "eqSword", bow: "eqBow", torch: "eqTorch" };
-var BACKPACK_SVG = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9a6 6 0 0 1 12 0v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/><path d=\"M9 9V7a3 3 0 0 1 6 0v2\"/><rect x=\"9.6\" y=\"13.5\" width=\"4.8\" height=\"4\" rx=\"1\"/></svg>";
-function syncEquipButton() {
-  var btn = document.getElementById("equipBtn"), icon = document.getElementById("equipBtnIcon");
-  var srcId = EQUIP_MODE_ICON[equipMode];
-  icon.innerHTML = "";
-  if (srcId) {
-    var src = document.getElementById(srcId).querySelector("svg");
-    if (src) icon.appendChild(src.cloneNode(true));
-  } else {
-    icon.innerHTML = BACKPACK_SVG; /* modo "none": nada nas mãos, mostra a mochila */
-  }
-  btn.setAttribute("aria-label", "Equipamento atual: " + (EQUIP_MODE_LABEL[equipMode] || "espada") + " — tocar pra " + (equipListOpen ? "fechar" : "abrir") + " o menu em arco de equipamentos");
 }
-function setEquipList(open) {
-  equipListOpen = open;
-  document.getElementById("equipList").classList.toggle("open", open);
+function packArmorHtml(el, label) {
+  el.classList.remove("filled");
+  el.innerHTML = "<span class=\"ps-label\">" + label + "</span><span class=\"ps-item\">vazio</span>";
+}
+function drawPackPreview() {
+  var pc = document.getElementById("packCanvas");
+  if (!pc) return;
+  var g = pc.getContext("2d");
+  g.clearRect(0, 0, pc.width, pc.height);
+  g.fillStyle = "#476b2c"; g.fillRect(0, 0, pc.width, pc.height);
+  g.fillStyle = "rgba(0,0,0,.14)"; g.fillRect(0, pc.height - 24, pc.width, 24);
+  g.save();
+  g.translate(pc.width / 2, 62); g.scale(1.9, 1.9);
+  /* a prévia usa EXATAMENTE o mesmo desenho do jogador em jogo, com o
+     equipamento que está nas mãos agora (espada, escudo, arco, tocha) */
+  drawPerson(g, 0, 0, {
+    tunic: custom.cima, trim: "#e0aa4e", hair: custom.cabelo, hairStyle: custom.estilo, skin: custom.pele,
+    beard: custom.barba, beardColor: custom.corBarba,
+    pants: custom.calca, shoes: custom.sapato, female: custom.genero === "F",
+    moving: false, walk: 0, idle: 1.1, face: 0, dir: "down",
+    gear: equip, shieldUp: false, atkP: -1, atkHand: "main"
+  });
+  g.restore();
+}
+function weaponStatusTxt(id) {
+  if (id === "bow") return handL === "bow" ? "<b>nas duas mãos</b>" : "guardada";
+  var l = handL === id, r = handR === id;
+  if (l && r) return "<b>nas duas mãos</b>";
+  if (l) return "<b>mão esquerda</b>";
+  if (r) return "<b>mão direita</b>";
+  return "guardada";
+}
+function renderBackpack() {
+  /* os slots em volta do personagem: mãos com o que está equipado;
+     armadura (capacete, peitoral, pernas) sempre vazia por enquanto —
+     nenhuma peça de armadura existe no jogo ainda */
+  packSlotHtml(document.getElementById("slotHandL"), "MÃO ESQUERDA", handL);
+  packSlotHtml(document.getElementById("slotHandR"), "MÃO DIREITA", handR);
+  packArmorHtml(document.getElementById("slotHelmet"), "CAPACETE");
+  packArmorHtml(document.getElementById("slotChest"), "PEITORAL");
+  packArmorHtml(document.getElementById("slotLegs"), "PERNAS");
+  drawPackPreview();
+  /* ARMAS: só as conquistadas, cada uma com seu desenho e seu selo */
+  var wEl = document.getElementById("packWeapons"), html = "";
+  WEAPON_ORDER.forEach(function (id) {
+    if (!itemUnlocked(id)) return; /* não conquistou: NÃO aparece */
+    var w = WEAPON_INFO[id];
+    html += "<div class=\"pack-weapon\" data-weapon=\"" + id + "\">"
+      + "<div class=\"pw-top\"><span class=\"pw-ico\">" + w.svg + "</span>"
+      + "<span class=\"pw-name\">" + w.nome + (w.selo ? "<span class=\"pw-seal\">" + w.selo + "</span>" : "") + "</span>"
+      + "<span class=\"pw-status\">" + weaponStatusTxt(id) + "</span></div>"
+      + "<div class=\"pack-actions\">";
+    if (id === "bow") {
+      html += "<button class=\"pack-act" + (handL === "bow" ? " on" : "") + "\" type=\"button\" data-equip=\"bow\" data-hand=\"B\">" + (handL === "bow" ? "Guardar o arco" : "Equipar (duas mãos)") + "</button>";
+    } else {
+      html += "<button class=\"pack-act" + (handL === id ? " on" : "") + "\" type=\"button\" data-equip=\"" + id + "\" data-hand=\"L\">" + (handL === id ? "Guardar (mão esq.)" : "Mão esquerda") + "</button>"
+        + "<button class=\"pack-act" + (handR === id ? " on" : "") + "\" type=\"button\" data-equip=\"" + id + "\" data-hand=\"R\">" + (handR === id ? "Guardar (mão dir.)" : "Mão direita") + "</button>";
+    }
+    /* v5.0: a espada mostra a QUANTIDADE real do inventário — com 1 só,
+       a linha avisa que a segunda mão pede a segunda espada */
+    if (id === "sword") {
+      html += swordCount() >= 2
+        ? "<p style=\"font-size:12.5px;color:#cdb287;margin:7px 0 0\">Você tem <b style=\"color:#ffe9ad\">2 espadas</b> — dá pra usar uma em cada mão.</p>"
+        : "<p style=\"font-size:12.5px;color:#cdb287;margin:7px 0 0\">Você tem <b style=\"color:#ffe9ad\">1 espada</b>. Pra usar uma em cada mão, compre a segunda na forja ou encontre uma numa missão.</p>";
+    }
+    html += "</div></div>";
+  });
+  if (!html) html = "<p class=\"fish-empty\">Você ainda não conquistou nenhuma arma. As armas que conquistar aparecem aqui, prontas pra equipar.</p>";
+  wEl.innerHTML = html;
+  wEl.querySelectorAll("[data-equip]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      initAudio();
+      var id = btn.getAttribute("data-equip"), hand = btn.getAttribute("data-hand");
+      if (id === "bow") {
+        if (handL === "bow") { clearHand("L"); showToast("Arco guardado na mochila."); }
+        else if (equipItemHand("bow", "L")) showToast("Arco equipado — ele ocupa as duas mãos.");
+      } else if (hand === "L") {
+        if (handL === id) { clearHand("L"); showToast(WEAPON_INFO[id].nome + " guardada na mochila."); }
+        else if (equipItemHand(id, "L")) showToast(WEAPON_INFO[id].nome + " na mão esquerda.");
+      } else {
+        if (handR === id) { clearHand("R"); showToast(WEAPON_INFO[id].nome + " guardada na mochila."); }
+        else if (equipItemHand(id, "R")) showToast(WEAPON_INFO[id].nome + " na mão direita.");
+      }
+      talkSound();
+    });
+  });
+  /* ITENS: os recursos contáveis do jogo (flechas, moedas e o cesto) */
+  var cestoN = 0;
+  if (pescaSave && pescaSave.cesto) for (var k in pescaSave.cesto) cestoN += pescaSave.cesto[k] || 0;
+  document.getElementById("packItems").innerHTML =
+    "<div class=\"pack-item\"><span class=\"pi-ico\">" + ARROW_SVG + "</span><span><span class=\"pi-name\">Flechas</span><br><span class=\"pi-meta\">cada tiro de arco gasta 1</span></span><span class=\"pi-qtd\">×" + ((pescaSave && pescaSave.flechas) || 0) + "</span></div>"
+    + "<div class=\"pack-item\"><span class=\"pi-ico\">" + COIN_SVG + "</span><span><span class=\"pi-name\">Moedas</span><br><span class=\"pi-meta\">a moeda do reino</span></span><span class=\"pi-qtd\">×" + ((pescaSave && pescaSave.moedas) || 0) + "</span></div>"
+    + "<div class=\"pack-item\"><span class=\"pi-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z\"/><path d=\"M8 10l3.2-6.4M16 10l-1.6-3.2\"/></svg></span><span><span class=\"pi-name\">Peixes no cesto</span><br><span class=\"pi-meta\">pra vender na Feira de Alimentos</span></span><span class=\"pi-qtd\">×" + cestoN + "</span></div>";
+}
+function setBackpack(open) {
+  backpackOpen = open;
+  document.getElementById("backpack").classList.toggle("hidden", !open);
   document.getElementById("equipBtn").setAttribute("aria-expanded", open ? "true" : "false");
-  syncEquipButton();
+  if (open) renderBackpack();
   updateReadingFade();
 }
-document.getElementById("equipBtn").addEventListener("click", function () { initAudio(); setEquipList(!equipListOpen); });
-["eqSword", "eqShield", "eqBow", "eqTorch"].forEach(function (id) {
-  /* registrado DEPOIS dos handlers de equipar acima: o toque no item
-     equipa (ou avisa, nos casos sem mão livre) e a lista fecha sozinha */
-  document.getElementById(id).addEventListener("click", function () { setEquipList(false); });
-});
+document.getElementById("equipBtn").addEventListener("click", function () { initAudio(); setBackpack(!backpackOpen); });
+document.getElementById("packClose").addEventListener("click", function () { initAudio(); setBackpack(false); talkSound(); });
+/* tocar no slot de uma mão guarda o que estiver nela (o arco sai das duas) */
+document.getElementById("slotHandL").addEventListener("click", function () { initAudio(); if (handL) { clearHand("L"); showToast("Mão esquerda livre — o item voltou pra mochila."); talkSound(); } });
+document.getElementById("slotHandR").addEventListener("click", function () { initAudio(); if (handR) { clearHand("R"); showToast("Mão direita livre — o item voltou pra mochila."); talkSound(); } });
 /* v3.4 — SEMITRANSPARÊNCIA COM TEXTO ABERTO (pedido do Rafael): com
    qualquer texto/painel de leitura aberto (diálogo, ficha do morador,
-   editor/armário, ajuda, mapa, sobre, abertura — e a própria lista de
-   equipamentos), ATACAR/ESCUDO e o botão de equipamento ficam meio
-   invisíveis (body.reading-open, regra no CSS); fechou o texto, voltam
-   à opacidade normal. Um MutationObserver nas classes desses painéis
+   editor/armário, ajuda, mapa, sobre, abertura — e a própria mochila),
+   ATACAR/ESCUDO e o botão da mochila ficam meio invisíveis
+   (body.reading-open, regra no CSS); fechou o texto, voltam à
+   opacidade normal. Um MutationObserver nas classes desses painéis
    cobre todos os caminhos de abrir/fechar sem tocar em cada um. */
 function updateReadingFade() {
   var dlgOpen = document.getElementById("dialogue").classList.contains("show");
   var cardOpen = npcCardEl.classList.contains("show");
   var chatOpen = document.getElementById("chatPanel").classList.contains("open"); /* v3.9: chat aberto também é "texto aberto" */
-  var ovOpen = false, ovs = document.querySelectorAll(".overlay"), i;
-  for (i = 0; i < ovs.length; i++) if (!ovs[i].classList.contains("hidden")) { ovOpen = true; break; }
-  if ((dlgOpen || cardOpen || ovOpen) && equipListOpen) {
-    /* um painel de leitura abriu por cima: a lista de equipamentos fecha */
-    equipListOpen = false;
-    document.getElementById("equipList").classList.remove("open");
+  var ovOpen = false, otherOvOpen = false, ovs = document.querySelectorAll(".overlay"), i;
+  for (i = 0; i < ovs.length; i++) if (!ovs[i].classList.contains("hidden")) { ovOpen = true; if (ovs[i].id !== "backpack") otherOvOpen = true; }
+  if ((dlgOpen || cardOpen || otherOvOpen) && backpackOpen) {
+    /* um painel de leitura abriu por cima: a mochila fecha */
+    backpackOpen = false;
+    document.getElementById("backpack").classList.add("hidden");
     document.getElementById("equipBtn").setAttribute("aria-expanded", "false");
   }
-  document.body.classList.toggle("reading-open", dlgOpen || cardOpen || ovOpen || equipListOpen || chatOpen);
+  document.body.classList.toggle("reading-open", dlgOpen || cardOpen || ovOpen || chatOpen);
 }
 var readingObs = new MutationObserver(updateReadingFade);
-["dialogue", "npcCard", "intro", "createChar", "fullmap", "about", "help", "equipList", "chatPanel", "fishing"].forEach(function (id) {
+["dialogue", "npcCard", "intro", "createChar", "fullmap", "about", "help", "backpack", "chatPanel", "fishing"].forEach(function (id) {
   var el = document.getElementById(id);
   if (el) readingObs.observe(el, { attributes: true, attributeFilter: ["class"] });
 });
@@ -4872,6 +5450,15 @@ function doAttack() {
   if (player.atkT > 0) return;
   lastAtkFire = performance.now();
   if (equip.bow) {
+    /* v4.7 — FLECHA É RECURSO CONTÁVEL: cada tiro gasta 1 do estoque
+       salvo; com o estoque zerado o arco NÃO atira e avisa onde
+       comprar mais (a regra já vale, ligada ao tiro do arco) */
+    if ((pescaSave.flechas || 0) <= 0) {
+      showToast("Sem flechas! Compre na barraca de bugigangas, na quadra oeste.");
+      pluck(140, 0.12, 0.1, "sawtooth");
+      return;
+    }
+    pescaSave.flechas--; pescaStore();
     player.atkDur = BOW_DUR; player.atkT = BOW_DUR;
     /* a flecha nasce DO ARCO, não do centro do boneco: a origem é a posição
        desenhada da mão + arco (mainH + avanço na direção do tiro), já
@@ -6128,6 +6715,8 @@ function update(dt, now) {
     }
     else if (nearest.kind === "boat") { label = "Navegar no <b>barquinho do píer</b>"; btnLabel = "NAVEGAR"; }
     else if (nearest.kind === "fish") { label = "Pescar no <b>lago de Emberule</b>"; btnLabel = "PESCAR"; }
+    else if (nearest.kind === "shop") { label = (nearest.ref.shop === "feira" ? "Vender peixe na " : "Comprar na ") + "<b>" + nearest.ref.name + "</b>"; btnLabel = nearest.ref.shop === "feira" ? "VENDER" : "COMPRAR"; }
+    else if (nearest.kind === "intacao") { label = nearest.ref.prompt || ("Usar <b>" + (nearest.ref.label || "") + "</b>"); btnLabel = nearest.ref.btn || "USAR"; }
     else if (nearest.kind === "boatout") { label = "Desembarcar no <b>píer</b>"; btnLabel = "SAIR"; }
     else { label = "Ver <b>" + nearest.ref.name + "</b>"; btnLabel = "VER"; }
     var html = label;
@@ -6147,6 +6736,8 @@ function update(dt, now) {
       : altNearest.kind === "npc" ? "FALAR"
       : altNearest.kind === "fish" ? "PESCAR"
       : altNearest.kind === "boat" ? "NAVEGAR"
+      : altNearest.kind === "shop" ? (altNearest.ref.shop === "feira" ? "VENDER" : "COMPRAR")
+      : altNearest.kind === "intacao" ? (altNearest.ref.btn || "USAR")
       : altNearest.kind === "exit" ? "SAIR" : "VER";
     altBtn.classList.add("show");
     altBtn.classList.add("pulse");
@@ -6506,6 +7097,55 @@ function drawIntItem(c, it, t) {
       c.fillStyle = "rgba(255,235,200,.35)"; c.beginPath(); c.arc(cx - 2.8, mtTop - 15, 2.8, 0, 7); c.fill();
       c.fillStyle = "#8a5f33"; c.fillRect(cx - 2, mtTop - 23, 4, 3.4);
       break;
+    case "lamp":
+      /* v4.7 — LAMPARINA DA MINA: postinho de madeira com a lamparina de
+         vidro e chama tremulando — a luz mínima da galeria pra quem
+         ainda não tem a tocha. Item s:0: decoração/luz, sem colisão */
+      c.fillStyle = "#4c3319"; c.fillRect(cx - 2.4, y + 12, 4.8, h - 12);
+      c.fillStyle = "#3a2812"; c.beginPath(); c.ellipse(cx, y + h + 1, 8, 2.6, 0, 0, 7); c.fill();
+      c.fillStyle = "rgba(200,225,255,.30)"; rr(c, cx - 5.4, y + 2, 10.8, 11, 3); c.fill();
+      c.strokeStyle = "#2e2a26"; c.lineWidth = 1.4; rr(c, cx - 5.4, y + 2, 10.8, 11, 3); c.stroke();
+      var lf2 = 1 + Math.sin(t * 11 + x * 2.1) * 0.18;
+      c.fillStyle = "#e8862a";
+      c.beginPath(); c.moveTo(cx, y + 11 - 6.4 * lf2); c.quadraticCurveTo(cx + 3.2, y + 8, cx + 1.8, y + 11); c.quadraticCurveTo(cx, y + 12.4, cx - 1.8, y + 11); c.quadraticCurveTo(cx - 3.2, y + 8, cx, y + 11 - 6.4 * lf2); c.fill();
+      c.fillStyle = "#f5d78a"; c.beginPath(); c.arc(cx, y + 10.4, 1.5, 0, 7); c.fill();
+      break;
+    case "bau":
+      /* v4.7 — O BAÚ DA TOCHA (mina): baú de madeira com tampa arqueada,
+         faixas de ferro e cadeado dourado. FECHADO, uma fresta de luz
+         quente escapa da tampa — tem coisa boa lá dentro. ABERTO
+         (tocha já conquistada), a tampa fica levantada e o interior
+         escuro e vazio */
+      shadow();
+      var bauAberto = (typeof pescaSave !== "undefined") && !!pescaSave && !!pescaSave.tocha;
+      if (bauAberto) {
+        /* tampa levantada pra trás */
+        c.fillStyle = "#6e4f24"; rr(c, x + 2, y - 13, w - 4, 15, 5); c.fill();
+        c.fillStyle = "#54380f"; c.fillRect(x + 2, y + 1, w - 4, 3);
+        /* boca aberta, interior vazio */
+        c.fillStyle = "#171008"; rr(c, x + 3, y + 8, w - 6, 12, 3); c.fill();
+        c.fillStyle = "#8a6a38"; rr(c, x, y + 16, w, h - 16, 4); c.fill();
+        c.strokeStyle = "#54380f"; c.lineWidth = 3; rr(c, x + 2, y + 18, w - 4, h - 20, 3); c.stroke();
+        c.fillStyle = "#3f3a33"; c.fillRect(cx - 3, y + 20, 6, 8);
+      } else {
+        /* corpo + tampa arqueada */
+        c.fillStyle = "#8a6a38"; rr(c, x, y + 12, w, h - 12, 4); c.fill();
+        c.fillStyle = "#96622f";
+        c.beginPath(); c.moveTo(x, y + 14); c.quadraticCurveTo(cx, y - 8, x + w, y + 14); c.closePath(); c.fill();
+        c.fillStyle = "#7a5a30"; c.fillRect(x, y + 13, w, 3);
+        /* fresta de luz quente escapando da tampa */
+        c.fillStyle = "rgba(245,197,66," + (0.55 + 0.3 * Math.sin(t * 2.6 + x)).toFixed(3) + ")";
+        c.fillRect(x + 3, y + 15.4, w - 6, 1.8);
+        /* faixas de ferro verticais */
+        c.fillStyle = "#3f3a33"; c.fillRect(x + 8, y + 2, 6, h - 4); c.fillRect(x + w - 14, y + 2, 6, h - 4);
+        c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(x + 8, y + 2, 2, h - 4); c.fillRect(x + w - 14, y + 2, 2, h - 4);
+        /* cadeado dourado */
+        c.fillStyle = "#d99b35"; rr(c, cx - 5, y + 15, 10, 9, 2); c.fill();
+        c.strokeStyle = "#8a5f14"; c.lineWidth = 1.8;
+        c.beginPath(); c.arc(cx, y + 15, 3.6, Math.PI, 0); c.stroke();
+        c.fillStyle = "#171008"; c.beginPath(); c.arc(cx, y + 19, 1.6, 0, 7); c.fill();
+      }
+      break;
     case "wtorch":
       /* v3.5 — TOCHINHA DE PAREDE do interior: suporte preso na parede
          com chama acesa tremulando — é a luz de dentro das casas. Item
@@ -6679,6 +7319,15 @@ function drawInteriorWorld(now) {
     drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, "Manequim de madeira", "Ficha do morador desta casa", false);
   } else if (nearest && nearest.kind === "intinfo") {
     drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, nearest.ref.label, nearest.ref.info ? nearest.ref.info.who : "", !!nearest.ref.quest);
+  } else if (nearest && nearest.kind === "intacao") {
+    /* v4.7: rótulo vivo dos pontos de ação — bigorna (espada à venda ou
+       já sua) e baú da mina (fechado ou já aberto) */
+    var iaSub = nearest.ref.acao === "espada"
+      ? (swordCount() >= 2 ? "Você já tem as duas espadas da forja" : swordCount() === 1 ? "Você tem 1 espada · Comprar a 2ª · " + ESPADA_PRECO + " moedas" : "Comprar a espada · " + ESPADA_PRECO + " moedas")
+      : nearest.ref.acao === "bau"
+        ? (torchUnlocked() ? "Baú aberto e vazio" : "Tem algo escondido lá dentro…")
+        : "";
+    drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, nearest.ref.label || "", iaSub, false);
   } else if (nearest && nearest.kind === "exit") {
     drawLabel(ctx, dx2, dy2 - 58, "Porta de saída", "Voltar pra vila", false);
   }
@@ -6770,9 +7419,9 @@ function drawInteriorWarmth(now, d) {
   ctx.globalCompositeOperation = "lighter";
   for (var i = 0; i < curInt.items.length; i++) {
     var it = curInt.items[i];
-    var warm = it.k === "wtorch" ? 175 : (it.k === "fireplace" || it.k === "furnace") ? 150 : 0;
+    var warm = it.k === "wtorch" ? 175 : (it.k === "fireplace" || it.k === "furnace") ? 150 : (it.k === "lamp") ? 118 : 0;
     if (!warm) continue;
-    var sx = it.x + it.w / 2 - cam.x, sy = it.y + (it.k === "wtorch" ? 4 : it.h - 12) - cam.y;
+    var sx = it.x + it.w / 2 - cam.x, sy = it.y + ((it.k === "wtorch" || it.k === "lamp") ? 4 : it.h - 12) - cam.y;
     if (sx < -warm || sy < -warm || sx > viewW + warm || sy > viewH + warm) continue;
     var fl = 0.9 + Math.sin(now / 120 + it.x * 0.7 + it.y) * 0.06 + Math.sin(now / 43 + it.x) * 0.04;
     var gr = ctx.createRadialGradient(sx, sy, 4, sx, sy, warm);
@@ -7185,7 +7834,7 @@ function draw(now) {
     /* v4.5: a Kim carrega SEMPRE o marcador de missão — ela sempre tem
        uma Encomenda de pesca esperando (completou uma, a próxima entra) */
     drawLabel(ctx, n2.x - cam.x, n2.y - cam.y - 34, n2.name, n2.role + (n2.lv ? " · LV " + n2.lv : ""), !talked[n2.id] || n2.id === "kimberling");
-  } else if (nearest && (nearest.kind === "place" || nearest.kind === "enter")) {
+  } else if (nearest && (nearest.kind === "place" || nearest.kind === "enter" || nearest.kind === "shop")) {
     drawLabel(ctx, nearest.ref.x - cam.x, nearest.ref.y - cam.y - 16, nearest.ref.name, nearest.ref.who, false);
   } else if (nearest && nearest.kind === "boat") {
     drawLabel(ctx, boat.x - cam.x, boat.y - cam.y - 26, "Barquinho do Píer", "Toque em NAVEGAR para embarcar", false);
@@ -7220,7 +7869,8 @@ function drawMinimap() {
   mm.fillStyle = "#c9a86a";
   [[660, 64, 440, 216], [1480, 96, 224, 150], [1150, 96, 236, 156], [140, 60, 260, 176],
    [110, 396, 236, 156], [1246, 386, 244, 160], [110, 830, 244, 160], [1130, 690, 230, 156],
-   [470, 700, 210, 115], [420, 850, 130, 92], [575, 850, 130, 92]
+   [470, 700, 210, 115], [420, 850, 130, 92], [575, 850, 130, 92],
+   [603, 428, 94, 103], [1068, 428, 94, 103] /* v4.9: as barracas nos lotes do Victor (oeste) e do Leuso (leste) — a praça ficou livre */
   ].forEach(function (b) { mm.fillRect(b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy); });
   HOUSES.forEach(function (h) { mm.fillRect(h.x * sx, h.y * sy, h.w * sx, h.h * sy); });
   mm.fillStyle = "#f5d78a";
@@ -7530,6 +8180,20 @@ var FISH_SPECIES = [
   { id: "dourado", name: "Dourado de Magnus",   layer: 3, rar: "Lendário", cor: "#f7c948", cor2: "#cf921d", min: 60, max: 90, size: 1.48, xp: 100 }
 ];
 var FISH_RAR_CLASS = { "Comum": "rar-comum", "Incomum": "rar-incomum", "Raro": "rar-raro", "Lendário": "rar-lendario" };
+/* v4.7 — ECONOMIA DO REINO: a tabela de preços de venda na Feira de
+   Alimentos (por peixe). O Dourado de Magnus NÃO tem preço: é troféu,
+   não entra no cesto e não se vende. E os preços das conquistas. */
+var FISH_PRECOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14 };
+/* v4.9 — TABELA DE FLECHAS da barraca (Rafael, 2026-12-22): três opções,
+   substituindo o pacote único de 10 por 15 da v4.7 */
+var FLECHA_OPCOES = [
+  { qtd: 1, preco: 10 },
+  { qtd: 10, preco: 90 },
+  { qtd: 20, preco: 170 }
+];
+/* v4.9 — BALANCEAMENTO (feedback do Rafael no teste da v4.8): os peixes
+   rendiam moeda demais pra espada de 60 — o preço da forja subiu pra 500 */
+var ESPADA_PRECO = 500;
 function fishSpeciesById(id) { for (var i = 0; i < FISH_SPECIES.length; i++) if (FISH_SPECIES[i].id === id) return FISH_SPECIES[i]; return null; }
 function fishLayerOf(depthM) { return depthM < 8 ? 0 : (depthM < 18 ? 1 : 2); }
 function fishFmtM(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",") + " m"; }
@@ -7540,13 +8204,44 @@ function pescaChave() { return identity ? identity.at.replace(/^@+/, "").toLower
 function pescaLoad() {
   var d = lsGet("emberule_pesca_" + pescaChave());
   if (!d || typeof d !== "object") d = {};
+  /* v4.7: o CESTO só guarda espécies vendáveis de verdade (o Dourado
+     NUNCA entra) e quantidades inteiras positivas — lixo de save
+     antigo ou adulterado é descartado na leitura, sem erro */
+  var cestoLimpo = {};
+  if (d.cesto && typeof d.cesto === "object") {
+    for (var ck in d.cesto) {
+      var cq = Math.floor(Number(d.cesto[ck]) || 0);
+      if (ck !== "dourado" && FISH_PRECOS[ck] && cq > 0) cestoLimpo[ck] = cq;
+    }
+  }
+  /* v5.0 — RECONCILIAÇÃO DO INVENTÁRIO na leitura (a correção do
+     Rafael): a POSSE manda, as marcas derivadas se ajustam a ela.
+       · ESCUDO: tem quem tem pescaSave.shield. Se a missão estava
+         "concluída" mas o escudo NÃO está no inventário (perdido
+         numa atualização), a missão volta pra "aceita" (em
+         andamento) e o resgate no fundo do lago volta a valer —
+         nada de "você já tem" pra quem não tem. Se o escudo ESTÁ
+         no inventário, a missão é concluída, tenha a marca ou não.
+       · ESPADAS: a quantidade (espadas) nasce do campo novo; save
+         antigo com só o boolean espada migra pra 1 espada. O
+         boolean espada passa a ser derivado da quantidade (>= 1).
+       · MÃOS: espada salva nas duas mãos com menos de 2 espadas no
+         inventário perde a mão direita — item fantasma não equipa. */
+  var temEscudo = !!d.shield;
+  var missaoOk = (d.mission === "aceita" || d.mission === "concluida") ? d.mission : "oferecida";
+  if (temEscudo) missaoOk = "concluida";
+  else if (missaoOk === "concluida") missaoOk = "aceita";
+  var espadasQtd = (typeof d.espadas === "number" && d.espadas > 0) ? Math.floor(d.espadas) : (d.espada ? 1 : 0);
+  var maoELida = (d.maoE === "sword" || d.maoE === "shield" || d.maoE === "torch" || d.maoE === "bow") ? d.maoE : null;
+  var maoDLida = (d.maoD === "sword" || d.maoD === "shield" || d.maoD === "torch" || d.maoD === "bow") ? d.maoD : null;
+  if (maoELida === "sword" && maoDLida === "sword" && espadasQtd < 2) maoDLida = null;
   return {
     book: (d.book && typeof d.book === "object") ? d.book : {},
     bestDepth: (typeof d.bestDepth === "number") ? d.bestDepth : 0,
     bestFishCm: (typeof d.bestFishCm === "number") ? d.bestFishCm : 0,
     bestFishName: (typeof d.bestFishName === "string") ? d.bestFishName : "",
-    shield: !!d.shield,
-    mission: (d.mission === "aceita" || d.mission === "concluida") ? d.mission : "oferecida",
+    shield: temEscudo,
+    mission: missaoOk,
     plays: (typeof d.plays === "number") ? d.plays : 0,
     /* v4.5: campos novos nascem com padrão seguro em dados antigos
        (v4.0–v4.4): XP 0 (Nv 1), encomenda da rodada 1 sem progresso,
@@ -7555,11 +8250,29 @@ function pescaLoad() {
     xp: (typeof d.xp === "number" && d.xp > 0) ? Math.floor(d.xp) : 0,
     encRodada: (typeof d.encRodada === "number" && d.encRodada >= 1) ? Math.floor(d.encRodada) : 1,
     encProg: (d.encProg && typeof d.encProg === "object") ? d.encProg : {},
-    dourado: (typeof d.dourado === "number" && d.dourado > 0) ? Math.floor(d.dourado) : ((d.book && d.book.dourado) ? 1 : 0)
+    dourado: (typeof d.dourado === "number" && d.dourado > 0) ? Math.floor(d.dourado) : ((d.book && d.book.dourado) ? 1 : 0),
+    /* v4.7 — ECONOMIA DO REINO: moedas, flechas, cesto e as conquistas
+       da espada (forja) e da tocha (mina). Saves v4.0–v4.6 não têm
+       nada disso: nascem zerados/travados, com todo o resto acima
+       preservado — é a migração da v4.7, no mesmo padrão da v4.1 */
+    moedas: (typeof d.moedas === "number" && d.moedas > 0) ? Math.floor(d.moedas) : 0,
+    flechas: (typeof d.flechas === "number" && d.flechas > 0) ? Math.floor(d.flechas) : 0,
+    cesto: cestoLimpo,
+    espada: espadasQtd >= 1,
+    espadas: espadasQtd,
+    tocha: !!d.tocha,
+    /* v4.9 — MOCHILA: a conquista do arco (missão futura; ninguém tem
+       ainda, então ele não aparece na mochila de ninguém) e as MÃOS
+       equipadas, salvas pra voltarem como estavam. Saves v4.0–v4.8
+       não têm nada disso: arco travado e mãos livres, com todas as
+       conquistas (espada/escudo/tocha) preservadas na mochila */
+    arco: !!d.arco,
+    maoE: maoELida,
+    maoD: maoDLida
   };
 }
 var pescaSave = pescaLoad();
-function pescaStore() { lsSet("emberule_pesca_" + pescaChave(), pescaSave); }
+function pescaStore() { lsSet("emberule_pesca_" + pescaChave(), pescaSave); refreshCoinHud(); }
 /* quantos Dourados EU já fisguei (pro selo da minha plaquinha e pros
    envios da sala) — função declarada vale pro arquivo inteiro, então
    o código da sala, que roda antes desta seção carregar os dados,
@@ -7657,6 +8370,17 @@ function kimEncPesca(spId) {
   }
   return 0;
 }
+/* v4.7: a encomenda ativa ainda PRECISA deste peixe? (espécie no
+   pedido da rodada e progresso abaixo do pedido). É o teste de
+   prioridade do cesto: captura que a Kim precisa conta pra
+   encomenda; o resto vai pro cesto pra vender na feira */
+function kimEncPrecisa(spId) {
+  var rec = kimReceita(pescaSave.encRodada);
+  for (var i = 0; i < rec.length; i++) {
+    if (rec[i].id === spId && (pescaSave.encProg[spId] || 0) < rec[i].qtd) return true;
+  }
+  return false;
+}
 /* a linha curta da encomenda atual — usada na conversa com a Kim
    (na vila e dentro da taverna) */
 function kimEncLinha() {
@@ -7687,27 +8411,274 @@ function pescaReload() {
   pescaRefreshShieldTag();
   if (fishingOpen) { renderFishMissao(); renderFishEncomendas(); renderFishPescador(); renderFishLivro(); renderFishRanking(); fishSyncMissionChip(); }
 }
-/* o Escudo conquistado marca o botão do escudo na lista de equipamentos;
-   v4.1: SEM o resgate, o botão fica BLOQUEADO (cadeado + dica) e qualquer
-   conjunto com escudo vindo de versão anterior cai pra espada sozinha —
-   o acesso só volta quando o morador resgatar o escudo dele no lago */
+/* v4.9: a função virou a faxina GERAL do equipamento na (re)leitura do
+   save — carrega as mãos salvas (gearLoad), desmonta com segurança
+   qualquer item ainda não conquistado que estivesse numa mão
+   (gearSanitize, dentro do gearLoad) e atualiza HUD e mochila.
+   Arma não conquistada NÃO aparece em lugar nenhum: nem cadeado, nem
+   dica, nem ícone — ela só entra na mochila depois da conquista. */
 function pescaRefreshShieldTag() {
-  var b = document.getElementById("eqShield");
-  var livre = shieldUnlocked(); /* visitante (sem @) nunca libera: o resgate é por morador */
-  if (b) {
-    b.classList.toggle("lake", livre);
-    b.classList.toggle("locked", !livre);
-    b.setAttribute("aria-label", livre
-      ? "Equipar ou tirar o escudo"
-      : "Escudo bloqueado: ele está no fundo do lago — resgate na pesca pra liberar");
-  }
-  if (!livre) {
-    if (equipMode === "swordShield") setEquipMode("sword");
-    else if (equip.shield) { syncEquip(); refreshEquipUI(); }
-    if (torchPrevMode === "swordShield") torchPrevMode = "sword";
+  gearLoad();
+  refreshEquipUI();
+}
+pescaRefreshShieldTag(); /* estado inicial do equipamento, antes do primeiro login */
+
+/* ============================================================
+   v4.7 — ECONOMIA DO REINO: MOEDAS, CESTO, LOJAS E CONQUISTAS
+   A moeda é UMA só ("Moedas") e tem UMA fonte: vender peixe na
+   Feira de Alimentos da praça. Os gastos: flechas na Barraca de
+   Bugigangas e a espada na forja. Tudo mora no caderno de pesca
+   (pescaSave, por @ — visitante usa a chave "visitante").
+   ============================================================ */
+function refreshCoinHud() {
+  var cn = document.getElementById("coinNum");
+  if (cn) cn.textContent = String((typeof pescaSave !== "undefined" && pescaSave) ? (pescaSave.moedas || 0) : 0);
+  var ac = document.getElementById("arrowChip"), an = document.getElementById("arrowNum");
+  if (ac && an) {
+    var fl = (typeof pescaSave !== "undefined" && pescaSave) ? (pescaSave.flechas || 0) : 0;
+    an.textContent = String(fl);
+    /* o indicador de flechas só aparece com o arco equipado */
+    ac.classList.toggle("on", (typeof equip !== "undefined") && !!equip.bow);
+    ac.classList.toggle("low", fl <= 0);
   }
 }
-pescaRefreshShieldTag(); /* estado inicial do cadeado, antes do primeiro login */
+/* tilintar de moedas: dois plucks agudos, o som da venda/compra */
+function coinSound() {
+  pluck(880, 0.09, 0.1, "square");
+  setTimeout(function () { pluck(1318, 0.13, 0.09, "square"); }, 70);
+}
+function cestoQtdTotal() {
+  var t = 0;
+  if (pescaSave && pescaSave.cesto) for (var k in pescaSave.cesto) t += pescaSave.cesto[k] || 0;
+  return t;
+}
+function cestoValorTotal() {
+  var t = 0;
+  if (pescaSave && pescaSave.cesto) for (var k in pescaSave.cesto) t += (pescaSave.cesto[k] || 0) * (FISH_PRECOS[k] || 0);
+  return t;
+}
+/* vender TODOS os peixes de uma espécie na feira, pelo preço exato
+   da tabela. Devolve {qtd, ganho, antes, depois} ou null se não
+   havia nenhum daquela espécie */
+function venderPeixe(spId) {
+  var q = (pescaSave.cesto && pescaSave.cesto[spId]) || 0;
+  if (!q || !FISH_PRECOS[spId]) return null;
+  var antes = pescaSave.moedas || 0;
+  var ganho = q * FISH_PRECOS[spId];
+  pescaSave.moedas = antes + ganho;
+  delete pescaSave.cesto[spId];
+  pescaStore();
+  return { qtd: q, ganho: ganho, antes: antes, depois: pescaSave.moedas };
+}
+/* comprar flechas na barraca, numa das três opções da tabela v4.9
+   (1 por 10 · 10 por 90 · 20 por 170). Sem saldo, NÃO compra e
+   devolve quanto falta */
+function comprarFlechas(qtd) {
+  var op = null;
+  for (var i = 0; i < FLECHA_OPCOES.length; i++) if (FLECHA_OPCOES[i].qtd === qtd) op = FLECHA_OPCOES[i];
+  if (!op) return { ok: false, falta: 0 };
+  if ((pescaSave.moedas || 0) < op.preco) return { ok: false, falta: op.preco - (pescaSave.moedas || 0) };
+  pescaSave.moedas -= op.preco;
+  pescaSave.flechas = (pescaSave.flechas || 0) + op.qtd;
+  pescaStore();
+  return { ok: true, falta: 0, qtd: op.qtd, preco: op.preco };
+}
+/* comprar ESPADA na forja: 500 moedas cada (preço v4.9), com o selo
+   DA FORJA. v5.0 — a espada deixou de ser "única": o inventário
+   conta QUANTAS o jogador tem (pescaSave.espadas) e dá pra ter até
+   DUAS — é a segunda que libera uma espada em cada mão. Quem já tem
+   as duas NÃO compra a terceira. Sem saldo, NÃO compra e devolve
+   quanto falta. Devolve também qtd (quantas ele tem depois). */
+function comprarEspada() {
+  var qtd = swordCount();
+  if (qtd >= 2) return { ok: false, jaTem: true, falta: 0, qtd: qtd };
+  if ((pescaSave.moedas || 0) < ESPADA_PRECO) return { ok: false, jaTem: false, falta: ESPADA_PRECO - (pescaSave.moedas || 0), qtd: qtd };
+  pescaSave.moedas -= ESPADA_PRECO;
+  pescaSave.espadas = qtd + 1;
+  pescaSave.espada = true;
+  pescaStore();
+  pescaRefreshShieldTag(); /* a espada conquistada aparece na mochila, com o selo DA FORJA */
+  return { ok: true, jaTem: false, falta: 0, qtd: pescaSave.espadas };
+}
+/* abrir o BAÚ DA MINA: libera a TOCHA pra sempre (selo DA MINA).
+   Reabrir não duplica nada — só informa que já foi aberto */
+function abrirBauMina() {
+  if (pescaSave.tocha) {
+    /* v4.9 — REGRA DOS EQUIPAMENTOS ÚNICOS: quem já tem NÃO pega de
+       novo; o aviso é em VERMELHO, com o texto exato da regra */
+    showToast("Você já tem este equipamento.", 3400, true);
+    talkSound();
+    return false;
+  }
+  pescaSave.tocha = true;
+  pescaStore();
+  pescaRefreshShieldTag(); /* a tocha conquistada aparece na mochila, com o selo DA MINA */
+  fishFanfare();
+  showBanner("Você achou a TOCHA!", "Estava escondida no baú da mina. Agora ela é sua pra sempre — equipe na mochila, com o selo DA MINA.", 5600);
+  return true;
+}
+/* os itens de AÇÃO dos interiores (bigorna da forja, baú da mina) */
+function runIntAcao(it) {
+  if (!it) return;
+  initAudio();
+  if (it.acao === "espada") { openShop("forja"); return; }
+  if (it.acao === "bau") { abrirBauMina(); return; }
+}
+
+/* ---------- as telas de comércio (feira, barraca e forja) ---------- */
+var shopOpen = false, shopKind = null, shopMsg = null;
+var COIN_SVG = "<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"#d99b35\" stroke=\"#8a5f14\" stroke-width=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"5.6\" fill=\"none\" stroke=\"#ffe9ad\" stroke-width=\"1.6\"/></svg>";
+function openShop(kind) {
+  shopKind = kind; shopOpen = true; shopMsg = null;
+  document.getElementById("shop").classList.remove("hidden");
+  renderShop();
+  talkSound();
+}
+function closeShop() {
+  shopOpen = false; shopKind = null; shopMsg = null;
+  document.getElementById("shop").classList.add("hidden");
+}
+function shopSaldoHtml(extra) {
+  return "<div class=\"shop-saldo\">" + COIN_SVG + "<span>" + (pescaSave.moedas || 0) + " Moedas</span>"
+    + (extra ? "<span class=\"ss-extra\">" + extra + "</span>" : "") + "</div>";
+}
+/* v4.9 — FOTINHA DAS FLECHAS na barraca: o desenho ACOMPANHA a
+   quantidade da opção — 1× é UMA flecha só; 10× é um feixe de flechas;
+   20× é um feixe maior, na aljava. Mesmo traço das flechas do jogo. */
+function flechaThumbSvg(qtd) {
+  function flecha(tx, rot) {
+    return "<g transform=\"translate(" + tx + ",27) rotate(" + rot + ")\" stroke=\"#e8dcc0\" stroke-width=\"2\" stroke-linecap=\"round\">"
+      + "<path d=\"M0 13 V-11\"/>"
+      + "<path d=\"M0 -16 L-4.2 -8.6 H4.2 Z\" fill=\"#dfe5ee\" stroke=\"none\"/>"
+      + "<path d=\"M0 6 L-4.4 12.6 M0 6 L4.4 12.6\" stroke=\"#c94f7c\"/>"
+      + "</g>";
+  }
+  var dentro = "";
+  if (qtd <= 1) {
+    dentro = flecha(31, -28);
+  } else if (qtd <= 10) {
+    dentro = flecha(19, -34) + flecha(25, -17) + flecha(31, 0) + flecha(37, 17) + flecha(43, 34);
+  } else {
+    dentro = "<path d=\"M20 44 L24 26 H38 L42 44 Z\" fill=\"#6b4423\" stroke=\"#54380f\" stroke-width=\"1.6\"/>"
+      + flecha(16, -40) + flecha(21, -27) + flecha(26, -13) + flecha(31, 0) + flecha(36, 13) + flecha(41, 27) + flecha(46, 40)
+      + "<path d=\"M20 44 L24 26 H38 L42 44 Z\" fill=\"rgba(107,68,35,.55)\" stroke=\"#54380f\" stroke-width=\"1.6\"/>";
+  }
+  return "<svg viewBox=\"0 0 62 48\" fill=\"none\" aria-hidden=\"true\">" + dentro + "</svg>";
+}
+function renderShop() {
+  var body = document.getElementById("shopBody"), title = document.getElementById("shopTitle");
+  if (!body || !title) return;
+  var html = "";
+  if (shopMsg) html += "<div class=\"shop-msg" + (shopMsg.erro ? " erro" : (shopMsg.warn ? " warn" : "")) + "\">" + shopMsg.txt + "</div>";
+  if (shopKind === "feira") {
+    title.textContent = "Feira de Alimentos";
+    html += shopSaldoHtml("Cesto: " + cestoQtdTotal() + (cestoQtdTotal() === 1 ? " peixe" : " peixes"));
+    var algum = false;
+    FISH_SPECIES.forEach(function (sp) {
+      var q = (pescaSave.cesto && pescaSave.cesto[sp.id]) || 0;
+      if (!q || !FISH_PRECOS[sp.id]) return;
+      algum = true;
+      var tot = q * FISH_PRECOS[sp.id];
+      html += "<div class=\"shop-row\"><canvas width=\"148\" height=\"84\" data-shopish=\"" + sp.id + "\"></canvas>"
+        + "<div><div class=\"sr-name\">" + sp.name + "</div>"
+        + "<div class=\"sr-meta\">×" + q + " no cesto · " + FISH_PRECOS[sp.id] + " moedas cada</div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-vender=\"" + sp.id + "\">Vender · " + tot + "</button></div>";
+    });
+    if (!algum) {
+      html += "<p class=\"fish-empty\">Seu cesto está vazio — não há peixes pra vender. Pesque no <b>lago</b> (no píer, toque em PESCAR): todo peixe que não entrar nas Encomendas da Kim vai pro cesto, e aí é só trazer pra cá.</p>";
+    } else {
+      html += "<p class=\"fish-hint\">Vendendo tudo, você recebe <b>" + cestoValorTotal() + " moedas</b>. O Dourado de Magnus é troféu: não entra no cesto e não se vende.</p>";
+    }
+  } else if (shopKind === "barraca") {
+    title.textContent = "Barraca de Bugigangas";
+    html += shopSaldoHtml("Flechas: " + (pescaSave.flechas || 0));
+    /* v4.9: TRÊS opções de flechas, cada uma na sua linha e com a
+       FOTINHA acompanhando a quantidade (1×, 10×, 20×) */
+    FLECHA_OPCOES.forEach(function (op) {
+      html += "<div class=\"shop-row\">"
+        + "<span class=\"sr-thumb\">" + flechaThumbSvg(op.qtd) + "<span class=\"sr-qtd\">" + op.qtd + "×</span></span>"
+        + "<div><div class=\"sr-name\">" + (op.qtd === 1 ? "Flecha" : "Flechas ×" + op.qtd) + "</div>"
+        + "<div class=\"sr-meta\">" + op.qtd + (op.qtd === 1 ? " flecha" : " flechas") + " · " + op.preco + " moedas · você tem " + (pescaSave.flechas || 0) + "</div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-comprar=\"flechas\" data-qtd=\"" + op.qtd + "\">Comprar · " + op.preco + "</button></div>";
+    });
+    html += "<p class=\"fish-hint\">Flecha é contável: cada tiro de arco gasta 1 do estoque. O arco em si chega numa missão que vem aí — as flechas já ficam guardadas pra quando ele vier.</p>";
+  } else if (shopKind === "forja") {
+    title.textContent = "Forja de Emberule";
+    html += shopSaldoHtml("");
+    var espQtd = swordCount();
+    if (espQtd >= 2) {
+      /* v5.0: com as DUAS espadas no inventário, a forja não vende a
+         terceira — e o aviso é o VERMELHO da regra */
+      html += "<div class=\"shop-msg erro\">Você já tem este equipamento.</div>"
+        + "<p class=\"fish-empty\">Você já tem as <b>duas espadas</b> da forja — uma pra cada mão, com o selo <b>DA FORJA</b> na sua mochila. Os ferreiros mandam lembranças: cuide bem das lâminas.</p>";
+    } else if (espQtd === 1) {
+      /* v5.0: quem tem UMA espada compra a SEGUNDA aqui — é ela que
+         libera usar uma espada em cada mão */
+      html += "<div class=\"shop-row\">"
+        + "<span class=\"sr-thumb\">" + WEAPON_INFO.sword.svg + "</span>"
+        + "<div><div class=\"sr-name\">Segunda Espada de Emberule</div>"
+        + "<div class=\"sr-meta\">Você já tem 1 espada · esta é a segunda: com as duas, dá pra equipar uma em cada mão · " + ESPADA_PRECO + " moedas · selo DA FORJA</div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-comprar=\"espada\">Comprar · " + ESPADA_PRECO + "</button></div>";
+      html += "<p class=\"fish-hint\">Sem moedas bastantes? Pesque no lago e venda o cesto na Feira de Alimentos, na quadra leste — vai juntando que a lâmina vale cada moeda.</p>";
+    } else {
+      /* v4.9: a oferta mostra a FOTINHA da espada ao lado do nome e do preço */
+      html += "<div class=\"shop-row\">"
+        + "<span class=\"sr-thumb\">" + WEAPON_INFO.sword.svg + "</span>"
+        + "<div><div class=\"sr-name\">Espada de Emberule</div>"
+        + "<div class=\"sr-meta\">Forjada pelo Adri e pelo Torriske · " + ESPADA_PRECO + " moedas · sua pra sempre, com o selo DA FORJA</div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-comprar=\"espada\">Comprar · " + ESPADA_PRECO + "</button></div>";
+      html += "<p class=\"fish-hint\">Sem moedas bastantes? Pesque no lago e venda o cesto na Feira de Alimentos, na quadra leste — vai juntando que a lâmina vale cada moeda.</p>";
+    }
+  }
+  body.innerHTML = html;
+  body.querySelectorAll("canvas[data-shopish]").forEach(function (cv) {
+    var c2 = cv.getContext("2d");
+    c2.setTransform(2, 0, 0, 2, 0, 0);
+    drawFishShape(c2, 37, 21, fishSpeciesById(cv.getAttribute("data-shopish")), 1, 1.15, false);
+  });
+  body.querySelectorAll("[data-vender]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      initAudio();
+      var sp = fishSpeciesById(btn.getAttribute("data-vender"));
+      var r = venderPeixe(btn.getAttribute("data-vender"));
+      if (!r) return;
+      shopMsg = { txt: "Você vendeu <b>" + r.qtd + "× " + (sp ? sp.name : "") + "</b> por <b>" + r.ganho + " moedas</b>. Saldo: " + r.antes + " → <b>" + r.depois + " Moedas</b>." };
+      coinSound();
+      renderShop();
+    });
+  });
+  body.querySelectorAll("[data-comprar]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      initAudio();
+      var oque = btn.getAttribute("data-comprar");
+      if (oque === "flechas") {
+        var rf = comprarFlechas(parseInt(btn.getAttribute("data-qtd"), 10) || 0);
+        if (rf.ok) {
+          shopMsg = { txt: "Compra feita: <b>+" + rf.qtd + (rf.qtd === 1 ? " flecha" : " flechas") + "</b> (estoque: " + (pescaSave.flechas || 0) + "). Saldo: <b>" + (pescaSave.moedas || 0) + " Moedas</b>." };
+          coinSound();
+        } else {
+          shopMsg = { warn: true, txt: "Moedas insuficientes: <b>faltam " + rf.falta + " moedas</b> pra essa compra. Venda peixes na Feira de Alimentos, na quadra leste." };
+          pluck(160, 0.14, 0.1, "sawtooth");
+        }
+      } else if (oque === "espada") {
+        var re = comprarEspada();
+        if (re.ok) {
+          shopMsg = re.qtd >= 2
+            ? { txt: "A <b>segunda Espada de Emberule</b> é sua! Agora você tem <b>duas espadas</b> na <b>mochila</b> — dá pra equipar <b>uma em cada mão</b>. Saldo: <b>" + (pescaSave.moedas || 0) + " Moedas</b>." }
+            : { txt: "A <b>Espada de Emberule</b> é sua! Forjada na hora, ela já está na sua <b>mochila</b> com o selo <b>DA FORJA</b>. Saldo: <b>" + (pescaSave.moedas || 0) + " Moedas</b>." };
+          coinSound(); fishFanfare();
+        } else if (re.jaTem) {
+          shopMsg = { erro: true, txt: "Você já tem este equipamento." };
+        } else {
+          shopMsg = { warn: true, txt: "Moedas insuficientes: <b>faltam " + re.falta + " moedas</b> pra espada. Pesque e venda o cesto na Feira de Alimentos, na quadra leste." };
+          pluck(160, 0.14, 0.1, "sawtooth");
+        }
+      }
+      renderShop();
+    });
+  });
+}
+document.getElementById("shopClose").addEventListener("click", function () { initAudio(); closeShop(); talkSound(); });
 
 /* ---------- ranking dos moradores (neste aparelho + ao vivo pela sala) ---------- */
 function rankLoad() { var r = lsGet("emberule_pesca_ranking"); return (r && typeof r === "object") ? r : {}; }
@@ -7869,7 +8840,7 @@ function fishNewRun(phase) {
     snagsDown: 0, freeze: 0, invuln: 0,
     snagSaved: false, /* v4.5: a Linha Reforçada (Nv 4) já salvou o 1º enrosco desta descida? */
     xpFinal: null,    /* v4.5: XP congelado no fim da partida (pro HUD não recalcular com o Livro já salvo) */
-    catch: [], shieldGot: false, shieldPresent: !pescaSave.shield, shieldX: 80 + Math.random() * (FISH_W - 160),
+    catch: [], shieldGot: false, shieldPresent: true, shieldAvisado: false, shieldX: 80 + Math.random() * (FISH_W - 160),
     obs: obs, ents: ents, camY: -150, layer: 0, layerFlash: 0,
     floats: [], bubbles: [], over: false
   };
@@ -7899,6 +8870,9 @@ document.getElementById("fishReelBtn").addEventListener("click", function () {
   initAudio();
   if (fish && fish.phase === "down") { fishStartUp(); showToast("Recolhendo a linha…"); }
 });
+/* v4.8: em telas baixas a dica da pesca aparece resumida (2 linhas);
+   tocar nela abre o texto completo e tocar de novo recolhe */
+document.getElementById("fishHint").addEventListener("click", function () { this.classList.toggle("hint-open"); });
 
 /* ---------- entrada: arrastar o dedo (e o mouse) guia o anzol ---------- */
 var fishCv = document.getElementById("fishCanvas");
@@ -8031,10 +9005,29 @@ function fishUpdate(dt) {
 }
 function fishCollide() {
   var f = fish, i, d;
-  /* o ESCUDO, no fundo: tocar nele resgata e começa a subida */
+  /* o ESCUDO, no fundo: tocar nele resgata e começa a subida.
+     v4.9 — REGRA FINAL DOS EQUIPAMENTOS ÚNICOS (Rafael, 2026-12-22):
+     só pega quem NÃO tem. Quem JÁ tem o escudo vê o anzol PASSAR
+     DIRETO por ele — não fisga, não coleta, não duplica — e recebe o
+     aviso em VERMELHO "Você já tem este equipamento." (uma vez por
+     descida). O escudo segue no fundo pra todo mundo: pra quem não
+     tem, o resgate continua ativo e alcançável em qualquer save.
+     v5.0: o "já tem" sai de hasShield() — a POSSE REAL no inventário
+     do caderno de quem está jogando (visitante incluído), a mesma
+     conta que a mochila usa pra mostrar o escudo. Marca de missão
+     antiga não bloqueia mais quem perdeu o escudo: sem escudo no
+     inventário, o resgate acontece e ele entra na contagem. */
   if (f.phase === "down" && f.shieldPresent && !f.shieldGot) {
     var sx = f.shieldX, sy = FISH_MAX_M * FISH_PX_M - 16;
     if (dist(f.hookX, f.hookY, sx, sy) < 30) {
+      if (hasShield()) {
+        if (!f.shieldAvisado) {
+          f.shieldAvisado = true;
+          fishFloat(sx, sy - 30, "Você já tem este equipamento.", "#ff6b57");
+          pluck(160, 0.16, 0.1, "sawtooth");
+        }
+        /* o anzol passa direto: sem coleta, sem subida forçada */
+      } else {
       f.shieldGot = true;
       fishFloat(sx, sy - 30, "ESCUDO RESGATADO!", "#f5c542");
       pluck(523, 0.14, 0.11, "square");
@@ -8043,6 +9036,7 @@ function fishCollide() {
       setTimeout(function () { pluck(1046, 0.22, 0.12, "square"); }, 330);
       fishStartUp();
       return;
+      }
     }
   }
   /* peixes: encostou, fisgou */
@@ -8123,7 +9117,7 @@ function fishFinish(reason) {
      soma no contador do troféu. O nível é medido antes e depois pra
      tela de resultado anunciar a subida e a melhoria liberada. */
   var nivelAntes = pescaNivel(), douAntes = pescaSave.dourado || 0;
-  var xpLinhas = [], encFeitas = [], xpPartida = 0, douNesta = 0;
+  var xpLinhas = [], encFeitas = [], xpPartida = 0, douNesta = 0, cestoNesta = 0;
   got.forEach(function (c) {
     var b = pescaSave.book[c.sp.id];
     var isNew = !b;
@@ -8135,8 +9129,17 @@ function fishFinish(reason) {
     xpPartida += xpF;
     xpLinhas.push({ sp: c.sp, cm: c.cm, xp: xpF, novo: isNew });
     if (c.sp.id === "dourado") { pescaSave.dourado = (pescaSave.dourado || 0) + 1; douNesta++; }
+    /* v4.7 — CESTO: a prioridade é da encomenda da Kim. O peixe que
+       ela ainda precisa conta pra encomenda; o EXCEDENTE (e tudo de
+       espécie fora do pedido) vai pro cesto, pra vender na feira.
+       O Dourado NUNCA vai pro cesto: é troféu. */
+    var praEncomenda = kimEncPrecisa(c.sp.id);
     var feita = kimEncPesca(c.sp.id);
     if (feita) { encFeitas.push(feita); xpPartida += KIM_ENC_XP; }
+    if (c.sp.id !== "dourado" && !praEncomenda) {
+      pescaSave.cesto[c.sp.id] = (pescaSave.cesto[c.sp.id] || 0) + 1;
+      cestoNesta++;
+    }
   });
   f.xpFinal = xpPartida;
   var nivelDepois = pescaNivel();
@@ -8153,13 +9156,14 @@ function fishFinish(reason) {
   renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound, {
     xpLinhas: xpLinhas, xpPartida: xpPartida, encFeitas: encFeitas,
     nivelAntes: nivelAntes, nivelDepois: nivelDepois,
-    douNesta: douNesta, douAntes: douAntes, douTotal: pescaSave.dourado || 0
+    douNesta: douNesta, douAntes: douAntes, douTotal: pescaSave.dourado || 0,
+    cestoNesta: cestoNesta
   });
 }
 function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound, res) {
   var el = document.getElementById("fishResult"), html = "";
   res = res || { xpLinhas: [], xpPartida: 0, encFeitas: [], nivelAntes: pescaNivel(), nivelDepois: pescaNivel(), douNesta: 0, douAntes: 0, douTotal: pescaSave.dourado || 0 };
-  if (fish.shieldGot) html += '<div class="fish-banner shield">Você resgatou o <b>Escudo do Lago</b>! A missão está completa: ele agora é seu equipamento — repare no selo dourado <b>DO LAGO</b> no botão do escudo, na lista de equipamentos.</div>';
+  if (fish.shieldGot) html += '<div class="fish-banner shield">Você resgatou o <b>Escudo do Lago</b>! A missão está completa: ele agora é seu equipamento — repare no selo dourado <b>DO LAGO</b> junto dele na sua mochila.</div>';
   /* v4.5: o troféu do Dourado tem celebração própria — e a 5ª captura
      anuncia o título de Caçador do Dourado */
   if (res.douNesta > 0) {
@@ -8191,6 +9195,10 @@ function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound
   res.encFeitas.forEach(function (rd) {
     html += '<div class="fish-banner">Encomenda da Kim completa (nº ' + rd + ')! <b>+' + KIM_ENC_XP + ' XP</b> de pescador — a Kim já anotou a próxima na aba Encomendas.</div>';
   });
+  /* v4.7: o que não foi pra encomenda encheu o cesto — vendável na feira */
+  if (res.cestoNesta > 0) {
+    html += '<div class="fish-banner">' + res.cestoNesta + (res.cestoNesta === 1 ? ' peixe foi' : ' peixes foram') + ' pro seu <b>cesto</b> — venda na <b>Feira de Alimentos</b>, na quadra leste, e transforme em moedas.</div>';
+  }
   /* v4.5: subiu de nível de pescador — o banner nomeia a melhoria */
   if (res.nivelDepois > res.nivelAntes) {
     var pkUp = FISH_PERKS[res.nivelDepois];
@@ -8530,7 +9538,7 @@ function renderFishMissao() {
     + '<p>A <b>Kim</b>, taverneira do Ember Dourado, conta: na noite da fundação de Emberule, o escudo de um antigo guarda caiu no lago e afundou até o fundo — 30 metros, onde a luz não chega. Nunca foi resgatado. Ela quer que você desça lá e traga o escudo de volta.</p>'
     + '<p><b>Objetivo:</b> desça até o fundo do lago (30 m) e toque no Escudo pra resgatá-lo. Cuidado: cada enrosco na descida come 3 m da sua linha — com a linha encurtada, o fundo fica fora de alcance.</p>';
   if (st === "concluida") {
-    html += '<p class="fish-mission-status">MISSÃO CONCLUÍDA — o Escudo do Lago é seu. Ele aparece com o selo dourado DO LAGO no botão do escudo, na sua lista de equipamentos. Passe na taverna: a Kim vai adorar ouvir a história.</p>';
+    html += '<p class="fish-mission-status">MISSÃO CONCLUÍDA — o Escudo do Lago é seu. Ele aparece na sua mochila com o selo dourado DO LAGO, pronto pra equipar numa das mãos. Passe na taverna: a Kim vai adorar ouvir a história.</p>';
   } else if (st === "aceita") {
     html += '<p class="fish-mission-status">MISSÃO EM ANDAMENTO — a Kim está esperando o escudo. Boa descida, pescador.</p>'
       + '<div class="fish-actions"><button class="big-btn" id="fishMissionGo" type="button">Ir pescar</button></div>';
