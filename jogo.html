@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v3.9.7</title>
+    <title>Joguinho de Emberule — Amostra v4.6</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -84,7 +84,21 @@
         display: none; padding: 4px 10px; border-radius: 999px;
         font-size: 12.5px; font-weight: 700; color: #d9f2c2; letter-spacing: .02em;
       }
-      #onlineChip.on { display: block; }
+      #onlineChip.on { display: block; cursor: pointer; }
+      /* v4.2: lista de quem está online — abre/fecha ao tocar no selo
+         verde de online; fica logo abaixo dele, na mesma coluna */
+      #onlineList {
+        display: none; padding: 8px 11px; max-width: 216px;
+        font-size: 13px; line-height: 1.4; color: #e6d7b4;
+      }
+      #onlineList.open { display: block; }
+      #onlineList .ol-title {
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 11px;
+        letter-spacing: .12em; text-transform: uppercase; color: #e0aa4e; margin-bottom: 3px;
+      }
+      #onlineList .ol-row { padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #onlineList .ol-row b { color: #f5d78a; font-weight: 600; }
+      #onlineList .ol-row .ol-at { color: #cdb287; }
       /* v3.8: estado "sem conexão" do selo — amarelo e tocável, pra
          ninguém ficar jogando solo achando que está online */
       #onlineChip.off { color: #f5cf6a; cursor: pointer; }
@@ -604,6 +618,176 @@
       .map-zoom button:active { transform: scale(.93); }
       .map-hint { font-size: 13px; color: #a98f5f; font-style: italic; margin-top: 8px; text-align: center; }
 
+      /* ---------- v4.0: MINIJOGO DE PESCA — tela própria do lago, no
+         mesmo padrão visual dos outros painéis (cartão escuro, borda
+         dourada, Cinzel nos títulos). O canvas mostra o corte vertical
+         do lago; as abas trocam entre jogar, missão, livro e ranking. */
+      #fishing { z-index: 12; }
+      .fish-card {
+        width: min(96vw, 460px); max-height: 96dvh; overflow-y: auto;
+        display: flex; flex-direction: column;
+        background: linear-gradient(180deg, #2a1d0e, #1d1308);
+        border: 1px solid rgba(224,170,78,.65); border-radius: 14px;
+        box-shadow: 0 24px 70px rgba(0,0,0,.7);
+        padding: 12px 12px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .fish-head { display: flex; align-items: center; gap: 10px; }
+      .fish-title { font-family: "Cinzel", serif; font-weight: 900; font-size: 19px; color: #f5d78a; letter-spacing: .02em; }
+      .fish-head .icon-btn { margin-left: auto; flex: none; }
+      .fish-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .fish-tab {
+        flex: 1 1 28%; cursor: pointer; min-height: 38px; padding: 6px 2px;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .03em;
+        color: #cdb287; background: rgba(0,0,0,.35);
+        border: 1px solid rgba(224,170,78,.4); border-radius: 9px;
+      }
+      .fish-tab.on { color: #171008; background: linear-gradient(180deg, #ffe9ad, #d99b35); border-color: #8a5f14; }
+      .fish-tab:active { transform: scale(.96); }
+      .fish-view { margin-top: 10px; }
+      .fish-view.hidden, .fish-card .hidden { display: none !important; }
+      /* v4.3 — TOPO DA PESCA SEM TREMER, reforço (pedido do Rafael:
+         a reserva de duas linhas da v4.2 ainda tremia um pouco). Dois
+         ajustes juntos: MAIS espaço reservado E letras um pouco
+         MENORES. E a estrutura mudou: em vez de fileira flexível que
+         quebra onde couber (quando a profundidade ganhava um dígito,
+         um item podia cair pra uma TERCEIRA linha e empurrar o lago
+         pra baixo), agora é GRADE FIXA de 2 colunas × 2 linhas — cada
+         número mora na sua casinha (Profundidade/Linha em cima,
+         Enroscos/Peixes embaixo) e NADA quebra de linha, nunca. A
+         caixa tem ALTURA FIXA (58px, mais folga que os 47px de antes),
+         line-height travado e dígitos de largura fixa: o número pode
+         mudar à vontade que o lago embaixo não se move um pixel. */
+      .fish-hud {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 5px 12px; align-items: center; align-content: center;
+        font-size: 12.5px; line-height: 1.35; color: #e6d7b4; margin-bottom: 7px;
+        height: 58px; min-height: 58px; overflow: hidden;
+      }
+      .fish-hud > span { white-space: nowrap; overflow: hidden; }
+      .fish-hud b { color: #f5d78a; font-family: "Cinzel", serif; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+      .fish-hud .fh-warn { color: #ff9d7a; }
+      /* v4.5: linha do nível de pescador sob a grade 2×2 do HUD — altura
+         FIXA e texto de uma linha só, pra grade continuar sem tremer */
+      .fish-lvl-line {
+        height: 20px; min-height: 20px; line-height: 20px; overflow: hidden; white-space: nowrap;
+        font-size: 12.5px; color: #e6d7b4; margin: -2px 0 7px;
+      }
+      .fish-lvl-line b { color: #f5d78a; font-family: "Cinzel", serif; font-size: 13px; font-variant-numeric: tabular-nums; }
+      /* v4.5: barra de XP e lista de melhorias da aba Pescador */
+      .fish-xpbar {
+        height: 10px; border-radius: 6px; background: rgba(0,0,0,.5);
+        border: 1px solid rgba(224,170,78,.45); overflow: hidden; margin: 6px 0 10px;
+      }
+      .fish-xpbar > div { height: 100%; background: linear-gradient(90deg, #d99b35, #f5c542); }
+      .fish-perk {
+        display: flex; gap: 10px; align-items: flex-start;
+        background: rgba(0,0,0,.25); border: 1px solid rgba(224,170,78,.22);
+        border-radius: 9px; padding: 7px 10px; margin-top: 6px; opacity: .62;
+      }
+      .fish-perk.on { opacity: 1; border-color: rgba(245,197,66,.65); background: rgba(245,197,66,.08); }
+      .fish-perk .fp-nv {
+        flex: none; font-family: "Cinzel", serif; font-weight: 900; font-size: 12px; color: #171008;
+        background: linear-gradient(180deg, #ffe9ad, #d99b35); border-radius: 10px; padding: 2px 8px; margin-top: 1px;
+      }
+      .fish-perk .fp-name { font-weight: 700; font-size: 14px; color: #f3e6c8; }
+      .fish-perk .fp-desc { font-size: 12.5px; color: #cdb287; line-height: 1.4; }
+      .fish-banner.trofeu { background: rgba(245,197,66,.28); border-color: #f5c542; color: #fff3cf; font-weight: 700; text-align: center; }
+      .fish-banner.levelup { background: rgba(126,200,110,.18); border-color: rgba(126,200,110,.7); color: #d9f2c8; }
+      .fish-mission-chip {
+        font-size: 13px; color: #ffe9ad; background: rgba(224,170,78,.14);
+        border: 1px solid rgba(224,170,78,.5); border-radius: 8px;
+        padding: 5px 9px; margin-bottom: 7px;
+      }
+      .fish-canvas-wrap {
+        position: relative; border-radius: 10px; overflow: hidden;
+        border: 1px solid rgba(224,170,78,.5); background: #0a2438;
+      }
+      #fishCanvas { display: block; width: 100%; height: auto; touch-action: none; }
+      .fish-actions { display: flex; gap: 8px; margin-top: 9px; }
+      .fish-actions .big-btn, .fish-actions .ghost-btn { flex: 1; }
+      .fish-hint { font-size: 12.5px; color: #a98f5f; font-style: italic; margin: 8px 2px 0; line-height: 1.4; }
+      .fish-result h3, .fish-sec-title {
+        font-family: "Cinzel", serif; font-weight: 900; color: #f5d78a;
+        font-size: 17px; margin: 2px 0 8px;
+      }
+      .fish-catch-row {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
+        border-radius: 9px; padding: 6px 10px; margin-bottom: 6px;
+      }
+      .fish-catch-row canvas { flex: none; width: 92px; height: 52px; }
+      .fish-catch-row .fc-name { font-weight: 600; font-size: 15px; color: #f3e6c8; }
+      .fish-catch-row .fc-meta { font-size: 12.5px; color: #cdb287; }
+      .fish-catch-row .fc-cm { margin-left: auto; font-family: "Cinzel", serif; font-weight: 900; font-size: 16px; color: #f5d78a; white-space: nowrap; }
+      .fc-new {
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 10.5px; letter-spacing: .08em;
+        color: #171008; background: linear-gradient(180deg, #ffe9ad, #d99b35);
+        border-radius: 12px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
+      }
+      .fish-banner {
+        border-radius: 9px; padding: 8px 11px; margin-bottom: 7px;
+        font-size: 14.5px; line-height: 1.4;
+        background: rgba(224,170,78,.16); border: 1px solid rgba(224,170,78,.6); color: #ffe9ad;
+      }
+      .fish-banner.shield { background: rgba(245,197,66,.22); border-color: #f5c542; color: #fff3cf; font-weight: 600; }
+      .fish-empty { font-size: 14.5px; color: #e6d7b4; line-height: 1.45; margin: 4px 0 10px; }
+      .fish-book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .fish-book-card {
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
+        border-radius: 9px; padding: 7px 8px 8px; text-align: center;
+      }
+      .fish-book-card canvas { display: block; margin: 0 auto 3px; width: 92px; height: 52px; max-width: 100%; }
+      .fish-book-card .fb-name { font-weight: 600; font-size: 13.5px; color: #f3e6c8; line-height: 1.25; }
+      .fish-book-card .fb-rar { font-size: 11.5px; margin-top: 1px; }
+      .fish-book-card .fb-best { font-size: 12px; color: #cdb287; margin-top: 3px; line-height: 1.35; }
+      .fish-book-card.locked .fb-name { color: #8d8272; }
+      .rar-comum { color: #b8c4cc; } .rar-incomum { color: #8fd07a; }
+      .rar-raro { color: #7ab8f5; } .rar-lendario { color: #f5c542; }
+      .fish-rank-row {
+        display: flex; align-items: center; gap: 9px;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
+        border-radius: 9px; padding: 6px 10px; margin-bottom: 6px; font-size: 13.5px;
+      }
+      .fish-rank-row.me { border-color: #f5c542; background: rgba(245,197,66,.12); }
+      .fish-rank-row .fr-pos { font-family: "Cinzel", serif; font-weight: 900; color: #f5d78a; width: 22px; flex: none; }
+      .fish-rank-row .fr-at { font-weight: 700; color: #f3e6c8; word-break: break-all; }
+      .fish-rank-row .fr-det { color: #cdb287; font-size: 12.5px; line-height: 1.35; }
+      .fish-rank-row .fr-shield { margin-left: auto; flex: none; color: #f5c542; display: grid; place-items: center; }
+      .fish-rank-row .fr-shield svg { width: 19px; height: 19px; }
+      .fish-mission-card {
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.45);
+        border-radius: 10px; padding: 11px 12px;
+      }
+      .fish-mission-card p { font-size: 14.5px; line-height: 1.5; color: #e6d7b4; margin: 6px 0; }
+      .fish-mission-status { font-family: "Cinzel", serif; font-weight: 700; font-size: 13px; letter-spacing: .05em; color: #f5d78a; }
+      .fish-records { display: flex; gap: 8px; margin-top: 10px; }
+      .fish-records .nc-stat { flex: 1; }
+      /* selo do Escudo do Lago no botão do escudo, quando conquistado */
+      .eq-tag {
+        display: none; font-size: 9.5px; font-family: "Cinzel", serif; font-weight: 900;
+        letter-spacing: .06em; color: #f5c542; line-height: 1; margin-top: 1px;
+      }
+      #eqShield.lake { border-color: #f5c542; box-shadow: 0 0 0 1px rgba(245,197,66,.55), 0 4px 14px rgba(0,0,0,.4); }
+      #eqShield.lake .eq-tag { display: block; }
+      /* v4.1 — escudo BLOQUEADO enquanto não for resgatado no lago:
+         cadeado no canto do botão, visual apagado e a dica de onde ele está */
+      .eq-lock {
+        display: none; position: absolute; top: -7px; right: -7px;
+        width: 17px; height: 17px; border-radius: 50%;
+        background: #241708; border: 1px solid rgba(224,170,78,.75);
+        color: #f5d78a; place-items: center;
+      }
+      .eq-lock svg { width: 10px; height: 10px; }
+      .eq-hint {
+        display: none; font-size: 8px; font-family: "Spectral", serif; font-weight: 600;
+        letter-spacing: .02em; color: #a98f5f; line-height: 1.05; margin-top: 1px;
+        max-width: 52px; text-align: center;
+      }
+      #eqShield.locked { opacity: .62; filter: grayscale(.55); }
+      #eqShield.locked .eq-lock { display: grid; }
+      #eqShield.locked .eq-hint { display: block; }
+      #eqShield.locked .eq-tag { display: none; }
+
       @media (prefers-reduced-motion: reduce) {
         #dlg-next, #interactBtn.pulse { animation: none; }
         #npcCard.show { animation: none; }
@@ -619,7 +803,8 @@
       <div class="chip" id="clockChip" title="Relógio do reino">
         <canvas id="clockDial" width="88" height="88" aria-label="Relógio do reino: o ponteiro dá uma volta completa a cada dia do reino"></canvas>
       </div>
-      <div class="chip" id="onlineChip" title="Moradores online na vila agora">🟢 1 online</div>
+      <div class="chip" id="onlineChip" title="Moradores online na vila agora — toque pra ver quem está online">🟢 1 online</div>
+      <div class="chip" id="onlineList" aria-label="Pessoas online agora"></div>
       <canvas id="minimap" width="296" height="208"></canvas>
       <div class="hud-btns">
         <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som">
@@ -630,6 +815,16 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.4c-.9.5-1.6 1-1.6 2.1"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg>
         </button>
       </div>
+    </div>
+
+    <div class="hud chip" id="objective" style="display:none">
+      <div class="obj-title">Missão · O Escudo do Lago</div>
+      <div class="obj-text" id="objectiveText"></div>
+    </div>
+
+    <div class="hud chip" id="banner">
+      <div class="b-title" id="bannerTitle"></div>
+      <div class="b-sub" id="bannerSub"></div>
     </div>
 
     <div class="hud chip" id="prompt"></div>
@@ -671,7 +866,7 @@
       <button class="act-btn" id="atkBtn" aria-label="Atacar com a arma equipada">ATACAR</button>
       <button class="act-btn" id="defBtn" aria-label="Levantar o escudo equipado">ESCUDO</button>
     </div>
-    <button class="hud chip" id="equipBtn" aria-label="Equipamento atual: espada e escudo — tocar pra abrir o menu em arco de equipamentos" aria-expanded="false">
+    <button class="hud chip" id="equipBtn" aria-label="Equipamento atual: espada — tocar pra abrir o menu em arco de equipamentos" aria-expanded="false">
       <span id="equipBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 17.5 6.5"/><path d="M14 4l6 6-3.5 1L14 8z" fill="currentColor" stroke="none"/><path d="M3.5 16.5 7.5 20.5"/></svg></span>
     </button>
     <div class="hud chip" id="equipList" role="group" aria-label="Escolher equipamento">
@@ -679,9 +874,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 17.5 6.5"/><path d="M14 4l6 6-3.5 1L14 8z" fill="currentColor" stroke="none"/><path d="M3.5 16.5 7.5 20.5"/></svg>
         Espada
       </button>
-      <button class="equip-btn on" id="eqShield" aria-label="Equipar ou tirar o escudo">
+      <button class="equip-btn locked" id="eqShield" aria-label="Escudo bloqueado: ele está no fundo do lago — resgate na pesca pra liberar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/></svg>
         Escudo
+        <span class="eq-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="1.6" fill="currentColor" stroke="none"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span>
+        <span class="eq-tag" id="eqShieldTag">DO LAGO</span>
+        <span class="eq-hint">no fundo do lago</span>
       </button>
       <button class="equip-btn" id="eqBow" aria-label="Equipar ou tirar o arco">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3c5 3.4 5 14.6 0 18"/><path d="M7 3v18" stroke-width="1.2"/><path d="M7 12h11M15 8.5 18.5 12 15 15.5"/></svg>
@@ -719,7 +917,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v3.9.7</span></div>
+        <div><span class="ver-badge">v4.6</span></div>
       </div>
     </div>
 
@@ -773,6 +971,51 @@
       </div>
     </div>
 
+    <div class="overlay hidden" id="fishing">
+      <div class="fish-card">
+        <div class="fish-head">
+          <div class="fish-title">Pesca no Lago</div>
+          <button class="icon-btn" id="fishClose" aria-label="Fechar a pesca e voltar pra vila">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <div class="fish-tabs" role="tablist" aria-label="Seções da pesca">
+          <button class="fish-tab on" id="fishTabPlay" data-tab="play" role="tab">Pescar</button>
+          <button class="fish-tab" id="fishTabMissao" data-tab="missao" role="tab">Missão</button>
+          <button class="fish-tab" id="fishTabEncomendas" data-tab="encomendas" role="tab">Encomendas</button>
+          <button class="fish-tab" id="fishTabPescador" data-tab="pescador" role="tab">Pescador</button>
+          <button class="fish-tab" id="fishTabLivro" data-tab="livro" role="tab">Livro</button>
+          <button class="fish-tab" id="fishTabRanking" data-tab="ranking" role="tab">Ranking</button>
+        </div>
+
+        <div class="fish-view" id="fishViewPlay">
+          <div class="fish-hud" aria-live="off">
+            <span>Profundidade <b id="fishDepth">0,0 m</b></span>
+            <span>Linha <b id="fishLine">30 m</b></span>
+            <span id="fishSnag">Enroscos <b>0/3</b></span>
+            <span>Peixes <b id="fishCatchN">0/3</b></span>
+          </div>
+          <div class="fish-lvl-line" id="fishLvlLine">Pescador <b>Nv 1</b> · +0 XP nesta descida</div>
+          <div class="fish-mission-chip hidden" id="fishMissionChip">Missão da Kim ativa: desça até o fundo do lago (30 m) e resgate o <b>Escudo</b>.</div>
+          <div class="fish-canvas-wrap">
+            <canvas id="fishCanvas" width="720" height="1040" aria-label="Corte vertical do lago: arraste o dedo pra guiar o anzol"></canvas>
+          </div>
+          <div class="fish-actions">
+            <button class="big-btn" id="fishLaunchBtn" type="button">Lançar o anzol</button>
+            <button class="ghost-btn hidden" id="fishReelBtn" type="button">Recolher a linha</button>
+          </div>
+          <div class="fish-result hidden" id="fishResult"></div>
+          <p class="fish-hint" id="fishHint">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim.</p>
+        </div>
+
+        <div class="fish-view hidden" id="fishViewMissao"></div>
+        <div class="fish-view hidden" id="fishViewEncomendas"></div>
+        <div class="fish-view hidden" id="fishViewPescador"></div>
+        <div class="fish-view hidden" id="fishViewLivro"></div>
+        <div class="fish-view hidden" id="fishViewRanking"></div>
+      </div>
+    </div>
+
     <div class="overlay hidden" id="about">
       <div class="scroll-card intro-card">
         <div class="era">Sobre</div>
@@ -792,12 +1035,14 @@
           <span>Andar</span><span>Arraste o dedo no lado esquerdo da tela — o joystick aparece sob o seu polegar</span>
           <span>Falar / avançar</span><span>Toque no botão <b>FALAR</b> ou toque direto no morador</span>
           <span>Lugares</span><span>Aproxime-se das portas para ler a placa de cada lugar</span>
+          <span>Missão</span><span><b>O Escudo do Lago:</b> quem passa a missão é a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b> — o <b>!</b> dourado sobre a cabeça dela marca quem tem missão. Ela conta que o escudo de um antigo guarda caiu no <b>lago</b> na noite da fundação e nunca foi resgatado. O <b>objetivo</b>, no canto da tela, acompanha o estado da missão: <b>não iniciada</b> (ainda não falou com a Kim), <b>em andamento</b> (escudo no fundo do lago) e <b>concluída</b> (escudo resgatado). Pra cumprir: vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o <b>fundo do lago (30 m)</b> pra resgatar o escudo. Ele é o <b>único escudo do jogo</b>: resgatado, vira seu equipamento com o selo <b>DO LAGO</b> — antes do resgate, ele fica <b>bloqueado, com cadeado</b>, na lista de equipamentos. E se você resgatar o escudo antes mesmo de falar com a Kim, a missão se cumpre do mesmo jeito — ela reconhece o feito quando você aparecer na taverna</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
           <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
           <span>Manequim da casa</span><span>Dentro de qualquer casa, aproxime-se do <b>manequim de madeira</b> e toque em <b>VER</b>: ele guarda a ficha do morador dono da casa — nome, @, cargo e nível aparecem no cartão do morador. Vale pra visitante e pra morador logado, em todas as casas</span>
           <span>Navegar</span><span>No fim do píer, toque em <b>NAVEGAR</b> para embarcar; guie o barco pelo lago e volte ao píer para desembarcar</span>
-          <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão de equipamento</b>, com o ícone do que está na mão do viajante: toque nele pra abrir o <b>menu em arco</b> dos equipamentos, que se abre pra esquerda, e toque num item pra equipar — o menu fecha sozinho. Ele só tem <b>duas mãos</b>: os conjuntos são <b>espada + escudo</b> (equipam juntos), <b>duas espadas</b> (toque em Espada de novo — aí não sobra mão pro escudo) ou o <b>arco sozinho</b>. A <b>tocha</b> também ocupa uma mão: na lista, toque em Tocha pra acender — a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele; toque de novo pra apagar, e o conjunto anterior volta pras mãos. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. Com <b>duas espadas</b>, cada toque no ATACAR golpeia com <b>uma mão só, alternando</b> entre a direita e a esquerda, e <b>sem espera</b> entre um golpe e outro. E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
+          <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos no aparelho e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora e cada encomenda completa vale <b>+80 XP</b> de pescador, <b>sem moeda</b> nenhuma. E o <b>Dourado de Magnus</b> virou <b>troféu</b>: quem fisga ganha o selo dourado <b>★</b> com o contador de capturas junto da plaquinha do personagem, na vila e no online, pros outros moradores verem; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
+          <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão de equipamento</b>, com o ícone do que está na mão do viajante: toque nele pra abrir o <b>menu em arco</b> dos equipamentos, que se abre pra esquerda, e toque num item pra equipar — o menu fecha sozinho. Ele só tem <b>duas mãos</b>: os conjuntos são <b>espada + escudo</b> (equipam juntos), <b>duas espadas</b> (toque em Espada de novo — aí não sobra mão pro escudo) ou o <b>arco sozinho</b>. E atenção: <b>ninguém começa com escudo</b> — o único escudo do jogo está no <b>fundo do lago</b>; na lista ele aparece <b>bloqueado, com cadeado</b>, até você resgatá-lo na <b>missão da pesca</b> (30 m). Só depois do resgate ele equipa, com o selo <b>DO LAGO</b>, e o botão <b>ESCUDO</b> de defesa passa a funcionar. A <b>tocha</b> também ocupa uma mão: na lista, toque em Tocha pra acender — a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele; toque de novo pra apagar, e o conjunto anterior volta pras mãos. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. Com <b>duas espadas</b>, cada toque no ATACAR golpeia com <b>uma mão só, alternando</b> entre a direita e a esquerda, e <b>sem espera</b> entre um golpe e outro. E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
@@ -1228,16 +1473,25 @@ var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT:
    "sword" (espada sozinha, a outra mão livre), "dual" (duas espadas, uma
    em cada mão — sem mão livre pro escudo) e "bow" (arco sozinho, ocupando
    as duas mãos). Equipar um conjunto guarda o anterior automaticamente. */
-var equipMode = "swordShield";
-var equip = { sword: true, shield: true, bow: false, dual: false, torch: false };
+/* v4.1 — ninguém COMEÇA com escudo: o único escudo do jogo é o do
+   fundo do lago, liberado só pelo resgate na pesca (por @, ver
+   pescaSave.shield). O conjunto inicial é a espada sozinha. */
+var equipMode = "sword";
+var equip = { sword: true, shield: false, bow: false, dual: false, torch: false };
 /* v3.3 — TOCHA USÁVEL: modo "torch" no mesmo sistema de conjuntos.
    A tocha ocupa UMA mão (nada de tocha + arco/espada ao mesmo tempo):
    ao acender, o conjunto atual é guardado em torchPrevMode; ao apagar,
    ele volta exatamente como estava. */
-var torchPrevMode = "swordShield";
+var torchPrevMode = "sword";
+/* v4.1 — o escudo só existe pra quem resgatou o seu no lago: sem o
+   resgate salvo (pescaSave.shield, por @), NENHUM caminho equipa o
+   escudo — nem conjunto antigo, nem tocha guardada, nem visitante.
+   pescaSave é declarado mais abaixo no mesmo script; o typeof cobre
+   as chamadas feitas antes da declaração executar. */
+function shieldUnlocked() { return (typeof pescaSave !== "undefined") && !!pescaSave && !!pescaSave.shield && !!identity; }
 function syncEquip() {
   equip.sword = equipMode === "sword" || equipMode === "swordShield" || equipMode === "dual";
-  equip.shield = equipMode === "swordShield";
+  equip.shield = equipMode === "swordShield" && shieldUnlocked();
   equip.bow = equipMode === "bow";
   equip.dual = equipMode === "dual";
   equip.torch = equipMode === "torch";
@@ -1375,6 +1629,94 @@ var moveTarget = null;
 var started = false;
 var talked = {};
 var talkedCount = 0;
+
+/* ============================================================
+   v4.6 — MISSÃO: O ESCUDO DO LAGO (decisão do Rafael, 2026-12-21)
+   A antiga caça "Encontre o Escudo" (o escudo de treino do Geelison
+   escondido num canto sorteado da vila) SAIU por completo: sem
+   esconderijo, sem brilho no chão, sem dicas de proximidade, sem
+   botão PEGAR. No lugar dela, A missão do escudo é o RESGATE NO
+   LAGO que já existia na pesca — e quem passa a missão é a KIM, a
+   Taverneira, na taverna (o "!" dourado dela): na conversa, ela
+   conta que o escudo de um antigo guarda caiu no lago na noite da
+   fundação e nunca foi resgatado, e manda o jogador descer pela
+   pesca até o fundo (30 m) pra resgatá-lo.
+   O estado vive no MESMO caderno salvo da pesca (pescaSave, por @;
+   visitante usa a chave "visitante"), junto do resgate:
+     · "oferecida" = NÃO INICIADA (ainda não falou com a Kim)
+     · "aceita"    = EM ANDAMENTO (missão recebida, escudo no fundo)
+     · "concluida" = CONCLUÍDA — e pescaSave.shield (o resgate em si)
+       conclui a missão MESMO se a pesca vier antes da conversa:
+       quem já tem o escudo tem a missão concluída, e a Kim
+       reconhece o feito quando o jogador falar com ela depois.
+   O objetivo no canto da tela acompanha o estado (nos moldes da
+   antiga missão de teste): visível enquanto a missão não está
+   concluída; ao concluir, mostra o "Missão cumprida!" por alguns
+   segundos e some. A conclusão continua sendo o resgate que já
+   existia no minijogo de pesca — e a TRAVA do escudo segue intacta:
+   ninguém equipa escudo antes do resgate (ver shieldUnlocked). */
+var lakeQuestCelebrate = false; /* resgate feito nesta sessão: o objetivo mostra o "Missão cumprida!" ao voltar pra vila */
+var objEl = document.getElementById("objective");
+var objTextEl = document.getElementById("objectiveText");
+var bannerEl = document.getElementById("banner");
+var bannerTimer = null;
+function showBanner(title, sub, ms) {
+  document.getElementById("bannerTitle").textContent = title;
+  document.getElementById("bannerSub").textContent = sub;
+  bannerEl.classList.add("show");
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(function () { bannerEl.classList.remove("show"); }, ms || 4200);
+}
+/* estado da missão do lago, derivado do caderno da pesca: o resgate
+   (pescaSave.shield) manda no estado — resgatou, concluiu, tenha ou
+   não falado com a Kim antes */
+function lakeQuestState() {
+  if (typeof pescaSave === "undefined" || !pescaSave) return "oferecida";
+  if (pescaSave.shield || pescaSave.mission === "concluida") return "concluida";
+  return pescaSave.mission === "aceita" ? "aceita" : "oferecida";
+}
+/* o objetivo no canto da tela reflete o estado da missão: NÃO
+   INICIADA aponta pra Kim na taverna; EM ANDAMENTO aponta pro
+   lago/pesca; CONCLUÍDA só aparece pra celebrar o resgate feito
+   nesta sessão (depois some — o estado segue na aba Missão da pesca) */
+function lakeQuestSync() {
+  var st = lakeQuestState();
+  if (st === "concluida") {
+    if (lakeQuestCelebrate) {
+      lakeQuestCelebrate = false;
+      objTextEl.innerHTML = "<b>Missão cumprida!</b> Você resgatou o <b>Escudo do Lago</b> — ele é seu equipamento, com o selo <b>DO LAGO</b>.";
+      objEl.style.display = "";
+      setTimeout(function () { if (lakeQuestState() === "concluida") objEl.style.display = "none"; }, 10000);
+    } else {
+      objEl.style.display = "none";
+    }
+    return;
+  }
+  objEl.style.display = "";
+  objTextEl.innerHTML = st === "aceita"
+    ? "A <b>Kim</b> te contou: o escudo de um antigo guarda caiu no <b>lago</b> e nunca foi resgatado. Vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o fundo (30 m) pra resgatá-lo."
+    : "Fale com a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b>: ela tem uma missão pra você — o resgate do escudo perdido no fundo do lago.";
+}
+/* a Kim PASSA a missão: chamada quando o jogador fala com ela (na
+   rua ou dentro da taverna) com a missão ainda não iniciada — o
+   estado vira EM ANDAMENTO, o objetivo atualiza e o banner anuncia */
+function lakeQuestAccept() {
+  if (lakeQuestState() !== "oferecida") return;
+  pescaSave.mission = "aceita"; pescaStore();
+  fishSyncMissionChip();
+  lakeQuestSync();
+  showBanner("Nova missão: O Escudo do Lago", "A Kim te contou: o escudo de um antigo guarda caiu no lago e nunca foi resgatado. Desça pela pesca até o fundo (30 m) e resgate o escudo!", 5600);
+  showToast("Missão recebida: O Escudo do Lago", 4200);
+}
+/* a fala da missão na conversa com a Kim, conforme o estado: quem
+   ainda não recebeu ouve a história e o pedido; quem está no meio
+   ouve o lembrete; quem já resgatou é reconhecido pela Kim */
+function kimMissaoLinha() {
+  var st = lakeQuestState();
+  if (st === "concluida") return "E o Escudo do Lago, hein? Você desceu até o fundo e resgatou o escudo do antigo guarda — o reino inteiro já comenta! Ele é seu, com o selo DO LAGO e tudo. Que feito, viajante!";
+  if (st === "aceita") return "Missão — O Escudo do Lago: o escudo do antigo guarda continua no fundo do lago, esperando. Vai ao píer, toque em PESCAR e desça até os 30 metros pra resgatar. Ele vira seu equipamento, com o selo DO LAGO!";
+  return "Escuta, viajante — tenho uma missão pra você: O Escudo do Lago. Na noite da fundação de Emberule, o escudo de um antigo guarda caiu no lago e nunca foi resgatado. Desça pela pesca até o fundo — 30 metros, onde a luz não chega — e traga ele de volta: quem resgata fica com o escudo. É o único do reino!";
+}
 var dlg = null; /* {kind:'npc'|'place', ref, line, chars, done} */
 var nearest = null;
 var altNearest = null; /* v2.3: segunda opção simultânea (porta + NPC por perto) */
@@ -1426,6 +1768,12 @@ function startSailing() {
   moveTarget = null;
   showToast("Você embarcou! Guie o barco pelo lago.", 4200);
   talkSound();
+  /* v4.2: avisa a sala NA HORA que embarquei — posição com barco:true
+     e o evento de ação como reforço, pros outros me verem navegando
+     COM o barquinho (as funções da sala são declaradas mais abaixo no
+     arquivo e já estão prontas quando o jogo roda) */
+  salaEnviarPos(true);
+  salaEnviarAcao({ t: "acao", acao: "barco", ativo: true, bdir: boat.dir, dir: player.dir, x: Math.round(boat.x), y: Math.round(boat.y) });
 }
 function stopSailing() {
   sailing = false; boardAnim = 0;
@@ -1434,6 +1782,10 @@ function stopSailing() {
   moveTarget = null;
   showToast("De volta ao píer. O barquinho fica ancorado esperando a próxima saída.");
   talkSound();
+  /* v4.2: desembarquei — a sala fica sabendo na hora e o barquinho
+     volta a aparecer ancorado no píer pra todo mundo */
+  salaEnviarPos(false);
+  salaEnviarAcao({ t: "acao", acao: "barco", ativo: false, bdir: boat.dir, dir: player.dir, x: Math.round(player.x), y: Math.round(player.y) });
 }
 
 NPCS.forEach(function (n) {
@@ -3731,6 +4083,26 @@ function drawLabel(c, x, y, name, role, showQuest) {
   c.restore();
 }
 
+/* v4.5 — SELO DO DOURADO: medalhão dourado sob a plaquinha de quem já
+   fisgou o Dourado de Magnus (★×N). Com 5+ capturas, o título de
+   Caçador do Dourado entra junto na mesma pílula. Desenhado logo
+   DEPOIS da drawLabel, na mesma âncora (x, y = base da plaquinha):
+   vale pro próprio jogador e pros remotos, na vila e nos interiores. */
+function drawDouradoSelo(c, x, y, n) {
+  if (!n || n < 1) return;
+  var txt = "★×" + n + (n >= 5 ? " · Caçador do Dourado" : "");
+  c.save();
+  c.font = "700 10.5px Cinzel, serif";
+  var w = c.measureText(txt).width + 16, h = 16;
+  c.fillStyle = "rgba(46,32,4,.88)";
+  rr(c, x - w / 2, y + 3, w, h, 8); c.fill();
+  c.strokeStyle = "#f5c542"; c.lineWidth = 1.1;
+  rr(c, x - w / 2, y + 3, w, h, 8); c.stroke();
+  c.fillStyle = "#ffd977"; c.textAlign = "center";
+  c.fillText(txt, x, y + 15);
+  c.restore();
+}
+
 /* ============================================================
    INTERAÇÃO E DIÁLOGO
    ============================================================ */
@@ -3809,6 +4181,19 @@ function findNearest() {
   });
   var db = dist(player.x, player.y, boat.x, boat.y);
   if (db < 62 && db < bd) best = { kind: "boat", ref: null, d: db };
+  /* v4.0 — PESCA NO PÍER: sobre o deque (ou junto da ponta), PESCAR é
+     opção de verdade. Vira a ação principal quando nada mais disputa o
+     botão; com o barquinho ao lado, NAVEGAR fica no botão grande e
+     PESCAR vai pro segundo botão; e a placa do píer (o "lago" dos
+     PLACES) cede o botão grande pra pesca, ficando ela no segundo. */
+  var onPier = (player.x > 1330 && player.x < 1662 && player.y > 918 && player.y < 984);
+  var dfish = dist(player.x, player.y, PIER.x, PIER.y);
+  if (!sailing && (onPier || dfish < 84)) {
+    var fishCand = { kind: "fish", ref: null, d: dfish };
+    if (!best) best = fishCand;
+    else if (best.kind === "boat") altNearest = fishCand;
+    else if (best.kind === "place" && best.ref && best.ref.id === "lago") { altNearest = best; best = fishCand; }
+  }
   /* v2.3 (correção do Rafa): estando na porta com um NPC por perto, as DUAS
      opções ficam disponíveis ao mesmo tempo — a principal no botão grande
      e a outra no segundo botão. Antes só a mais próxima aparecia e, com um
@@ -3820,6 +4205,17 @@ function findNearest() {
 
 function openDialogue(kind, ref) {
   dlg = { kind: kind, ref: ref, line: 0, chars: 0, done: false, t: 0 };
+  /* v4.5: falar com a Kim abre com a Encomenda de pesca atual (linha
+     extra, montada na hora com o progresso) — a conversa normal dela
+     e o cartão do morador seguem intactos, logo depois dessa linha.
+     v4.6: a Kim também é quem PASSA a missão O Escudo do Lago — a
+     conversa abre com a fala da missão (conforme o estado) e a
+     encomenda vem logo depois; abrir a conversa com a missão ainda
+     não iniciada RECEBE a missão (banner + objetivo atualizados) */
+  if (kind === "npc" && ref.id === "kimberling") {
+    dlg.extras = [kimMissaoLinha(), kimEncLinha()];
+    lakeQuestAccept();
+  }
   if (kind === "npc") {
     var hse = houseForNpc(ref);
     showNpcCard({
@@ -3849,14 +4245,23 @@ function openDialogue(kind, ref) {
 
 function currentLine() {
   if (!dlg) return "";
-  return (dlg.kind === "npc" || dlg.kind === "info") ? dlg.ref.lines[dlg.line] : dlg.ref.desc;
+  if (dlg.kind === "npc" || dlg.kind === "info") {
+    /* v4.5/v4.6: as linhas extras (a missão e a encomenda da Kim) são
+       as PRIMEIRAS da conversa; as linhas do morador vêm depois,
+       deslocadas pelo número de extras */
+    var nx = dlg.extras ? dlg.extras.length : 0;
+    if (dlg.line < nx) return dlg.extras[dlg.line];
+    return dlg.ref.lines[dlg.line - nx];
+  }
+  return dlg.ref.desc;
 }
 
 function advanceDialogue() {
   if (!dlg) return;
   var full = currentLine();
   if (!dlg.done) { dlg.chars = full.length; dlg.done = true; talkSound(); return; }
-  if ((dlg.kind === "npc" || dlg.kind === "info") && dlg.line < dlg.ref.lines.length - 1) {
+  var totalLinhas = (dlg.ref.lines ? dlg.ref.lines.length : 0) + (dlg.extras ? dlg.extras.length : 0);
+  if ((dlg.kind === "npc" || dlg.kind === "info") && dlg.line < totalLinhas - 1) {
     dlg.line++; dlg.chars = 0; dlg.done = false; talkSound(); return;
   }
   closeDialogue(true);
@@ -3958,6 +4363,8 @@ var INTERIORS = {
     I("plaque", 340, 100, 54, 36, { s: 0, label: "Quadro da casa de cura", info: plaqueInfo("Casa de Cura", "Zoe · Curandeira LV 3", ["Leitos limpos, frascos de ervas e bandagens: aqui a Zoe cuida de quem volta machucado da mina e das patrulhas.", "Os remédios vêm das estufas da Sarah, logo ali atrás."]) })
   ] },
   taverna: { title: "Taverna do Ember Dourado", floor: "#6e4f24", wall: "#453218", spawn: { x: 420, y: 496 }, items: [
+    I("resident", 215, 96, 30, 30, { s: 0, label: "Kimberling, a Taverneira", tunic: "#a33327", kim: true, quest: true,
+      info: plaqueInfo("Kimberling", "Taverneira do Ember Dourado · LV 3", ["Senta, viajante! Kimberling, da Taverna do Ember Dourado.", "A cozinha da taverna vive de peixe fresco: pesque o que eu pedir e cada encomenda completa vale +80 XP de pescador."]) }),
     I("counter", 90, 120, 300, 46, { label: "Balcão da taverna" }),
     I("shelf", 430, 106, 180, 40, { label: "Prateleira de canecas" }),
     I("table", 130, 260, 84, 54, { label: "Mesa da taverna" }), I("table", 320, 262, 84, 54, { label: "Mesa da taverna" }), I("table", 520, 250, 84, 54, { label: "Mesa da taverna" }),
@@ -4135,14 +4542,37 @@ function findInteriorNearest() {
   return best;
 }
 
+/* v4.5: a ficha de um item de interior — a da Kim (na taverna) é
+   montada NA HORA, com a Encomenda de pesca atual e o progresso,
+   porque o pedido muda a cada rodada; os demais itens usam a ficha
+   fixa de sempre */
+function intInfoDe(it) {
+  if (it && it.kim) {
+    /* v4.6: dentro da taverna, a Kim também apresenta a missão O
+       Escudo do Lago (a fala muda com o estado) — e falar com ela
+       com a missão não iniciada RECEBE a missão, igual à conversa
+       dela na rua */
+    var fichaKim = plaqueInfo("Kimberling", "Taverneira do Ember Dourado · LV 3", [
+      "Senta, viajante! Kimberling, da Taverna do Ember Dourado.",
+      kimMissaoLinha(),
+      kimEncLinha(),
+      "Pesque as espécies do pedido e elas contam na hora — sem guardar nada. Completou, eu já anoto a próxima encomenda. E nada de moeda: a Kim paga em XP de pescador."
+    ]);
+    lakeQuestAccept();
+    return fichaKim;
+  }
+  return it ? it.info : null;
+}
+
 function interact() {
   if (dlg) { advanceDialogue(); return; }
   if (!nearest) return;
   if (nearest.kind === "boat") { startSailing(); return; }
   if (nearest.kind === "boatout") { stopSailing(); return; }
+  if (nearest.kind === "fish") { openFishing(); return; }
   if (nearest.kind === "exit") { exitInterior(); return; }
   if (nearest.kind === "wardrobe") { openWardrobeEditor(); return; }
-  if (nearest.kind === "intinfo") { openInfoDialogue(nearest.ref.info); return; }
+  if (nearest.kind === "intinfo") { openInfoDialogue(intInfoDe(nearest.ref)); return; }
   if (nearest.kind === "enter") { enterInterior(nearest.ref); return; }
   openDialogue(nearest.kind, nearest.ref);
 }
@@ -4152,10 +4582,13 @@ function interact() {
 function interactAlt() {
   if (dlg || !altNearest) return;
   var a = altNearest;
+  if (a.kind === "fish") { openFishing(); return; }
+  if (a.kind === "boat") { startSailing(); return; }
+  if (a.kind === "place") { openDialogue("place", a.ref); return; }
   if (a.kind === "enter") { enterInterior(a.ref); return; }
   if (a.kind === "exit") { exitInterior(); return; }
   if (a.kind === "wardrobe") { openWardrobeEditor(); return; }
-  if (a.kind === "intinfo") { openInfoDialogue(a.ref.info); return; }
+  if (a.kind === "intinfo") { openInfoDialogue(intInfoDe(a.ref)); return; }
   if (a.kind === "npc") { openDialogue("npc", a.ref); return; }
 }
 
@@ -4186,7 +4619,7 @@ canvas.addEventListener("pointerdown", function (e) {
       /* v3.5: à noite, tocar no lugar do manequim é falar com o morador que está em casa */
       var tapNpc = (ihit.k === "mannequin") ? interiorNightNpc() : null;
       if (tapNpc) openDialogue("npc", tapNpc);
-      else if (ihit.vestir) openWardrobeEditor(); else openInfoDialogue(ihit.info);
+      else if (ihit.vestir) openWardrobeEditor(); else openInfoDialogue(intInfoDe(ihit));
       return;
     }
     return; /* v3.9.6: tocar no chão do interior NÃO anda mais — só o joystick move */
@@ -4217,6 +4650,7 @@ var joy = { active: false, id: null, bx: 0, by: 0, dx: 0, dy: 0 };
 var joyBase = document.getElementById("joyBase"), joyStick = document.getElementById("joyStick");
 window.addEventListener("touchstart", function (e) {
   if (mapOpen) return; /* mapa completo aberto: o toque é do mapa, não do joystick */
+  if (fishingOpen) return; /* v4.0: com a tela da pesca aberta, o toque é do anzol, não do joystick */
   document.body.classList.add("touch");
   initAudio();
   for (var i = 0; i < e.changedTouches.length; i++) {
@@ -4280,14 +4714,27 @@ document.getElementById("eqSword").addEventListener("click", function () {
   } else if (equipMode === "dual") {
     setEquipMode("none");
     showToast("Espadas guardadas na mochila.");
-  } else {
+  } else if (equipMode === "sword" && !shieldUnlocked()) {
+    /* v4.1: sem o resgate, o ciclo da espada NÃO passa pelo escudo */
+    setEquipMode("dual");
+    showToast("Duas espadas — uma em cada mão. O escudo espera no fundo do lago.");
+  } else if (shieldUnlocked()) {
     setEquipMode("swordShield");
     showToast("Espada e escudo equipados juntos — um em cada mão.");
+  } else {
+    setEquipMode("sword");
+    showToast("Espada equipada. O escudo só vem depois do resgate no lago.");
   }
   talkSound();
 });
 document.getElementById("eqShield").addEventListener("click", function () {
   initAudio();
+  if (!shieldUnlocked()) {
+    /* v4.1 — bloqueado: o escudo está no fundo do lago, e é lá que se libera */
+    showToast("Escudo bloqueado: ele está no fundo do lago. Pesque no píer, desça os 30 m e resgate o seu pra liberar.");
+    talkSound();
+    return;
+  }
   if (equipMode === "swordShield") {
     setEquipMode("sword");
     showToast("Escudo guardado. A outra mão ficou livre.");
@@ -4393,7 +4840,7 @@ function updateReadingFade() {
   document.body.classList.toggle("reading-open", dlgOpen || cardOpen || ovOpen || equipListOpen || chatOpen);
 }
 var readingObs = new MutationObserver(updateReadingFade);
-["dialogue", "npcCard", "intro", "createChar", "fullmap", "about", "help", "equipList", "chatPanel"].forEach(function (id) {
+["dialogue", "npcCard", "intro", "createChar", "fullmap", "about", "help", "equipList", "chatPanel", "fishing"].forEach(function (id) {
   var el = document.getElementById(id);
   if (el) readingObs.observe(el, { attributes: true, attributeFilter: ["class"] });
 });
@@ -4545,7 +4992,9 @@ document.getElementById("playBtn").addEventListener("click", function () {
   document.getElementById("intro").classList.add("hidden");
   started = true;
   refreshEquipUI();
+  pescaReload(); /* v4.0: visitante tem seu próprio caderno de pesca */
   showToast("Bem-vindo a Emberule! Fale com os moradores da vila.", 4200);
+  lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
 });
 
 /* ============================================================
@@ -4693,6 +5142,7 @@ function enterMoradorGame(firstTime) {
   document.getElementById("createChar").classList.add("hidden");
   started = true;
   refreshEquipUI();
+  lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
   var house = null, place = null, i2;
   for (i2 = 0; i2 < HOUSES.length; i2++) if (HOUSES[i2].at === identity.at) { house = HOUSES[i2]; break; }
   if (house) for (i2 = 0; i2 < PLACES.length; i2++) if (PLACES[i2].id === "casa-" + house.id) { place = PLACES[i2]; break; }
@@ -4758,6 +5208,7 @@ function tryLogin() {
       var cargo = data.cargo || fallback.cargo || "";
       var lv = (data.lv != null ? data.lv : (fallback.lv != null ? fallback.lv : 1));
       identity = { at: at, nome: nome, cargo: cargo, lv: lv };
+      pescaReload(); /* v4.0: o caderno de pesca (livro, recordes, escudo) é por @ */
       /* v3.7: a senha fica SÓ nesta variável de memória da sessão (nunca
          em estado salvo/localStorage) — é ela que faz o handshake da
          sala online quando o morador entra no mundo */
@@ -4828,6 +5279,35 @@ var sala = {
   ultimoLocal: null /* v3.9.6: último "local" (interior) anunciado — mudou, a posição sai na hora */
 };
 var onlineChipEl = document.getElementById("onlineChip");
+/* v4.2: lista de quem está online — tocar no selo verde ABRE a lista
+   com as pessoas conectadas; tocar de novo FECHA. A lista se refaz a
+   cada atualização do selo (entrou/saiu alguém, ela acompanha). */
+var onlineListEl = document.getElementById("onlineList");
+var onlineListOpen = false;
+function onlineRenderList() {
+  if (!onlineListEl) return;
+  if (!sala.ativa) { onlineListOpen = false; onlineListEl.classList.remove("open"); onlineListEl.innerHTML = ""; return; }
+  onlineListEl.classList.toggle("open", onlineListOpen);
+  if (!onlineListOpen) return;
+  onlineListEl.innerHTML = "";
+  var tit = document.createElement("div");
+  tit.className = "ol-title"; tit.textContent = "Online agora";
+  onlineListEl.appendChild(tit);
+  function linha(nome, at, eu) {
+    var row = document.createElement("div");
+    row.className = "ol-row";
+    var b = document.createElement("b"); b.textContent = nome;
+    row.appendChild(b);
+    if (at) { var s = document.createElement("span"); s.className = "ol-at"; s.textContent = " " + at; row.appendChild(s); }
+    if (eu) { var v = document.createElement("span"); v.className = "ol-at"; v.textContent = " (você)"; row.appendChild(v); }
+    onlineListEl.appendChild(row);
+  }
+  if (identity) linha(identity.nome || identity.at, identity.at, true);
+  for (var lk in sala.remotos) {
+    var lr = sala.remotos[lk];
+    linha(lr.nome || lr.u, lr.u, false);
+  }
+}
 function salaAparencia() {
   /* o MESMO objeto de customização que desenha o jogador local
      (v3.9: incluindo barba e cor da barba — remoto antigo, sem os
@@ -4855,6 +5335,7 @@ function salaAtualizaChip() {
     onlineChipEl.classList.remove("off");
   }
   chatAtualizaVis(); /* v3.9: o botão do chat só existe com a sala ativa */
+  onlineRenderList(); /* v4.2: a lista de online (se aberta) acompanha quem entra/sai */
 }
 function salaDir(d) {
   /* o servidor guarda "baixo" como direção padrão de quem acabou de
@@ -4892,7 +5373,16 @@ function salaAddRemoto(j) {
        balão de fala do chat — tudo só visual, sem dano nem PvP */
     atkT: 0, atkDur: SWORD_DUR, bowT: 0, shieldUp: false, torchOn: false, /* v3.9.1: bowT = relógio da pose de tiro do remoto */
     atkHand: "main", atkDual: false, /* v3.9.2: mão da vez e se o golpe é de duas espadas (alternância remota) */
-    bubble: null, bubbleUntil: 0
+    bubble: null, bubbleUntil: 0,
+    /* v4.2: ele está NAVEGANDO no barquinho? (barco) e pra que lado vai
+       a proa (barcoDir: -1 esquerda, 1 direita) — sem isso, quem olhava
+       via o morador flutuando sozinho na água, sem barco */
+    barco: !!j.barco, barcoDir: (typeof j.bdir === "number" && j.bdir < 0) ? -1 : 1,
+    /* v4.5: capturas do Dourado de Magnus do remoto — o selo dourado
+       ★×N (e o título de Caçador do Dourado, com 5+) aparece junto da
+       plaquinha dele; servidor antigo não manda o campo e o selo
+       simplesmente não aparece até o servidor novo entrar no ar */
+    dourado: (typeof j.dourado === "number" && j.dourado > 0) ? Math.floor(j.dourado) : 0
   };
 }
 function salaEnviarPos(andando) {
@@ -4901,7 +5391,10 @@ function salaEnviarPos(andando) {
     /* v3.9.6: envia TAMBÉM de dentro dos interiores — as coordenadas
        são as do interior e o campo local diz em qual interior é;
        no exterior, local vai null e as coordenadas são as da vila */
-    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual() }));
+    /* v4.2: a posição carrega também o estado do BARCO (barco/bdir) —
+       quem recebe desenha o morador navegando COM o barquinho, em vez
+       de flutuando sozinho sobre a água */
+    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN() }));
     sala.ultimoEnvio = performance.now();
   } catch (e) {}
 }
@@ -4939,6 +5432,9 @@ function salaAvisarFlecha(arw) {
 function salaReceberAcao(m) {
   var r = sala.remotos[m.u];
   if (!r) return;
+  /* v4.0 — RECORDE DE PESCA de outro morador: entra no ranking local
+     (a pesca é global, não depende de estarmos no mesmo lugar da vila) */
+  if (m.acao === "pesca") { rankMerge(m.u, m.prof, m.cm, m.peixe, m.escudo); return; }
   /* v3.9.6: ação de outro local (ele dentro de uma casa e eu fora, ou
      em interiores diferentes) não se reproduz aqui — as coordenadas
      dela são do espaço dele, não do meu */
@@ -4970,6 +5466,12 @@ function salaReceberAcao(m) {
     r.shieldUp = !!m.ativo;
   } else if (m.acao === "tocha") {
     r.torchOn = !!m.ativo;
+  } else if (m.acao === "barco") {
+    /* v4.2: o remoto embarcou/desembarcou — o estado do barco muda na
+       hora, sem esperar a próxima posição (reforço do campo barco que
+       já vai em toda mensagem de posição) */
+    r.barco = !!m.ativo;
+    if (typeof m.bdir === "number") r.barcoDir = m.bdir < 0 ? -1 : 1;
   }
 }
 function salaReagendar() {
@@ -5008,7 +5510,7 @@ function salaConectar() {
        real do interior JUNTO do campo local — nada de anunciar a porta
        por fora (era isso que deixava o morador "correndo na porta") */
     try {
-      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual() }));
+      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN() }));
     } catch (e) {}
     sala.ultimoPing = performance.now();
     sala.ultimoEnvio = performance.now();
@@ -5050,6 +5552,14 @@ function salaConectar() {
         if (typeof m.y === "number") r.ty = m.y;
         if (m.dir) r.dir = salaDir(m.dir);
         r.andando = !!m.andando;
+        /* v4.2: estado do barco junto da posição — navegando, o remoto
+           ganha o barquinho embaixo dele; a proa segue o bdir e, na
+           falta dele, o lado pra onde ele está virado */
+        if ("barco" in m) r.barco = !!m.barco;
+        if (typeof m.bdir === "number") r.barcoDir = m.bdir < 0 ? -1 : 1;
+        /* v4.5: o contador do Dourado viaja junto da posição — o selo
+           ★×N da plaquinha do remoto acompanha sem esperar reconexão */
+        if (typeof m.dourado === "number") r.dourado = Math.max(0, Math.floor(m.dourado));
       } else if (m.u && (!identity || m.u !== identity.at)) {
         /* v3.8: posição de alguém que NÃO está na minha lista (perdi o
            "entrou" dele ou um "saiu" indevido o apagou): pede a lista
@@ -5062,6 +5572,11 @@ function salaConectar() {
       salaAtualizaChip();
     } else if (m.t === "acao") {
       salaReceberAcao(m); /* v3.9: espadada/flecha/escudo/tocha do remoto, na hora */
+    } else if (m.t === "trofeu") {
+      /* v4.5: um morador fisgou um Dourado de Magnus — o selo da
+         plaquinha dele atualiza NA HORA (sem esperar a próxima posição) */
+      var trm = sala.remotos[m.u];
+      if (trm && typeof m.dourado === "number") trm.dourado = Math.max(0, Math.floor(m.dourado));
     } else if (m.t === "chat") {
       chatReceber(m); /* v3.9: mensagem da sala — histórico + balão sobre quem mandou */
     } else if (m.t === "cheia") {
@@ -5129,6 +5644,9 @@ function salaMesclarRoster(jogadores) {
       if (typeof j.y === "number") ex.ty = j.y;
       if (j.dir) ex.dir = salaDir(j.dir);
       ex.andando = !!j.andando;
+      if ("barco" in j) ex.barco = !!j.barco; /* v4.2: o roster também sincroniza o barco */
+      if (typeof j.bdir === "number") ex.barcoDir = j.bdir < 0 ? -1 : 1;
+      if (typeof j.dourado === "number") ex.dourado = Math.max(0, Math.floor(j.dourado)); /* v4.5: o roster também sincroniza o troféu do Dourado */
       if (j.aparencia) ex.aparencia = j.aparencia;
     } else {
       salaAddRemoto(j);
@@ -5137,9 +5655,16 @@ function salaMesclarRoster(jogadores) {
   for (k in sala.remotos) if (!vistos[k]) delete sala.remotos[k];
   salaAtualizaChip();
 }
-/* v3.8: tocar no selo offline força uma tentativa imediata de reconexão */
+/* v3.8: tocar no selo offline força uma tentativa imediata de reconexão.
+   v4.2: com a sala ATIVA, tocar no selo verde ABRE/FECHA a lista de
+   quem está online (comportamento de abre e fecha no toque). */
 if (onlineChipEl) onlineChipEl.addEventListener("click", function () {
-  if (!identity || sala.ativa || sala.cheia || !sala.querida) return;
+  if (sala.ativa) {
+    onlineListOpen = !onlineListOpen;
+    onlineRenderList();
+    return;
+  }
+  if (!identity || sala.cheia || !sala.querida) return;
   if (sala.retryTimer) { clearTimeout(sala.retryTimer); sala.retryTimer = null; }
   sala.tentativas = 0;
   showToast("Tentando conectar à vila online…", 2600);
@@ -5507,7 +6032,7 @@ function update(dt, now) {
     cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, H - viewH));
     if (viewW >= W) cam.x = (W - viewW) / 2;
     if (viewH >= H) cam.y = (H - viewH) / 2;
-  } else if (!dlg && started) {
+  } else if (!dlg && started && !fishingOpen) {
     /* v3.9.6: andar é SÓ pelo joystick (pedido do Rafael: "tira essa
        parte de clicar no mapa que ele vai andando, e deixa somente o
        joystick") — o andar-por-toque foi removido das entradas e
@@ -5579,7 +6104,8 @@ function update(dt, now) {
     } else {
       dlgText.textContent = full;
     }
-    dlgNext.textContent = ((dlg.kind === "npc" || dlg.kind === "info") && dlg.line < dlg.ref.lines.length - 1) ? "continuar ▸" : "fechar ▸";
+    var dlgTot = (dlg.ref.lines ? dlg.ref.lines.length : 0) + (dlg.extras ? dlg.extras.length : 0);
+    dlgNext.textContent = ((dlg.kind === "npc" || dlg.kind === "info") && dlg.line < dlgTot - 1) ? "continuar ▸" : "fechar ▸";
     dlgNext.style.visibility = dlg.done ? "visible" : "hidden";
   }
 
@@ -5601,6 +6127,7 @@ function update(dt, now) {
       else { label = (nearest.ref.k === "resident" ? "Falar com <b>" : "Ver <b>") + nearest.ref.label + "</b>"; btnLabel = nearest.ref.k === "resident" ? "FALAR" : "VER"; }
     }
     else if (nearest.kind === "boat") { label = "Navegar no <b>barquinho do píer</b>"; btnLabel = "NAVEGAR"; }
+    else if (nearest.kind === "fish") { label = "Pescar no <b>lago de Emberule</b>"; btnLabel = "PESCAR"; }
     else if (nearest.kind === "boatout") { label = "Desembarcar no <b>píer</b>"; btnLabel = "SAIR"; }
     else { label = "Ver <b>" + nearest.ref.name + "</b>"; btnLabel = "VER"; }
     var html = label;
@@ -5618,6 +6145,8 @@ function update(dt, now) {
   if (altNearest && !dlg && started) {
     altBtn.textContent = altNearest.kind === "enter" ? "ENTRAR"
       : altNearest.kind === "npc" ? "FALAR"
+      : altNearest.kind === "fish" ? "PESCAR"
+      : altNearest.kind === "boat" ? "NAVEGAR"
       : altNearest.kind === "exit" ? "SAIR" : "VER";
     altBtn.classList.add("show");
     altBtn.classList.add("pulse");
@@ -5735,25 +6264,35 @@ function drawOneArrow(c, ar, ox, oy) {
 }
 
 /* ---------- barquinho ao vivo: ancorado no píer ou navegando ---------- */
-function drawBoatRig(c, bx, by, t, withPlayer) {
+/* v4.2: o desenho do barco foi generalizado — recebe as OPÇÕES de
+   desenho da pessoa que está nele e o LADO da proa, em vez de ler
+   direto o jogador local. É o que permite desenhar o morador REMOTO
+   navegando COM o barquinho dele (antes o remoto era desenhado só
+   com a drawPerson, sem barco: pra quem olhava, ele flutuava sozinho
+   na água — bug relatado pelo Rafael). */
+function drawBoatRigOpts(c, bx, by, t, personOpts, dirSign) {
   var bobB = Math.sin(t * 2.2 + bx * 0.05) * 1.6;
   var yy = by + bobB;
+  var dir = dirSign < 0 ? -1 : 1;
   c.fillStyle = "rgba(20,50,90,.35)";
   c.beginPath(); c.ellipse(bx, yy + 13, 34, 6, 0, 0, 7); c.fill();
   /* casco traseiro */
   c.fillStyle = "#54380f";
   c.beginPath(); c.moveTo(bx - 32, yy - 2); c.lineTo(bx + 32, yy - 2); c.lineTo(bx + 24, yy + 12); c.lineTo(bx - 24, yy + 12); c.closePath(); c.fill();
-  if (withPlayer) {
-    drawPerson(c, bx, yy - 6, playerOpts(t, false));
+  if (personOpts) {
+    drawPerson(c, bx, yy - 6, personOpts);
   }
   /* proa virada pro lado do movimento + borda e remo */
   c.fillStyle = "#6b4423";
   c.beginPath(); c.moveTo(bx - 32, yy + 2); c.lineTo(bx + 32, yy + 2); c.lineTo(bx + 24, yy + 13); c.lineTo(bx - 24, yy + 13); c.closePath(); c.fill();
   c.fillStyle = "#8a5f33"; c.fillRect(bx - 33, yy - 3, 66, 5);
   c.fillStyle = "#54380f"; c.fillRect(bx - 20, yy + 5, 40, 3);
-  c.fillStyle = "#e0aa4e"; c.beginPath(); c.arc(bx + boat.dir * 33, yy - 3, 2.6, 0, 7); c.fill();
+  c.fillStyle = "#e0aa4e"; c.beginPath(); c.arc(bx + dir * 33, yy - 3, 2.6, 0, 7); c.fill();
   c.strokeStyle = "#5d421f"; c.lineWidth = 3;
-  c.beginPath(); c.moveTo(bx - boat.dir * 10, yy + 2); c.lineTo(bx - boat.dir * 24, yy + 14 + Math.sin(t * 3) * 2); c.stroke();
+  c.beginPath(); c.moveTo(bx - dir * 10, yy + 2); c.lineTo(bx - dir * 24, yy + 14 + Math.sin(t * 3) * 2); c.stroke();
+}
+function drawBoatRig(c, bx, by, t, withPlayer) {
+  drawBoatRigOpts(c, bx, by, t, withPlayer ? playerOpts(t, false) : null, boat.dir);
 }
 
 /* ============================================================
@@ -6003,6 +6542,17 @@ function drawIntItem(c, it, t) {
       break;
     case "resident":
       drawPerson(c, cx, cy + 8, { tunic: it.tunic || "#6b4a7a", trim: "#e0aa4e", hair: "#2e1d10", skin: "#e8b98a", moving: false, walk: 0, idle: t * 2 + x, face: 1, dir: "down" });
+      /* v4.5: marcador de missão (o "!" dourado das missões) sobre a
+         cabeça de quem tem missão ativa — hoje, a Kim e as Encomendas */
+      if (it.quest) {
+        var qbob = Math.sin(t * 2.4) * 2;
+        c.fillStyle = "#f5d78a";
+        c.beginPath(); c.arc(cx, y - 13 + qbob, 9.5, 0, 7); c.fill();
+        c.strokeStyle = "#8a5f14"; c.lineWidth = 1.2; c.stroke();
+        c.fillStyle = "#171008"; c.font = "900 13px Cinzel, serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText("!", cx, y - 12 + qbob);
+        c.textBaseline = "alphabetic";
+      }
       break;
     default:
       shadow(); c.fillStyle = "#8a6a38"; rr(c, x, y, w, h, 4); c.fill();
@@ -6128,12 +6678,12 @@ function drawInteriorWorld(now) {
        morador flutuando: a ficha dele só aparece no cartão, ao interagir */
     drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, "Manequim de madeira", "Ficha do morador desta casa", false);
   } else if (nearest && nearest.kind === "intinfo") {
-    drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, nearest.ref.label, nearest.ref.info ? nearest.ref.info.who : "", false);
+    drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, nearest.ref.label, nearest.ref.info ? nearest.ref.info.who : "", !!nearest.ref.quest);
   } else if (nearest && nearest.kind === "exit") {
     drawLabel(ctx, dx2, dy2 - 58, "Porta de saída", "Voltar pra vila", false);
   }
   /* v2.9: plaquinha do morador logado também dentro dos interiores */
-  if (identity) drawLabel(ctx, player.x + ox, player.y + oy - 40, identity.nome, identity.at, false);
+  if (identity) { drawLabel(ctx, player.x + ox, player.y + oy - 40, identity.nome, identity.at, false); drawDouradoSelo(ctx, player.x + ox, player.y + oy - 40, pescaDouradoN()); }
   /* v3.9: o meu balão de fala também aparece dentro dos interiores */
   if (meuBalao && performance.now() < meuBalao.ate) {
     drawSpeechBubble(ctx, player.x + ox, player.y + oy - 40, meuBalao.texto);
@@ -6145,6 +6695,7 @@ function drawInteriorWorld(now) {
       var lrm = sala.remotos[lrk];
       if (lrm.local !== curPlace.id) continue;
       drawLabel(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.nome, lrm.u, false);
+      drawDouradoSelo(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.dourado || 0); /* v4.5: selo do Dourado do remoto */
       if (lrm.bubble && performance.now() < lrm.bubbleUntil) {
         drawSpeechBubble(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.bubble);
       }
@@ -6395,7 +6946,13 @@ function draw(now) {
   ctx.globalAlpha = 1;
 
   /* barquinho ancorado na ponta do píer (some daqui quando está navegando) */
-  if (!sailing && boat.x > cam.x - 60 && boat.x < vx1 + 60 && boat.y > cam.y - 60 && boat.y < vy1 + 60) {
+  /* v4.2: some também quando um morador REMOTO está navegando — o barco
+     é um só: ele está com quem pegou, não ancorado no píer ao mesmo tempo */
+  var remotoNavegando = false;
+  if (sala.ativa) {
+    for (var bkk in sala.remotos) { var brm0 = sala.remotos[bkk]; if (brm0.barco && !brm0.local) { remotoNavegando = true; break; } }
+  }
+  if (!sailing && !remotoNavegando && boat.x > cam.x - 60 && boat.x < vx1 + 60 && boat.y > cam.y - 60 && boat.y < vy1 + 60) {
     drawBoatRig(ctx, boat.x - cam.x, boat.y - cam.y, t, false);
   }
 
@@ -6456,14 +7013,25 @@ function draw(now) {
         rgear = { sword: rm.atkT > 0 || !!rm.shieldUp, shield: !!rm.shieldUp, bow: false, dual: !!rm.atkDual && rm.atkT > 0, torch: !!rm.torchOn };
         if (rm.atkT > 0) ratkP = clamp((rm.atkDur - rm.atkT) / rm.atkDur, 0, 1);
       }
-      drawPerson(ctx, rm.x - cam.x, rm.y - cam.y, {
+      var ropts = {
         tunic: ap.cima || "#2f4a7a", trim: "#e0aa4e", hair: ap.cabelo || "#4a2c14", hairStyle: ap.estilo || "curto", skin: (ap.pele && SKIN_TONES.indexOf(ap.pele) >= 0) ? ap.pele : "#e8b98a",
         beard: ap.barba, beardColor: ap.corBarba || ap.cabelo,
         pants: ap.calca || "#5a4030", shoes: ap.sapato || "#5a3a22", female: ap.genero === "F",
         moving: rm.movendo, walk: rm.walk, idle: t * 2 + rm.x * 0.013,
         face: rm.dir === "left" ? -1 : (rm.dir === "right" ? 1 : 0), dir: rm.dir,
         gear: rgear, shieldUp: !!rm.shieldUp, atkP: ratkP, atkHand: rm.atkHand
-      });
+      };
+      if (rm.barco) {
+        /* v4.2 — REMOTO NAVEGANDO: desenha o barquinho DEBAIXO dele, na
+           posição dele, com a proa pro lado que ele navega (sem o
+           equipamento na mão, igual ao barco do jogador local). Antes
+           ele era desenhado a pé sobre a água: pra quem olhava, a
+           pessoa flutuava sozinha, sem barco nenhum. */
+        ropts.gear = null; ropts.shieldUp = false; ropts.atkP = -1;
+        drawBoatRigOpts(ctx, rm.x - cam.x, rm.y - cam.y, t, ropts, (typeof rm.barcoDir === "number" && rm.barcoDir) ? rm.barcoDir : (rm.dir === "left" ? -1 : 1));
+      } else {
+        drawPerson(ctx, rm.x - cam.x, rm.y - cam.y, ropts);
+      }
     } else {
       var n = e.npc;
       drawPerson(ctx, n.x - cam.x, n.y - cam.y, {
@@ -6572,7 +7140,7 @@ function draw(now) {
   /* v2.9: plaquinha do morador LOGADO sobre o próprio bonequinho (vila e
      barco — no barco o jogador está em player.x/player.y, que seguem o
      barco). Visitante não tem identity, logo não tem plaquinha. */
-  if (identity) drawLabel(ctx, player.x - cam.x, player.y - cam.y - 40, identity.nome, identity.at, false);
+  if (identity) { drawLabel(ctx, player.x - cam.x, player.y - cam.y - 40, identity.nome, identity.at, false); drawDouradoSelo(ctx, player.x - cam.x, player.y - cam.y - 40, pescaDouradoN()); }
 
   /* v3.9: o MEU balão de fala, sobre a minha plaquinha, por 7s */
   if (meuBalao && performance.now() < meuBalao.ate) {
@@ -6587,6 +7155,7 @@ function draw(now) {
       var rm2 = sala.remotos[rk2];
       if (!rm2.local && rm2.x > cam.x - 80 && rm2.x < vx1 + 80 && rm2.y > cam.y - 100 && rm2.y < vy1 + 80) {
         drawLabel(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.nome, rm2.u, false);
+        drawDouradoSelo(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.dourado || 0); /* v4.5: selo do Dourado do remoto */
         /* v3.9: o balão de fala do remoto, sobre a plaquinha dele —
            só pra quem está VENDO ele na tela (fora da tela, a mensagem
            fica só no histórico do chat) */
@@ -6613,7 +7182,9 @@ function draw(now) {
   /* nome do morador próximo */
   if (nearest && nearest.kind === "npc") {
     var n2 = nearest.ref;
-    drawLabel(ctx, n2.x - cam.x, n2.y - cam.y - 34, n2.name, n2.role + (n2.lv ? " · LV " + n2.lv : ""), !talked[n2.id]);
+    /* v4.5: a Kim carrega SEMPRE o marcador de missão — ela sempre tem
+       uma Encomenda de pesca esperando (completou uma, a próxima entra) */
+    drawLabel(ctx, n2.x - cam.x, n2.y - cam.y - 34, n2.name, n2.role + (n2.lv ? " · LV " + n2.lv : ""), !talked[n2.id] || n2.id === "kimberling");
   } else if (nearest && (nearest.kind === "place" || nearest.kind === "enter")) {
     drawLabel(ctx, nearest.ref.x - cam.x, nearest.ref.y - cam.y - 16, nearest.ref.name, nearest.ref.who, false);
   } else if (nearest && nearest.kind === "boat") {
@@ -6656,6 +7227,20 @@ function drawMinimap() {
   if (!isKingdomNight()) NPCS.forEach(function (n) { /* v3.5: à noite os pontinhos somem — todos dentro de casa */
     mm.beginPath(); mm.arc(n.x * sx, n.y * sy, talked[n.id] ? 2.4 : 3.4, 0, 7); mm.fill();
   });
+  /* v4.2 — MORADORES ONLINE NO MINIMAPA (pedido do Rafael): cada pessoa
+     conectada na sala vira um pontinho AZUL onde ela está de verdade,
+     atualizando com a posição dela. Sem nome, só o pontinho. Quem está
+     dentro de um interior não aparece aqui (o minimapa é da vila).
+     O pontinho do PRÓPRIO jogador continua BRANCO, desenhado logo
+     depois, por cima de todos. */
+  if (sala.ativa) {
+    mm.fillStyle = "#4da3ff";
+    for (var mmk in sala.remotos) {
+      var mmr = sala.remotos[mmk];
+      if (mmr.local) continue;
+      mm.beginPath(); mm.arc(mmr.x * sx, mmr.y * sy, 3.2, 0, 7); mm.fill();
+    }
+  }
   mm.fillStyle = "#fff";
   mm.strokeStyle = "#2f4a7a"; mm.lineWidth = 2;
   mm.beginPath(); mm.arc(player.x * sx, player.y * sy, 4.4, 0, 7); mm.fill(); mm.stroke();
@@ -6877,7 +7462,1217 @@ document.getElementById("mapZoomIn").addEventListener("click", function () { map
 document.getElementById("mapZoomOut").addEventListener("click", function () { mapZoomCenter(1 / 1.35); });
 document.getElementById("minimap").addEventListener("click", function () { initAudio(); if (!interiorOpen) openMap(); });
 
-/* ---------- tamanho / loop ---------- */
+/* ============================================================
+   v4.0 — MINIJOGO DE PESCA: "MERGULHO NO LAGO" (escopo fechado
+   pelo Rafael em 2026-12-21)
+   Ao tocar em PESCAR no píer, abre a tela própria do minijogo: o
+   corte vertical do lago, 30 metros de linha. O anzol desce sozinho
+   e o jogador ARRASTA o dedo pra guiar (sem sensor/inclinação):
+   desvia de pedras, troncos, algas e lixo; encostar num peixe
+   FISGA ele e começa a subida, coletando até 3 peixes no caminho.
+   Enrosco na descida come 3 m de linha (3 enroscos arrebentam a
+   linha e encerram a partida); enrosco na subida derruba o último
+   peixe. Três camadas de água com cor própria e 8 espécies; no
+   fundo (30 m), o ESCUDO da missão e o lendário Dourado de Magnus.
+   Recompensas: o Escudo (equipamento), o Livro dos Peixes
+   (coleção), os recordes pessoais e o ranking dos moradores.
+   SEM moeda e SEM mercador nesta versão; a pesca NÃO mexe no
+   nível nem no Poder do reino (isso é só do Instagram). Livro,
+   recordes, missão e escudo ficam salvos no aparelho, por @
+   (visitante salva como "visitante").
+   v4.5 — A FINALIDADE DOS PEIXES (aprovada pelo Rafael em
+   2026-12-21): (1) NÍVEL DE PESCADOR — XP por captura (+30 por
+   espécie nova pro Livro), níveis 1–6 com uma melhoria REAL de
+   mecânica por nível (Isca Cheirosa, Anzol Duplo, Linha
+   Reforçada, Mão Firme, Isca Dourada) — progressão INTERNA do
+   minijogo, sem tocar no nível/Poder do reino. (2) ENCOMENDAS
+   DA KIM — a Taverneira pede espécies em rodízio determinístico;
+   pescar a espécie pedida avança o progresso na hora (sem
+   inventário); completar vale +80 XP e gera a próxima. SEM
+   moeda. (3) O DOURADO COMO TROFÉU — contador de capturas salvo
+   por @; 1+ mostra o selo ★×N junto da plaquinha (local e dos
+   remotos, via campo "dourado" e evento {t:"trofeu"} da sala);
+   5+ libera o título Caçador do Dourado. Tudo no MESMO objeto
+   salvo da pesca; dados v4.0–v4.4 migram com padrões seguros.
+   O ranking guarda neste aparelho os recordes do próprio jogador
+   e os dos moradores recebidos ao vivo pela sala (o recorde viaja
+   como ação "pesca" no protocolo que a sala já retransmite); a
+   estrutura está pronta pra virar ranking de servidor quando o
+   Worker ganhar a rota de recordes.
+   v4.1 (ajustes do Rafael após testar a v4.0): (1) DIFICULDADE —
+   fileiras de obstáculos mais juntas e mais prováveis conforme
+   afunda, descida que acelera com a profundidade (54 → ~105 px/s),
+   obstáculos MÓVEIS cruzando o Fundo Escuro e trechos estreitos
+   de passagem única; chegar aos 30 m virou conquista de habilidade.
+   (2) O ESCUDO SÓ EXISTE PRA QUEM RESGATA: ninguém começa com
+   escudo, o botão do escudo no menu em arco fica BLOQUEADO
+   (cadeado + dica) até o resgate daquele @, conjuntos com escudo
+   de versões anteriores caem pra espada sozinha, visitante não
+   tem escudo e a defesa (botão ESCUDO) só funciona pós-resgate.
+   ============================================================ */
+var FISH_PX_M = 46;                 /* pixels por metro de profundidade */
+var FISH_MAX_M = 30;                /* a linha tem 30 metros */
+var FISH_W = 360, FISH_H = 520;     /* tamanho lógico do canvas da pesca (o atributo é 2x, pra nitidez) */
+var FISH_LAYERS = [
+  { name: "Margem Clara", de: 0,  ate: 8,  top: "#79c6e3", bot: "#3f96c2" },
+  { name: "Águas Verdes", de: 8,  ate: 18, top: "#379e78", bot: "#176049" },
+  { name: "Fundo Escuro", de: 18, ate: 30, top: "#123f63", bot: "#050f1f" }
+];
+/* v4.5: cada espécie carrega o XP de pescador da captura (xp) */
+var FISH_SPECIES = [
+  { id: "lambari", name: "Lambari de Emberule", layer: 0, rar: "Comum",    cor: "#d7dee2", cor2: "#93a7b1", min: 6,  max: 14, size: 0.78, xp: 5 },
+  { id: "tilapia", name: "Tilápia da Vila",     layer: 0, rar: "Comum",    cor: "#7fa8c9", cor2: "#4d7396", min: 15, max: 30, size: 1.0,  xp: 6 },
+  { id: "carpa",   name: "Carpa das Algas",     layer: 1, rar: "Incomum",  cor: "#8fbf6f", cor2: "#5d8a44", min: 20, max: 45, size: 1.12, xp: 10 },
+  { id: "bagre",   name: "Bagre do Lago",       layer: 1, rar: "Incomum",  cor: "#71828f", cor2: "#43525d", min: 25, max: 55, size: 1.18, bigode: true, xp: 12 },
+  { id: "truta",   name: "Truta Esverdeada",    layer: 1, rar: "Incomum",  cor: "#5fbfae", cor2: "#35806f", min: 18, max: 38, size: 0.98, xp: 10 },
+  { id: "traira",  name: "Traíra Sombria",      layer: 2, rar: "Raro",     cor: "#66538c", cor2: "#3c2c58", min: 30, max: 60, size: 1.22, xp: 20 },
+  { id: "lucio",   name: "Lúcio de Pedra",      layer: 2, rar: "Raro",     cor: "#8a7f6e", cor2: "#554c3e", min: 40, max: 80, size: 1.34, xp: 25 },
+  { id: "dourado", name: "Dourado de Magnus",   layer: 3, rar: "Lendário", cor: "#f7c948", cor2: "#cf921d", min: 60, max: 90, size: 1.48, xp: 100 }
+];
+var FISH_RAR_CLASS = { "Comum": "rar-comum", "Incomum": "rar-incomum", "Raro": "rar-raro", "Lendário": "rar-lendario" };
+function fishSpeciesById(id) { for (var i = 0; i < FISH_SPECIES.length; i++) if (FISH_SPECIES[i].id === id) return FISH_SPECIES[i]; return null; }
+function fishLayerOf(depthM) { return depthM < 8 ? 0 : (depthM < 18 ? 1 : 2); }
+function fishFmtM(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",") + " m"; }
+function fishFmtCm(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",").replace(",0", "") + " cm"; }
+
+/* ---------- caderno de pesca do jogador (salvo no aparelho, por @) ---------- */
+function pescaChave() { return identity ? identity.at.replace(/^@+/, "").toLowerCase() : "visitante"; }
+function pescaLoad() {
+  var d = lsGet("emberule_pesca_" + pescaChave());
+  if (!d || typeof d !== "object") d = {};
+  return {
+    book: (d.book && typeof d.book === "object") ? d.book : {},
+    bestDepth: (typeof d.bestDepth === "number") ? d.bestDepth : 0,
+    bestFishCm: (typeof d.bestFishCm === "number") ? d.bestFishCm : 0,
+    bestFishName: (typeof d.bestFishName === "string") ? d.bestFishName : "",
+    shield: !!d.shield,
+    mission: (d.mission === "aceita" || d.mission === "concluida") ? d.mission : "oferecida",
+    plays: (typeof d.plays === "number") ? d.plays : 0,
+    /* v4.5: campos novos nascem com padrão seguro em dados antigos
+       (v4.0–v4.4): XP 0 (Nv 1), encomenda da rodada 1 sem progresso,
+       e o troféu do Dourado conta 1 se o Livro já registrava a
+       espécie pescada alguma vez */
+    xp: (typeof d.xp === "number" && d.xp > 0) ? Math.floor(d.xp) : 0,
+    encRodada: (typeof d.encRodada === "number" && d.encRodada >= 1) ? Math.floor(d.encRodada) : 1,
+    encProg: (d.encProg && typeof d.encProg === "object") ? d.encProg : {},
+    dourado: (typeof d.dourado === "number" && d.dourado > 0) ? Math.floor(d.dourado) : ((d.book && d.book.dourado) ? 1 : 0)
+  };
+}
+var pescaSave = pescaLoad();
+function pescaStore() { lsSet("emberule_pesca_" + pescaChave(), pescaSave); }
+/* quantos Dourados EU já fisguei (pro selo da minha plaquinha e pros
+   envios da sala) — função declarada vale pro arquivo inteiro, então
+   o código da sala, que roda antes desta seção carregar os dados,
+   pode chamá-la sem risco quando a conexão acontece (depois do login) */
+function pescaDouradoN() { return (typeof pescaSave !== "undefined" && pescaSave) ? (pescaSave.dourado || 0) : 0; }
+
+/* ============================================================
+   v4.5 — NÍVEL DE PESCADOR, ENCOMENDAS DA KIM E TROFÉU DO DOURADO
+   ============================================================ */
+/* curva de XP acumulado: índice = nível − 1 (Nv 6 é o máximo) */
+var FISH_LEVEL_XP = [0, 60, 160, 320, 560, 900];
+var FISH_XP_NOVA = 30;      /* bônus da primeira captura de uma espécie */
+var FISH_PERKS = {
+  2: { nome: "Isca Cheirosa", desc: "Peixes Incomuns e Raros aparecem mais no lago (e os Comuns, um pouco menos)." },
+  3: { nome: "Anzol Duplo", desc: "Segura +1 peixe na subida: até 4 capturas por descida." },
+  4: { nome: "Linha Reforçada", desc: "O 1º enrosco de cada descida não conta: não come linha nem derruba peixe." },
+  5: { nome: "Mão Firme", desc: "A descida fica ~12% mais lenta e controlável — mais tempo pra desviar." },
+  6: { nome: "Isca Dourada", desc: "A chance do Dourado de Magnus aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2 — e quando ele aparece, espera por você no meio do lago. Os Raros aparecem um pouco mais." }
+};
+function pescaNivel() {
+  var xp = pescaSave.xp || 0, n = 1;
+  for (var i = 0; i < FISH_LEVEL_XP.length; i++) if (xp >= FISH_LEVEL_XP[i]) n = i + 1;
+  return n;
+}
+function fishCatchLimit() { return pescaNivel() >= 3 ? 4 : 3; } /* Anzol Duplo (Nv 3) */
+/* peso de sorteio de uma espécie na geração da descida: a Isca
+   Cheirosa (Nv 2) empurra Incomuns/Raros ×1,5 e reduz os Comuns na
+   mesma proporção; a Isca Dourada (Nv 6) soma ×1,25 pros Raros.
+   O Dourado NUNCA muda de peso — ele tem regra própria, no fundo. */
+function fishSpeciesWeight(sp) {
+  var w = 1, nv = pescaNivel();
+  if (sp.id === "dourado") return 1;
+  if (nv >= 2) {
+    if (sp.rar === "Incomum" || sp.rar === "Raro") w *= 1.5;
+    else if (sp.rar === "Comum") w /= 1.5;
+  }
+  if (nv >= 6 && sp.rar === "Raro") w *= 1.25;
+  return w;
+}
+function fishPickDaBanda(pool) {
+  var tot = 0, i, r;
+  for (i = 0; i < pool.length; i++) tot += fishSpeciesWeight(pool[i]);
+  r = Math.random() * tot;
+  for (i = 0; i < pool.length; i++) { r -= fishSpeciesWeight(pool[i]); if (r <= 0) return pool[i]; }
+  return pool[pool.length - 1];
+}
+/* v4.6 — o sorteio da aparição do Dourado de Magnus numa descida:
+   20% (1 em 5) no nível comum; 50% (1 em 2) com a Isca Dourada
+   (Nv 6). Função separada e com Math.random puro de propósito: é o
+   ponto único da regra, fácil de provar com sorteio forçado */
+function fishDouradoChance(nv) { return nv >= 6 ? 0.5 : 0.2; }
+function fishDouradoAparece(nv) { return Math.random() < fishDouradoChance(nv); }
+/* ---------- Encomendas da Kim: rodízio determinístico por rodada ---------- */
+var KIM_ENC_XP = 80;
+var KIM_ENCOMENDAS = [
+  [["lambari", 3]],
+  [["tilapia", 2]],
+  [["carpa", 2]],
+  [["bagre", 3]],
+  [["traira", 1], ["lambari", 2]],
+  [["lucio", 1], ["carpa", 2]],
+  [["traira", 2]],
+  [["lucio", 1], ["traira", 1]]
+];
+/* a rodada N usa a receita N da lista, ciclando; a cada ciclo completo,
+   o PRIMEIRO item ganha +1 de quantidade (dificuldade crescente leve).
+   O Dourado de Magnus NUNCA entra: ele é troféu, não jantar. */
+function kimReceita(rodada) {
+  var base = KIM_ENCOMENDAS[(rodada - 1) % KIM_ENCOMENDAS.length];
+  var ciclo = Math.floor((rodada - 1) / KIM_ENCOMENDAS.length);
+  return base.map(function (it, i) { return { id: it[0], qtd: it[1] + (i === 0 ? ciclo : 0) }; });
+}
+function kimEncCompleta() {
+  var rec = kimReceita(pescaSave.encRodada);
+  for (var i = 0; i < rec.length; i++) if ((pescaSave.encProg[rec[i].id] || 0) < rec[i].qtd) return false;
+  return true;
+}
+/* um peixe da espécie spId subiu na linha: avança a encomenda ativa.
+   Completou → +80 XP, próxima rodada gerada na hora, e devolve o
+   número da rodada concluída (0 = não completou com este peixe). */
+function kimEncPesca(spId) {
+  var rec = kimReceita(pescaSave.encRodada), i;
+  for (i = 0; i < rec.length; i++) {
+    if (rec[i].id === spId && (pescaSave.encProg[spId] || 0) < rec[i].qtd) {
+      pescaSave.encProg[spId] = (pescaSave.encProg[spId] || 0) + 1;
+      break;
+    }
+  }
+  if (kimEncCompleta()) {
+    var feita = pescaSave.encRodada;
+    pescaSave.xp = (pescaSave.xp || 0) + KIM_ENC_XP;
+    pescaSave.encRodada++;
+    pescaSave.encProg = {};
+    return feita;
+  }
+  return 0;
+}
+/* a linha curta da encomenda atual — usada na conversa com a Kim
+   (na vila e dentro da taverna) */
+function kimEncLinha() {
+  var rec = kimReceita(pescaSave.encRodada);
+  var partes = rec.map(function (it) {
+    var sp = fishSpeciesById(it.id);
+    var have = Math.min(pescaSave.encProg[it.id] || 0, it.qtd);
+    return it.qtd + "× " + (sp ? sp.name : it.id) + " (" + have + "/" + it.qtd + ")";
+  });
+  return "Encomenda nº " + pescaSave.encRodada + " da taverna: " + partes.join(" + ") + ". Recompensa: +80 XP de pescador.";
+}
+/* avisa a sala do troféu novo: quem estiver vendo minha plaquinha
+   atualiza o selo ★×N na hora (servidor antigo ignora a mensagem) */
+function salaEnviarTrofeu() {
+  if (!sala.ws || sala.ws.readyState !== 1 || !sala.ativa) return;
+  try { sala.ws.send(JSON.stringify({ t: "trofeu", dourado: pescaSave.dourado || 0 })); } catch (e) {}
+}
+/* fanfarra curta no sistema de som do jogo (pluck) — pras celebrações
+   da v4.5: encomenda completa, subida de nível e troféu do Dourado */
+function fishFanfare() {
+  var notas = [523, 659, 784, 1046];
+  notas.forEach(function (fq, i) {
+    setTimeout(function () { pluck(fq, 0.16, 0.1, "square"); }, i * 110);
+  });
+}
+function pescaReload() {
+  pescaSave = pescaLoad();
+  pescaRefreshShieldTag();
+  if (fishingOpen) { renderFishMissao(); renderFishEncomendas(); renderFishPescador(); renderFishLivro(); renderFishRanking(); fishSyncMissionChip(); }
+}
+/* o Escudo conquistado marca o botão do escudo na lista de equipamentos;
+   v4.1: SEM o resgate, o botão fica BLOQUEADO (cadeado + dica) e qualquer
+   conjunto com escudo vindo de versão anterior cai pra espada sozinha —
+   o acesso só volta quando o morador resgatar o escudo dele no lago */
+function pescaRefreshShieldTag() {
+  var b = document.getElementById("eqShield");
+  var livre = shieldUnlocked(); /* visitante (sem @) nunca libera: o resgate é por morador */
+  if (b) {
+    b.classList.toggle("lake", livre);
+    b.classList.toggle("locked", !livre);
+    b.setAttribute("aria-label", livre
+      ? "Equipar ou tirar o escudo"
+      : "Escudo bloqueado: ele está no fundo do lago — resgate na pesca pra liberar");
+  }
+  if (!livre) {
+    if (equipMode === "swordShield") setEquipMode("sword");
+    else if (equip.shield) { syncEquip(); refreshEquipUI(); }
+    if (torchPrevMode === "swordShield") torchPrevMode = "sword";
+  }
+}
+pescaRefreshShieldTag(); /* estado inicial do cadeado, antes do primeiro login */
+
+/* ---------- ranking dos moradores (neste aparelho + ao vivo pela sala) ---------- */
+function rankLoad() { var r = lsGet("emberule_pesca_ranking"); return (r && typeof r === "object") ? r : {}; }
+function rankSaveMine() {
+  if (!identity) return; /* visitante não tem @: o recorde dele é só local */
+  var r = rankLoad();
+  r[identity.at] = { prof: Math.round(pescaSave.bestDepth * 10) / 10, cm: pescaSave.bestFishCm, peixe: pescaSave.bestFishName, escudo: pescaSave.shield ? 1 : 0 };
+  lsSet("emberule_pesca_ranking", r);
+}
+function fishEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function rankMerge(at, prof, cm, peixe, escudo) {
+  if (typeof at !== "string" || at.charAt(0) !== "@" || at.length > 40) return;
+  prof = +prof; cm = +cm;
+  if (!isFinite(prof) || !isFinite(cm)) return;
+  prof = clamp(prof, 0, FISH_MAX_M); cm = clamp(cm, 0, 120);
+  /* o nome do peixe de um recorde REMOTO só vale se for uma espécie
+     conhecida do livro — qualquer outro texto é descartado (o dado
+     vem da sala e nunca entra cru em HTML) */
+  var peixeOk = "";
+  if (typeof peixe === "string") for (var si = 0; si < FISH_SPECIES.length; si++) if (FISH_SPECIES[si].name === peixe) { peixeOk = peixe; break; }
+  var r = rankLoad();
+  var cur = r[at] || { prof: 0, cm: 0, peixe: "", escudo: 0 };
+  if (prof > cur.prof) cur.prof = prof;
+  if (cm > cur.cm) { cur.cm = cm; if (peixeOk) cur.peixe = peixeOk; }
+  if (escudo) cur.escudo = 1;
+  r[at] = cur;
+  lsSet("emberule_pesca_ranking", r);
+  var rv = document.getElementById("fishViewRanking");
+  if (fishingOpen && rv && !rv.classList.contains("hidden")) renderFishRanking();
+}
+/* anuncia meu recorde pros moradores da sala (a sala retransmite a
+   ação "pesca" como retransmite espadada, flecha, escudo e tocha) */
+function pescaBroadcast() {
+  if (!identity) return;
+  if (pescaSave.bestDepth <= 0 && pescaSave.bestFishCm <= 0 && !pescaSave.shield) return;
+  salaEnviarAcao({ t: "acao", acao: "pesca", prof: Math.round(pescaSave.bestDepth * 10) / 10, cm: pescaSave.bestFishCm, peixe: pescaSave.bestFishName, escudo: pescaSave.shield ? 1 : 0 });
+}
+
+/* ---------- abertura / fechamento / abas ---------- */
+var fishingOpen = false;
+var fishTab = "play";
+function openFishing() {
+  if (fishingOpen) return;
+  initAudio();
+  fishingOpen = true;
+  pescaReload();
+  document.getElementById("fishing").classList.remove("hidden");
+  fishShowTab("play");
+  fishResetToReady();
+  pescaBroadcast(); /* meu recorde entra no ranking de quem está na sala */
+  updateReadingFade();
+  fishLoopStart();
+}
+function closeFishing() {
+  fishingOpen = false;
+  fish = null;
+  document.getElementById("fishing").classList.add("hidden");
+  updateReadingFade();
+  lakeQuestSync(); /* v4.6: voltando pra vila, o objetivo reflete o estado da missão (inclusive a celebração do resgate) */
+}
+document.getElementById("fishClose").addEventListener("click", function () { initAudio(); closeFishing(); talkSound(); });
+["fishTabPlay", "fishTabMissao", "fishTabEncomendas", "fishTabPescador", "fishTabLivro", "fishTabRanking"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function () {
+    initAudio();
+    fishShowTab(document.getElementById(id).getAttribute("data-tab"));
+    talkSound();
+  });
+});
+function fishShowTab(name) {
+  fishTab = name;
+  ["play", "missao", "encomendas", "pescador", "livro", "ranking"].forEach(function (t) {
+    document.getElementById("fishTab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("on", t === name);
+    document.getElementById("fishView" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== name);
+  });
+  if (name === "missao") renderFishMissao();
+  if (name === "encomendas") renderFishEncomendas();
+  if (name === "pescador") renderFishPescador();
+  if (name === "livro") renderFishLivro();
+  if (name === "ranking") renderFishRanking();
+}
+function fishSyncMissionChip() {
+  var chip = document.getElementById("fishMissionChip");
+  var ativa = (pescaSave.mission === "aceita" && !pescaSave.shield);
+  chip.classList.toggle("hidden", !ativa);
+  chip.innerHTML = ativa
+    ? "Missão da Kim ativa: desça até o fundo do lago (30 m) e resgate o <b>Escudo</b>."
+    : "";
+}
+
+/* ---------- geração da descida (peixes e obstáculos por camada) ---------- */
+var fish = null; /* estado da partida atual (ou da cena de espera) */
+function fishMkFish(sp, depthM) {
+  return {
+    sp: sp, x: 36 + Math.random() * (FISH_W - 72), baseY: depthM * FISH_PX_M,
+    y: depthM * FISH_PX_M, dir: Math.random() < 0.5 ? -1 : 1,
+    spd: sp.id === "dourado" ? 60 : 20 + Math.random() * 24,
+    ph: Math.random() * 7, gone: false
+  };
+}
+function fishNewRun(phase) {
+  var obs = [], ents = [], d, i, L;
+  var tipos = ["pedra", "tronco", "alga", "lixo"];
+  /* v4.1 — O LAGO FICOU BRAVO (pedido do Rafael: "tá muito fácil"):
+     as fileiras de obstáculos nascem MAIS JUNTAS conforme afunda
+     (1,12 m na Margem → 0,92 m nas Águas Verdes → 0,80 m no Fundo
+     Escuro) e com chance maior de existir em cada fileira. No fundo
+     (18 m+), parte dos obstáculos SE MOVE de um lado pro outro
+     (mv ≠ 0: troncos e peixes cruzando o caminho) e 1 em cada 4
+     fileiras vira um TRECHO ESTREITO: duas pedras com uma única
+     passagem de ~70–86 px no meio — passar exige precisão, mas a
+     passagem SEMPRE existe (nada de parede fechada nem sorte). */
+  d = 2.3;
+  while (d < 29.5) {
+    var lay = fishLayerOf(d);
+    var step = lay === 0 ? 1.12 : (lay === 1 ? 0.92 : 0.8);
+    if (lay === 2 && Math.random() < 0.26) {
+      var gapC = 62 + Math.random() * (FISH_W - 124);
+      var gapH = 35 + Math.random() * 8;
+      var rL = 15 + Math.random() * 6, rR = 15 + Math.random() * 6;
+      obs.push({ x: clamp(gapC - gapH - rL, -4, FISH_W + 4), y: d * FISH_PX_M, r: rL, t: "pedra", seed: Math.random() * 10, mv: 0 });
+      obs.push({ x: clamp(gapC + gapH + rR, -4, FISH_W + 4), y: d * FISH_PX_M, r: rR, t: "pedra", seed: Math.random() * 10, mv: 0 });
+    } else if (Math.random() < (lay === 0 ? 0.55 : (lay === 1 ? 0.68 : 0.8))) {
+      var mv = 0;
+      if (lay === 2 && Math.random() < 0.45) mv = (Math.random() < 0.5 ? -1 : 1) * (26 + Math.random() * 22);
+      obs.push({ x: 30 + Math.random() * (FISH_W - 60), y: d * FISH_PX_M, r: 13 + Math.random() * 8, t: tipos[(Math.random() * tipos.length) | 0], seed: Math.random() * 10, mv: mv });
+    }
+    d += step;
+  }
+  /* v4.5 — as melhorias do nível de pescador na GERAÇÃO da descida:
+     Isca Cheirosa (Nv 2): a fauna muda de proporção — 1 Comum a menos
+     na Margem, +1 Incomum nas Águas Verdes e +1 Raro no Fundo (além
+     dos pesos de sorteio de fishSpeciesWeight). Isca Dourada (Nv 6):
+     +1 Raro no Fundo. */
+  var nvRun = pescaNivel();
+  var bands = [[0.7, 7.5], [8.5, 17.5], [18.5, 28.6]], counts = [7, 8, 7];
+  if (nvRun >= 2) counts = [6, 9, 8];
+  if (nvRun >= 6) counts = [6, 9, 9];
+  for (L = 0; L < 3; L++) {
+    var pool = FISH_SPECIES.filter(function (s) { return s.layer === L; });
+    for (i = 0; i < counts[L]; i++) ents.push(fishMkFish(fishPickDaBanda(pool), bands[L][0] + Math.random() * (bands[L][1] - bands[L][0])));
+  }
+  /* v4.6 — O DOURADO FICOU RARO DE VERDADE (o Rafael fisgou 3 seguidos
+     na v4.5 e ele perdeu a graça): a aparição no fundo virou SORTEIO
+     por descida — 20% de chance (1 em 5) no nível comum; com a Isca
+     Dourada (Nv 6), a chance sobe pra 50% (1 em 2) e, quando ele
+     aparece, ele espera no meio do lago, mais calmo. Nas outras
+     descidas ele simplesmente não está no fundo. E como fisgar
+     qualquer peixe começa a subida, ele só é alcançável numa descida
+     LIMPA até os 30 m — fora dela, não aparece de jeito nenhum. */
+  if (fishDouradoAparece(nvRun)) {
+    var douEnt = fishMkFish(fishSpeciesById("dourado"), 29.35); /* o lendário mora no fundo, ao alcance do anzol pousado no piso */
+    if (nvRun >= 6) { douEnt.spd = 24; douEnt.calmo = true; douEnt.x = FISH_W / 2; } /* Isca Dourada: quando ele vem, ele ESPERA no fundo, no meio do lago */
+    ents.push(douEnt);
+  }
+  return {
+    phase: phase, t: 0,
+    hookX: FISH_W / 2, hookY: 6, targetX: FISH_W / 2, boatX: FISH_W / 2,
+    depth: 0, maxDepth: 0, lineMax: FISH_MAX_M,
+    snagsDown: 0, freeze: 0, invuln: 0,
+    snagSaved: false, /* v4.5: a Linha Reforçada (Nv 4) já salvou o 1º enrosco desta descida? */
+    xpFinal: null,    /* v4.5: XP congelado no fim da partida (pro HUD não recalcular com o Livro já salvo) */
+    catch: [], shieldGot: false, shieldPresent: !pescaSave.shield, shieldX: 80 + Math.random() * (FISH_W - 160),
+    obs: obs, ents: ents, camY: -150, layer: 0, layerFlash: 0,
+    floats: [], bubbles: [], over: false
+  };
+}
+function fishResetToReady() {
+  fish = fishNewRun("ready");
+  fishHudCache = "";
+  document.getElementById("fishResult").classList.add("hidden");
+  var lb = document.getElementById("fishLaunchBtn");
+  lb.classList.remove("hidden"); lb.textContent = "Lançar o anzol";
+  document.getElementById("fishReelBtn").classList.add("hidden");
+  fishSyncMissionChip();
+  fishHud();
+}
+function fishLaunch() {
+  if (!fish || (fish.phase !== "ready" && fish.phase !== "done")) return;
+  initAudio();
+  fish = fishNewRun("down");
+  document.getElementById("fishResult").classList.add("hidden");
+  document.getElementById("fishLaunchBtn").classList.add("hidden");
+  document.getElementById("fishReelBtn").classList.remove("hidden");
+  pluck(240, 0.16, 0.09, "sine");
+  setTimeout(function () { pluck(520, 0.1, 0.05, "sine"); }, 90);
+}
+document.getElementById("fishLaunchBtn").addEventListener("click", fishLaunch);
+document.getElementById("fishReelBtn").addEventListener("click", function () {
+  initAudio();
+  if (fish && fish.phase === "down") { fishStartUp(); showToast("Recolhendo a linha…"); }
+});
+
+/* ---------- entrada: arrastar o dedo (e o mouse) guia o anzol ---------- */
+var fishCv = document.getElementById("fishCanvas");
+var fx = fishCv.getContext("2d");
+fx.setTransform(2, 0, 0, 2, 0, 0);
+var fishKeyDir = 0;
+function fishPointerX(e) {
+  var r = fishCv.getBoundingClientRect();
+  return clamp((e.clientX - r.left) * (FISH_W / r.width), 14, FISH_W - 14);
+}
+fishCv.addEventListener("pointerdown", function (e) {
+  initAudio();
+  if (!fish) return;
+  try { fishCv.setPointerCapture(e.pointerId); } catch (err) {}
+  fish.targetX = fishPointerX(e);
+});
+fishCv.addEventListener("pointermove", function (e) {
+  if (!fish) return;
+  if (e.buttons || e.pointerType === "touch") fish.targetX = fishPointerX(e);
+});
+window.addEventListener("keydown", function (e) {
+  if (!fishingOpen) return;
+  if (e.key === "ArrowLeft") fishKeyDir = -1;
+  else if (e.key === "ArrowRight") fishKeyDir = 1;
+});
+window.addEventListener("keyup", function (e) {
+  if (e.key === "ArrowLeft" && fishKeyDir < 0) fishKeyDir = 0;
+  if (e.key === "ArrowRight" && fishKeyDir > 0) fishKeyDir = 0;
+});
+
+/* ---------- o laço da pesca (roda só com a tela aberta) ---------- */
+var fishLoopOn = false, fishLastTs = 0;
+function fishLoopStart() {
+  if (fishLoopOn) return;
+  fishLoopOn = true; fishLastTs = 0;
+  requestAnimationFrame(fishFrame);
+}
+function fishFrame(ts) {
+  if (!fishingOpen) { fishLoopOn = false; return; }
+  var dt = Math.min(0.05, ((ts || 0) - fishLastTs) / 1000 || 0.016);
+  fishLastTs = ts || 0;
+  if (fish && fishTab === "play") { fishUpdate(dt); fishDraw(); fishHud(); }
+  requestAnimationFrame(fishFrame);
+}
+function fishFloat(x, y, txt, cor) {
+  fish.floats.push({ x: x, y: y, txt: txt, cor: cor || "#f3e6c8", t: 0 });
+}
+function fishStartUp() {
+  if (!fish || fish.phase !== "down") return;
+  fish.phase = "up";
+  document.getElementById("fishReelBtn").classList.add("hidden");
+}
+function fishRollCm(sp) { return Math.round((sp.min + Math.random() * (sp.max - sp.min)) * 2) / 2; }
+function fishCatchSound() {
+  pluck(700, 0.1, 0.1, "square");
+  setTimeout(function () { pluck(990, 0.12, 0.09, "square"); }, 80);
+}
+function fishUpdate(dt) {
+  var f = fish;
+  f.t += dt;
+  /* peixes nadam de um lado pro outro, cada um na sua profundidade */
+  f.ents.forEach(function (e) {
+    if (e.gone) return;
+    e.x += e.dir * e.spd * dt;
+    if (e.x < 26) { e.x = 26; e.dir = 1; }
+    if (e.x > FISH_W - 26) { e.x = FISH_W - 26; e.dir = -1; }
+    /* Isca Dourada (Nv 6): quando o Dourado aparece (sorteio de 50% —
+       ver fishDouradoAparece), o "calmo" patrulha só o miolo do fundo */
+    if (e.calmo) {
+      if (e.x < FISH_W / 2 - 64) { e.x = FISH_W / 2 - 64; e.dir = 1; }
+      if (e.x > FISH_W / 2 + 64) { e.x = FISH_W / 2 + 64; e.dir = -1; }
+    }
+    e.y = e.baseY + Math.sin(f.t * 2 + e.ph) * 5;
+  });
+  /* v4.1: obstáculos MÓVEIS do fundo cruzam o caminho, indo e voltando */
+  f.obs.forEach(function (o) {
+    if (!o.mv) return;
+    o.x += o.mv * dt;
+    var mg = o.r * 1.3 + 4;
+    if (o.x < mg) { o.x = mg; o.mv = Math.abs(o.mv); }
+    if (o.x > FISH_W - mg) { o.x = FISH_W - mg; o.mv = -Math.abs(o.mv); }
+  });
+  /* bolhas subindo */
+  if (Math.random() < dt * 6) f.bubbles.push({ x: Math.random() * FISH_W, y: f.camY + FISH_H + 8, r: 1 + Math.random() * 2.4, s: 22 + Math.random() * 26 });
+  for (var bi = f.bubbles.length - 1; bi >= 0; bi--) { var bb = f.bubbles[bi]; bb.y -= bb.s * dt; if (bb.y < f.camY - 10) f.bubbles.splice(bi, 1); }
+  /* textos flutuantes */
+  for (var fi = f.floats.length - 1; fi >= 0; fi--) { var fl = f.floats[fi]; fl.t += dt; fl.y -= 26 * dt; if (fl.t > 1.6) f.floats.splice(fi, 1); }
+  if (f.layerFlash > 0) f.layerFlash -= dt;
+  f.boatX += (f.hookX - f.boatX) * Math.min(1, dt * 3);
+
+  if (f.phase === "down" || f.phase === "up") {
+    if (fishKeyDir !== 0) f.targetX = clamp(f.targetX + fishKeyDir * 250 * dt, 14, FISH_W - 14);
+    if (f.invuln > 0) f.invuln -= dt;
+    if (f.freeze > 0) {
+      f.freeze -= dt;
+    } else {
+      /* o anzol segue o dedo na horizontal */
+      var dx = f.targetX - f.hookX, maxStep = 310 * dt;
+      f.hookX += clamp(dx, -maxStep, maxStep);
+      if (f.phase === "down") {
+        var floorY = FISH_MAX_M * FISH_PX_M - 4;
+        var lineY = f.lineMax * FISH_PX_M;
+        /* v4.1: a descida ACELERA com a profundidade — 54 px/s na
+           superfície até ~105 px/s no fundo: menos tempo pra reagir
+           justamente onde os obstáculos estão mais juntos.
+           v4.5 Mão Firme (Nv 5): a descida inteira fica ~12% mais
+           lenta — o mesmo lago, com mais tempo pra desviar. */
+        var sinkSpd = 54 + f.depth * 1.7;
+        if (pescaNivel() >= 5) sinkSpd *= 0.88;
+        if (f.hookY < floorY && f.hookY < lineY) f.hookY += sinkSpd * dt;
+        if (f.hookY >= lineY && f.lineMax < FISH_MAX_M) { f.hookY = lineY; fishStartUp(); fishFloat(f.hookX, f.hookY - 18, "A linha acabou — subindo!", "#ffe9ad"); }
+        else if (f.hookY >= floorY) f.hookY = floorY; /* pousou no fundo: o escudo e o Dourado estão aqui */
+      } else {
+        f.hookY -= 84 * dt;
+        if (f.hookY <= 2) { f.hookY = 2; fishFinish("superficie"); }
+      }
+    }
+    f.depth = clamp(f.hookY / FISH_PX_M, 0, FISH_MAX_M);
+    if (f.depth > f.maxDepth) f.maxDepth = f.depth;
+    var li = fishLayerOf(f.depth);
+    if (li !== f.layer) {
+      f.layer = li; f.layerFlash = 2.4;
+      pluck(420 + li * 60, 0.12, 0.05, "sine");
+    }
+    if (f.freeze <= 0 && !f.over) fishCollide();
+  }
+  /* câmera acompanha o anzol */
+  var camT = (f.phase === "ready") ? -150 : clamp(f.hookY - FISH_H * 0.40, -150, FISH_MAX_M * FISH_PX_M + 76 - FISH_H);
+  f.camY += (camT - f.camY) * Math.min(1, dt * 5);
+}
+function fishCollide() {
+  var f = fish, i, d;
+  /* o ESCUDO, no fundo: tocar nele resgata e começa a subida */
+  if (f.phase === "down" && f.shieldPresent && !f.shieldGot) {
+    var sx = f.shieldX, sy = FISH_MAX_M * FISH_PX_M - 16;
+    if (dist(f.hookX, f.hookY, sx, sy) < 30) {
+      f.shieldGot = true;
+      fishFloat(sx, sy - 30, "ESCUDO RESGATADO!", "#f5c542");
+      pluck(523, 0.14, 0.11, "square");
+      setTimeout(function () { pluck(659, 0.14, 0.11, "square"); }, 110);
+      setTimeout(function () { pluck(784, 0.14, 0.11, "square"); }, 220);
+      setTimeout(function () { pluck(1046, 0.22, 0.12, "square"); }, 330);
+      fishStartUp();
+      return;
+    }
+  }
+  /* peixes: encostou, fisgou */
+  for (i = 0; i < f.ents.length; i++) {
+    var e = f.ents[i];
+    if (e.gone) continue;
+    d = dist(f.hookX, f.hookY, e.x, e.y);
+    if (d < 15 * e.sp.size + 9) {
+      if (f.phase === "down") {
+        e.gone = true;
+        f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp) });
+        fishFloat(e.x, e.y - 20, "Fisgou: " + e.sp.name + "!", "#ffe9ad");
+        fishCatchSound();
+        fishStartUp();
+        return;
+      } else if (f.catch.length < fishCatchLimit()) { /* v4.5: 3, ou 4 com o Anzol Duplo (Nv 3) */
+        e.gone = true;
+        f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp) });
+        fishFloat(e.x, e.y - 20, "+ " + e.sp.name, "#ffe9ad");
+        fishCatchSound();
+        return;
+      }
+    }
+  }
+  /* obstáculos: só enrosca fora da imunidade pós-enrosco */
+  if (f.invuln > 0) return;
+  for (i = 0; i < f.obs.length; i++) {
+    var o = f.obs[i];
+    if (dist(f.hookX, f.hookY, o.x, o.y) < o.r + 7) { fishSnag(o); return; }
+  }
+}
+function fishSnag(o) {
+  var f = fish;
+  /* v4.5 — LINHA REFORÇADA (Nv 4): o 1º enrosco de cada descida NÃO
+     conta — não come linha na descida nem derruba peixe na subida.
+     O anzol só dá o tranco visual e a linha segura. */
+  if (pescaNivel() >= 4 && !f.snagSaved) {
+    f.snagSaved = true;
+    f.freeze = 0.25; f.invuln = 1.4;
+    fishFloat(f.hookX, f.hookY - 22, "A linha reforçada segurou!", "#ffe9ad");
+    pluck(520, 0.12, 0.09, "square");
+    setTimeout(function () { pluck(660, 0.12, 0.08, "square"); }, 90);
+    return;
+  }
+  f.freeze = 0.5; f.invuln = 1.4;
+  pluck(130, 0.22, 0.14, "sawtooth");
+  if (f.phase === "down") {
+    f.snagsDown++;
+    f.lineMax = Math.max(6, f.lineMax - 3);
+    if (f.snagsDown >= 3) {
+      fishFloat(f.hookX, f.hookY - 20, "A LINHA ARREBENTOU!", "#ff9d7a");
+      fishFinish("linha");
+      return;
+    }
+    fishFloat(o.x, o.y - 22, "Enroscou! Linha agora: " + f.lineMax + " m", "#ff9d7a");
+    if (f.depth >= f.lineMax - 0.01) fishStartUp();
+  } else {
+    if (f.catch.length) {
+      var lost = f.catch.pop();
+      fishFloat(o.x, o.y - 22, lost.sp.name + " escapou no enrosco!", "#ff9d7a");
+    } else {
+      fishFloat(o.x, o.y - 22, "Enroscou!", "#ff9d7a");
+    }
+  }
+}
+/* ---------- fim da partida: salva livro, recordes, missão e ranking ---------- */
+function fishFinish(reason) {
+  var f = fish;
+  if (!f || f.over) return;
+  f.over = true; f.phase = "done";
+  var got = (reason === "linha") ? [] : f.catch.slice();
+  var recDepth = false, recFish = false, newSpecies = [];
+  pescaSave.plays++;
+  var depthRound = Math.round(f.maxDepth * 10) / 10;
+  if (depthRound > pescaSave.bestDepth) { pescaSave.bestDepth = depthRound; recDepth = true; }
+  /* v4.5: cada peixe que SOBE rende XP de pescador (+30 se a espécie é
+     nova pro Livro), avança a Encomenda da Kim e, se for o Dourado,
+     soma no contador do troféu. O nível é medido antes e depois pra
+     tela de resultado anunciar a subida e a melhoria liberada. */
+  var nivelAntes = pescaNivel(), douAntes = pescaSave.dourado || 0;
+  var xpLinhas = [], encFeitas = [], xpPartida = 0, douNesta = 0;
+  got.forEach(function (c) {
+    var b = pescaSave.book[c.sp.id];
+    var isNew = !b;
+    if (!b) { pescaSave.book[c.sp.id] = { best: c.cm, n: 1 }; newSpecies.push(c.sp.id); }
+    else { b.n++; if (c.cm > b.best) b.best = c.cm; }
+    if (c.cm > pescaSave.bestFishCm) { pescaSave.bestFishCm = c.cm; pescaSave.bestFishName = c.sp.name; recFish = true; }
+    var xpF = (c.sp.xp || 0) + (isNew ? FISH_XP_NOVA : 0);
+    pescaSave.xp = (pescaSave.xp || 0) + xpF;
+    xpPartida += xpF;
+    xpLinhas.push({ sp: c.sp, cm: c.cm, xp: xpF, novo: isNew });
+    if (c.sp.id === "dourado") { pescaSave.dourado = (pescaSave.dourado || 0) + 1; douNesta++; }
+    var feita = kimEncPesca(c.sp.id);
+    if (feita) { encFeitas.push(feita); xpPartida += KIM_ENC_XP; }
+  });
+  f.xpFinal = xpPartida;
+  var nivelDepois = pescaNivel();
+  if (f.shieldGot) { pescaSave.shield = true; pescaSave.mission = "concluida"; lakeQuestCelebrate = true; /* v4.6: o resgate conclui a missão da Kim — o objetivo celebra ao voltar pra vila */ }
+  pescaStore();
+  rankSaveMine();
+  pescaBroadcast();
+  if (pescaSave.dourado > douAntes) salaEnviarTrofeu(); /* v4.5: o selo dos remotos atualiza na hora */
+  pescaRefreshShieldTag();
+  fishSyncMissionChip();
+  document.getElementById("fishReelBtn").classList.add("hidden");
+  var lb = document.getElementById("fishLaunchBtn");
+  lb.classList.remove("hidden"); lb.textContent = "Pescar de novo";
+  renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound, {
+    xpLinhas: xpLinhas, xpPartida: xpPartida, encFeitas: encFeitas,
+    nivelAntes: nivelAntes, nivelDepois: nivelDepois,
+    douNesta: douNesta, douAntes: douAntes, douTotal: pescaSave.dourado || 0
+  });
+}
+function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound, res) {
+  var el = document.getElementById("fishResult"), html = "";
+  res = res || { xpLinhas: [], xpPartida: 0, encFeitas: [], nivelAntes: pescaNivel(), nivelDepois: pescaNivel(), douNesta: 0, douAntes: 0, douTotal: pescaSave.dourado || 0 };
+  if (fish.shieldGot) html += '<div class="fish-banner shield">Você resgatou o <b>Escudo do Lago</b>! A missão está completa: ele agora é seu equipamento — repare no selo dourado <b>DO LAGO</b> no botão do escudo, na lista de equipamentos.</div>';
+  /* v4.5: o troféu do Dourado tem celebração própria — e a 5ª captura
+     anuncia o título de Caçador do Dourado */
+  if (res.douNesta > 0) {
+    html += '<div class="fish-banner trofeu">TROFÉU DO DOURADO! Captura nº ' + res.douTotal + ' do Dourado de Magnus — o selo ★×' + res.douTotal + ' já brilha junto da sua plaquinha.</div>';
+    if (res.douAntes < 5 && res.douTotal >= 5) html += '<div class="fish-banner trofeu">Você é agora um CAÇADOR DO DOURADO! O título passa a acompanhar o seu nome na plaquinha, na vila e no online.</div>';
+  }
+  if (reason === "linha") {
+    html += '<div class="fish-sec-title">A linha arrebentou!</div><p class="fish-empty">Três enroscos foram demais e a linha partiu — você voltou à superfície de mãos vazias. Na próxima, desvie com mais calma: o fundo guarda o Escudo e o Dourado pra quem desce limpo.</p>';
+  } else if (!got.length) {
+    html += '<div class="fish-sec-title">De mãos vazias</div><p class="fish-empty">O anzol voltou sem peixe dessa vez. Quem desce mais fundo encontra peixe melhor — mas cada metro a mais é um risco a mais.</p>';
+  } else {
+    html += '<div class="fish-sec-title">Pesca da descida</div>';
+    res.xpLinhas.forEach(function (xl) {
+      var c = xl;
+      html += '<div class="fish-catch-row"><canvas width="184" height="104" data-fishrow="' + c.sp.id + '"></canvas>'
+        + '<div><div class="fc-name">' + c.sp.name + (c.novo ? '<span class="fc-new">NOVO!</span>' : '') + '</div>'
+        + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[c.sp.rar] + '">' + c.sp.rar + '</span> · ' + ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"][c.sp.layer]
+        + ' · <b>+' + c.xp + ' XP</b>' + (c.novo ? ' (inclui +' + FISH_XP_NOVA + ' de espécie nova)' : '') + '</div></div>'
+        + '<div class="fc-cm">' + fishFmtCm(c.cm) + '</div></div>';
+    });
+  }
+  html += '<p class="fish-empty">Profundidade alcançada: <b>' + fishFmtM(depthRound) + '</b> · Seu recorde: <b>' + fishFmtM(pescaSave.bestDepth) + '</b>'
+    + (pescaSave.bestFishCm > 0 ? ' · Maior peixe: <b>' + pescaSave.bestFishName + ' — ' + fishFmtCm(pescaSave.bestFishCm) + '</b>' : '')
+    + (res.xpPartida > 0 ? ' · XP desta descida: <b>+' + res.xpPartida + ' XP</b> · Pescador <b>Nv ' + res.nivelDepois + '</b> (' + (pescaSave.xp || 0) + ' XP no total)' : '') + '</p>';
+  if (recDepth) html += '<div class="fish-banner">Novo recorde de profundidade: <b>' + fishFmtM(depthRound) + '</b>!</div>';
+  if (recFish) html += '<div class="fish-banner">Novo maior peixe da sua coleção: <b>' + pescaSave.bestFishName + ' — ' + fishFmtCm(pescaSave.bestFishCm) + '</b>!</div>';
+  /* v4.5: encomenda(s) da Kim concluída(s) nesta descida — a próxima
+     rodada já foi gerada e espera na aba Encomendas */
+  res.encFeitas.forEach(function (rd) {
+    html += '<div class="fish-banner">Encomenda da Kim completa (nº ' + rd + ')! <b>+' + KIM_ENC_XP + ' XP</b> de pescador — a Kim já anotou a próxima na aba Encomendas.</div>';
+  });
+  /* v4.5: subiu de nível de pescador — o banner nomeia a melhoria */
+  if (res.nivelDepois > res.nivelAntes) {
+    var pkUp = FISH_PERKS[res.nivelDepois];
+    html += '<div class="fish-banner levelup">Subiu de nível! Agora você é <b>Pescador Nv ' + res.nivelDepois + '</b>' + (pkUp ? ' — melhoria liberada: <b>' + pkUp.nome + '</b>. ' + pkUp.desc : '') + '</div>';
+  }
+  if (res.encFeitas.length || res.nivelDepois > res.nivelAntes || res.douNesta > 0) fishFanfare();
+  html += '<div class="fish-actions"><button class="big-btn" id="fishAgainBtn" type="button">Pescar de novo</button><button class="ghost-btn" id="fishBookBtn" type="button">Ver o Livro</button></div>';
+  el.innerHTML = html;
+  el.classList.remove("hidden");
+  el.querySelectorAll("canvas[data-fishrow]").forEach(function (cv) {
+    var c2 = cv.getContext("2d");
+    c2.setTransform(2, 0, 0, 2, 0, 0);
+    drawFishShape(c2, 46, 26, fishSpeciesById(cv.getAttribute("data-fishrow")), 1, 1.15, false);
+  });
+  document.getElementById("fishAgainBtn").addEventListener("click", function () { fishResetToReady(); fishLaunch(); });
+  document.getElementById("fishBookBtn").addEventListener("click", function () { fishShowTab("livro"); });
+}
+
+/* ---------- HUD da partida ---------- */
+/* v4.5: XP que a descida atual já rendeu — soma o XP de cada peixe no
+   anzol mais o bônus de espécie nova (espécie fora do Livro, contando
+   uma vez por espécie por descida). No fim da partida o valor congela
+   em fish.xpFinal, pra não recalcular com o Livro já atualizado. */
+function fishRunXp(f) {
+  if (f.xpFinal != null) return f.xpFinal;
+  var total = 0, vistos = {};
+  f.catch.forEach(function (c) {
+    total += c.sp.xp || 0;
+    if (!vistos[c.sp.id] && !pescaSave.book[c.sp.id]) { total += FISH_XP_NOVA; vistos[c.sp.id] = true; }
+  });
+  return total;
+}
+var fishHudCache = "";
+function fishHud() {
+  if (!fish) return;
+  var snagTxt = fish.snagsDown + "/3";
+  var lim = fishCatchLimit();
+  var nv = pescaNivel(), runXp = fishRunXp(fish);
+  var key = fish.depth.toFixed(1) + "|" + fish.lineMax + "|" + snagTxt + "|" + fish.catch.length + "|" + lim + "|" + nv + "|" + runXp;
+  if (key === fishHudCache) return;
+  fishHudCache = key;
+  document.getElementById("fishDepth").textContent = fishFmtM(fish.depth);
+  document.getElementById("fishLine").textContent = fish.lineMax + " m";
+  var snagEl = document.getElementById("fishSnag");
+  snagEl.innerHTML = "Enroscos <b>" + snagTxt + "</b>";
+  snagEl.classList.toggle("fh-warn", fish.snagsDown >= 2);
+  document.getElementById("fishCatchN").textContent = fish.catch.length + "/" + lim;
+  /* v4.5: a linha do nível mora FORA da grade 2×2 (altura fixa própria):
+     a grade continua intocada e sem tremer, como na v4.3 */
+  document.getElementById("fishLvlLine").innerHTML = "Pescador <b>Nv " + nv + "</b> · +" + runXp + " XP nesta descida";
+}
+
+/* ---------- desenho dos peixes, do escudo e dos obstáculos ---------- */
+function drawFishShape(c, x, y, sp, dir, scale, silhueta) {
+  if (!sp) return;
+  var L = 34 * sp.size * (scale || 1);
+  c.save();
+  c.translate(x, y);
+  if (dir < 0) c.scale(-1, 1);
+  var corpo = silhueta ? "#0b0e13" : sp.cor, detalhe = silhueta ? "#0b0e13" : sp.cor2;
+  if (!silhueta && sp.id === "dourado") { c.shadowColor = "rgba(245,197,66,.85)"; c.shadowBlur = 16; }
+  /* cauda */
+  c.fillStyle = detalhe;
+  c.beginPath();
+  c.moveTo(-L * 0.42, 0); c.lineTo(-L * 0.68, -L * 0.30); c.lineTo(-L * 0.62, 0); c.lineTo(-L * 0.68, L * 0.30);
+  c.closePath(); c.fill();
+  /* corpo */
+  c.fillStyle = corpo;
+  c.beginPath();
+  c.moveTo(-L * 0.52, 0);
+  c.quadraticCurveTo(-L * 0.1, -L * 0.36, L * 0.34, -L * 0.20);
+  c.quadraticCurveTo(L * 0.58, -L * 0.08, L * 0.58, 0);
+  c.quadraticCurveTo(L * 0.58, L * 0.08, L * 0.34, L * 0.20);
+  c.quadraticCurveTo(-L * 0.1, L * 0.36, -L * 0.52, 0);
+  c.fill();
+  c.shadowBlur = 0;
+  /* nadadeira dorsal e peitoral */
+  c.fillStyle = detalhe;
+  c.beginPath(); c.moveTo(-L * 0.05, -L * 0.26); c.lineTo(L * 0.10, -L * 0.44); c.lineTo(L * 0.22, -L * 0.22); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(L * 0.05, L * 0.10); c.lineTo(L * 0.20, L * 0.30); c.lineTo(L * 0.26, L * 0.08); c.closePath(); c.fill();
+  if (!silhueta) {
+    /* faixa lateral */
+    c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = Math.max(1, L * 0.045);
+    c.beginPath(); c.moveTo(-L * 0.4, L * 0.02); c.quadraticCurveTo(0, L * 0.10, L * 0.42, L * 0.02); c.stroke();
+    /* olho */
+    c.fillStyle = "#ffffff"; c.beginPath(); c.arc(L * 0.36, -L * 0.05, L * 0.075, 0, 7); c.fill();
+    c.fillStyle = "#10131a"; c.beginPath(); c.arc(L * 0.38, -L * 0.05, L * 0.04, 0, 7); c.fill();
+    if (sp.bigode) { /* o bagre tem bigodes */
+      c.strokeStyle = detalhe; c.lineWidth = Math.max(1, L * 0.04);
+      c.beginPath(); c.moveTo(L * 0.52, L * 0.06); c.quadraticCurveTo(L * 0.72, L * 0.12, L * 0.78, L * 0.02); c.stroke();
+      c.beginPath(); c.moveTo(L * 0.52, L * 0.10); c.quadraticCurveTo(L * 0.70, L * 0.22, L * 0.76, L * 0.16); c.stroke();
+    }
+    if (sp.id === "dourado") { /* o anel da coroa de Magnus, na boca do lendário */
+      c.strokeStyle = "#ffe9ad"; c.lineWidth = 2;
+      c.beginPath(); c.arc(L * 0.62, L * 0.10, L * 0.09, 0, 7); c.stroke();
+    }
+  }
+  c.restore();
+}
+function drawShieldShape(c, x, y, s, glow) {
+  c.save();
+  c.translate(x, y);
+  if (glow) { c.shadowColor = "rgba(245,197,66,.9)"; c.shadowBlur = 18; }
+  var g = c.createLinearGradient(0, -16 * s, 0, 16 * s);
+  g.addColorStop(0, "#ffe9ad"); g.addColorStop(0.55, "#e8b64c"); g.addColorStop(1, "#b57f22");
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(0, -16 * s);
+  c.lineTo(12 * s, -11.5 * s); c.lineTo(12 * s, -2 * s);
+  c.quadraticCurveTo(12 * s, 10 * s, 0, 16 * s);
+  c.quadraticCurveTo(-12 * s, 10 * s, -12 * s, -2 * s);
+  c.lineTo(-12 * s, -11.5 * s);
+  c.closePath(); c.fill();
+  c.shadowBlur = 0;
+  c.strokeStyle = "#7a5410"; c.lineWidth = 1.6 * s; c.stroke();
+  c.strokeStyle = "rgba(122,84,16,.75)"; c.lineWidth = 1.3 * s;
+  c.beginPath(); c.moveTo(0, -10 * s); c.lineTo(0, 10 * s); c.moveTo(-7 * s, -3 * s); c.lineTo(7 * s, -3 * s); c.stroke();
+  c.fillStyle = "#fff3cf"; c.beginPath(); c.arc(0, -3 * s, 2.1 * s, 0, 7); c.fill();
+  c.restore();
+}
+function drawFishObstacle(c, o, t) {
+  c.save();
+  c.translate(o.x, o.y);
+  if (o.t === "pedra") {
+    c.fillStyle = "#5d6672";
+    c.beginPath();
+    c.moveTo(-o.r, o.r * 0.55); c.lineTo(-o.r * 0.9, -o.r * 0.35); c.lineTo(-o.r * 0.3, -o.r * 0.8);
+    c.lineTo(o.r * 0.45, -o.r * 0.7); c.lineTo(o.r, -o.r * 0.1); c.lineTo(o.r * 0.8, o.r * 0.55);
+    c.closePath(); c.fill();
+    c.fillStyle = "rgba(255,255,255,.16)";
+    c.beginPath(); c.moveTo(-o.r * 0.3, -o.r * 0.8); c.lineTo(o.r * 0.45, -o.r * 0.7); c.lineTo(o.r * 0.2, -o.r * 0.25); c.lineTo(-o.r * 0.45, -o.r * 0.3); c.closePath(); c.fill();
+  } else if (o.t === "tronco") {
+    c.fillStyle = "#6e4f24";
+    rr(c, -o.r * 1.25, -o.r * 0.42, o.r * 2.5, o.r * 0.84, o.r * 0.4); c.fill();
+    c.fillStyle = "#8a6530";
+    rr(c, -o.r * 1.25, -o.r * 0.42, o.r * 2.5, o.r * 0.3, o.r * 0.3); c.fill();
+    c.fillStyle = "#a97e42"; c.beginPath(); c.arc(o.r * 1.18, 0, o.r * 0.34, 0, 7); c.fill();
+    c.strokeStyle = "#6e4f24"; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(o.r * 1.18, 0, o.r * 0.2, 0, 7); c.stroke();
+    c.strokeStyle = "#54380f"; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(-o.r * 0.2, -o.r * 0.4); c.lineTo(-o.r * 0.05, -o.r * 0.95); c.stroke();
+  } else if (o.t === "alga") {
+    c.strokeStyle = "#2e7d4f"; c.lineWidth = 4; c.lineCap = "round";
+    for (var ai = -1; ai <= 1; ai++) {
+      var sway = Math.sin(t * 1.6 + o.seed + ai) * 5;
+      c.beginPath();
+      c.moveTo(ai * o.r * 0.45, o.r * 0.8);
+      c.quadraticCurveTo(ai * o.r * 0.45 + sway, 0, ai * o.r * 0.4 + sway * 1.6, -o.r * 0.95);
+      c.stroke();
+    }
+    c.lineCap = "butt";
+  } else { /* lixo: lata ou bota velha */
+    if (o.seed > 5) {
+      c.fillStyle = "#9aa3ab"; rr(c, -o.r * 0.42, -o.r * 0.62, o.r * 0.84, o.r * 1.24, 3); c.fill();
+      c.fillStyle = "#c33f2e"; rr(c, -o.r * 0.42, -o.r * 0.14, o.r * 0.84, o.r * 0.3, 2); c.fill();
+      c.fillStyle = "rgba(255,255,255,.35)"; rr(c, -o.r * 0.42, -o.r * 0.62, o.r * 0.84, o.r * 0.16, 3); c.fill();
+    } else {
+      c.fillStyle = "#5d4028";
+      c.beginPath();
+      c.moveTo(-o.r * 0.4, -o.r * 0.7); c.lineTo(o.r * 0.05, -o.r * 0.7); c.lineTo(o.r * 0.05, o.r * 0.15);
+      c.lineTo(o.r * 0.85, o.r * 0.3); c.lineTo(o.r * 0.9, o.r * 0.62); c.lineTo(-o.r * 0.4, o.r * 0.62);
+      c.closePath(); c.fill();
+      c.fillStyle = "#7a5a36"; rr(c, -o.r * 0.46, -o.r * 0.78, o.r * 0.58, o.r * 0.2, 3); c.fill();
+    }
+  }
+  c.restore();
+}
+
+/* ---------- desenho da cena ---------- */
+function fishDraw() {
+  var f = fish, c = fx, camY = f.camY;
+  c.clearRect(0, 0, FISH_W, FISH_H);
+  /* as três camadas de água, cada uma com sua cor */
+  FISH_LAYERS.forEach(function (L) {
+    var y0 = Math.max(0, L.de * FISH_PX_M - camY), y1 = Math.min(FISH_H, L.ate * FISH_PX_M - camY);
+    if (y1 <= 0 || y0 >= FISH_H) return;
+    var g = c.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, L.top); g.addColorStop(1, L.bot);
+    c.fillStyle = g; c.fillRect(0, y0, FISH_W, y1 - y0);
+  });
+  /* céu e superfície, quando a câmera alcança o topo */
+  if (camY < 0) {
+    var skyH = -camY;
+    var sg = c.createLinearGradient(0, 0, 0, skyH);
+    sg.addColorStop(0, "#8ec9e8"); sg.addColorStop(1, "#cfeaf7");
+    c.fillStyle = sg; c.fillRect(0, 0, FISH_W, skyH);
+    c.fillStyle = "#fff3b0"; c.beginPath(); c.arc(FISH_W - 46, 30, 15, 0, 7); c.fill();
+    c.fillStyle = "rgba(255,255,255,.85)";
+    c.beginPath(); c.arc(52 + Math.sin(f.t * 0.3) * 3, 26, 10, 0, 7); c.arc(66 + Math.sin(f.t * 0.3) * 3, 22, 13, 0, 7); c.arc(80 + Math.sin(f.t * 0.3) * 3, 27, 9, 0, 7); c.fill();
+    /* espuma da superfície */
+    c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 2;
+    c.beginPath();
+    for (var wx = 0; wx <= FISH_W; wx += 8) c.lineTo(wx, skyH + Math.sin(f.t * 2.4 + wx * 0.22) * 2);
+    c.stroke();
+  }
+  /* raios de luz no raso */
+  if (camY < 500) {
+    c.save(); c.globalAlpha = 0.10; c.fillStyle = "#ffffff";
+    for (var ri = 0; ri < 3; ri++) {
+      var rx = 50 + ri * 120 + Math.sin(f.t * 0.5 + ri * 2) * 8;
+      c.beginPath();
+      c.moveTo(rx, Math.max(0, -camY)); c.lineTo(rx + 26, Math.max(0, -camY));
+      c.lineTo(rx + 62, 380 - camY * 0.2); c.lineTo(rx + 22, 380 - camY * 0.2);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+  }
+  /* o piso do lago, aos 30 m */
+  var floorSy = FISH_MAX_M * FISH_PX_M - camY;
+  if (floorSy < FISH_H) {
+    c.fillStyle = "#241a10";
+    c.fillRect(0, floorSy, FISH_W, FISH_H - floorSy);
+    c.fillStyle = "#3a2c1a";
+    c.beginPath();
+    c.moveTo(0, floorSy + 8);
+    for (var px = 0; px <= FISH_W; px += 24) c.lineTo(px, floorSy + 2 + ((px * 37) % 9));
+    c.lineTo(FISH_W, floorSy + 10); c.lineTo(0, floorSy + 10); c.closePath(); c.fill();
+    c.fillStyle = "rgba(255,255,255,.14)";
+    c.font = "700 11px Cinzel, serif"; c.textAlign = "center";
+    c.fillText("· O FUNDO DO LAGO ·", FISH_W / 2, floorSy + 30);
+  }
+  /* o ESCUDO no fundo, esperando resgate */
+  if (f.shieldPresent && !f.shieldGot) {
+    var shY = FISH_MAX_M * FISH_PX_M - 16 - camY;
+    if (shY > -30 && shY < FISH_H + 30) {
+      var pulse = 1 + Math.sin(f.t * 3) * 0.05;
+      drawShieldShape(c, f.shieldX, shY, 1.15 * pulse, true);
+      c.fillStyle = "rgba(255,233,173,.9)";
+      c.font = "700 10.5px Cinzel, serif"; c.textAlign = "center";
+      c.fillText("O ESCUDO", f.shieldX, shY + 30);
+    }
+  }
+  /* obstáculos e peixes */
+  f.obs.forEach(function (o) { var sy = o.y - camY; if (sy > -40 && sy < FISH_H + 40) drawFishObstacle(c, { x: o.x, y: sy, r: o.r, t: o.t, seed: o.seed }, f.t); });
+  f.ents.forEach(function (e) {
+    if (e.gone) return;
+    var sy = e.y - camY;
+    if (sy < -40 || sy > FISH_H + 40) return;
+    drawFishShape(c, e.x, sy, e.sp, e.dir, 1, false);
+  });
+  /* bolhas */
+  c.fillStyle = "rgba(255,255,255,.4)";
+  f.bubbles.forEach(function (b) { var sy = b.y - camY; if (sy > -6 && sy < FISH_H + 6) { c.beginPath(); c.arc(b.x, sy, b.r, 0, 7); c.fill(); } });
+  /* a linha, do barquinho até o anzol */
+  var hookSy = f.hookY - camY;
+  var surfSy = -camY;
+  c.strokeStyle = "rgba(245,240,225,.8)"; c.lineWidth = 1.3;
+  c.beginPath(); c.moveTo(f.boatX + 20, surfSy - 30); c.lineTo(f.hookX, hookSy); c.stroke();
+  /* o barquinho na superfície, seguindo o anzol */
+  if (surfSy > -70) {
+    var bx = f.boatX, by = surfSy;
+    c.fillStyle = "#6e4f24";
+    c.beginPath();
+    c.moveTo(bx - 34, by - 12); c.lineTo(bx + 34, by - 12); c.lineTo(bx + 24, by + 2); c.lineTo(bx - 24, by + 2);
+    c.closePath(); c.fill();
+    c.fillStyle = "#8a6530"; c.fillRect(bx - 34, by - 15, 68, 4);
+    /* o pescadorzinho com a vara (a camisa é a cor da roupa do jogador) */
+    c.fillStyle = (typeof custom !== "undefined" && custom && custom.cima) ? custom.cima : "#a33327";
+    c.fillRect(bx - 4, by - 30, 9, 16);
+    c.fillStyle = "#e8b98a"; c.beginPath(); c.arc(bx, by - 34, 5.5, 0, 7); c.fill();
+    c.strokeStyle = "#54380f"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(bx + 3, by - 26); c.lineTo(bx + 20, by - 30); c.stroke();
+  }
+  /* os peixes fisgados sobem pendurados no anzol */
+  f.catch.forEach(function (ct, i) {
+    drawFishShape(c, f.hookX + Math.sin(f.t * 6 + i * 2) * 3, hookSy + 16 + i * 17, ct.sp, i % 2 ? -1 : 1, 0.55, false);
+  });
+  /* o anzol, com a isca brilhando (no escuro, ela é a luz do pescador) */
+  var prof = clamp(f.depth / FISH_MAX_M, 0, 1);
+  if (prof > 0.45) {
+    var hg = c.createRadialGradient(f.hookX, hookSy, 2, f.hookX, hookSy, 52);
+    hg.addColorStop(0, "rgba(255,240,190,.34)"); hg.addColorStop(1, "rgba(255,240,190,0)");
+    c.fillStyle = hg; c.beginPath(); c.arc(f.hookX, hookSy, 52, 0, 7); c.fill();
+  }
+  var shake = f.freeze > 0 ? Math.sin(f.t * 55) * 2.2 : 0;
+  c.save();
+  c.translate(f.hookX + shake, hookSy);
+  c.strokeStyle = "#e8e2d2"; c.lineWidth = 2; c.lineCap = "round";
+  c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 2); c.arc(-2.5, 2, 4.5, -0.4, 2.6); c.stroke();
+  c.fillStyle = "#ffcf5c"; c.beginPath(); c.arc(0, -8, 3.4, 0, 7); c.fill();
+  c.restore();
+  /* régua de profundidade, na borda direita */
+  c.textAlign = "right";
+  for (var m = 0; m <= FISH_MAX_M; m += 2) {
+    var my = m * FISH_PX_M - camY;
+    if (my < 8 || my > FISH_H - 4) continue;
+    c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(FISH_W - (m % 10 === 0 ? 14 : 8), my); c.lineTo(FISH_W, my); c.stroke();
+    if (m % 10 === 0) { c.fillStyle = "rgba(255,255,255,.65)"; c.font = "700 9.5px Spectral, serif"; c.fillText(m + " m", FISH_W - 17, my + 3); }
+  }
+  /* marcador da profundidade atual */
+  c.fillStyle = "#f5c542";
+  c.beginPath(); c.moveTo(FISH_W - 2, hookSy); c.lineTo(FISH_W - 11, hookSy - 5); c.lineTo(FISH_W - 11, hookSy + 5); c.closePath(); c.fill();
+  /* aviso de fase */
+  if (f.phase === "down" || f.phase === "up") {
+    c.textAlign = "left";
+    c.font = "900 12px Cinzel, serif";
+    c.fillStyle = f.phase === "down" ? "rgba(255,233,173,.92)" : "rgba(174,240,190,.95)";
+    c.fillText(f.phase === "down" ? "DESCENDO — desvie e escolha o peixe" : "SUBINDO — fisgue até " + fishCatchLimit() + " peixes", 10, 22);
+  }
+  /* banner de camada */
+  if (f.layerFlash > 0 && (f.phase === "down" || f.phase === "up")) {
+    var L2 = FISH_LAYERS[f.layer], a = clamp(f.layerFlash / 0.6, 0, 1);
+    c.save(); c.globalAlpha = a;
+    c.fillStyle = "rgba(10,16,24,.72)";
+    rr(c, FISH_W / 2 - 104, FISH_H * 0.30, 208, 44, 10); c.fill();
+    c.strokeStyle = "rgba(224,170,78,.8)"; c.lineWidth = 1; rr(c, FISH_W / 2 - 104, FISH_H * 0.30, 208, 44, 10); c.stroke();
+    c.fillStyle = "#ffe9ad"; c.textAlign = "center";
+    c.font = "900 17px Cinzel, serif"; c.fillText(L2.name, FISH_W / 2, FISH_H * 0.30 + 21);
+    c.font = "600 12px Spectral, serif"; c.fillStyle = "#e6d7b4";
+    c.fillText(L2.de + " a " + L2.ate + " metros", FISH_W / 2, FISH_H * 0.30 + 38);
+    c.restore();
+  }
+  /* textos flutuantes */
+  f.floats.forEach(function (fl) {
+    var sy = fl.y - camY;
+    c.save(); c.globalAlpha = clamp(1.6 - fl.t, 0, 1);
+    c.font = "700 13.5px Spectral, serif"; c.textAlign = "center";
+    c.fillStyle = fl.cor; c.fillText(fl.txt, clamp(fl.x, 90, FISH_W - 90), sy);
+    c.restore();
+  });
+}
+
+/* ---------- aba Missão ---------- */
+/* v4.6: a missão é O ESCUDO DO LAGO, passada pela Kim na taverna —
+   esta aba só REFLETE o estado (não iniciada / em andamento /
+   concluída, via lakeQuestState, que lê o mesmo caderno salvo);
+   quem recebe a missão é a conversa com a Kim, não um botão aqui */
+function renderFishMissao() {
+  var el = document.getElementById("fishViewMissao");
+  var st = lakeQuestState();
+  var speciesN = 0;
+  for (var k in pescaSave.book) speciesN++;
+  var html = '<div class="fish-sec-title">Missão · O Escudo do Lago</div>'
+    + '<div class="fish-mission-card">'
+    + '<div class="fish-mission-status">O ESCUDO DO LAGO · MISSÃO DA KIM, A TAVERNEIRA</div>'
+    + '<p>A <b>Kim</b>, taverneira do Ember Dourado, conta: na noite da fundação de Emberule, o escudo de um antigo guarda caiu no lago e afundou até o fundo — 30 metros, onde a luz não chega. Nunca foi resgatado. Ela quer que você desça lá e traga o escudo de volta.</p>'
+    + '<p><b>Objetivo:</b> desça até o fundo do lago (30 m) e toque no Escudo pra resgatá-lo. Cuidado: cada enrosco na descida come 3 m da sua linha — com a linha encurtada, o fundo fica fora de alcance.</p>';
+  if (st === "concluida") {
+    html += '<p class="fish-mission-status">MISSÃO CONCLUÍDA — o Escudo do Lago é seu. Ele aparece com o selo dourado DO LAGO no botão do escudo, na sua lista de equipamentos. Passe na taverna: a Kim vai adorar ouvir a história.</p>';
+  } else if (st === "aceita") {
+    html += '<p class="fish-mission-status">MISSÃO EM ANDAMENTO — a Kim está esperando o escudo. Boa descida, pescador.</p>'
+      + '<div class="fish-actions"><button class="big-btn" id="fishMissionGo" type="button">Ir pescar</button></div>';
+  } else {
+    html += '<p class="fish-mission-status">MISSÃO NÃO INICIADA — fale com a Kim na Taverna do Ember Dourado (o "!" dourado sobre a cabeça dela) pra receber a missão.</p>'
+      + '<p>Se você descer e resgatar o escudo antes mesmo de falar com ela, a missão se cumpre do mesmo jeito — e a Kim reconhece o feito quando você aparecer na taverna.</p>'
+      + '<div class="fish-actions"><button class="big-btn" id="fishMissionGo" type="button">Ir pescar</button></div>';
+  }
+  html += '</div>'
+    + '<div class="fish-records">'
+    + '<div class="nc-stat"><span>Maior profundidade</span><b>' + fishFmtM(pescaSave.bestDepth) + '</b></div>'
+    + '<div class="nc-stat"><span>Maior peixe</span><b>' + (pescaSave.bestFishCm > 0 ? fishFmtCm(pescaSave.bestFishCm) : "—") + '</b></div>'
+    + '<div class="nc-stat"><span>Espécies no livro</span><b>' + speciesN + ' de 8</b></div>'
+    + '</div>';
+  el.innerHTML = html;
+  var go = document.getElementById("fishMissionGo");
+  if (go) go.addEventListener("click", function () { fishShowTab("play"); });
+}
+
+/* ---------- aba Encomendas (v4.5: os pedidos da Kim) ---------- */
+function renderFishEncomendas() {
+  var el = document.getElementById("fishViewEncomendas");
+  var rec = kimReceita(pescaSave.encRodada);
+  var html = '<div class="fish-sec-title">Encomendas da Kim</div>'
+    + '<div class="fish-mission-card">'
+    + '<div class="fish-mission-status">KIMBERLING JUNOR · TAVERNEIRA DO EMBER DOURADO</div>'
+    + '<p>A cozinha da taverna vive de peixe fresco. A Kim anota o pedido e você pesca: cada peixe da espécie pedida que subir na sua linha conta <b>na hora</b> — não precisa guardar nem entregar nada. Completou a encomenda, ela já anota a próxima.</p>'
+    + '<p><b>Encomenda nº ' + pescaSave.encRodada + ':</b></p>';
+  rec.forEach(function (it) {
+    var sp = fishSpeciesById(it.id);
+    var have = Math.min(pescaSave.encProg[it.id] || 0, it.qtd);
+    html += '<div class="fish-catch-row"><canvas width="184" height="104" data-encfish="' + it.id + '"></canvas>'
+      + '<div><div class="fc-name">' + sp.name + '</div>'
+      + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[sp.rar] + '">' + sp.rar + '</span> · ' + ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"][sp.layer] + '</div></div>'
+      + '<div class="fc-cm">' + have + '/' + it.qtd + '</div></div>';
+  });
+  html += '<p class="fish-mission-status">RECOMPENSA: +' + KIM_ENC_XP + ' XP DE PESCADOR</p>'
+    + '<p>Sem moeda em nenhum passo: a Kim paga em XP de pescador — e em sopa quente, quando a história da pescaria é boa.</p>'
+    + '</div>'
+    + '<p class="fish-hint">Fale com a Kim na taverna (o "!" dourado sobre a cabeça dela) pra ouvir o pedido da vez. O Dourado de Magnus nunca entra nas encomendas: ele é troféu, não jantar.</p>';
+  el.innerHTML = html;
+  el.querySelectorAll("canvas[data-encfish]").forEach(function (cv) {
+    var c2 = cv.getContext("2d");
+    c2.setTransform(2, 0, 0, 2, 0, 0);
+    drawFishShape(c2, 46, 26, fishSpeciesById(cv.getAttribute("data-encfish")), 1, 1.15, false);
+  });
+}
+
+/* ---------- aba Pescador (v4.5: nível, XP, melhorias e troféu) ---------- */
+function renderFishPescador() {
+  var el = document.getElementById("fishViewPescador");
+  var nv = pescaNivel(), xp = pescaSave.xp || 0;
+  var html = '<div class="fish-sec-title">Pescador de Emberule</div>'
+    + '<div class="fish-mission-card">'
+    + '<div class="fish-mission-status">PESCADOR NV ' + nv + ' · ' + xp + ' XP</div>';
+  if (nv >= 6) {
+    html += '<p><b>NÍVEL MÁXIMO</b> — você domina o lago de Emberule, da margem ao fundo.</p>'
+      + '<div class="fish-xpbar"><div style="width:100%"></div></div>';
+  } else {
+    var base = FISH_LEVEL_XP[nv - 1], prox = FISH_LEVEL_XP[nv];
+    var pct = Math.max(0, Math.min(100, Math.round(100 * (xp - base) / (prox - base))));
+    html += '<p>Faltam <b>' + (prox - xp) + ' XP</b> pro Pescador Nv ' + (nv + 1) + '.</p>'
+      + '<div class="fish-xpbar"><div style="width:' + pct + '%"></div></div>';
+  }
+  html += '<p>O XP vem dos peixes que você traz pra superfície, do bônus de <b>+' + FISH_XP_NOVA + ' XP</b> por espécie nova pro Livro e dos <b>+' + KIM_ENC_XP + ' XP</b> de cada Encomenda da Kim. Este nível é <b>só da pesca</b>: não mexe no seu nível nem no Poder do reino.</p>';
+  for (var i = 2; i <= 6; i++) {
+    var pk = FISH_PERKS[i], lib = nv >= i;
+    html += '<div class="fish-perk' + (lib ? ' on' : '') + '"><div class="fp-nv">Nv ' + i + '</div>'
+      + '<div><div class="fp-name">' + pk.nome + (lib ? ' · LIBERADA' : '') + '</div>'
+      + '<div class="fp-desc">' + pk.desc + '</div></div></div>';
+  }
+  html += '</div>';
+  var dou = pescaSave.dourado || 0;
+  html += '<div class="fish-mission-card" style="margin-top:10px">'
+    + '<div class="fish-mission-status">TROFÉU DO DOURADO</div>'
+    + (dou > 0
+      ? '<p>Dourados de Magnus capturados: <b>★×' + dou + '</b>. O selo dourado aparece junto da sua plaquinha na vila — e os moradores online veem o seu também.</p>'
+        + (dou >= 5
+          ? '<p class="fish-mission-status">TÍTULO CONQUISTADO: CAÇADOR DO DOURADO</p>'
+          : '<p>Com <b>5 capturas</b>, o selo ganha o título de <b>Caçador do Dourado</b> junto do nome.</p>')
+      : '<p>Você ainda não fisgou o <b>Dourado de Magnus</b>, o lendário que mora no fundo do lago (30 m). Quem fisga ganha o selo dourado <b>★</b> na plaquinha; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>.</p>')
+    + '</div>';
+  el.innerHTML = html;
+}
+
+/* ---------- aba Livro dos Peixes ---------- */
+function renderFishLivro() {
+  var el = document.getElementById("fishViewLivro");
+  var layerNames = ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"];
+  var html = '<div class="fish-sec-title">Livro dos Peixes do Lago</div><div class="fish-book-grid">';
+  FISH_SPECIES.forEach(function (sp) {
+    var b = pescaSave.book[sp.id];
+    if (b) {
+      html += '<div class="fish-book-card"><canvas width="184" height="104" data-bookfish="' + sp.id + '"></canvas>'
+        + '<div class="fb-name">' + sp.name + '</div>'
+        + '<div class="fb-rar"><span class="' + FISH_RAR_CLASS[sp.rar] + '">' + sp.rar + '</span> · ' + layerNames[sp.layer] + '</div>'
+        + '<div class="fb-best">Maior: <b>' + fishFmtCm(b.best) + '</b> · ' + b.n + (b.n === 1 ? ' pescado' : ' pescados') + '</div></div>';
+    } else {
+      html += '<div class="fish-book-card locked"><canvas width="184" height="104" data-bookfish="' + sp.id + '" data-silhueta="1"></canvas>'
+        + '<div class="fb-name">???</div>'
+        + '<div class="fb-rar"><span class="' + FISH_RAR_CLASS[sp.rar] + '">' + sp.rar + '</span> · ' + layerNames[sp.layer] + '</div>'
+        + '<div class="fb-best">Ainda não pescado</div></div>';
+    }
+  });
+  html += '</div><p class="fish-hint">Cada espécie mora numa camada do lago: quanto mais fundo, mais rara. O peixe dourado do fundo é o troféu maior da coleção.</p>';
+  el.innerHTML = html;
+  el.querySelectorAll("canvas[data-bookfish]").forEach(function (cv) {
+    var c2 = cv.getContext("2d");
+    c2.setTransform(2, 0, 0, 2, 0, 0);
+    drawFishShape(c2, 46, 26, fishSpeciesById(cv.getAttribute("data-bookfish")), 1, 1.15, cv.getAttribute("data-silhueta") === "1");
+  });
+}
+
+/* ---------- aba Ranking ---------- */
+var FISH_SHIELD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z" fill="currentColor" fill-opacity=".25"/></svg>';
+function renderFishRanking() {
+  var el = document.getElementById("fishViewRanking");
+  var r = rankLoad(), rows = [];
+  for (var at in r) rows.push({ at: at, prof: r[at].prof || 0, cm: r[at].cm || 0, peixe: r[at].peixe || "", escudo: !!r[at].escudo });
+  rows.sort(function (a, b) { return (b.cm - a.cm) || (b.prof - a.prof); });
+  var html = '<div class="fish-sec-title">Ranking da Pesca</div>';
+  if (!rows.length) {
+    html += '<p class="fish-empty">Nenhum recorde registrado ainda. Seja o primeiro morador a descer o lago e deixar sua marca aqui.</p>';
+  } else {
+    rows.forEach(function (row, i) {
+      var me = identity && row.at === identity.at;
+      var det = row.cm > 0
+        ? 'Maior peixe: <b>' + fishEsc(row.peixe) + ' — ' + fishFmtCm(row.cm) + '</b> · Profundidade: ' + fishFmtM(row.prof)
+        : 'Profundidade: ' + fishFmtM(row.prof) + ' · ainda sem peixe no livro';
+      html += '<div class="fish-rank-row' + (me ? ' me' : '') + '"><div class="fr-pos">' + (i + 1) + 'º</div>'
+        + '<div><div class="fr-at">' + fishEsc(row.at) + (me ? ' (você)' : '') + '</div><div class="fr-det">' + det + '</div></div>'
+        + (row.escudo ? '<div class="fr-shield" title="Resgatou o Escudo do Lago">' + FISH_SHIELD_SVG + '</div>' : '')
+        + '</div>';
+    });
+  }
+  html += identity
+    ? '<p class="fish-hint">O ranking reúne os recordes salvos neste aparelho e os dos moradores que estão na vila online agora — o recorde de cada um viaja pela sala e se atualiza ao fim de cada descida.</p>'
+    : '<p class="fish-hint">Você está como visitante: seus recordes ficam salvos neste aparelho, mas o ranking é dos moradores — entre com seu @ pra deixar sua marca.</p>';
+  el.innerHTML = html;
+}
+
+
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   VW = window.innerWidth; VH = window.innerHeight;
