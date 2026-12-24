@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.29</title>
+    <title>Joguinho de Emberule — Amostra v5.44</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1148,6 +1148,9 @@
          cartões: largura cheia, 118px de altura, corte central.
          v5.15: o cartão do Circuito de Agilidade segue o mesmo
          padrão, com a imagem produzida assets/cartao-circuito.jpg */
+      /* v5.41: o cartão da Espada no Boneco segue o MESMO padrão, com
+         a arte-conceito aprovada do boneco de madeira
+         (assets/cartao-espada.jpg) */
       .tg-visual img { display: block; width: 100%; height: 118px; object-fit: cover; object-position: center; }
       .tg-info-btn {
         position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; min-height: 30px;
@@ -1313,6 +1316,46 @@
         opacity: .45;
       }
       .train-rect-btn:active, .train-rect-btn.held { opacity: .45; transform: none; }
+      /* v5.44: CONTROLES DO TIRO AO ALVO (esquema final do Rafael,
+         2026-12-24): ESQUERDA = ANALÓGICO DE MIRA (base redonda com
+         manete, no espírito do analógico da vila: direcionar move a
+         mira e SOLTAR o analógico dispara); DIREITA = BOTÃO DE
+         FORÇA (apertar TRAVA a barra de força oscilante, desenhada
+         no lado direito da cena, e define a força do tiro). Ordem
+         de cada tiro: 1) apertar FORÇA e travar a força; 2) mirar
+         com o analógico; 3) soltar o analógico pra atirar. A
+         visibilidade segue a regra dos outros controles do campo:
+         reduzida em repouso (.5/.6), cheia ao tocar/segurar; com a
+         barra oscilando (passo 1), o botão de força fica aceso
+         (.live) chamando o aperto. */
+      .train-arco-stick {
+        pointer-events: auto; position: relative; flex: none;
+        width: 104px; height: 104px; border-radius: 50%;
+        border: 2px solid rgba(245,215,138,.45);
+        background: rgba(22,15,7,.4);
+        cursor: pointer; touch-action: none;
+        -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+        opacity: .6;
+      }
+      .train-arco-stick .tas-knob {
+        position: absolute; left: 50%; top: 50%; width: 48px; height: 48px;
+        margin: -24px 0 0 -24px; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(circle at 35% 30%, #ffe9ad, #b9822e 75%);
+        border: 2px solid rgba(23,16,8,.6);
+        box-shadow: 0 4px 10px rgba(0,0,0,.5);
+      }
+      .train-force-btn {
+        pointer-events: auto; cursor: pointer; touch-action: none;
+        -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+        width: 94px; height: 94px; min-height: 94px; padding: 0; border-radius: 50%;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 15px; letter-spacing: .05em;
+        color: #f5d78a; background: radial-gradient(circle at 35% 30%, #4a3520, #241708 78%);
+        border: 2px solid #e0aa4e; box-shadow: 0 6px 20px rgba(0,0,0,.5);
+        opacity: .5; transition: opacity .15s ease;
+      }
+      .train-force-btn.live { opacity: .92; box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 14px rgba(245,197,66,.55); }
+      .train-force-btn:active, .train-force-btn.held { opacity: 1; }
+      .train-force-btn:active { transform: scale(.93); }
 
       @media (prefers-reduced-motion: reduce) {
         #dlg-next, #interactBtn.pulse { animation: none; }
@@ -1445,7 +1488,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.29</span></div>
+        <div><span class="ver-badge">v5.44</span></div>
       </div>
     </div>
 
@@ -1618,6 +1661,10 @@
               </div>
               <button class="train-pad-btn train-pad-jump" id="trainPadJump" type="button" aria-label="Pular poças e troncos baixos"></button>
             </div>
+            <div class="train-pad train-arco-pad" id="trainArcoPad">
+              <div class="train-arco-stick" id="trainArcoStick" role="button" aria-label="Analógico de mira: direcione pra onde a flecha vai e solte pra atirar"><div class="tas-knob" id="trainArcoKnob"></div></div>
+              <button class="train-force-btn" id="trainArcoForceBtn" type="button" aria-label="Travar a força do tiro na barra de força">FORÇA</button>
+            </div>
           </div>
           <div class="train-result hidden" id="trainResult"></div>
           <div class="train-actions" id="trainActions">
@@ -1662,7 +1709,7 @@
           <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos na sua conta de morador e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora pra encomenda e cada encomenda completa vale <b>+80 XP</b> de pescador. Todo peixe que <b>não</b> entra numa encomenda vai pro seu <b>cesto</b> — e cesto cheio vira <b>moeda</b> na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça (veja a linha Moedas e compras). E o <b>Dourado de Magnus</b> virou <b>troféu</b> — ele <b>não</b> entra no cesto e <b>não</b> se vende: quem fisga ganha o <b>peixinho dourado</b> com o contador de capturas dentro da plaquinha do @, em cima do arroba e centralizado, na vila e no online, pros outros moradores verem; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
           <span>Moedas e compras</span><span>O reino tem <b>uma moeda só: Moedas</b> — o saldo fica no <b>topo esquerdo da tela</b>, logo abaixo dos corações da vida, e salvo no seu @. E moeda só se ganha de <b>um jeito</b>: <b>vendendo peixe</b>. Todo peixe pescado que não entra numa Encomenda da Kim vai pro seu <b>cesto</b>; na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça, você vende o cesto por espécie (Lambari 2 · Tilápia 3 · Carpa 5 · Truta 5 · Bagre 6 · Traíra 10 · Lúcio 14 moedas). O <b>Dourado de Magnus</b> é troféu: não entra no cesto e não se vende. Com as moedas dá pra comprar <b>flechas</b> na <b>Barraca de Bugigangas</b>, na quadra oeste ao norte da praça (siga a trilhinha de pedra): <b>1 flecha por 10 moedas · 10 flechas por 90 · 20 flechas por 170</b> — flecha é contável: cada tiro de arco gasta 1, e sem flecha o arco não atira. E a <b>espada</b> se compra na <b>forja</b>, por <b>500 moedas</b></span>
           <span>Seu progresso</span><span>Logado como morador, <b>todo o seu progresso fica salvo na sua conta</b>: o personagem e a aparência, as moedas, a mochila e os equipamentos conquistados, as mãos equipadas, o nível e o XP de pescador, os recordes, o Livro dos Peixes, os troféus do Dourado e o andamento das missões (o Escudo do Lago e as Encomendas da Kim). Ele <b>acompanha você em qualquer aparelho ou navegador</b> — e no PC também: é só entrar com o seu @ e a sua senha que você continua exatamente de onde parou. Como <b>visitante</b>, sem conta, o progresso fica salvo só neste aparelho</span>
-          <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo se move e acelera, solte a flecha com a barra de força no meio — centro 10, meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: toque nos pontos fracos que acendem no boneco antes que apaguem, em 45 segundos, com bônus de combo), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
+          <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
           <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão da mochila</b>: toque nele pra abrir a sua <b>mochila</b>, onde mora a <b>tela de equipar</b> — o seu personagem no meio, com os espaços das <b>duas mãos</b> (os espaços de arma) e os de <b>armadura</b>: <b>capacete</b>, <b>peitoral</b> e <b>pernas</b> (por enquanto não há peça de armadura no reino: os espaços ficam vazios, esperando). A mochila tem duas seções: <b>Armas</b> e <b>Itens</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>) — e a forja vende também a <b>segunda espada</b>, pelo mesmo preço, pra quem quer uma em cada mão; a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da quadra oeste; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. <b>Regras das mãos:</b> cada arma ocupa <b>uma mão</b> — dá pra ter <b>espada + escudo</b> ou <b>tocha + espada</b>; <b>duas espadas</b>, uma em cada mão, só com <b>duas espadas no inventário</b>: com uma espada só, a outra mão não equipa espada — a segunda se compra na <b>forja</b> ou se encontra numa missão. O <b>arco ocupa as duas mãos</b> e fica sozinho. Pra equipar, toque na arma na mochila e escolha a mão; toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. Com <b>duas espadas</b>, cada golpe é com <b>uma mão só, alternando</b> entre a direita e a esquerda. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> com uma espada só, e um pouco menos, uns <b>0,30 s</b>, com duas espadas (mais rápido, mas nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). E durante a <b>pesca</b>, esse mesmo botão vira um botão <b>branco de falar</b> na coluna da direita, abaixo do botão da mochilinha, bem longe da caixa de texto do chat (que abre na metade de cima da tela e nunca fica tampada pelo botão) — a função é a mesma. Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
@@ -1935,7 +1982,7 @@ var PLACES = [
   { id: "estufas", x: 560, y: 985, r: 46, name: "Estufas de Ervas", who: "Sarah Mickaelly · Apotecária",
     desc: "Estufa de fazenda: só a cobertura arqueada é de pano — embaixo, a estrutura de madeira fica aberta e dá pra ver os canteiros e as plantas lá dentro. Das estufas saem as ervas da casa de cura e os temperos da taverna." },
   { id: "treino", x: 610, y: 1240, r: 58, name: "Campo de Treino", who: "Geelison · Mestre Escudeiro", train: true,
-    desc: "Bonecos de palha, alvo de arco e escudos alinhados. É aqui que os moradores treinam pra defender a vila — participação que vira nível no reino." },
+    desc: "Bonecos de madeira, alvo de arco e escudos alinhados. É aqui que os moradores treinam pra defender a vila — participação que vira nível no reino." },
   { id: "portao", x: 880, y: 2406, r: 52, name: "Portão de Emberule", who: "A estrada para o mundo",
     desc: "O portão sul da paliçada de madeira que cerca o reino — por aqui você chegou. A estrada além do portão leva a terras que o reino ainda vai desbravar — quando Emberule crescer o bastante." }
 ];
@@ -10213,8 +10260,13 @@ document.getElementById("shopClose").addEventListener("click", function () { ini
    v5.5 — CAMPO DE TREINAMENTO: OS 4 MINIJOGOS (pedido do Rafael)
    Ao interagir com o Campo de Treino na vila (o Geelison é o mestre
    de lá), abre este painel com 4 treinos curtos, todos de toque:
-     1. TIRO AO ALVO (arco) — 10 flechas de treino, alvo que acelera
-     2. ESPADA NO BONECO (espada) — pontos fracos em sequência, 45 s
+     1. TIRO AO ALVO (arco) — 10 flechas de treino: a BARRA DE FORÇA
+        oscila à direita e o botão FORÇA a TRAVA; o ANALÓGICO da
+        esquerda mira e SOLTAR o analógico atira; o alvo atravessa
+        o campo e acelera ao longo da partida (v5.44)
+     2. ESPADA NO BONECO (espada) — boneco TODO de madeira: pontos
+        fracos acendem (cabeça, braços, tronco), acertar rápido vale
+        mais, o boneco racha com os golpes e quebra no fim, 45 s (v5.41)
      3. DEFESA COM ESCUDO (escudo) — deslizar o boneco embaixo, bomba devolvida, 3 vidas
      4. CIRCUITO DE AGILIDADE (sem equipamento) — desviar e pular
    REGRA DO ALUGUEL (decisão do Rafael): cada treino usa um
@@ -10232,18 +10284,26 @@ document.getElementById("shopClose").addEventListener("click", function () { ini
 var TRAIN_W = 360, TRAIN_H = 420; /* tamanho lógico do canvas de treino (o atributo é 2x, pra nitidez) */
 var TRAIN_RENT = 2;
 var TRAIN_VISUALS = {
-  arco: "<svg viewBox='0 0 360 118' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><rect width='360' height='118' fill='#7fb0d8'/><rect y='82' width='360' height='36' fill='#476b2c'/><circle cx='52' cy='26' r='13' fill='#fff' opacity='.6'/><circle cx='310' cy='20' r='10' fill='#fff' opacity='.5'/><g><circle cx='238' cy='52' r='34' fill='#f3ead2'/><circle cx='238' cy='52' r='26' fill='#b3402f'/><circle cx='238' cy='52' r='18' fill='#f3ead2'/><circle cx='238' cy='52' r='11' fill='#b3402f'/><circle cx='238' cy='52' r='5' fill='#f5c542'/></g><path d='M238 86 L224 108 M238 86 L252 108' stroke='#5d3c17' stroke-width='5'/><path d='M96 30 L232 50' stroke='#e8dcc0' stroke-width='3'/><path d='M232 50 l-10 -2 4 7z' fill='#dfe5ee'/><path d='M52 78 q26 -34 8 -58' stroke='#6b4423' stroke-width='5' fill='none'/><rect x='44' y='76' width='22' height='26' rx='4' fill='#2f4a7a'/><circle cx='55' cy='66' r='9' fill='#e8b98a'/></svg>",
-  espada: "<svg viewBox='0 0 360 118' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><rect width='360' height='118' fill='#6e5230'/><rect y='92' width='360' height='26' fill='#54401f'/><g><rect x='152' y='38' width='56' height='58' rx='10' fill='#c9a86a' stroke='#8a6a34' stroke-width='3'/><circle cx='180' cy='24' r='17' fill='#c9a86a' stroke='#8a6a34' stroke-width='3'/><rect x='118' y='44' width='34' height='11' rx='5' fill='#c9a86a' stroke='#8a6a34' stroke-width='2'/><rect x='208' y='44' width='34' height='11' rx='5' fill='#c9a86a' stroke='#8a6a34' stroke-width='2'/><circle cx='180' cy='58' r='10' fill='#f5c542' stroke='#fff3cf' stroke-width='2'/><circle cx='180' cy='58' r='3.5' fill='#7a4d00'/></g><path d='M262 18 L196 62' stroke='#dfe5ee' stroke-width='5'/><path d='M262 18 l4 14 -13 -3z' fill='#fff'/><rect x='252' y='8' width='16' height='7' rx='2' fill='#8a5f14' transform='rotate(48 260 12)'/></svg>",
+  /* v5.43: o cartão do Arco usa a ARTE-CONCEITO APROVADA pelo
+     Rafael (pixel art detalhada, arqueiro de costas com o arco
+     ESTICADO e a flecha MIRANDO no centro do alvo —
+     assets/cartao-arco.jpg), no mesmo padrão dos cartões da
+     Defesa, do Circuito e da Espada */
+  arco: "<img src='assets/cartao-arco.jpg' alt='Arqueiro de costas no campo de treinamento, com o arco esticado e a flecha mirando no centro do alvo de anéis' loading='lazy'>",
+  /* v5.41: o cartão da Espada usa a ARTE-CONCEITO APROVADA do boneco
+     de madeira (assets/cartao-espada.jpg), no mesmo padrão dos
+     cartões da Defesa e do Circuito */
+  espada: "<img src='assets/cartao-espada.jpg' alt='Campo de treinamento da vila com o boneco de madeira de poste, cabeça redonda e braços de troncos, e um morador de espada na mão de costas' loading='lazy'>",
   escudo: "<img src='assets/cartao-defesa.jpg' alt='Defensor de costas no campo de treinamento, com uma flecha cravada no escudo e projéteis vindo pelo ar' loading='lazy'>",
   circuito: "<img src='assets/cartao-circuito.jpg' alt='Corredor de costas correndo pela pista de terra, pulando um tronco curto com poças de água ao lado' loading='lazy'>"
 };
 var TRAIN_GAMES = [
   { id: "arco", nome: "Tiro ao Alvo", equip: "bow", equipNome: "Arco", rec: "treino_arco",
-    desc: "O alvo atravessa o campo de um lado pro outro e acelera a cada acerto. A barra de força oscila sem parar: toque pra soltar a flecha no ponto certo — força no meio crava no centro. São 10 flechas de treino (não gastam as suas). Centro vale 10, anel do meio 5, borda 2.",
-    hint: "Toque na tela pra soltar a flecha quando a barra de força passar pelo meio dourado." },
+    desc: "O alvo atravessa o campo de um lado pro outro, acelerando ao longo da partida — e continua andando enquanto a flecha voa. Cada tiro tem dois comandos: à DIREITA, a BARRA DE FORÇA sobe e desce sem parar — aperte o botão FORÇA pra TRAVAR a barra e definir a força do tiro (com pouca força a flecha cai antes de chegar; com força cheia ela voa reta e rápida). Travou a força, o arqueiro PUXA o arco: aí você mira com o ANALÓGICO da esquerda — ele inclina o arqueiro pra direção que você apontar — e SOLTA o analógico pra flecha sair com a força travada. São 10 flechas de treino (não gastam as suas). O centro dourado vale 10, os anéis do meio valem 5, a borda vale 2.",
+    hint: "1) Aperte FORÇA pra travar a barra de força · 2) mire com o analógico da esquerda · 3) solte o analógico pra atirar. Mire um pouco à frente do alvo: ele anda enquanto a flecha voa!" },
   { id: "espada", nome: "Espada no Boneco", equip: "sword", equipNome: "Espada", rec: "treino_espada",
-    desc: "Os pontos fracos do boneco de palha acendem um de cada vez — cabeça, tronco e lados. Toque no ponto aceso antes que ele apague: cada acerto soma 1 e mantém o combo; a cada 5 de combo, +2 de bônus. Errar o toque ou deixar apagar quebra o combo. Sessão de 45 segundos.",
-    hint: "Toque no ponto dourado aceso do boneco, rápido, antes que ele apague." },
+    desc: "O boneco é TODO de madeira — poste, cabeça redonda e braços de troncos, sem palha e sem roupa. Os pontos fracos dele acendem um de cada vez: cabeça, braços e tronco. Toque no ponto aceso o mais rápido que conseguir: acertar com o ponto recém-aceso vale 5, no meio do tempo vale 3, no fim vale 1 — e a cada 5 de combo, +2 de bônus. Errar o toque ou deixar o ponto apagar quebra o combo. A cada golpe o boneco vai RACHANDO… e no fim dos 45 segundos ele QUEBRA de vez.",
+    hint: "Toque no ponto dourado aceso do boneco de madeira: quanto mais rápido, mais pontos. Ele racha a cada golpe e quebra no fim!" },
   { id: "escudo", nome: "Defesa com Escudo", equip: "shield", equipNome: "Escudo", rec: "treino_escudo",
     desc: "Flechas, troncos e pedras caem do alto em direção ao boneco, visto DE COSTAS na parte de baixo da tela, segurando o escudo redondo à frente do corpo. Mova o boneco com o BOTÃO RETANGULAR compacto do canto esquerdo da tela, no padrão dos medalhões: aperte ou segure a metade esquerda pra andar pra esquerda, a metade direita pra andar pra direita, solte pra parar — e bloqueie com o escudo por baixo de cada projétil: o tronco bloqueado é REBATIDO de volta e se desfaz em estilhaços no ar; a flecha fica CRAVADA na borda do escudo por 2 segundos; a pedra quebra no escudo. Bomba não se bloqueia: quando ela cair perto, aperte o botão de EMPURRAR (o medalhão do escudo com a bomba, no canto direito da tela) e o boneco EMPURRA a bomba de volta COM O ESCUDO: ela explode no meio da tela valendo bônus. Cada bloqueio vale 1, bomba devolvida vale 3. Você tem 3 vidas — e tudo acelera sem parar.",
     hint: "Botão retangular move o boneco: segure a metade esquerda ou direita pra andar, solte pra parar. Bomba chegando? Aperte o botão do medalhão pra empurrar de volta!" },
@@ -10286,6 +10346,7 @@ function closeTraining() {
   trainBombBtnSync(false);
   trainPadSync(false);
   trainShieldPadSync(false);
+  trainArcoPadSync(false);
   train = null;
   trainRankOpen = false;
   document.getElementById("trainRanking").classList.add("hidden");
@@ -10298,6 +10359,7 @@ function trainShowMenu() {
   trainBombBtnSync(false);
   trainPadSync(false);
   trainShieldPadSync(false);
+  trainArcoPadSync(false);
   train = null;
   trainRankOpen = false;
   document.getElementById("trainRanking").classList.add("hidden");
@@ -10378,11 +10440,30 @@ function startTrainGame(id) {
   trainMsg = null;
   train = { id: g.id, g: g, phase: "playing", over: false, t: 0, score: 0, floats: [], paidRent: cost };
   if (g.id === "arco") {
-    train.arrowsLeft = 10; train.targetX = 180; train.targetDir = 1; train.targetSpd = 70;
-    train.power = 0; train.powerDir = 1; train.wait = 0; train.pendingFinish = false; train.lastShot = null;
+    /* v5.44: estado do esquema final — cada tiro anda por
+       shotState: "force" (a barra de força oscila e espera o
+       aperto no botão FORÇA, que trava train.power) → "aim" (o
+       arqueiro puxa o arco e o ANALÓGICO de mira move aimX/aimY;
+       soltar o analógico dispara) → a flecha VOA (fly) até o
+       ponto de impacto; o alvo anda sem parar e acelera
+       (targetSpd) ao longo da partida. train.archerState/
+       archerDir/archerPull são os estados de ANIMAÇÃO do
+       arqueiro amarrados aos controles (ver a seção do minijogo) */
+    train.arrowsLeft = 10; train.targetX = 180; train.targetDir = 1; train.targetSpd = 70; train.hits = 0;
+    train.shotState = "force"; train.barT = 0; train.power = 0; train.powerLocked = false;
+    train.aimX = 184; train.aimY = 200;
+    train.archerState = "idle"; train.archerDir = "center"; train.archerPull = 0; train.drawT = 0; /* v5.50: relógio (ms) da animação da puxada de frente */
+    train.archerHDir = "center"; /* v5.46: lado HORIZONTAL do analógico — o quadro da sprite é o ÂNGULO da inclinação, sem relógio */
+    train.leanX = 0; train.leanY = 0;
+    train.fly = null; train.wait = 0; train.pendingFinish = false; train.lastShot = null; train.groundShot = null;
+    train.impactFx = []; train.targetShakeAmp = 0; train.targetShakeT = 9; train.hitFlash = null; /* v5.47: efeito do acerto no alvo (tremida, anel em destaque e lascas) */
   } else if (g.id === "espada") {
     train.timeLeft = 45; train.hits = 0; train.combo = 0; train.bestCombo = 0;
     train.spot = -1; train.spotT = 0; train.spotLife = 1.3; train.flashT = 0; train.flashOk = false;
+    /* v5.41: lascas de madeira dos golpes, o corte da espada na tela
+       e a quebra do boneco no fim da partida */
+    train.chips = []; train.slashT = 0; train.slashX = 0; train.slashY = 0; train.slashA = 0;
+    train.breaking = false; train.breakT = 0; train.broken = false;
     trainEspadaNewSpot();
   } else if (g.id === "escudo") {
     train.lives = 3; train.blocks = 0; train.bombs = 0;
@@ -10425,10 +10506,21 @@ function trainPadSync(show) {
   if (p) p.classList.toggle("show", !!show);
   if (!show) trainPadStopHold();
 }
+function trainArcoPadSync(show) {
+  /* v5.44: os controles do Tiro ao Alvo (analógico de mira à
+     esquerda + botão de força à direita) aparecem SÓ durante o
+     Tiro ao Alvo; escondendo, o analógico volta ao centro e
+     nenhum aperto fica preso */
+  var p = document.getElementById("trainArcoPad");
+  if (p) p.classList.toggle("show", !!show);
+  if (!show) trainArcoControlsReset();
+  else trainArcoForceBtnSync();
+}
 function trainShowGame() {
   trainBombBtnSync(false);
   trainPadSync(!!(train && train.id === "circuito"));
   trainShieldPadSync(!!(train && train.id === "escudo"));
+  trainArcoPadSync(!!(train && train.id === "arco"));
   trainRankOpen = false;
   document.getElementById("trainRanking").classList.add("hidden");
   document.getElementById("trainMenu").classList.add("hidden");
@@ -10446,9 +10538,13 @@ function trainShowGame() {
 /* ---------- fim da sessão: salva o recorde no caderno ---------- */
 function trainFinish(quitEarly) {
   if (!train || train.over) return;
+  /* v5.41: encerrando no meio da quebra do boneco de madeira, ele
+     já aparece partido por inteiro atrás do resultado */
+  if (train.id === "espada") train.breaking = false;
   trainBombBtnSync(false);
   trainPadSync(false);
   trainShieldPadSync(false);
+  trainArcoPadSync(false);
   train.over = true; train.phase = "done";
   var g = train.g, recKey = g.rec;
   var old = pescaSave[recKey] || 0;
@@ -10596,7 +10692,7 @@ function trainShowRanking(gameId, from) {
   trainRankGame = gameId;
   trainRankReturn = from || "menu";
   trainRankOpen = true;
-  if (trainRankReturn === "game") { trainShieldStopHold(); trainPadStopHold(); }
+  if (trainRankReturn === "game") { trainShieldStopHold(); trainPadStopHold(); trainArcoControlsReset(); }
   document.getElementById("trainMenu").classList.add("hidden");
   document.getElementById("trainGame").classList.add("hidden");
   document.getElementById("trainRanking").classList.remove("hidden");
@@ -10646,7 +10742,7 @@ function trainHud() {
   if (!train) return;
   var el = document.getElementById("trainHud"), s = "";
   var rec = pescaSave[train.g.rec] || 0;
-  if (train.id === "arco") s = "Flechas <b>" + train.arrowsLeft + "/10</b> · Pontos <b>" + train.score + "</b> · Recorde <b>" + rec + "</b>";
+  if (train.id === "arco") s = "Flechas <b>" + train.arrowsLeft + "/10</b> · Pontos <b>" + train.score + "</b> · Força <b>" + Math.round(train.power * 100) + "%</b>" + (train.powerLocked ? " travada" : "") + " · Recorde <b>" + rec + "</b>";
   else if (train.id === "espada") s = "Tempo <b>" + Math.max(0, Math.ceil(train.timeLeft)) + "s</b> · Acertos <b>" + train.hits + "</b> · Combo <b>x" + train.combo + "</b> · Pontos <b>" + train.score + "</b> · Recorde <b>" + rec + "</b>";
   else if (train.id === "escudo") s = "Bloqueios <b>" + train.blocks + "</b> · Bombas <b>" + (train.bombs || 0) + "</b> · Pontos <b>" + train.score + "</b> · Vidas <b>" + train.lives + "/3</b> · Recorde <b>" + rec + "</b>";
   else if (train.id === "circuito") s = "Distância <b>" + Math.floor(train.dist) + " m</b> · Tropeços <b>" + train.stumbles + "/3</b> · Pontos <b>" + train.score + "</b> · Recorde <b>" + rec + "</b>"; /* v5.20 (correção do Rafael, 19:00): placar ÚNICO, como sempre — desvio soma +1 e pulo soma +2 nesse mesmo total; NADA de contadores separados de desvios/pulos na tela */
@@ -10715,11 +10811,15 @@ trainCv.addEventListener("pointerdown", function (e) {
   initAudio();
   if (!train || train.phase !== "playing") return;
   var p = trainPointerPos(e);
-  if (train.id === "arco") trainArcoShoot();
+  if (train.id === "arco") { /* v5.44: o Tiro ao Alvo é comandado pelos CONTROLES dele (o ANALÓGICO de mira e o BOTÃO DE FORÇA, #trainArcoPad) — o toque direto no canvas não trava força, não mira e não atira */ }
   else if (train.id === "espada") trainEspadaTap(p.x, p.y);
   else if (train.id === "escudo") { /* v5.31: a Defesa é comandada pelos BOTÕES do controle (o BOTÃO RETANGULAR desde a v5.37 e o EMPURRAR, #trainShieldPad) — o toque/arrastar no canvas NÃO move mais o defensor */ }
   else if (train.id === "circuito") { /* v5.18: o Circuito é comandado pelos BOTÕES do controle (setas ◀ ▶ e PULAR, #trainPad) — o toque direto na pista não troca de faixa nem pula */ }
 });
+/* v5.44 — os handlers de SEGURAR/ARRASTAR/SOLTAR no canvas do
+   Tiro ao Alvo SAÍRAM junto com o esquema antigo: quem comanda
+   o arco agora é o #trainArcoPad (analógico de mira + botão de
+   força), com a fiação própria logo depois da do #trainPad */
 /* v5.31: os handlers de ARRASTAR do canvas (pointermove e o
    soltar do arrasto) SAÍRAM junto com o controle por deslize da
    Defesa — quem move o defensor agora são as setas do
@@ -10925,111 +11025,1048 @@ function trainPadFire(kind, e) {
   ["pointerup", "pointercancel", "pointerleave", "lostpointercapture", "touchend", "touchcancel"].forEach(function (ev) { b.addEventListener(ev, padOff); });
 });
 
-/* ================================================================
-   1. TIRO AO ALVO — o alvo se move e acelera a cada acerto; a barra
-   de força oscila e o toque solta a flecha: força no meio = centro
-   ================================================================ */
-function trainArcoUpdate(dt) {
-  if (train.wait > 0) {
-    train.wait -= dt;
-    if (train.wait <= 0 && train.pendingFinish) { train.pendingFinish = false; trainFinish(false); }
-    return;
-  }
-  train.targetX += train.targetDir * train.targetSpd * dt;
-  if (train.targetX > 292) { train.targetX = 292; train.targetDir = -1; }
-  if (train.targetX < 68) { train.targetX = 68; train.targetDir = 1; }
-  train.power += train.powerDir * 1.5 * dt;
-  if (train.power > 1) { train.power = 1; train.powerDir = -1; }
-  if (train.power < 0) { train.power = 0; train.powerDir = 1; }
+/* v5.44 — CONTROLES DO TIRO AO ALVO (esquema final do Rafael):
+   o ANALÓGICO DE MIRA (#trainArcoStick, canto inferior esquerdo)
+   e o BOTÃO DE FORÇA (#trainArcoForceBtn, canto inferior
+   direito), dentro do #trainArcoPad, que aparece só neste
+   treino (trainArcoPadSync). A ordem de cada tiro:
+     1) a BARRA DE FORÇA (desenhada no lado direito da cena)
+        oscila sozinha, subindo e descendo — APERTAR o botão de
+        força TRAVA a barra e define a força (trainArcoLockForce,
+        na seção do minijogo);
+     2) com a força travada, DIRECIONAR o analógico move a mira
+        (a deflexão do manete vira aimX/aimY em trainArcoUpdate)
+        e inclina o arqueiro naquela direção;
+     3) SOLTAR o analógico dispara a flecha com a força travada
+        (trainArcoRelease).
+   NÃO é segurar pra acumular: o botão de força só TRAVA, num
+   aperto só. A fiação segue o padrão dos outros controles do
+   campo: Pointer Events com captura do toque, eventos de toque
+   como reserva e tudo idempotente. */
+var trainArcoStick = { pid: null, nx: 0, ny: 0 };
+function trainArcoStickKnob() {
+  var k = document.getElementById("trainArcoKnob");
+  if (k) k.style.transform = "translate(" + (trainArcoStick.nx * 30) + "px," + (trainArcoStick.ny * 30) + "px)";
 }
-function trainArcoShoot() {
-  if (train.wait > 0 || train.arrowsLeft <= 0) return;
+function trainArcoControlsReset() {
+  trainArcoStick.pid = null; trainArcoStick.nx = 0; trainArcoStick.ny = 0;
+  trainArcoStickKnob();
+  var fb = document.getElementById("trainArcoForceBtn");
+  if (fb) fb.classList.remove("held");
+}
+/* o botão de força fica ACESO (.live) enquanto a barra oscila
+   esperando o aperto (passo 1 do tiro); travou a força, apaga */
+function trainArcoForceBtnSync() {
+  var fb = document.getElementById("trainArcoForceBtn");
+  if (!fb) return;
+  fb.classList.toggle("live", !!(train && train.id === "arco" && train.phase === "playing" && train.shotState === "force"));
+}
+function trainArcoStickApply(clientX, clientY) {
+  var s = document.getElementById("trainArcoStick");
+  if (!s) return;
+  var r = s.getBoundingClientRect();
+  var dx = clientX - (r.left + r.width / 2), dy = clientY - (r.top + r.height / 2);
+  var max = 30, d = Math.sqrt(dx * dx + dy * dy);
+  if (d > max) { dx = dx / d * max; dy = dy / d * max; }
+  trainArcoStick.nx = dx / max; trainArcoStick.ny = dy / max;
+  trainArcoStickKnob();
+}
+function trainArcoStickEnd() {
+  var wasAiming = trainArcoStick.pid !== null;
+  trainArcoStick.pid = null; trainArcoStick.nx = 0; trainArcoStick.ny = 0;
+  trainArcoStickKnob();
+  /* SOLTOU o analógico com a força travada = o tiro sai */
+  if (wasAiming && train && train.id === "arco" && train.phase === "playing" && train.shotState === "aim") trainArcoRelease();
+}
+(function () {
+  var s = document.getElementById("trainArcoStick");
+  if (!s) return;
+  function on(e, pid, clientX, clientY) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (trainArcoStick.pid !== null && trainArcoStick.pid !== pid) return; /* já tem um dedo no analógico */
+    initAudio();
+    trainArcoStick.pid = pid;
+    trainArcoStickApply(clientX, clientY);
+  }
+  function off(e) {
+    if (e && e.pointerId != null && trainArcoStick.pid !== null && e.pointerId !== trainArcoStick.pid) return;
+    if (trainArcoStick.pid !== null) trainArcoStickEnd();
+  }
+  s.addEventListener("pointerdown", function (e) {
+    if (s.setPointerCapture && e.pointerId != null) { try { s.setPointerCapture(e.pointerId); } catch (err) {} }
+    on(e, e.pointerId != null ? e.pointerId : "touch", e.clientX, e.clientY);
+  });
+  s.addEventListener("pointermove", function (e) {
+    if (trainArcoStick.pid === null || (e.pointerId != null && e.pointerId !== trainArcoStick.pid)) return;
+    if (e.preventDefault) e.preventDefault();
+    trainArcoStickApply(e.clientX, e.clientY);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { s.addEventListener(ev, off); });
+  s.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
+  s.addEventListener("touchstart", function (e) {
+    var t = e.touches && e.touches[0]; if (!t) return;
+    on(e, "touch", t.clientX, t.clientY);
+  }, { passive: true });
+  s.addEventListener("touchmove", function (e) {
+    var t = e.touches && e.touches[0]; if (!t) return;
+    if (trainArcoStick.pid === null) return;
+    if (e.cancelable && e.preventDefault) e.preventDefault();
+    trainArcoStickApply(t.clientX, t.clientY);
+  }, { passive: false });
+  ["touchend", "touchcancel"].forEach(function (ev) { s.addEventListener(ev, function () { if (trainArcoStick.pid !== null) trainArcoStickEnd(); }); });
+})();
+/* o BOTÃO DE FORÇA: dispara no POUSO do dedo (pointerdown, com
+   touchstart de reserva e o click contido, como os botões da
+   bomba) — um aperto só, que chama trainArcoLockForce; segurar
+   o botão NÃO acumula nada */
+(function () {
+  var b = document.getElementById("trainArcoForceBtn");
+  if (!b) return;
+  function fire(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    initAudio();
+    if (train && train.id === "arco" && train.phase === "playing") trainArcoLockForce();
+  }
+  b.addEventListener("pointerdown", fire);
+  b.addEventListener("touchstart", fire, { passive: false });
+  b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
+  function on2() { b.classList.add("held"); }
+  function off2() { b.classList.remove("held"); }
+  b.addEventListener("pointerdown", on2);
+  b.addEventListener("touchstart", on2, { passive: true });
+  ["pointerup", "pointercancel", "pointerleave", "lostpointercapture", "touchend", "touchcancel"].forEach(function (ev) { b.addEventListener(ev, off2); });
+})();
+
+/* ================================================================
+   1. TIRO AO ALVO (v5.44 — controles redefinidos pelo Rafael,
+   2026-12-24): cada tiro tem TRÊS passos, em dois controles:
+     1) FORÇA (lado DIREITO): a BARRA DE FORÇA, desenhada no
+        lado direito da cena, SOBE E DESCE sem parar medindo a
+        força do tiro. APERTAR o botão FORÇA (#trainArcoForceBtn)
+        TRAVA a barra onde ela estiver e DEFINE a força do tiro
+        (trainArcoLockForce). NÃO é segurar pra acumular — o
+        esquema de segurar/arrastar na tela da v5.43 SAIU, junto
+        com o tremor da mão, que era dele.
+     2) MIRA (lado ESQUERDO): com a força travada, o ANALÓGICO
+        (#trainArcoStick) direciona onde a flecha vai: a deflexão
+        do manete move a mira (aimX/aimY) a partir da âncora
+        central do campo.
+     3) SOLTAR o analógico DISPARA (trainArcoRelease): a flecha
+        VOA de verdade até o ponto mirado, com a força travada —
+        com pouca força ela voa devagar e CAI antes (a queda
+        entra no ponto de impacto, mostrada durante a mira pelo
+        marcador fantasma); com força cheia, voa reta e rápida.
+   O ALVO atravessa o campo de um lado pro outro SEM PARAR —
+   inclusive durante o voo da flecha, então vale mirar um
+   pouco à frente dele — e ACELERA ao longo da partida: um
+   tantinho a cada segundo e mais a cada acerto. Os anéis
+   valem: centro dourado 10, anéis do meio 5, borda 2. São 10
+   flechas de treino; o recorde segue em treino_arco, com o
+   aluguel e o ranking das regras gerais do campo.
+   ESTADOS DE ANIMAÇÃO DO ARQUEIRO (amarrados aos controles):
+     · "idle"    — esperando o aperto da força (barra oscilando);
+     · "drawing" — DISPARA no aperto do botão de força: o
+        arqueiro PUXA o arco, esticando a corda (archerPull
+        anima 0→1 em ~0,35 s);
+     · "aim"     — mirando: o arqueiro se INCLINA na direção do
+        analógico (archerDir: left/right/up/down/center, pelo
+        eixo dominante da deflexão) e acompanha a mira.
+   v5.45 — A ANIMAÇÃO DO ARQUEIRO AGORA É A SPRITE DOS GIFs
+   DO RAFAEL (ver ARCO_ARCHER_SPRITES): o fundo foi REFEITO
+   sem arqueiro nenhum — só o cenário do campo — e o arqueiro
+   entra por cima como sprite animada. A regra da animação é
+   SÓ HORIZONTAL: analógico apontado pra DIREITA toca a
+   animação do GIF da direita; pra ESQUERDA, a do GIF da
+   esquerda, cada quadro no seu tempo próprio do GIF; o
+   movimento VERTICAL continua mirando normalmente (aimY)
+   mas NÃO troca a animação; analógico parado no centro =
+   pose neutra (quadro 0). Com a sprite presente, a corda e
+   a flecha encaixada desenhadas por código sobre o arco
+   pintado SAEM (a sprite já traz arco e flecha); sem a
+   sprite, elas voltam como reserva, ancoradas no arco da
+   arte antiga (x=163, pontas em y=112 e y=372, altura da
+   flecha em y=226). A inclinação da cena (leanX/leanY) na
+   direção do analógico continua como estava.
+   v5.47 — MAIS CORREÇÕES DO TESTE DO RAFAEL (2026-12-24):
+     1) PRETO DO ARCO NA DIREITA: a MESMA limpeza do miolo
+        do arco foi aplicada na folha da DIREITA
+        (arqueiro-direita.png): o alpha dela nunca passa do
+        espelho da folha da esquerda já limpa — dentro do
+        arco é TRANSPARÊNCIA de verdade dos dois lados e o
+        cenário aparece atrás, sem apagar nada legítimo do
+        personagem (conferido pixel a pixel).
+     2) CINTURA PRA CIMA: a sprite passa a ser desenhada
+        RECORTADA na cintura (ARCO_ARCHER_SH: só os primeiros
+        308px do quadro de 512 entram) — cabeça, tronco,
+        cinto, bolsa e os braços com o arco; as pernas NÃO
+        aparecem mais. A escala é a MESMA (a altura desenhada
+        acompanha o recorte), então a âncora das mãos e do
+        arco (y≈222) e a origem da flecha não mudam.
+     3) ALVO E FLECHA REALISTAS (pedido expresso do Rafael):
+        o alvo de anéis desenhado por código virou a IMAGEM
+        REALISTA assets/alvo-real.png (face de alvo de
+        verdade, com o aro de palha, recortada em círculo com
+        transparência) e a flecha virou assets/flecha-real.png
+        (flecha de madeira real, ponta de aço e penas
+        vermelhas/brancas, fundo removido). As ZONAS de ponto
+        foram MEDIDAS sobre a imagem real (ARCO_R_GOLD/
+        ARCO_R_MID/ARCO_R_OUT) e valem o mesmo de sempre:
+        centro 10, anéis do meio 5, borda 2. O alvo segue no
+        plano do FUNDO, atrás da sprite. Sem as imagens, volta
+        o desenho por código como reserva.
+     4) EFEITO DO ACERTO: a flecha CRAVA no alvo com impacto
+        visível e proporcional ao anel — o alvo TREME com a
+        pancada (arcoTargetShake), o anel acertado BRILHA num
+        anel que se expande (hitFlash), voam LASCAS e
+        partículas da cor do anel (trainArcoImpactFx) e a
+        flecha cravada VIBRA um instante (o tremor em
+        lastShot); o centro (10) tem o efeito maior. A
+        pontuação flutuante de sempre acompanha.
+   v5.46 — CORREÇÕES DO TESTE DO RAFAEL (2026-12-24):
+     1) ÂNGULO, NÃO ANIMAÇÃO: os quadros dos GIFs são ÂNGULOS
+        de rotação, NÃO um ciclo que toca sozinho. O analógico
+        horizontal SELECIONA o quadro (arcoAngleFrame): quanto
+        mais inclinado, mais avançado o quadro daquele lado; o
+        quadro fica PARADO enquanto o analógico não muda. (Os
+        GIFs são ping-pong: os quadros 4 e 5 repetem o 2 e o 1,
+        então os ângulos distintos são os quadros 0–3.)
+     2) PRETO NO MEIO DO ARCO: as folhas foram REGERADAS dos
+        GIFs originais com o miolo preto de dentro do arco
+        (a mancha opaca entre a corda e a madeira) removido —
+        ali agora é TRANSPARÊNCIA de verdade e o cenário
+        aparece atrás do arco.
+     3) PERNAS REPARADAS: os quadros originais vinham com o
+        topo da calça mordido entre as pernas e uma fenda
+        transparente entre a calça e a bota; as folhas novas
+        trazem as pernas íntegras, quadro a quadro.
+     4) ALVO NO FUNDO: o alvo é desenhado ANTES da sprite do
+        arqueiro (arcoDrawTarget, chamado entre o cenário e a
+        sprite) — ele fica no plano do fundo e NUNCA cobre o
+        personagem; a sprite passa sempre por cima.
+   v5.48 — DUAS CORREÇÕES DO TESTE DO RAFAEL (2026-12-24):
+     1) ENQUADRAMENTO: a sprite do arqueiro DESCE até a
+        base encostar na LINHA DE BAIXO da área do minijogo
+        (ARCO_ARCHER_DY 118→237; base em y=420=TRAIN_H) — o
+        corte da cintura coincide com a borda inferior da
+        tela e as pernas leem como estando pra baixo, fora
+        da tela, em vez do corte flutuando no meio da cena.
+        Escala, mira e quadros-ângulo intactos; as âncoras
+        do arco (ARCO_BOW_*) desceram junto, pros tiros
+        continuarem saindo das mãos da sprite.
+     2) ALVO REALISTA NO NÍVEL DO CENÁRIO: a face do alvo
+        foi REGERADA (assets/alvo-real.png) como alvo de
+        palha tecida em pixel art detalhada, no padrão da
+        arte do ambiente — textura, desgaste e sombreamento
+        de alvo de verdade — com as bordas dos anéis
+        remapeadas pras mesmas frações medidas: zonas,
+        recorte circular transparente e efeito de acerto
+        NÃO mudam (detalhe junto de ARCO_R_GOLD).
+   v5.49 — ALVO NO DISPOSITIVO DE CARPINTARIA (conceito
+   APROVADO pelo Rafael, 2026-12-24): o cavalete com pés
+   que sustentava o alvo SAIU — ele parecia flutuar sem
+   nexo. Agora um TRILHO de madeira da carpintaria
+   atravessa o campo na linha de movimento e o alvo vai
+   MONTADO num CARRINHO deslizante com roldanas que corre
+   pelo trilho junto com ele, sempre apoiado no
+   dispositivo (desenho em arcoDrawTarget). Zonas de
+   ponto (10/5/2), efeito do acerto, velocidade, vai e
+   vem e o alvo atrás da sprite do arqueiro: tudo igual.
+   A ARTE do fundo segue o padrão aprovado (pixel art
+   detalhada, o mesmo da Defesa e do Circuito): assets/
+   arco-fundo.jpg é SÓ O CENÁRIO do campo de tiro — a pista
+   de terra, as cercas, os fardos de palha, os estandartes,
+   a casa e a torre ao fundo — SEM personagem nenhum; o alvo
+   NÃO está pintado no fundo (ele se move, é elemento do
+   jogo, desenhado por cima, com os anéis da arte-conceito).
+   Sem a imagem, vale o desenho por código de sempre como
+   reserva.
+   v5.50 — A PUXADA DE FRENTE CHEGOU (GIF certo do Rafael,
+   2026-12-24): o estado "drawing" agora toca a FOLHA DA
+   PUXADA (assets/arqueiro-puxada.png, 10 quadros de 512 do
+   GIF arqueiro_puxando_arco_frente, extraídos com o
+   disposal correto): apertou FORÇA e a força travou, o
+   arqueiro faz o movimento de puxar o arco DE FRENTE, UMA
+   VEZ, cada quadro no seu tempo próprio do GIF
+   (ARCO_DRAW_DURS: 150/140/140/140/140/420/140/140/140/
+   140 ms — o quadro 5, de arco todo aberto, segura
+   420 ms); terminou a puxada, ele VOLTA à posição inicial
+   fixa mirando pra frente (a pose neutra atual) e fica em
+   "aim" pro analógico. O PRETO DE DENTRO DO ARCO dessa
+   folha foi tratado IGUAL ao das folhas de esquerda/
+   direita: o miolo preto entre a madeira e a corda (a cor
+   chapada quase-preta do GIF, em componentes grandes)
+   virou TRANSPARÊNCIA de verdade e o cenário aparece
+   atrás, sem apagar as sombras legítimas do personagem
+   (cinto, bolsa, calça — os componentes pequenos da mesma
+   cor ficaram); as PERNAS foram conferidas e reparadas
+   como nas outras folhas (fenda entre a calça e a bota
+   fechada, picotados das bordas internas preenchidos,
+   fragmentos soltos removidos). ENQUADRAMENTO IDÊNTICO
+   ao das outras sprites (conferido quadro a quadro:
+   cabeça em y=58 e pés em y=487 do quadro de 512, como
+   nas folhas de ângulo) — a puxada usa o MESMO recorte da
+   cintura pra cima (ARCO_ARCHER_SH), a MESMA escala e a
+   MESMA posição encostada na linha de baixo
+   (ARCO_ARCHER_DX/DY/DW/DH), com as MESMAS âncoras de
+   mãos, arco e mira: trocar entre neutro, ângulos e
+   puxada não pula nem desloca. Sem a folha, o "drawing"
+   volta ao comportamento anterior (archerPull 0→1 em
+   ~0,35 s sobre a pose neutra). O resto do minijogo NÃO
+   muda: ângulos pelo analógico, alvo no trilho, barra de
+   força, pontuação e ranking.
+   ================================================================ */
+var ARCO_BG_IMG = new Image(); ARCO_BG_IMG.src = "assets/arco-fundo.jpg";
+/* v5.48: as âncoras do arco DESCERAM junto com a sprite
+   (ver ARCO_ARCHER_DY): CY é a altura das mãos/arco e a
+   origem da flecha voadora; TOP/BOT são as pontas da corda
+   do desenho reserva, deslocadas pelo mesmo tanto */
+var ARCO_BOW_X = 163, ARCO_BOW_TOP = 231, ARCO_BOW_BOT = 491, ARCO_BOW_CY = 345;
+var ARCO_TARGET_Y = 152;
+var ARCO_BAR_PERIOD = 1.5;   /* segundos de um ciclo completo da barra (sobe tudo e desce tudo) */
+/* v5.47 — ALVO E FLECHA REALISTAS (pedido expresso do
+   Rafael): a face do alvo é a imagem assets/alvo-real.png
+   (alvo de verdade fotografado: branco, preto, azul,
+   vermelho e o centro dourado, com o aro de palha) e a
+   flecha é assets/flecha-real.png (madeira, ponta de aço e
+   penas vermelhas/brancas, já sem fundo, ponta pra +x e o
+   eixo da haste no meio da imagem). Os raios das zonas
+   foram MEDIDOS sobre a imagem real e valem o mesmo de
+   sempre: centro dourado ≤12 = 10 · anéis do meio
+   (vermelho + azul) ≤32 = 5 · borda (preto, branco e a
+   palha) ≤56 = 2
+   v5.48 — ALVO NO NÍVEL DA ARTE DO CENÁRIO (teste do
+   Rafael: a face fotografada da v5.47 era chapada demais
+   perto do cenário): assets/alvo-real.png foi REGERADA
+   como um alvo de palha TECIDA de verdade, em pixel art
+   detalhada no MESMO padrão do fundo do campo — fibras da
+   palha, tinta dos anéis gasta e rachada, furos de flechas
+   antigas, sombreamento e volume, com o aro de corda. As
+   bordas dos anéis da arte nova foram REMAPEADAS
+   radialmente pras MESMAS frações medidas da arte antiga
+   (dourado 0,214 · azul até 0,571 · face até 0,951 do
+   raio), então as zonas NÃO mudam: os mesmos
+   ARCO_R_GOLD/MID/OUT, os mesmos pontos, o mesmo recorte
+   circular transparente e o mesmo efeito de acerto. */
+var ARCO_R_GOLD = 12, ARCO_R_MID = 32, ARCO_R_OUT = 56;
+var ARCO_TARGET_IMG = new Image(); ARCO_TARGET_IMG.src = "assets/alvo-real.png";
+var ARCO_ARROW_IMG = new Image(); ARCO_ARROW_IMG.src = "assets/flecha-real.png";
+var ARCO_ARROW_LEN = 52;   /* comprimento (px de cena) da flecha realista voando */
+var ARCO_AIM_CX = 184, ARCO_AIM_CY = 200;   /* âncora central da mira: analógico no centro = mira aqui */
+var ARCO_AIM_RX = 172, ARCO_AIM_RY = 148;   /* quanto a deflexão cheia do analógico desloca a mira */
+/* v5.45 — AS SPRITES DO ARQUEIRO CHEGARAM (GIFs do Rafael,
+   2026-12-24): cada GIF tem 6 quadros de 512×512, montados
+   em FOLHAS de 6 quadros lado a lado (3072×512):
+   assets/arqueiro-direita.png gira o arco pra DIREITA e
+   assets/arqueiro-esquerda.png pra ESQUERDA.
+   v5.46 — AS FOLHAS FORAM REGERADAS dos GIFs originais:
+   o PRETO de dentro do arco virou transparência de verdade
+   e as PERNAS foram reparadas (topo da calça mordido e a
+   fenda entre a calça e a bota, fechados quadro a quadro).
+   E os quadros são ÂNGULOS, não animação: como os GIFs são
+   ping-pong (quadro 4 = quadro 2, quadro 5 = quadro 1), os
+   ângulos distintos são os quadros 0, 1, 2 e 3 — do neutro
+   ao mais virado. Quem escolhe o quadro é a INCLINAÇÃO do
+   analógico (arcoAngleFrame): centro = quadro 0 (neutro);
+   inclinação cheia = quadro 3 (mais virado); o quadro fica
+   PARADO enquanto o analógico não muda — nada toca em
+   ciclo por tempo. NÃO há aim_up/aim_down de propósito:
+   pela regra do Rafael, o movimento VERTICAL do analógico
+   NÃO troca o quadro — só o HORIZONTAL troca
+   (train.archerHDir, em trainArcoUpdate); o vertical segue
+   mirando normalmente. */
+function arcoArcherSheet(src) { var im = new Image(); im.src = src; return { img: im, fw: 512, fh: 512, frames: 6 }; }
+var ARCO_ARCHER_SPRITES = {
+  aim_right: arcoArcherSheet("assets/arqueiro-direita.png"),
+  aim_left: arcoArcherSheet("assets/arqueiro-esquerda.png"),
+  neutral: null /* preenchido logo abaixo: o quadro 0 da folha da direita */
+};
+ARCO_ARCHER_SPRITES.neutral = ARCO_ARCHER_SPRITES.aim_right;
+/* v5.50 — A FOLHA DA PUXADA DE FRENTE (GIF certo do
+   Rafael): 10 quadros de 512×512 lado a lado (5120×512),
+   assets/arqueiro-puxada.png, já com o preto de dentro do
+   arco tratado (transparência de verdade, igual às folhas
+   de ângulo) e as pernas reparadas. Toca UMA VEZ quando o
+   botão FORÇA trava a força (estado "drawing"), cada
+   quadro no seu tempo próprio do GIF, e no fim o arqueiro
+   volta à pose neutra de frente. O enquadramento é o
+   MESMO das outras folhas (cabeça y=58, pés y=487 no
+   quadro de 512): mesmo recorte da cintura, mesma escala,
+   mesma posição e mesmas âncoras — sem pulo ao trocar. */
+var ARCO_ARCHER_DRAW = arcoArcherSheet("assets/arqueiro-puxada.png");
+ARCO_ARCHER_DRAW.frames = 10;
+var ARCO_DRAW_DURS = [150, 140, 140, 140, 140, 420, 140, 140, 140, 140];   /* ms de cada quadro no GIF */
+var ARCO_DRAW_TOTAL = 0;
+ARCO_DRAW_DURS.forEach(function (d) { ARCO_DRAW_TOTAL += d; });
+/* o quadro da puxada no instante t (ms desde o aperto do
+   FORÇA): anda pelas durações próprias de cada quadro e
+   segura o último até o estado virar "aim" */
+function arcoDrawFrame(tMs) {
+  var acc = 0;
+  for (var i = 0; i < ARCO_DRAW_DURS.length; i++) {
+    acc += ARCO_DRAW_DURS[i];
+    if (tMs < acc) return i;
+  }
+  return ARCO_DRAW_DURS.length - 1;
+}
+/* os ÂNGULOS distintos da folha, do neutro ao mais virado:
+   os quadros 0, 1, 2 e 3 do GIF (o 4 e o 5 repetem o 2 e o
+   1 — o GIF original é ping-pong, e tocar a folha em ciclo
+   era o "indo e voltando" que o Rafael vetou) */
+var ARCO_ANGLE_FRAMES = [0, 1, 2, 3];
+/* o quadro-ÂNGULO da deflexão horizontal do analógico (nx
+   em −1..1): a zona morta (|nx| ≤ 0,25) é o quadro neutro;
+   daí até a inclinação cheia, o quadro avança degrau a
+   degrau — e fica PARADO nele enquanto o analógico não
+   mudar. Sem relógio, sem ciclo. */
+function arcoAngleFrame(nx) {
+  var mag = clamp((Math.abs(nx) - 0.25) / 0.75, 0, 1);
+  return ARCO_ANGLE_FRAMES[Math.round(mag * (ARCO_ANGLE_FRAMES.length - 1))];
+}
+/* onde a sprite pousa na cena (medido sobre os quadros: o
+   personagem ocupa x 174–337 e y 58–488 do quadro de 512,
+   com o centro em x=256, as mãos/arco em y≈175 e os pés em
+   y=488): desenhada com 304 de largura a partir de (11,118),
+   o centro do personagem cai no eixo do arco (x=163) e as
+   mãos ficam na altura da flecha (y≈222).
+   v5.47 — CINTURA PRA CIMA (pedido do Rafael): o recorte
+   da folha usa só os primeiros ARCO_ARCHER_SH px do quadro
+   (a cintura fica em y≈308: cinto em 254–270, a bolsa e a
+   barra da túnica logo abaixo; as calças só começam em
+   y≈314 e NÃO entram). A altura desenhada acompanha o
+   recorte na MESMA escala (304×183), então a âncora das
+   mãos, do arco e da mira não muda — só some a parte de
+   baixo: a cintura pousa em y≈301 da cena
+   v5.48 — ENCOSTADO NA LINHA DE BAIXO (teste do Rafael:
+   com a cintura em y≈301 o corte flutuava NO MEIO da
+   tela, "nitidamente cortado"): a sprite DESCE até a
+   BASE dela (DY + DH = 420 = TRAIN_H) encostar na linha
+   de baixo da área do minijogo — com o zoom de 1,06 da
+   cena em torno do centro, a borda visível de baixo da
+   tela cai em y≈408 da cena, ou seja, o corte aparece
+   EXATAMENTE na borda inferior da tela, na faixa da
+   cintura/barra da túnica, e as pernas leem como estando
+   PRA BAIXO, fora da tela. A ESCALA é a mesma (304×183),
+   a mira (ARCO_AIM_*) e os quadros-ângulo não mudam; as
+   âncoras do arco (ARCO_BOW_*) desceram pelos mesmos
+   119px, pra flecha continuar saindo das mãos (y≈341) */
+var ARCO_ARCHER_DX = 11, ARCO_ARCHER_DY = 237, ARCO_ARCHER_DW = 304;
+var ARCO_ARCHER_SH = 308;
+var ARCO_ARCHER_DH = Math.round(ARCO_ARCHER_DW * ARCO_ARCHER_SH / 512);
+/* a sprite do arqueiro NESTE instante, como recorte da folha
+   ({img, sx, sy, sw, sh}), ou null se a folha não carregou:
+   PUXANDO o arco (estado "drawing", logo depois do aperto
+   do FORÇA), vale a FOLHA DA PUXADA no quadro do relógio
+   dela (arcoDrawFrame sobre train.drawT) — v5.50; mirando
+   com o analógico inclinado pra um lado, vale a folha
+   DAQUELE lado no quadro-ÂNGULO da inclinação
+   (arcoAngleFrame) — o quadro só muda quando o analógico
+   muda; em qualquer outro caso (centro, só vertical,
+   esperando a força), vale a pose neutra */
+function trainArcoArcherSprite() {
+  if (!train) return null;
+  var sheet = null, frame = 0;
+  if (train.archerState === "drawing" && imgArteOk(ARCO_ARCHER_DRAW.img)) {
+    return { img: ARCO_ARCHER_DRAW.img, sx: arcoDrawFrame(train.drawT || 0) * ARCO_ARCHER_DRAW.fw, sy: 0, sw: ARCO_ARCHER_DRAW.fw, sh: ARCO_ARCHER_SH }; /* v5.50: mesmo recorte da cintura pra cima das outras folhas */
+  }
+  if (train.archerState === "aim" && (train.archerHDir === "left" || train.archerHDir === "right")) {
+    sheet = ARCO_ARCHER_SPRITES["aim_" + train.archerHDir];
+    if (sheet) frame = arcoAngleFrame(trainArcoStick.nx);
+  }
+  if (!sheet) sheet = ARCO_ARCHER_SPRITES.neutral;
+  if (!sheet || !imgArteOk(sheet.img)) return null;
+  return { img: sheet.img, sx: frame * sheet.fw, sy: 0, sw: sheet.fw, sh: ARCO_ARCHER_SH }; /* v5.47: recorte da cintura pra cima */
+}
+/* a força da barra oscilante: onda triangular 0→1→0 no ciclo
+   ARCO_BAR_PERIOD — sobe e desce sem parar enquanto o tiro
+   espera o aperto que trava */
+function trainArcoBarPower() {
+  var ph = (train.barT % ARCO_BAR_PERIOD) / ARCO_BAR_PERIOD * 2;
+  return ph <= 1 ? ph : 2 - ph;
+}
+/* a queda da flecha conforme a força TRAVADA: força cheia =
+   voo reto; força fraca = a flecha cai até 95px antes do
+   ponto mirado */
+function trainArcoDrop(power) { var d = 1 - power; return d * d * 95; }
+
+/* PASSO 1 — apertou o botão FORÇA: a barra TRAVA onde está e
+   essa vira a força do tiro; o arqueiro entra no estado
+   "drawing" (puxando o arco) e o tiro passa à mira */
+function trainArcoLockForce() {
+  if (!train || train.id !== "arco" || train.phase !== "playing") return;
+  if (train.shotState !== "force" || train.fly || train.wait > 0 || train.arrowsLeft <= 0) return;
+  train.power = trainArcoBarPower();
+  train.powerLocked = true;
+  train.shotState = "aim";
+  train.archerState = "drawing";
+  train.archerPull = 0;
+  train.drawT = 0;   /* v5.50: a puxada de frente começa do quadro 0 no aperto do FORÇA */
+  train.aimX = ARCO_AIM_CX; train.aimY = ARCO_AIM_CY;
+  trainArcoForceBtnSync();
+  pluck(300, 0.05, 0.04, "sine");
+  trainHud();
+}
+/* PASSO 3 — soltou o analógico: a flecha sai com a força
+   TRAVADA, do arco até o ponto mirado (com a queda da força) */
+function trainArcoRelease() {
+  if (!train || train.shotState !== "aim" || train.fly) return;
+  var power = train.power;
+  train.shotState = "fly";
+  train.archerState = "idle"; train.archerDir = "center"; train.archerPull = 0; train.drawT = 0;
+  train.archerHDir = "center";
+  train.leanX = 0; train.leanY = 0;
+  if (train.arrowsLeft <= 0) return;
   train.arrowsLeft--;
-  var err = (train.power - 0.5) * 2;           /* -1..1: longe do meio, longe do centro */
-  var offset = err * 95;
-  var impactX = train.targetX + offset;
-  var ao = Math.abs(offset);
-  var pts = ao <= 15 ? 10 : (ao <= 33 ? 5 : (ao <= 53 ? 2 : 0));
+  var ix = clamp(train.aimX, 6, TRAIN_W - 6);
+  var iy = clamp(train.aimY + trainArcoDrop(power), 8, TRAIN_H - 26);
+  train.fly = { x0: ARCO_BOW_X + 8, y0: ARCO_BOW_CY - 4, x1: ix, y1: iy, t: 0, dur: 0.30 - 0.14 * power };
+  pluck(420 + power * 380, 0.09, 0.1, "square");
+  trainHud();
+}
+/* v5.47 — as LASCAS do impacto: partículas que voam do ponto
+   onde a flecha cravou, nas cores do anel acertado (dourado
+   no centro), com gravidade; quanto maior o anel, mais
+   partículas e mais fortes */
+function trainArcoImpactFx(x, y, pts) {
+  if (!train.impactFx) train.impactFx = [];
+  var n = pts === 10 ? 26 : (pts === 5 ? 16 : 9);
+  var cores = pts === 10 ? ["#ffd94d", "#fff3cf", "#d9b878", "#f5c542"]
+    : (pts === 5 ? ["#ffe9ad", "#d9b878", "#d4573b", "#3a6ea8"] : ["#d9b878", "#f3ead2", "#a9803e"]);
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * Math.PI * 2, sp = 24 + Math.random() * (pts === 10 ? 100 : 62);
+    train.impactFx.push({ x: x, y: y, vx: Math.cos(a) * sp - 20, vy: Math.sin(a) * sp - 30, t: 0, life: 0.45 + Math.random() * 0.5, cor: cores[i % cores.length], sz: 1.3 + Math.random() * 2.3, rot: Math.random() * 3 });
+  }
+}
+/* a flecha chegou: o acerto é medido contra o alvo ONDE ELE
+   ESTÁ neste instante (ele andou durante o voo) */
+function trainArcoResolve() {
+  var f = train.fly; train.fly = null;
+  var dx = f.x1 - train.targetX, dy = f.y1 - ARCO_TARGET_Y;
+  var d = Math.sqrt(dx * dx + dy * dy);
+  var pts = d <= ARCO_R_GOLD ? 10 : (d <= ARCO_R_MID ? 5 : (d <= ARCO_R_OUT ? 2 : 0));   /* v5.47: zonas medidas sobre o alvo realista */
   train.score += pts;
-  train.lastShot = { x: impactX, pts: pts };
   if (pts > 0) {
-    train.targetSpd += 14;                    /* o alvo acelera a cada acerto */
+    train.hits = (train.hits || 0) + 1;
+    train.targetSpd = Math.min(215, train.targetSpd + 12);   /* o alvo acelera a cada acerto */
+    train.lastShot = { dx: dx, dy: dy, pts: pts };
+    /* v5.47 — o IMPACTO no alvo, proporcional ao anel: o
+       alvo treme com a pancada, o anel acertado brilha e
+       voam lascas/partículas da cor do anel; o centro (10)
+       tem a tremida maior, o anel mais brilhante e o dobro
+       de partículas */
+    train.targetShakeAmp = pts === 10 ? 6.5 : (pts === 5 ? 4 : 2.2);
+    train.targetShakeT = 0;
+    train.hitFlash = { r: pts === 10 ? ARCO_R_GOLD : (pts === 5 ? ARCO_R_MID : ARCO_R_OUT), cor: pts === 10 ? "#ffd94d" : (pts === 5 ? "#ffe9ad" : "#ffffff"), dx: dx, dy: dy, t: 0 };
+    trainArcoImpactFx(f.x1, f.y1, pts);
+    train.groundShot = null;
     trainFloat(train.targetX, 84, pts === 10 ? "CENTRO! +10" : "+" + pts, pts === 10 ? "#f5c542" : "#ffe9ad");
     pluck(pts === 10 ? 880 : 620, 0.12, 0.1, "square");
     if (pts === 10) setTimeout(function () { pluck(1174, 0.14, 0.09, "square"); }, 80);
   } else {
-    trainFloat(clamp(impactX, 40, 320), 84, "Errou!", "#ff9d7a");
+    train.lastShot = null;
+    train.groundShot = { x: f.x1, y: f.y1 };
+    trainFloat(clamp(f.x1, 40, 320), Math.max(58, f.y1 - 28), "Errou!", "#ff9d7a");
     pluck(150, 0.14, 0.1, "sawtooth");
   }
-  train.wait = 0.85;
+  train.wait = 0.9;
   if (train.arrowsLeft <= 0) train.pendingFinish = true;
   trainHud();
 }
+function trainArcoUpdate(dt) {
+  /* v5.47: os relógios do efeito do acerto — a tremida do
+     alvo, o brilho do anel e as lascas do impacto */
+  if (train.targetShakeT < 9) train.targetShakeT += dt;
+  if (train.hitFlash) { train.hitFlash.t += dt; if (train.hitFlash.t > 0.55) train.hitFlash = null; }
+  if (train.impactFx && train.impactFx.length) {
+    for (var ip = 0; ip < train.impactFx.length; ip++) { var pp = train.impactFx[ip]; pp.t += dt; pp.x += pp.vx * dt; pp.y += pp.vy * dt; pp.vy += 200 * dt; pp.rot += dt * 6; }
+    train.impactFx = train.impactFx.filter(function (p) { return p.t < p.life; });
+  }
+  /* o alvo atravessa o campo SEM PARAR (nem durante o voo da
+     flecha) e acelera ao longo da partida: um tantinho por
+     segundo, mais a cada acerto (em trainArcoResolve) */
+  train.targetSpd = Math.min(215, train.targetSpd + 1.6 * dt);
+  train.targetX += train.targetDir * train.targetSpd * dt;
+  if (train.targetX > 292) { train.targetX = 292; train.targetDir = -1; }
+  if (train.targetX < 68) { train.targetX = 68; train.targetDir = 1; }
+  /* PASSO 1: a barra de força oscila sozinha, sem parar */
+  if (train.shotState === "force") {
+    train.barT += dt;
+    train.power = trainArcoBarPower();
+    trainHud();
+  }
+  /* ANIMAÇÃO DO ARQUEIRO puxando o arco: o aperto da força
+     liga o estado "drawing". v5.50: com a FOLHA DA PUXADA
+     carregada, quem manda é o relógio dela (train.drawT, em
+     ms): a animação de frente toca UMA VEZ nas durações
+     próprias do GIF (ARCO_DRAW_DURS, total 1690 ms) e, ao
+     completar, o arqueiro volta à pose neutra de frente no
+     estado "aim", segurando a mira pro analógico; o
+     archerPull acompanha o progresso (a corda do desenho
+     reserva usa ele). Sem a folha, vale o comportamento
+     anterior: archerPull 0→1 em ~0,35 s e vira "aim" */
+  if (train.archerState === "drawing") {
+    train.drawT = (train.drawT || 0) + dt * 1000;
+    if (imgArteOk(ARCO_ARCHER_DRAW.img)) {
+      train.archerPull = clamp(train.drawT / ARCO_DRAW_TOTAL, 0, 1);
+      if (train.drawT >= ARCO_DRAW_TOTAL) { train.archerState = "aim"; train.archerPull = 1; }
+    } else {
+      train.archerPull = clamp(train.archerPull + dt / 0.35, 0, 1);
+      if (train.archerPull >= 1) train.archerState = "aim";
+    }
+  }
+  /* PASSO 2: a deflexão do analógico vira a mira (a partir da
+     âncora central) e a DIREÇÃO do arqueiro (eixo dominante da
+     deflexão, com zona morta no centro); a inclinação visual
+     (leanX/leanY) persegue a deflexão com suavidade */
+  if (train.shotState === "aim") {
+    var nx = trainArcoStick.nx, ny = trainArcoStick.ny;
+    train.aimX = clamp(ARCO_AIM_CX + nx * ARCO_AIM_RX, 6, TRAIN_W - 6);
+    train.aimY = clamp(ARCO_AIM_CY + ny * ARCO_AIM_RY, 8, TRAIN_H - 26);
+    var ax = Math.abs(nx), ay = Math.abs(ny);
+    train.archerDir = Math.max(ax, ay) < 0.25 ? "center" : (ax >= ay ? (nx < 0 ? "left" : "right") : (ny < 0 ? "up" : "down"));
+    /* v5.46: a sprite obedece SÓ ao eixo HORIZONTAL (regra do
+       Rafael) e NÃO é animação em ciclo: o analógico SELECIONA
+       o lado (archerHDir) e a INCLINAÇÃO escolhe o quadro-
+       ÂNGULO daquele lado (arcoAngleFrame, em
+       trainArcoArcherSprite) — o quadro fica parado enquanto
+       o analógico não muda. O VERTICAL continua mirando
+       normalmente (aimY, logo acima) mas NÃO mexe no quadro */
+    train.archerHDir = nx > 0.25 ? "right" : (nx < -0.25 ? "left" : "center");
+    train.leanX += (nx * 6 - train.leanX) * Math.min(1, dt * 10);
+    train.leanY += (ny * 5 - train.leanY) * Math.min(1, dt * 10);
+  }
+  if (train.fly) {
+    train.fly.t += dt;
+    if (train.fly.t >= train.fly.dur) trainArcoResolve();
+    return;
+  }
+  if (train.wait > 0) {
+    train.wait -= dt;
+    if (train.wait <= 0) {
+      /* o próximo tiro recomeça do PASSO 1: barra oscilando
+         de novo, força destravada, arqueiro em espera */
+      train.shotState = "force"; train.barT = 0; train.power = 0; train.powerLocked = false;
+      train.archerState = "idle"; train.archerDir = "center"; train.archerPull = 0; train.drawT = 0;
+      train.archerHDir = "center";
+      trainArcoForceBtnSync();
+      if (train.pendingFinish) { train.pendingFinish = false; trainFinish(false); }
+    }
+  }
+}
+/* o ALVO (sombra, suporte e a face de anéis), na posição
+   atual dele. v5.46: função própria porque a ORDEM de
+   desenho importa — ele é chamado DEPOIS do cenário e
+   ANTES da sprite do arqueiro: o alvo mora no plano do
+   FUNDO e nunca cobre o personagem (regra do Rafael) */
+/* v5.47: a TREMIDA do alvo ao ser atingido — deslocamento
+   que nasce no impacto (targetShakeAmp, maior no centro) e
+   morre em ~0,6 s; a face do alvo E a flecha cravada usam o
+   mesmo deslocamento, pra tremerem juntas */
+function arcoTargetShake() {
+  if (!train || !train.targetShakeAmp || train.targetShakeT >= 0.6) return { x: 0, y: 0 };
+  var k = train.targetShakeAmp * (1 - train.targetShakeT / 0.6);
+  return { x: Math.sin(train.targetShakeT * 46) * k, y: Math.cos(train.targetShakeT * 39) * k * 0.6 };
+}
+function arcoDrawTarget(c) {
+  var tx = train.targetX, ty = ARCO_TARGET_Y;
+  var shk = arcoTargetShake();
+  var fx2 = tx + shk.x, fy2 = ty + shk.y;   /* o centro da FACE (treme com o impacto); o trilho fica no lugar */
+  /* v5.49 — O DISPOSITIVO DE CARPINTARIA (conceito APROVADO
+     pelo Rafael, 2026-12-24): o cavalete com pés SAIU — o
+     alvo não flutua nem se apoia em pernas. No lugar, um
+     TRILHO de madeira da carpintaria da vila atravessa o
+     campo na linha de movimento do alvo (duas vigas
+     paralelas sobre postes fincados, com batentes nas
+     pontas) e o alvo vai MONTADO num CARRINHO deslizante de
+     madeira com roldanas, que corre pelo trilho junto com
+     ele: base de tábuas, roldanas sobre a viga de cima e o
+     bloco de encosto segurando a face. O trilho é FIXO (não
+     acompanha o alvo); o carrinho acompanha (tx); a face e
+     o encosto tremem juntos no impacto (fx2/fy2), como
+     antes. Zonas de ponto, velocidade e efeito de acerto
+     NÃO mudam. */
+  function vigaArco(x, y, w, h, cor) {
+    c.fillStyle = cor; c.fillRect(x, y, w, h);
+    c.strokeStyle = "rgba(46,28,8,.55)"; c.lineWidth = 1.2; c.strokeRect(x + .5, y + .5, w - 1, h - 1);
+    c.strokeStyle = "rgba(46,28,8,.25)"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(x + 5, y + h * .4); c.lineTo(x + w - 5, y + h * .4); c.stroke();
+  }
+  var RAIL_X0 = 10, RAIL_X1 = TRAIN_W - 10;
+  /* os postes do trilho, fincados no chão do campo */
+  [46, 138, 222, 314].forEach(function (px) { vigaArco(px - 5, 250, 11, 20, "#6e4a20"); });
+  /* as duas vigas paralelas do trilho, de ponta a ponta */
+  vigaArco(RAIL_X0, 233, RAIL_X1 - RAIL_X0, 9, "#8a5f2e");
+  vigaArco(RAIL_X0, 244, RAIL_X1 - RAIL_X0, 8, "#7a5226");
+  /* os batentes de madeira nas pontas do trilho */
+  vigaArco(RAIL_X0, 224, 12, 19, "#6e4a20");
+  vigaArco(RAIL_X1 - 12, 224, 12, 19, "#6e4a20");
+  /* a sombra do carrinho correndo sobre o chão, sob o trilho */
+  c.fillStyle = "rgba(20,12,4,.25)";
+  c.beginPath(); c.ellipse(tx, 266, 62, 8, 0, 0, 7); c.fill();
+  /* as ROLDANAS de madeira do carrinho, apoiadas na viga de
+     cima do trilho, e os braços que as ligam à base */
+  [-36, 36].forEach(function (off) {
+    var wx = tx + off;
+    c.fillStyle = "#5d3c17"; c.beginPath(); c.arc(wx, 224, 9.5, 0, 7); c.fill();
+    c.fillStyle = "#8a5f2e"; c.beginPath(); c.arc(wx, 224, 7.4, 0, 7); c.fill();
+    c.strokeStyle = "rgba(46,28,8,.5)"; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(wx - 7.4, 224); c.lineTo(wx + 7.4, 224); c.moveTo(wx, 216.6); c.lineTo(wx, 231.4); c.stroke();
+    c.fillStyle = "#6e4a20"; c.fillRect(wx - 3, 210, 6, 8);
+    c.fillStyle = "#3a2410"; c.beginPath(); c.arc(wx, 224, 2.6, 0, 7); c.fill();
+    c.fillStyle = "#d9b878"; c.beginPath(); c.arc(wx, 224, 1.2, 0, 7); c.fill();
+  });
+  /* a BASE de tábuas do carrinho, onde o alvo vai montado */
+  vigaArco(tx - 58, 205, 116, 11, "#96682f");
+  /* o BLOCO DE ENCOSTO atrás da face, segurando o alvo no
+     carrinho (usa fx2/fy2: treme junto com a face) */
+  c.fillStyle = "#6e4a20"; c.fillRect(fx2 - 30, fy2 + 44, 60, 13);
+  c.strokeStyle = "rgba(46,28,8,.5)"; c.lineWidth = 1.2; c.strokeRect(fx2 - 29.5, fy2 + 44.5, 59, 12);
+  c.fillStyle = "#2e2a26";
+  c.beginPath(); c.arc(fx2 - 23, fy2 + 50, 1.8, 0, 7); c.arc(fx2 + 23, fy2 + 50, 1.8, 0, 7); c.fill();
+  /* v5.47: a FACE do alvo é a IMAGEM REALISTA
+     (assets/alvo-real.png: alvo de verdade com o aro de
+     palha, já recortada em círculo); as zonas de ponto foram
+     medidas sobre ela (ARCO_R_GOLD/MID/OUT). Sem a imagem,
+     vale o desenho por código abaixo como reserva, nos
+     mesmos raios medidos */
+  if (imgArteOk(ARCO_TARGET_IMG)) {
+    c.drawImage(ARCO_TARGET_IMG, fx2 - ARCO_R_OUT, fy2 - ARCO_R_OUT, ARCO_R_OUT * 2, ARCO_R_OUT * 2);
+  } else {
+    var rings = [[56, "#c9a45c"], [53, "#f3ead2"], [43, "#2e2a26"], [32, "#3a6ea8"], [22, "#b3402f"], [12, "#f5c542"]];
+    rings.forEach(function (r) { c.fillStyle = r[1]; c.beginPath(); c.arc(fx2, fy2, r[0], 0, 7); c.fill(); });
+    c.strokeStyle = "rgba(60,35,10,.5)"; c.lineWidth = 1.6;
+    rings.forEach(function (r) { c.beginPath(); c.arc(fx2, fy2, r[0], 0, 7); c.stroke(); });
+    c.strokeStyle = "rgba(122,84,32,.55)"; c.lineWidth = 1.4;
+    for (var si = 0; si < 14; si++) {
+      var sa = si / 14 * Math.PI * 2;
+      c.beginPath();
+      c.moveTo(fx2 + Math.cos(sa) * 52, fy2 + Math.sin(sa) * 52);
+      c.lineTo(fx2 + Math.cos(sa) * 56, fy2 + Math.sin(sa) * 56);
+      c.stroke();
+    }
+    c.fillStyle = "#8a5f14";
+    c.beginPath(); c.arc(fx2, fy2, 3.4, 0, 7); c.fill();
+  }
+  /* v5.47: o ANEL ACERTADO brilha — um anel luminoso que se
+     expande a partir do raio da zona atingida e some, com um
+     clarão no ponto exato do impacto */
+  if (train.hitFlash) {
+    var hf = train.hitFlash, hk = clamp(hf.t / 0.55, 0, 1);
+    c.save();
+    c.globalAlpha = (1 - hk) * 0.95;
+    c.strokeStyle = hf.cor; c.lineWidth = 4 - 2.4 * hk;
+    c.beginPath(); c.arc(fx2, fy2, hf.r * (1 + 0.38 * hk) + 1.5, 0, 7); c.stroke();
+    c.globalAlpha = (1 - hk) * 0.8;
+    c.fillStyle = hf.cor;
+    c.beginPath(); c.arc(fx2 + hf.dx, fy2 + hf.dy, 7 - 4 * hk, 0, 7); c.fill();
+    c.restore();
+  }
+}
 function trainArcoDraw(c) {
-  var grd = c.createLinearGradient(0, 0, 0, TRAIN_H);
-  grd.addColorStop(0, "#7fb0d8"); grd.addColorStop(0.62, "#a8c8e2"); grd.addColorStop(0.63, "#5d8a3c"); grd.addColorStop(1, "#476b2c");
-  c.fillStyle = grd; c.fillRect(0, 0, TRAIN_W, TRAIN_H);
-  c.fillStyle = "rgba(255,255,255,.5)";
-  c.beginPath(); c.arc(52, 44, 15, 0, 7); c.arc(74, 48, 11, 0, 7); c.fill();
-  c.beginPath(); c.arc(300, 34, 12, 0, 7); c.arc(318, 38, 9, 0, 7); c.fill();
-  /* cerca do campo */
-  c.strokeStyle = "#6b4a26"; c.lineWidth = 4;
-  c.beginPath(); c.moveTo(0, 258); c.lineTo(TRAIN_W, 258); c.stroke();
-  c.lineWidth = 3;
-  for (var fx2 = 14; fx2 < TRAIN_W; fx2 += 42) { c.beginPath(); c.moveTo(fx2, 240); c.lineTo(fx2, 262); c.stroke(); }
-  /* alvo sobre o suporte, deslizando */
-  var tx = train.targetX, ty = 152;
-  c.strokeStyle = "#5d3c17"; c.lineWidth = 6;
-  c.beginPath(); c.moveTo(tx, ty + 40); c.lineTo(tx - 14, 252); c.moveTo(tx, ty + 40); c.lineTo(tx + 14, 252); c.stroke();
-  var rings = [[54, "#f3ead2"], [42, "#b3402f"], [31, "#f3ead2"], [20, "#b3402f"], [11, "#f5c542"]];
-  rings.forEach(function (r) { c.fillStyle = r[1]; c.beginPath(); c.arc(tx, ty, r[0], 0, 7); c.fill(); });
-  c.strokeStyle = "rgba(60,35,10,.55)"; c.lineWidth = 2;
-  rings.forEach(function (r) { c.beginPath(); c.arc(tx, ty, r[0], 0, 7); c.stroke(); });
-  /* a última flecha cravada */
+  /* v5.43: com a arte produzida carregada, o campo vem da
+     IMAGEM (assets/arco-fundo.jpg); o desenho por código
+     abaixo fica como reserva.
+     v5.44: mirando, a cena inteira se inclina de leve na
+     direção do analógico (leanX/leanY, com um zoom de folga
+     pra não abrir borda nas laterais).
+     v5.45: o fundo foi REFEITO só com o cenário (sem
+     arqueiro pintado) e o arqueiro é a SPRITE ANIMADA dos
+     GIFs do Rafael (trainArcoArcherSprite), desenhada sobre
+     o cenário dentro do mesmo quadro inclinado: analógico
+     pra um lado = animação daquele lado; centro = neutro.
+     v5.46: a ORDEM de desenho é cenário → ALVO → arqueiro:
+     o alvo (arcoDrawTarget) entra no plano do fundo e a
+     sprite passa SEMPRE por cima dele */
+  if (imgArteOk(ARCO_BG_IMG)) {
+    c.save();
+    c.translate(TRAIN_W / 2 + (train.leanX || 0), TRAIN_H / 2 + (train.leanY || 0));
+    c.scale(1.06, 1.06);
+    c.translate(-TRAIN_W / 2, -TRAIN_H / 2);
+    drawCoverImg(c, ARCO_BG_IMG, TRAIN_W, TRAIN_H);
+    c.restore();
+    /* v5.46: o ALVO entra no plano do FUNDO, depois do
+       cenário e ANTES da sprite — ele nunca cobre o
+       arqueiro; quem passa por cima é sempre o personagem */
+    arcoDrawTarget(c);
+    c.save();
+    c.translate(TRAIN_W / 2 + (train.leanX || 0), TRAIN_H / 2 + (train.leanY || 0));
+    c.scale(1.06, 1.06);
+    c.translate(-TRAIN_W / 2, -TRAIN_H / 2);
+    var archerSpr = trainArcoArcherSprite();
+    if (archerSpr) c.drawImage(archerSpr.img, archerSpr.sx, archerSpr.sy, archerSpr.sw, archerSpr.sh, ARCO_ARCHER_DX, ARCO_ARCHER_DY, ARCO_ARCHER_DW, ARCO_ARCHER_DH);
+    c.restore();
+  } else {
+    var grd = c.createLinearGradient(0, 0, 0, TRAIN_H);
+    grd.addColorStop(0, "#7fb0d8"); grd.addColorStop(0.62, "#a8c8e2"); grd.addColorStop(0.63, "#5d8a3c"); grd.addColorStop(1, "#476b2c");
+    c.fillStyle = grd; c.fillRect(0, 0, TRAIN_W, TRAIN_H);
+    c.fillStyle = "rgba(255,255,255,.5)";
+    c.beginPath(); c.arc(52, 44, 15, 0, 7); c.arc(74, 48, 11, 0, 7); c.fill();
+    c.beginPath(); c.arc(300, 34, 12, 0, 7); c.arc(318, 38, 9, 0, 7); c.fill();
+    c.strokeStyle = "#6b4a26"; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(0, 258); c.lineTo(TRAIN_W, 258); c.stroke();
+    c.lineWidth = 3;
+    for (var fx2 = 14; fx2 < TRAIN_W; fx2 += 42) { c.beginPath(); c.moveTo(fx2, 240); c.lineTo(fx2, 262); c.stroke(); }
+    arcoDrawTarget(c); /* v5.46: sem a arte do fundo, o alvo também fica atrás de tudo o que vem depois */
+  }
+  var tx = train.targetX, ty = ARCO_TARGET_Y;
+  /* a última flecha cravada acompanha o alvo enquanto ele
+     anda — e TREME junto com ele no impacto (o mesmo
+     deslocamento da face), com a vibração da haste que vai
+     morrendo (v5.47: a flecha é a IMAGEM REALISTA; sem ela,
+     o desenho por código fica de reserva) */
   if (train.lastShot && train.wait > 0) {
-    var ix = train.lastShot.x;
-    c.strokeStyle = "#e8dcc0"; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(ix - 30, ty + 14); c.lineTo(ix, ty); c.stroke();
-    c.fillStyle = "#dfe5ee"; c.beginPath(); c.moveTo(ix, ty - 4); c.lineTo(ix + 7, ty); c.lineTo(ix, ty + 4); c.fill();
+    var shk2 = arcoTargetShake();
+    var ix = tx + shk2.x + train.lastShot.dx, iy = ty + shk2.y + train.lastShot.dy;
+    if (imgArteOk(ARCO_ARROW_IMG)) {
+      var wob = Math.sin((0.9 - train.wait) * 34) * 0.055 * clamp(train.wait / 0.9, 0, 1);
+      var awS = 50, ahS = awS * ARCO_ARROW_IMG.height / ARCO_ARROW_IMG.width;
+      c.save(); c.translate(ix, iy); c.rotate(-0.41 + wob);
+      c.drawImage(ARCO_ARROW_IMG, -awS, -ahS / 2, awS, ahS);
+      c.restore();
+    } else {
+      c.strokeStyle = "#e8dcc0"; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(ix - 30, iy + 13); c.lineTo(ix, iy); c.stroke();
+      c.fillStyle = "#dfe5ee"; c.beginPath(); c.moveTo(ix, iy - 4); c.lineTo(ix + 7, iy); c.lineTo(ix, iy + 4); c.fill();
+      c.strokeStyle = "#c94f7c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(ix - 30, iy + 13); c.lineTo(ix - 24, iy + 6); c.moveTo(ix - 30, iy + 13); c.lineTo(ix - 22, iy + 14); c.stroke();
+    }
+  }
+  /* a flecha que errou fica cravada no chão um instante
+     (v5.47: também com a imagem realista, se ela carregou) */
+  if (train.groundShot && train.wait > 0) {
+    var gx = train.groundShot.x, gy = train.groundShot.y;
+    if (imgArteOk(ARCO_ARROW_IMG)) {
+      var awG = 46, ahG = awG * ARCO_ARROW_IMG.height / ARCO_ARROW_IMG.width;
+      c.save(); c.translate(gx, gy); c.rotate(0.675);
+      c.drawImage(ARCO_ARROW_IMG, -awG, -ahG / 2, awG, ahG);
+      c.restore();
+    } else {
+      c.strokeStyle = "#e8dcc0"; c.lineWidth = 2.6;
+      c.beginPath(); c.moveTo(gx - 20, gy - 16); c.lineTo(gx, gy); c.stroke();
+      c.strokeStyle = "#c94f7c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(gx - 20, gy - 16); c.lineTo(gx - 15, gy - 20); c.moveTo(gx - 20, gy - 16); c.lineTo(gx - 13, gy - 13); c.stroke();
+    }
+  }
+  /* v5.47: as lascas/partículas do impacto voando do alvo */
+  if (train.impactFx) {
+    for (var ip2 = 0; ip2 < train.impactFx.length; ip2++) {
+      var p2 = train.impactFx[ip2], pk = clamp(1 - p2.t / p2.life, 0, 1);
+      c.save(); c.translate(p2.x, p2.y); c.rotate(p2.rot); c.globalAlpha = pk;
+      c.fillStyle = p2.cor; c.fillRect(-p2.sz, -p2.sz * 0.32, p2.sz * 2, p2.sz * 0.64);
+      c.restore();
+    }
+    c.globalAlpha = 1;
+  }
+  /* a flecha VOANDO do arco até o ponto de impacto (com um
+     arqueio leve no meio do caminho) */
+  if (train.fly) {
+    var f = train.fly, fk = clamp(f.t / f.dur, 0, 1);
+    var fx = f.x0 + (f.x1 - f.x0) * fk;
+    var fy = f.y0 + (f.y1 - f.y0) * fk - Math.sin(fk * Math.PI) * 13;
+    var fang = Math.atan2(f.y1 - f.y0, f.x1 - f.x0);
+    c.save(); c.translate(fx, fy); c.rotate(fang);
+    if (imgArteOk(ARCO_ARROW_IMG)) {
+      /* v5.47: a flecha VOANDO é a imagem realista (ponta na
+         frente, +10 à frente do centro do voo) */
+      var ahF = ARCO_ARROW_LEN * ARCO_ARROW_IMG.height / ARCO_ARROW_IMG.width;
+      c.drawImage(ARCO_ARROW_IMG, -ARCO_ARROW_LEN + 10, -ahF / 2, ARCO_ARROW_LEN, ahF);
+    } else {
+      c.strokeStyle = "#e8dcc0"; c.lineWidth = 2.8;
+      c.beginPath(); c.moveTo(-17, 0); c.lineTo(9, 0); c.stroke();
+      c.fillStyle = "#dfe5ee"; c.beginPath(); c.moveTo(9, -3.6); c.lineTo(17, 0); c.lineTo(9, 3.6); c.closePath(); c.fill();
+      c.strokeStyle = "#c94f7c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(-17, 0); c.lineTo(-11, -5); c.moveTo(-17, 0); c.lineTo(-11, 5); c.stroke();
+    }
+    c.restore();
+  }
+  /* a flecha ENCAIXADA e a CORDA recuando sobre o arco da arte:
+     em espera (passo 1), ela mira no alvo com a corda em
+     repouso; com a força TRAVADA, o arqueiro puxa o arco — a
+     corda recua com o archerPull (a animação de puxar) e a
+     flecha aponta pra mira do analógico, com o recuo final
+     proporcional à força travada.
+     v5.45: com a SPRITE do arqueiro presente, esta corda e
+     esta flecha por código NÃO entram — a sprite já traz o
+     arco e a flecha dela, e desenhar os dois duplicaria o
+     arco na tela; o desenho por código fica como reserva
+     pra quando a folha da sprite não carregar */
+  if (!train.fly && train.wait <= 0 && train.arrowsLeft > 0 && !trainArcoArcherSprite()) {
+    var aiming = train.shotState === "aim";
+    var ox = ARCO_BOW_X + 8, oy = ARCO_BOW_CY - 4;
+    var aX = aiming ? train.aimX : tx, aY = aiming ? train.aimY : ty;
+    var ang = Math.atan2(aY - oy, aX - ox);
+    var pull = aiming ? 4 + train.archerPull * (4 + train.power * 16) : 4;
+    var nx = ox - Math.cos(ang) * pull, ny = oy - Math.sin(ang) * pull;
+    c.strokeStyle = "rgba(245,240,225,.92)"; c.lineWidth = 1.7;
+    c.beginPath(); c.moveTo(ARCO_BOW_X, ARCO_BOW_TOP + 8); c.lineTo(nx, ny); c.lineTo(ARCO_BOW_X, ARCO_BOW_BOT - 8); c.stroke();
+    var tipX = ox + Math.cos(ang) * 48, tipY = oy + Math.sin(ang) * 48;
+    c.strokeStyle = "#e8dcc0"; c.lineWidth = 2.8;
+    c.beginPath(); c.moveTo(nx, ny); c.lineTo(tipX, tipY); c.stroke();
+    c.save(); c.translate(tipX, tipY); c.rotate(ang);
+    c.fillStyle = "#dfe5ee"; c.beginPath(); c.moveTo(0, -3.6); c.lineTo(8, 0); c.lineTo(0, 3.6); c.closePath(); c.fill();
+    c.restore();
+    c.save(); c.translate(nx, ny); c.rotate(ang);
     c.strokeStyle = "#c94f7c"; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(ix - 30, ty + 14); c.lineTo(ix - 24, ty + 7); c.moveTo(ix - 30, ty + 14); c.lineTo(ix - 22, ty + 15); c.stroke();
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(-6, -5); c.moveTo(0, 0); c.lineTo(-6, 5); c.stroke();
+    c.restore();
   }
-  /* arqueiro embaixo: arco pronto e a flecha apontada */
-  c.fillStyle = "#2f4a7a"; c.fillRect(166, 356, 28, 34);
-  c.fillStyle = "#e8b98a"; c.beginPath(); c.arc(180, 344, 11, 0, 7); c.fill();
-  c.fillStyle = "#4a2c14"; c.beginPath(); c.arc(180, 338, 11, Math.PI, 0); c.fill();
-  c.strokeStyle = "#6b4423"; c.lineWidth = 3.5;
-  c.beginPath(); c.arc(196, 344, 20, -1.15, 1.15); c.stroke();
-  c.strokeStyle = "rgba(240,235,220,.85)"; c.lineWidth = 1.2;
-  c.beginPath(); c.moveTo(202, 326); c.lineTo(202, 362); c.stroke();
-  if (train.wait <= 0 && train.arrowsLeft > 0) {
-    c.strokeStyle = "#e8dcc0"; c.lineWidth = 2.4;
-    c.beginPath(); c.moveTo(188, 344); c.lineTo(214, 344); c.stroke();
-    c.fillStyle = "#dfe5ee"; c.beginPath(); c.moveTo(214, 340.5); c.lineTo(221, 344); c.lineTo(214, 347.5); c.fill();
+  /* a MIRA durante o passo 2 (força travada, mirando com o
+     analógico) — e o marcador fantasma de onde a flecha vai
+     CAIR com a força travada (a queda some com a força cheia) */
+  if (train.shotState === "aim") {
+    var rx = train.aimX, ry = train.aimY;
+    var drop = trainArcoDrop(train.power);
+    if (drop > 6) {
+      var py = clamp(train.aimY + drop, 8, TRAIN_H - 26);
+      c.strokeStyle = "rgba(245,197,66,.85)"; c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(rx - 6, py - 6); c.lineTo(rx + 6, py + 6);
+      c.moveTo(rx + 6, py - 6); c.lineTo(rx - 6, py + 6);
+      c.stroke();
+      c.setLineDash([3, 5]);
+      c.strokeStyle = "rgba(245,197,66,.4)"; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(rx, ry + 12); c.lineTo(rx, py - 8); c.stroke();
+      c.setLineDash([]);
+    }
+    c.strokeStyle = "#fff3cf"; c.lineWidth = 2.2;
+    c.beginPath(); c.arc(rx, ry, 11, 0, 7); c.stroke();
+    c.beginPath();
+    c.moveTo(rx - 17, ry); c.lineTo(rx - 6, ry); c.moveTo(rx + 6, ry); c.lineTo(rx + 17, ry);
+    c.moveTo(rx, ry - 17); c.lineTo(rx, ry - 6); c.moveTo(rx, ry + 6); c.lineTo(rx, ry + 17);
+    c.stroke();
+    c.fillStyle = "#f5c542";
+    c.beginPath(); c.arc(rx, ry, 2.4, 0, 7); c.fill();
   }
-  /* barra de força: o meio dourado é o ponto certo */
+  /* a BARRA DE FORÇA, no lado DIREITO da cena: no passo 1 ela
+     SOBE E DESCE sem parar (o nível é train.power, que oscila
+     em trainArcoUpdate); apertou FORÇA, o nível TRAVA onde
+     estava — a barra ganha o contorno dourado e o selo da
+     força travada, e fica assim durante a mira e o voo */
+  var barX = 332, barY = 96, barW = 16, barH = 204;
+  c.fillStyle = "rgba(10,6,2,.55)"; rr(c, barX - 3, barY - 3, barW + 6, barH + 6, 7); c.fill();
+  var fillH = Math.round(barH * clamp(train.power, 0, 1));
+  if (fillH > 0) {
+    c.fillStyle = train.power >= 0.85 ? "#f5c542" : "#d99b35";
+    rr(c, barX, barY + barH - fillH, barW, fillH, 4); c.fill();
+  }
+  if (train.powerLocked) {
+    c.strokeStyle = "#f5c542"; c.lineWidth = 2;
+    rr(c, barX - 3, barY - 3, barW + 6, barH + 6, 7); c.stroke();
+    c.strokeStyle = "#fff3cf"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(barX - 6, barY + barH - fillH); c.lineTo(barX + barW + 6, barY + barH - fillH); c.stroke();
+  }
+  c.font = "700 10px Georgia, serif"; c.textAlign = "center";
+  c.lineWidth = 3; c.strokeStyle = "rgba(10,6,2,.65)";
+  c.strokeText("FORÇA", barX + barW / 2, barY - 10);
+  c.fillStyle = "#f3e6c8"; c.fillText("FORÇA", barX + barW / 2, barY - 10);
+  c.font = "700 12px Georgia, serif";
+  var pctTxt = Math.round(train.power * 100) + "%";
+  c.strokeText(pctTxt, barX + barW / 2, barY + barH + 20);
+  c.fillStyle = train.powerLocked ? "#f5c542" : "#f3e6c8"; c.fillText(pctTxt, barX + barW / 2, barY + barH + 20);
+  /* a faixa de status embaixo, com o passo atual do tiro */
   c.fillStyle = "rgba(10,6,2,.55)"; rr(c, 28, 384, 304, 22, 8); c.fill();
-  var bg = c.createLinearGradient(28, 0, 332, 0);
-  bg.addColorStop(0, "#7a4a8a"); bg.addColorStop(0.5, "#f5c542"); bg.addColorStop(1, "#7a4a8a");
-  c.fillStyle = bg; rr(c, 32, 388, 296, 14, 6); c.fill();
-  c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(172, 388, 16, 14);
-  var mx = 32 + train.power * 296;
-  c.fillStyle = "#fff7dd"; c.strokeStyle = "#171008"; c.lineWidth = 1.6;
-  c.beginPath(); c.moveTo(mx, 382); c.lineTo(mx - 6, 372); c.lineTo(mx + 6, 372); c.closePath(); c.fill(); c.stroke();
-  c.font = "700 11px Georgia, serif"; c.textAlign = "center"; c.fillStyle = "#f3e6c8";
-  c.fillText("FORÇA — o meio dourado crava no centro", 180, 366 - 6);
+  c.font = "700 11px Georgia, serif"; c.textAlign = "center";
+  c.lineWidth = 3; c.strokeStyle = "rgba(10,6,2,.65)";
+  var barTxt = train.shotState === "force"
+    ? "Aperte FORÇA pra travar a força do tiro"
+    : (train.shotState === "aim"
+      ? (train.archerState === "drawing" ? "Puxando o arco…" : "Mire com o analógico · solte pra atirar")
+      : "Analógico mira · botão FORÇA trava a força");
+  c.strokeText(barTxt, 180, 399);
+  c.fillStyle = "#f3e6c8"; c.fillText(barTxt, 180, 399);
 }
 
 /* ================================================================
-   2. ESPADA NO BONECO — pontos fracos acendem em sequência; tocar
-   no aceso antes de apagar soma e mantém o combo; 45 segundos
+   2. ESPADA NO BONECO (v5.41 — modelo aprovado pelo Rafael,
+   2026-12-24): o boneco é TODO DE MADEIRA, igual à arte-conceito
+   do cartão — poste, cabeça redonda de madeira e braços de
+   troncos, SEM palha e SEM roupa, no campo de treino cercado.
+   Os pontos fracos ACENDEM um de cada vez (cabeça, braços e
+   tronco) e acertar RÁPIDO vale mais: ponto recém-aceso = 5,
+   meio do tempo = 3, fim do tempo = 1 (o combo de 5 segue dando
+   +2 de bônus). A cada golpe voam lascas e o boneco vai
+   RACHANDO (as rachaduras crescem com os acertos); quando o
+   tempo acaba, ele QUEBRA de vez — cabeça rola, braços caem e o
+   poste se parte — e só então a tela de resultado aparece.
+   Sessão de 45 segundos; recorde em treino_espada, aluguel e
+   ranking pelas regras gerais do campo (startTrainGame /
+   trainFinish / trainShowRanking, sem mudança).
+   v5.42 — ARTE REALISTA DENTRO DO JOGO (pedido do Rafael,
+   2026-12-24): no mesmo padrão da Defesa com Escudo e do
+   Circuito de Agilidade, a cena interna do treino de espada
+   agora usa IMAGENS PRODUZIDAS realistas (a cena de referência
+   que ele aprovou, boneco todo de madeira): o fundo do campo
+   de treino COM o boneco nos estágios da partida — intacto,
+   rachando, muito rachado e quebrado no fim (assets/
+   espada-real-*.jpg, mesmo enquadramento nas quatro). A
+   DINÂMICA E A MECÂNICA são EXATAMENTE as mesmas: pontos
+   fracos acendendo na cabeça, nos braços e no tronco (as
+   coordenadas abaixo foram medidas sobre a arte nova, nas
+   mesmas partes do boneco), pontuação por rapidez, combo,
+   lascas, os 45 segundos e a quebra no fim. O cartão do
+   catálogo NÃO muda. Enquanto uma imagem não carrega (ou se
+   falhar), vale o desenho por código de sempre como reserva.
    ================================================================ */
 var TRAIN_SPOTS = [
-  { x: 180, y: 92, nome: "cabeça" }, { x: 180, y: 164, nome: "tronco" },
-  { x: 116, y: 146, nome: "lado esquerdo" }, { x: 244, y: 146, nome: "lado direito" },
-  { x: 180, y: 224, nome: "barriga" }, { x: 180, y: 288, nome: "pernas" }
+  { x: 180, y: 65, nome: "cabeça" },
+  { x: 123, y: 125, nome: "braço esquerdo" }, { x: 237, y: 125, nome: "braço direito" },
+  { x: 180, y: 162, nome: "tronco" }, { x: 180, y: 237, nome: "tronco baixo" }
 ];
+/* v5.42: as quatro cenas realistas do treino de espada, no
+   MESMO enquadramento (1152×2048 produzidas, servidas em
+   720×1280): 0 intacto · 1 rachando · 2 muito rachado ·
+   3 quebrado. O enquadramento no canvas (360×420 lógico) foi
+   medido sobre a arte: desenhada em (0,-96) com 360×640, a
+   cabeça cai em (180,65), os braços em y=125 e o poste desce
+   pelo centro até a base em y≈384 — os TRAIN_SPOTS acima. */
+var TRAIN_ESPADA_IMGS = [];
+["assets/espada-real-intacto.jpg", "assets/espada-real-rachaduras.jpg", "assets/espada-real-muito-rachado.jpg", "assets/espada-real-quebrado.jpg"].forEach(function (src) {
+  var im = new Image(); im.src = src; TRAIN_ESPADA_IMGS.push(im);
+});
+var ESPADA_REAL_DX = 0, ESPADA_REAL_DY = -96, ESPADA_REAL_DW = 360, ESPADA_REAL_DH = 640;
+/* a cena realista do estágio atual da partida: o estágio de
+   rachadura (1 a cada 3 acertos, o mesmo de sempre) escolhe
+   entre intacto/rachando/muito rachado; na quebra, o boneco
+   treme um instante no muito-rachado e cai no quebrado */
+function trainEspadaRealImg() {
+  var idx;
+  if (train.breaking) idx = train.breakT < 0.45 ? 2 : 3;
+  else if (train.broken) idx = 3;
+  else { var st = trainEspadaCrackStage(); idx = st <= 0 ? 0 : (st <= 3 ? 1 : 2); }
+  var img = TRAIN_ESPADA_IMGS[idx];
+  if (imgArteOk(img)) return img;
+  if (idx !== 0 && imgArteOk(TRAIN_ESPADA_IMGS[0])) return TRAIN_ESPADA_IMGS[0];
+  return null;
+}
+/* as rachaduras do boneco, em ordem de aparecimento (1 a cada
+   3 acertos): traços em zigue-zague sobre cabeça, braços e poste */
+var TRAIN_CRACKS = [
+  [[168, 46], [177, 60], [169, 74], [181, 88]],
+  [[128, 148], [140, 158], [133, 170]],
+  [[172, 148], [183, 166], [175, 186], [187, 202]],
+  [[234, 146], [226, 158], [235, 170]],
+  [[188, 228], [177, 250], [186, 272], [175, 294]],
+  [[168, 298], [181, 316], [171, 334]]
+];
+function trainEspadaCrackStage() { return clamp(Math.ceil((train.hits || 0) / 3), 0, TRAIN_CRACKS.length); }
+function trainEspadaBurst(x, y, n) {
+  if (!train.chips) train.chips = [];
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 130;
+    train.chips.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 9, life: 0, max: 0.45 + Math.random() * 0.4, size: 2.5 + Math.random() * 3.5 });
+  }
+}
+function trainEspadaChipsUpdate(dt) {
+  if (!train.chips) return;
+  for (var i = train.chips.length - 1; i >= 0; i--) {
+    var ch = train.chips[i];
+    ch.life += dt; ch.x += ch.vx * dt; ch.y += ch.vy * dt; ch.vy += 560 * dt; ch.rot += ch.vr * dt;
+    if (ch.life >= ch.max || ch.y > 366) train.chips.splice(i, 1);
+  }
+}
 function trainEspadaNewSpot() {
+  if (!train || train.breaking || train.broken) return;
   var i = train.spot;
   while (i === train.spot) i = Math.floor(Math.random() * TRAIN_SPOTS.length);
   train.spot = i;
@@ -11037,25 +12074,50 @@ function trainEspadaNewSpot() {
   train.spotT = train.spotLife;
 }
 function trainEspadaUpdate(dt) {
-  train.timeLeft -= dt;
   if (train.flashT > 0) train.flashT -= dt;
+  if (train.slashT > 0) train.slashT -= dt;
+  trainEspadaChipsUpdate(dt);
+  /* a quebra tem o tempo dela: nada mais anda até o boneco se
+     partir por completo e a partida fechar */
+  if (train.breaking) {
+    train.breakT += dt;
+    if (train.breakT >= 1.35) { train.breaking = false; trainFinish(false); }
+    return;
+  }
+  if (train.broken) return;
+  train.timeLeft -= dt;
   train.spotT -= dt;
-  if (train.spotT <= 0) {
+  if (train.spotT <= 0 && train.timeLeft > 0) {
     if (train.combo > 0) trainFloat(TRAIN_SPOTS[train.spot].x, TRAIN_SPOTS[train.spot].y - 34, "Apagou! Combo quebrou", "#ff9d7a");
     train.combo = 0;
     trainEspadaNewSpot();
   }
-  if (train.timeLeft <= 0) { train.timeLeft = 0; trainFinish(false); }
+  if (train.timeLeft <= 0) {
+    train.timeLeft = 0;
+    train.broken = true; train.breaking = true; train.breakT = 0;
+    trainEspadaBurst(180, 210, 26);
+    pluck(82, 0.32, 0.16, "sawtooth");
+    setTimeout(function () { pluck(190, 0.16, 0.1, "square"); }, 90);
+  }
 }
 function trainEspadaTap(x, y) {
+  if (train.breaking || train.broken) return;
   var sp = TRAIN_SPOTS[train.spot];
   if (dist(x, y, sp.x, sp.y) <= 42) {
     train.hits++; train.combo++;
     if (train.combo > train.bestCombo) train.bestCombo = train.combo;
-    var pts = 1;
-    if (train.combo % 5 === 0) { pts += 2; trainFloat(sp.x, sp.y - 38, "COMBO x" + train.combo + " · bônus +2!", "#f5c542"); }
-    else trainFloat(sp.x, sp.y - 38, "+1", "#ffe9ad");
+    /* acertar RÁPIDO vale mais: a fração do tempo que ainda resta
+       no ponto aceso decide o valor do golpe */
+    var frac = clamp(train.spotT / train.spotLife, 0, 1);
+    var pts = frac >= 0.66 ? 5 : (frac >= 0.33 ? 3 : 1);
+    var comboBonus = train.combo % 5 === 0;
+    if (comboBonus) pts += 2;
     train.score += pts;
+    var label = (frac >= 0.66 ? "RÁPIDO! +" : (frac >= 0.33 ? "Bom! +" : "+")) + pts;
+    if (comboBonus) label = "COMBO x" + train.combo + " · +" + pts + "!";
+    trainFloat(sp.x, sp.y - 38, label, frac >= 0.66 || comboBonus ? "#f5c542" : "#ffe9ad");
+    trainEspadaBurst(sp.x, sp.y, 8);
+    train.slashT = 0.18; train.slashX = sp.x; train.slashY = sp.y; train.slashA = (Math.random() - 0.5) * 0.9;
     train.flashT = 0.22; train.flashOk = true;
     swordSound();
     trainEspadaNewSpot();
@@ -11067,44 +12129,179 @@ function trainEspadaTap(x, y) {
   }
   trainHud();
 }
-function trainEspadaDraw(c) {
-  var grd = c.createLinearGradient(0, 0, 0, TRAIN_H);
-  grd.addColorStop(0, "#8a6a42"); grd.addColorStop(0.7, "#6e5230"); grd.addColorStop(1, "#54401f");
-  c.fillStyle = grd; c.fillRect(0, 0, TRAIN_W, TRAIN_H);
-  c.fillStyle = "rgba(0,0,0,.18)"; c.fillRect(0, 330, TRAIN_W, 90);
-  /* o boneco de palha */
+/* o boneco TODO de madeira da arte-conceito: poste com veios e
+   parafusos, cabeça redonda com anéis da madeira, braços de
+   troncos com a ponta cortada à mostra e base cruzada de tábuas.
+   brk (0..1) é o progresso da quebra: cabeça rola pro lado,
+   braços despencam girando e o poste se parte em dois */
+function trainEspadaDrawDummy(c, brk) {
   var cx = 180;
-  c.strokeStyle = "#5d3c17"; c.lineWidth = 7;
-  c.beginPath(); c.moveTo(cx, 300); c.lineTo(cx, 348); c.moveTo(cx - 16, 348); c.lineTo(cx + 16, 348); c.stroke();
-  c.fillStyle = "#c9a86a"; c.strokeStyle = "#8a6a34"; c.lineWidth = 2.5;
-  rr(c, cx - 40, 128, 80, 118, 16); c.fill(); c.stroke();           /* tronco */
-  rr(c, cx - 86, 138, 34, 16, 8); c.fill(); c.stroke();              /* braço esquerdo */
-  rr(c, cx + 52, 138, 34, 16, 8); c.fill(); c.stroke();              /* braço direito */
-  rr(c, cx - 34, 244, 68, 62, 10); c.fill(); c.stroke();             /* pernas */
-  c.beginPath(); c.arc(cx, 92, 30, 0, 7); c.fill(); c.stroke();      /* cabeça */
-  c.strokeStyle = "rgba(138,106,52,.8)"; c.lineWidth = 1.6;          /* fiapos de palha */
-  for (var i = 0; i < 5; i++) { c.beginPath(); c.moveTo(cx - 34 + i * 8, 140); c.lineTo(cx - 30 + i * 8, 236); c.stroke(); }
-  c.beginPath(); c.moveTo(cx - 26, 66); c.lineTo(cx - 18, 50); c.moveTo(cx + 24, 64); c.lineTo(cx + 34, 50); c.stroke();
-  c.fillStyle = "#241708";                                            /* olhos e boca costurados */
-  c.beginPath(); c.arc(cx - 10, 88, 3, 0, 7); c.arc(cx + 10, 88, 3, 0, 7); c.fill();
-  c.strokeStyle = "#241708"; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(cx - 9, 106); c.lineTo(cx + 9, 106); c.stroke();
+  var fall = brk * brk;
+  function woodGrain(x0, y0, x1, y1) {
+    c.strokeStyle = "rgba(70,42,14,.35)"; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+  }
+  /* base cruzada de tábuas (fica no chão, não quebra) */
+  c.fillStyle = "#7d5527"; c.strokeStyle = "#4a2f10"; c.lineWidth = 2.2;
+  rr(c, cx - 74, 338, 148, 17, 4); c.fill(); c.stroke();
+  rr(c, cx - 52, 326, 104, 15, 4); c.fill(); c.stroke();
+  woodGrain(cx - 64, 346, cx + 64, 346); woodGrain(cx - 42, 333, cx + 42, 333);
+  c.fillStyle = "#3c3c44";
+  [[cx - 62, 346], [cx + 62, 346], [cx - 40, 333], [cx + 40, 333]].forEach(function (b) { c.beginPath(); c.arc(b[0], b[1], 2.6, 0, 7); c.fill(); });
+  /* poste em DUAS metades: a quebra abre no meio (y=222) */
+  var postGrd = c.createLinearGradient(160, 0, 200, 0);
+  postGrd.addColorStop(0, "#8a5f2b"); postGrd.addColorStop(0.5, "#a97a3c"); postGrd.addColorStop(1, "#7d5527");
+  function postHalf(y0, y1, dx, rot) {
+    c.save(); c.translate(cx, y0); c.rotate(rot); c.translate(-cx, -y0);
+    c.fillStyle = postGrd; c.strokeStyle = "#4a2f10"; c.lineWidth = 2.4;
+    c.beginPath(); c.rect(cx - 19 + dx, y0, 38, y1 - y0); c.fill(); c.stroke();
+    c.save(); c.beginPath(); c.rect(cx - 19 + dx, y0, 38, y1 - y0); c.clip();
+    woodGrain(cx - 8 + dx, y0 + 4, cx - 10 + dx, y1 - 4);
+    woodGrain(cx + 3 + dx, y0 + 4, cx + 5 + dx, y1 - 4);
+    woodGrain(cx + 12 + dx, y0 + 6, cx + 10 + dx, y1 - 6);
+    c.fillStyle = "rgba(70,42,14,.5)";
+    c.beginPath(); c.ellipse(cx + 7 + dx, y0 + (y1 - y0) * 0.55, 3.4, 5, 0, 0, 7); c.fill();
+    c.restore(); c.restore();
+  }
+  postHalf(222, 342, 16 * fall, 0.05 * fall);          /* metade de baixo */
+  postHalf(116, 222, -16 * fall, -0.05 * fall);        /* metade de cima */
+  /* braços de troncos, levemente caídos como na arte-conceito */
+  function arm(side) {
+    c.save();
+    c.translate(cx + side * 14, 146);
+    c.rotate(side * 0.16 + side * 1.05 * fall);
+    c.translate(0, 96 * fall);
+    c.strokeStyle = "#4a2f10"; c.lineWidth = 31; c.lineCap = "round";
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(side * 74, 12); c.stroke();
+    c.strokeStyle = "#96682f"; c.lineWidth = 26;
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(side * 74, 12); c.stroke();
+    c.strokeStyle = "rgba(70,42,14,.4)"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(side * 8, -6); c.lineTo(side * 66, 5); c.stroke();
+    c.beginPath(); c.moveTo(side * 10, 7); c.lineTo(side * 64, 17); c.stroke();
+    /* a ponta cortada do tronco, com os anéis da madeira */
+    c.fillStyle = "#c9a86a"; c.strokeStyle = "#4a2f10"; c.lineWidth = 2.2;
+    c.beginPath(); c.arc(side * 76, 12, 13, 0, 7); c.fill(); c.stroke();
+    c.strokeStyle = "rgba(122,84,32,.75)"; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(side * 76, 12, 8, 0, 7); c.stroke();
+    c.beginPath(); c.arc(side * 76, 12, 3.6, 0, 7); c.stroke();
+    c.restore();
+  }
+  arm(-1); arm(1);
+  /* pescoço curto e a cabeça redonda de madeira */
+  c.save();
+  /* a cabeça rola pro lado girando em torno do próprio centro */
+  c.translate(cx + 74 * fall, 72 + 128 * fall); c.rotate(1.25 * fall); c.translate(-cx, -72);
+  c.fillStyle = "#8a5f2b"; c.strokeStyle = "#4a2f10"; c.lineWidth = 2.2;
+  rr(c, cx - 9, 100, 18, 18, 3); c.fill(); c.stroke();
+  var headGrd = c.createRadialGradient(cx - 10, 58, 6, cx, 72, 36);
+  headGrd.addColorStop(0, "#bd8f4c"); headGrd.addColorStop(1, "#8a5f2b");
+  c.fillStyle = headGrd; c.strokeStyle = "#4a2f10"; c.lineWidth = 2.6;
+  c.beginPath(); c.arc(cx, 72, 33, 0, 7); c.fill(); c.stroke();
+  c.strokeStyle = "rgba(122,84,32,.7)"; c.lineWidth = 1.6;
+  c.beginPath(); c.arc(cx, 72, 22, 0, 7); c.stroke();
+  c.beginPath(); c.arc(cx, 72, 12, 0, 7); c.stroke();
+  c.fillStyle = "rgba(70,42,14,.55)";
+  c.beginPath(); c.arc(cx, 72, 3.4, 0, 7); c.fill();
+  c.restore();
+  /* parafusos do poste */
+  if (brk < 0.4) {
+    c.fillStyle = "#3c3c44";
+    [[cx - 11, 132], [cx + 11, 200], [cx - 11, 268]].forEach(function (b) { c.beginPath(); c.arc(b[0], b[1], 3, 0, 7); c.fill(); });
+  }
+  /* as rachaduras: crescem com os acertos e tomam o boneco todo
+     na quebra */
+  var stage = train.broken ? TRAIN_CRACKS.length : trainEspadaCrackStage();
+  c.strokeStyle = "#2e1c08"; c.lineWidth = 2; c.lineJoin = "round";
+  for (var ci = 0; ci < stage; ci++) {
+    var path = TRAIN_CRACKS[ci];
+    c.beginPath(); c.moveTo(path[0][0], path[0][1]);
+    for (var pi = 1; pi < path.length; pi++) c.lineTo(path[pi][0], path[pi][1]);
+    c.stroke();
+  }
+}
+function trainEspadaDraw(c) {
+  /* v5.42: com a cena realista carregada, o fundo do campo e o
+     boneco vêm da IMAGEM PRODUZIDA do estágio da partida (na
+     quebra, ele treme um instante antes de aparecer partido);
+     o desenho por código abaixo fica como reserva */
+  var realImg = trainEspadaRealImg();
+  if (realImg) {
+    var shX = 0, shY = 0;
+    if (train.breaking && train.breakT < 0.45) { shX = (Math.random() - 0.5) * 7; shY = (Math.random() - 0.5) * 5; }
+    c.drawImage(realImg, ESPADA_REAL_DX + shX, ESPADA_REAL_DY + shY, ESPADA_REAL_DW, ESPADA_REAL_DH);
+  } else {
+  /* o campo de treino da arte-conceito: céu, vila ao fundo,
+     cerca de madeira, grama e o chão de terra batida */
+  var sky = c.createLinearGradient(0, 0, 0, 190);
+  sky.addColorStop(0, "#6ea8d8"); sky.addColorStop(1, "#cfe6f2");
+  c.fillStyle = sky; c.fillRect(0, 0, TRAIN_W, 190);
+  c.fillStyle = "rgba(255,255,255,.75)";
+  [[52, 40, 15], [72, 46, 11], [288, 30, 13], [308, 37, 10]].forEach(function (cl) { c.beginPath(); c.arc(cl[0], cl[1], cl[2], 0, 7); c.fill(); });
+  c.fillStyle = "#5d8a4c";                                   /* colinas */
+  c.beginPath(); c.moveTo(0, 190); c.quadraticCurveTo(80, 138, 170, 178); c.quadraticCurveTo(260, 132, 360, 182); c.lineTo(360, 190); c.closePath(); c.fill();
+  /* casinhas da vila ao fundo */
+  function house(hx, hw, roof) {
+    c.fillStyle = "#d8c49a"; c.fillRect(hx, 168, hw, 24);
+    c.fillStyle = roof; c.beginPath(); c.moveTo(hx - 4, 168); c.lineTo(hx + hw / 2, 150); c.lineTo(hx + hw + 4, 168); c.closePath(); c.fill();
+  }
+  house(16, 44, "#8a4a2e"); house(298, 48, "#a03c2a");
+  var grd = c.createLinearGradient(0, 188, 0, TRAIN_H);
+  grd.addColorStop(0, "#6f9a44"); grd.addColorStop(0.45, "#7a7a35"); grd.addColorStop(1, "#8a6a42");
+  c.fillStyle = grd; c.fillRect(0, 188, TRAIN_W, TRAIN_H - 188);
+  c.fillStyle = "#a37f47";                                    /* terra batida do campo */
+  c.beginPath(); c.ellipse(180, 352, 158, 52, 0, 0, 7); c.fill();
+  c.fillStyle = "rgba(70,42,14,.28)";
+  [[70, 330], [268, 318], [120, 372], [238, 366], [52, 356]].forEach(function (s) { c.beginPath(); c.ellipse(s[0], s[1], 7, 2.4, 0, 0, 7); c.fill(); });
+  /* a cerca de toras do campo */
+  c.strokeStyle = "#6b4423"; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(0, 214); c.lineTo(360, 214); c.moveTo(0, 238); c.lineTo(360, 238); c.stroke();
+  c.lineWidth = 8;
+  for (var fx = 18; fx < TRAIN_W; fx += 56) { c.beginPath(); c.moveTo(fx, 200); c.lineTo(fx, 250); c.stroke(); }
+  c.fillStyle = "rgba(0,0,0,.22)";                            /* sombra do boneco */
+  c.beginPath(); c.ellipse(180, 360, 96, 12, 0, 0, 7); c.fill();
+  var brk = train.broken ? (train.breaking ? clamp(train.breakT / 1.35, 0, 1) : 1) : 0;
+  trainEspadaDrawDummy(c, brk);
+  }
+  /* as lascas de madeira dos golpes */
+  if (train.chips) train.chips.forEach(function (ch) {
+    c.save(); c.translate(ch.x, ch.y); c.rotate(ch.rot);
+    c.globalAlpha = clamp(1.3 - ch.life / ch.max, 0, 1);
+    c.fillStyle = "#a97a3c"; c.fillRect(-ch.size / 2, -ch.size / 4, ch.size, ch.size / 2);
+    c.restore();
+  });
   /* flash do último toque */
   if (train.flashT > 0) {
-    c.fillStyle = train.flashOk ? "rgba(245,197,66,.16)" : "rgba(255,80,50,.14)";
+    c.fillStyle = train.flashOk ? "rgba(245,197,66,.13)" : "rgba(255,80,50,.13)";
     c.fillRect(0, 0, TRAIN_W, TRAIN_H);
   }
-  /* o ponto fraco aceso, com o anel do tempo restante */
-  var sp = TRAIN_SPOTS[train.spot];
-  var pulse = 1 + Math.sin(train.t * 10) * 0.12;
-  c.fillStyle = "rgba(245,197,66,.3)";
-  c.beginPath(); c.arc(sp.x, sp.y, 30 * pulse, 0, 7); c.fill();
-  c.fillStyle = "#f5c542"; c.strokeStyle = "#fff3cf"; c.lineWidth = 2.5;
-  c.beginPath(); c.arc(sp.x, sp.y, 17 * pulse, 0, 7); c.fill(); c.stroke();
-  c.fillStyle = "#7a4d00";
-  c.beginPath(); c.arc(sp.x, sp.y, 6, 0, 7); c.fill();
-  c.strokeStyle = "#ffe9ad"; c.lineWidth = 4;
-  c.beginPath(); c.arc(sp.x, sp.y, 36, -Math.PI / 2, -Math.PI / 2 + (train.spotT / train.spotLife) * Math.PI * 2); c.stroke();
+  /* o corte da espada riscando o ponto acertado */
+  if (train.slashT > 0) {
+    c.save(); c.translate(train.slashX, train.slashY); c.rotate(train.slashA);
+    c.globalAlpha = clamp(train.slashT / 0.18, 0, 1);
+    c.strokeStyle = "#fff7dd"; c.lineWidth = 4.5; c.lineCap = "round";
+    c.beginPath(); c.moveTo(-36, -22); c.lineTo(36, 22); c.stroke();
+    c.strokeStyle = "rgba(223,229,238,.8)"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(-24, -30); c.lineTo(26, 12); c.stroke();
+    c.restore();
+  }
+  if (train.breaking) {
+    c.font = "900 25px Cinzel, Georgia, serif"; c.textAlign = "center";
+    c.lineWidth = 5; c.strokeStyle = "rgba(10,6,2,.7)";
+    var qt = "QUEBROU!";
+    c.strokeText(qt, 180, 132); c.fillStyle = "#f5c542"; c.fillText(qt, 180, 132);
+  } else if (!train.broken && !train.over) {
+    /* o ponto fraco aceso, com o anel do tempo restante */
+    var sp = TRAIN_SPOTS[train.spot];
+    var pulse = 1 + Math.sin(train.t * 10) * 0.12;
+    c.fillStyle = "rgba(245,197,66,.3)";
+    c.beginPath(); c.arc(sp.x, sp.y, 30 * pulse, 0, 7); c.fill();
+    c.fillStyle = "#f5c542"; c.strokeStyle = "#fff3cf"; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(sp.x, sp.y, 17 * pulse, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = "#7a4d00";
+    c.beginPath(); c.arc(sp.x, sp.y, 6, 0, 7); c.fill();
+    c.strokeStyle = "#ffe9ad"; c.lineWidth = 4;
+    c.beginPath(); c.arc(sp.x, sp.y, 36, -Math.PI / 2, -Math.PI / 2 + (train.spotT / train.spotLife) * Math.PI * 2); c.stroke();
+  }
   /* barra do tempo da sessão */
   c.fillStyle = "rgba(10,6,2,.55)"; rr(c, 28, 384, 304, 16, 8); c.fill();
   c.fillStyle = train.timeLeft <= 8 ? "#e2543e" : "#d99b35";
