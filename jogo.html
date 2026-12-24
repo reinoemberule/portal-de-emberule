@@ -2627,6 +2627,73 @@ function cloudSessionStop() {
   cloudDirty = false;
   if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
 }
+/* ============================================================
+   RESET DOS PLACARES DO RANKING (pedido do Rafael, 2026-12-24):
+   a dinâmica dos treinos mudou e a dificuldade muda, então TODOS
+   os placares zeram — no servidor, os saves em nuvem zeram em
+   paralelo; aqui no CLIENTE, esta trava impede o save local antigo
+   de ressuscitar os recordes. Na abertura do jogo, se a marca
+   local "emberule_rank_reset" for diferente de "2026-12-24",
+   zeram NESTE APARELHO os campos de placar de TODOS os cadernos
+   de pesca salvos (emberule_pesca_<chave>, de morador e de
+   visitante): treino_arco, treino_espada, treino_escudo,
+   treino_circuito, bestDepth, bestFishCm, bestFishName, xp,
+   dourado e plays. A marca "2026-12-24" é gravada e cada caderno
+   é salvo de volta. Como isto roda ANTES de qualquer leitura do
+   caderno (pescaLoad), da sincronização com a nuvem e da conexão
+   com a sala, o recorde antigo não volta nem pela nuvem (o
+   carimbo local de cada morador é renovado, então o caderno
+   zerado deste aparelho é a versão mais nova e SOBE no próximo
+   login, em vez de receber o recorde antigo de volta) nem pelos
+   anúncios do multiplayer (pesca/treino só anunciam recorde > 0).
+   NÃO mexe em mais nada do caderno: shield (o resgate do Escudo
+   do Lago), mission, moedas, flechas, cesto, livro, encomendas,
+   equipamentos (espada/espadas/tocha/arco), mãos equipadas e
+   personagem ficam exatamente como estavam. A chave
+   emberule_pesca_ranking (o ranking guardado da pesca) NÃO é um
+   caderno de pesca: fica fora do reset.
+   ============================================================ */
+(function rankResetTrava() {
+  var MARCA = "2026-12-24";
+  var atual = null;
+  try { atual = localStorage.getItem("emberule_rank_reset"); } catch (e) { return; }
+  if (atual != null) {
+    /* aceita a marca gravada crua ("2026-12-24") ou em JSON */
+    try { var p = JSON.parse(atual); if (typeof p === "string") atual = p; } catch (e) {}
+  }
+  if (atual === MARCA) return;
+  var chaves = [];
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("emberule_pesca_") === 0 && k !== "emberule_pesca_ranking") chaves.push(k);
+    }
+  } catch (e) {}
+  var agora = Date.now();
+  chaves.forEach(function (k) {
+    var d = lsGet(k);
+    if (!d || typeof d !== "object") return;
+    d.treino_arco = 0;
+    d.treino_espada = 0;
+    d.treino_escudo = 0;
+    d.treino_circuito = 0;
+    d.bestDepth = 0;
+    d.bestFishCm = 0;
+    d.bestFishName = "";
+    d.xp = 0;
+    d.dourado = 0;
+    d.plays = 0;
+    try { localStorage.setItem(k, JSON.stringify(d)); } catch (e) {}
+    /* renova o carimbo da versão local deste morador: no próximo
+       login, a sincronização trata o caderno zerado deste aparelho
+       como a versão mais nova e ele SOBE pra nuvem */
+    var chave = k.substring("emberule_pesca_".length);
+    if (chave && chave !== "visitante") {
+      try { localStorage.setItem(CLOUD_META_PREFIX + chave, JSON.stringify({ savedAt: agora })); } catch (e) {}
+    }
+  });
+  try { localStorage.setItem("emberule_rank_reset", MARCA); } catch (e) {}
+})();
 function applyCustom(c) {
   if (!c) return;
   if (c.genero === "F" || c.genero === "M") custom.genero = c.genero;
