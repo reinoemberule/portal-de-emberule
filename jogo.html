@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.52</title>
+    <title>Joguinho de Emberule — Amostra v5.55</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -930,7 +930,7 @@
       .fish-book-card .fb-best { font-size: 12px; color: #cdb287; margin-top: 3px; line-height: 1.35; }
       .fish-book-card.locked .fb-name { color: #8d8272; }
       .rar-comum { color: #b8c4cc; } .rar-incomum { color: #8fd07a; }
-      .rar-raro { color: #7ab8f5; } .rar-lendario { color: #f5c542; }
+      .rar-raro { color: #7ab8f5; } .rar-lendario { color: #f5c542; } .rar-epico { color: #d98cff; }
       .fish-rank-row {
         display: flex; align-items: center; gap: 9px;
         background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.3);
@@ -1488,7 +1488,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.52</span></div>
+        <div><span class="ver-badge">v5.55</span></div>
       </div>
     </div>
 
@@ -1552,11 +1552,12 @@
         </div>
         <div class="fish-tabs" role="tablist" aria-label="Seções da pesca">
           <button class="fish-tab on" id="fishTabPlay" data-tab="play" role="tab">Pescar</button>
+          <button class="fish-tab" id="fishTabRanking" data-tab="ranking" role="tab">Ranking</button>
+          <button class="fish-tab" id="fishTabLoja" data-tab="loja" role="tab">Loja</button>
           <button class="fish-tab" id="fishTabMissao" data-tab="missao" role="tab">Missão</button>
           <button class="fish-tab" id="fishTabEncomendas" data-tab="encomendas" role="tab">Encomendas</button>
           <button class="fish-tab" id="fishTabPescador" data-tab="pescador" role="tab">Pescador</button>
           <button class="fish-tab" id="fishTabLivro" data-tab="livro" role="tab">Livro</button>
-          <button class="fish-tab" id="fishTabRanking" data-tab="ranking" role="tab">Ranking</button>
         </div>
 
         <div class="fish-view" id="fishViewPlay">
@@ -1576,7 +1577,7 @@
             <button class="ghost-btn hidden" id="fishReelBtn" type="button">Recolher a linha</button>
           </div>
           <div class="fish-result hidden" id="fishResult"></div>
-          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim.</p>
+          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas.</p>
         </div>
 
         <div class="fish-view hidden" id="fishViewMissao"></div>
@@ -1584,6 +1585,7 @@
         <div class="fish-view hidden" id="fishViewPescador"></div>
         <div class="fish-view hidden" id="fishViewLivro"></div>
         <div class="fish-view hidden" id="fishViewRanking"></div>
+        <div class="fish-view hidden" id="fishViewLoja"></div>
       </div>
     </div>
 
@@ -9772,30 +9774,138 @@ var FISH_W = 360, FISH_H = 520;     /* tamanho lógico do canvas da pesca (o atr
 var FISH_LAYERS = [
   { name: "Margem Clara", de: 0,  ate: 8,  top: "#79c6e3", bot: "#3f96c2" },
   { name: "Águas Verdes", de: 8,  ate: 18, top: "#379e78", bot: "#176049" },
-  { name: "Fundo Escuro", de: 18, ate: 30, top: "#123f63", bot: "#050f1f" }
+  { name: "Fundo Escuro", de: 18, ate: 30, top: "#123f63", bot: "#050f1f" },
+  /* v5.53 — EXPANSÃO DA PESCA (desenho do Rafael, 2026-12-26): o lago
+     continua ABAIXO dos 30 m. As três zonas novas só aparecem pra quem
+     compra LINHA na Loja da Pesca e desce além da prateleira dos 30 m */
+  { name: "Abismo Azul", de: 30, ate: 70, top: "#0a2e4d", bot: "#04101f" },
+  { name: "Fossa Negra", de: 70, ate: 130, top: "#04101f", bot: "#010409" },
+  { name: "Abismo de Magnus", de: 130, ate: 200, top: "#010409", bot: "#000103" }
 ];
+/* v5.53: o lago inteiro tem 200 m; os 30 m viram a PRATELEIRA do fundo
+   conhecido (é lá que o Escudo espera, e o Dourado mora logo acima) */
+var FISH_LAKE_M = 200;
+var FISH_SHELF_M = 30;
+var FISH_LAYER_NAMES = ["Margem Clara", "Águas Verdes", "Fundo Escuro", "Abismo Azul", "Fossa Negra", "Abismo de Magnus", "O Fundo (30 m)", "Tesouro das Profundezas"]; /* v5.55: índice 7 = camada própria da Ostra de Pérolas */
+/* v5.55 — ESTRUTURA PRONTA PRA EXPANSÃO FUTURA (só desenho, NÃO
+   implementada): crescer o lago pra 300 m um dia é só acrescentar
+   uma zona em FISH_LAYERS, uma faixa e uma contagem em fishNewRun
+   e espécies com a camada nova — sorteio, loja, escuridão e
+   lanterna já são orientados a dados (ver seção 10 do arquivo
+   EXPANSAO-PESCA-VALORES.md). FISH_LAKE_M e LINHA_TETO_M seguem 200. */
 /* v4.5: cada espécie carrega o XP de pescador da captura (xp) */
+/* v5.53: toda espécie ganha PESO (pesoMin/pesoMax, em kg) — é a trava
+   da MELHORIA DE PESO da Loja: peixe mais pesado que a capacidade do
+   equipamento ESCAPA na fisgada. Os pesos das espécies antigas cabem
+   todos na capacidade-base (15 kg): ninguém perde peixe que já pegava */
 var FISH_SPECIES = [
-  { id: "lambari", name: "Lambari de Emberule", layer: 0, rar: "Comum",    cor: "#d7dee2", cor2: "#93a7b1", min: 6,  max: 14, size: 0.78, xp: 5 },
-  { id: "tilapia", name: "Tilápia da Vila",     layer: 0, rar: "Comum",    cor: "#7fa8c9", cor2: "#4d7396", min: 15, max: 30, size: 1.0,  xp: 6 },
-  { id: "carpa",   name: "Carpa das Algas",     layer: 1, rar: "Incomum",  cor: "#8fbf6f", cor2: "#5d8a44", min: 20, max: 45, size: 1.12, xp: 10 },
-  { id: "bagre",   name: "Bagre do Lago",       layer: 1, rar: "Incomum",  cor: "#71828f", cor2: "#43525d", min: 25, max: 55, size: 1.18, bigode: true, xp: 12 },
-  { id: "truta",   name: "Truta Esverdeada",    layer: 1, rar: "Incomum",  cor: "#5fbfae", cor2: "#35806f", min: 18, max: 38, size: 0.98, xp: 10 },
-  { id: "traira",  name: "Traíra Sombria",      layer: 2, rar: "Raro",     cor: "#66538c", cor2: "#3c2c58", min: 30, max: 60, size: 1.22, xp: 20 },
-  { id: "lucio",   name: "Lúcio de Pedra",      layer: 2, rar: "Raro",     cor: "#8a7f6e", cor2: "#554c3e", min: 40, max: 80, size: 1.34, xp: 25 },
-  { id: "dourado", name: "Dourado de Magnus",   layer: 3, rar: "Lendário", cor: "#f7c948", cor2: "#cf921d", min: 60, max: 90, size: 1.48, xp: 100 }
+  { id: "lambari", name: "Lambari de Emberule", layer: 0, rar: "Comum",    cor: "#d7dee2", cor2: "#93a7b1", min: 6,  max: 14, size: 0.78, xp: 5,  pesoMin: 0.1, pesoMax: 0.3 },
+  { id: "tilapia", name: "Tilápia da Vila",     layer: 0, rar: "Comum",    cor: "#7fa8c9", cor2: "#4d7396", min: 15, max: 30, size: 1.0,  xp: 6,  pesoMin: 0.3, pesoMax: 1.2 },
+  { id: "carpa",   name: "Carpa das Algas",     layer: 1, rar: "Incomum",  cor: "#8fbf6f", cor2: "#5d8a44", min: 20, max: 45, size: 1.12, xp: 10, pesoMin: 0.8, pesoMax: 3.5 },
+  { id: "bagre",   name: "Bagre do Lago",       layer: 1, rar: "Incomum",  cor: "#71828f", cor2: "#43525d", min: 25, max: 55, size: 1.18, bigode: true, xp: 12, pesoMin: 1, pesoMax: 5 },
+  { id: "truta",   name: "Truta Esverdeada",    layer: 1, rar: "Incomum",  cor: "#5fbfae", cor2: "#35806f", min: 18, max: 38, size: 0.98, xp: 10, pesoMin: 0.5, pesoMax: 2.5 },
+  { id: "traira",  name: "Traíra Sombria",      layer: 2, rar: "Raro",     cor: "#66538c", cor2: "#3c2c58", min: 30, max: 60, size: 1.22, xp: 20, pesoMin: 1.5, pesoMax: 6 },
+  { id: "lucio",   name: "Lúcio de Pedra",      layer: 2, rar: "Raro",     cor: "#8a7f6e", cor2: "#554c3e", min: 40, max: 80, size: 1.34, xp: 25, pesoMin: 3, pesoMax: 12 },
+  { id: "dourado", name: "Dourado de Magnus",   layer: 6, rar: "Lendário", cor: "#f7c948", cor2: "#cf921d", min: 60, max: 90, size: 1.48, xp: 100, pesoMin: 4, pesoMax: 14 },
+  /* v5.53 — AS FERAS DO ABISMO (desenho do Rafael: tubarão, polvo):
+     moram abaixo dos 30 m, pedem linha comprida, isca boa (iscaMin)
+     e equipamento de peso compatível (pesoMin/pesoMax) */
+  { id: "polvo",   name: "Polvo do Abismo",     layer: 3, rar: "Raro",     cor: "#b06a8c", cor2: "#7c4462", min: 55, max: 105, size: 1.35, xp: 40, pesoMin: 16, pesoMax: 34, forma: "polvo", sorteio: 3 },
+  /* v5.55 — MAIS ESPÉCIES DO FUNDO (desenho do Rafael, 2026-12-26;
+     valores na seção 9 do EXPANSAO-PESCA-VALORES.md): o campo
+     sorteio é o multiplicador da espécie no sorteio da faixa
+     (quem não tem vale 1 — as faixas rasas não mudam) */
+  { id: "aguaviva", name: "Água-Viva Luminosa", layer: 3, rar: "Incomum",  cor: "#d98fc4", cor2: "#9a5fa8", min: 20, max: 45, size: 0.9, xp: 30, pesoMin: 0.5, pesoMax: 2, forma: "aguaviva", sorteio: 1 },
+  { id: "tubarao", name: "Tubarão Cinzento",    layer: 4, rar: "Épico",    cor: "#8d99a6", cor2: "#5b6672", min: 130, max: 240, size: 1.85, xp: 75, pesoMin: 45, pesoMax: 85, forma: "tubarao", iscaMin: 1 },
+  { id: "enguia",  name: "Enguia da Fossa",     layer: 4, rar: "Raro",     cor: "#5c6644", cor2: "#39412a", min: 90, max: 150, size: 1.3, xp: 60, pesoMin: 4, pesoMax: 10, forma: "enguia", sorteio: 1.6 },
+  { id: "espada",  name: "Peixe-Espada do Abismo", layer: 4, rar: "Épico", cor: "#aebfd0", cor2: "#5f748c", min: 180, max: 280, size: 2.0, xp: 85, pesoMin: 30, pesoMax: 70, forma: "espada", iscaMin: 1, sorteio: 1.2 },
+  { id: "lanterna", name: "Peixe-Lanterna do Abismo", layer: 5, rar: "Épico", cor: "#4d7ea8", cor2: "#274b66", min: 25, max: 48, size: 0.9, xp: 90, pesoMin: 6, pesoMax: 18, forma: "lanterna", iscaMin: 2 },
+  { id: "lula",    name: "Lula do Abismo",      layer: 5, rar: "Épico",    cor: "#9a4a5e", cor2: "#63303e", min: 120, max: 200, size: 1.6, xp: 110, pesoMin: 20, pesoMax: 45, forma: "lula", iscaMin: 2, sorteio: 1 },
+  { id: "tamboril", name: "Tamboril das Profundezas", layer: 5, rar: "Lendário", cor: "#6b5136", cor2: "#40301f", min: 90, max: 160, size: 1.5, xp: 180, pesoMin: 25, pesoMax: 60, forma: "tamboril", iscaMin: 2, sorteio: 0.35 },
+  { id: "tubarao_ancestral", name: "Tubarão Ancestral", layer: 5, rar: "Lendário", cor: "#6e6259", cor2: "#453c34", min: 220, max: 340, size: 2.3, xp: 150, pesoMin: 95, pesoMax: 160, forma: "tubarao", iscaMin: 3, sorteio: 0.5 },
+  /* v5.55 — OSTRA DE PÉROLAS: camada própria (7), FORA dos sorteios
+     das faixas — mesmo truque do Dourado (camada 6). Ela aparece
+     pela regra dela (0,5% por descida, ver fishOstraAparece),
+     VENDE normalmente (1.000) e brilha na tela (ver fishDraw) */
+  { id: "ostra",   name: "Ostra de Pérolas",    layer: 7, rar: "Lendário", cor: "#8a7a63", cor2: "#5e5040", min: 12, max: 20, size: 0.7, xp: 50, pesoMin: 0.2, pesoMax: 1, forma: "ostra" }
 ];
-var FISH_RAR_CLASS = { "Comum": "rar-comum", "Incomum": "rar-incomum", "Raro": "rar-raro", "Lendário": "rar-lendario" };
+var FISH_RAR_CLASS = { "Comum": "rar-comum", "Incomum": "rar-incomum", "Raro": "rar-raro", "Épico": "rar-epico", "Lendário": "rar-lendario" };
 /* v4.7 — ECONOMIA DO REINO: a tabela de preços de venda na Feira de
    Alimentos (por peixe). O Dourado de Magnus NÃO tem preço: é troféu,
    não entra no cesto e não se vende. E os preços das conquistas. */
-var FISH_PRECOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14 };
+var FISH_PRECOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14, polvo: 28, tubarao: 55, lanterna: 80, tubarao_ancestral: 130, aguaviva: 15, espada: 70, enguia: 40, lula: 95, tamboril: 200, ostra: 1000 }; /* v5.53: preços das feras do abismo · v5.55: espécies novas da seção 9 (ostra = 1.000; tamboril = 200, o mais valioso) — o Dourado segue SEM preço */
 /* v5.51 — PONTOS DO RANKING SEMANAL DA PESCA (decreto do Rafael,
    2026-12-26): cada peixe pescado soma estes pontos no placar da
    SEMANA (pescaSave.semana.pesca). É tabela SEPARADA dos preços de
    venda acima — preço nenhum muda. O Dourado entra aqui com 50:
    ele segue troféu, não se vende; a captura só soma os 50 pontos. */
-var FISH_PONTOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14, dourado: 50 };
+var FISH_PONTOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14, dourado: 50, polvo: 28, tubarao: 55, lanterna: 80, tubarao_ancestral: 130, aguaviva: 15, espada: 70, enguia: 40, lula: 95, tamboril: 200, ostra: 1000 }; /* v5.53: pontos das feras do abismo (mesma lógica: pontos = preço; Dourado segue 50) · v5.55: espécies novas com pontos = preço, ostra incluída (1.000) */
+/* ============================================================
+   v5.53 — LOJA DA PESCA (desenho do Rafael, 2026-12-26): dentro da
+   pesca, com as moedas do jogo. Três balcões:
+   · LINHA: +10 m de profundidade por compra, preço CRESCENTE a
+     cada compra (base 30 × 1,25^compra, arredondado pra 5), teto
+     de 200 m. Todo mundo já começa com a linha de 30 m de sempre.
+   · ISCAS: níveis que seguram MAIS peixes por subida (extras),
+     empurram os raros/valiosos no sorteio (bônus ×(1+0,35·nv)) e
+     LIBERAM as feras mais raras (iscaMin das espécies).
+   · PESO: níveis de equipamento com CAPACIDADE em kg; peixe mais
+     pesado que a capacidade escapa na fisgada.
+   Os VALORES são PROPOSTA (arquivo EXPANSAO-PESCA-VALORES.md) —
+   o Rafael aprova/ajusta antes da publicação no Portal. */
+var LINHA_BASE_M = 30;
+var LINHA_TETO_M = 200;
+var LINHA_PASSO_M = 10;
+function fishLinhaPreco(comprasFeitas) { return Math.round(30 * Math.pow(1.25, comprasFeitas) / 5) * 5; }
+var FISH_ISCAS = [
+  { nome: "Isca Comum",    preco: 0,    extras: 0, desc: "A isca de sempre, da margem do lago." },
+  { nome: "Isca Aromática", preco: 120, extras: 1, desc: "Segura +1 peixe por subida e chama os peixes raros e valiosos (eles aparecem mais). Libera o Tubarão Cinzento." },
+  { nome: "Isca Brilhante", preco: 400, extras: 1, desc: "Segura +1 peixe por subida e chama ainda mais os raros e valiosos. Libera o Peixe-Lanterna do Abismo." },
+  { nome: "Isca Real",      preco: 1000, extras: 2, desc: "Segura +2 peixes por subida e o lago inteiro sente o cheiro. Libera o Tubarão Ancestral." }
+];
+var FISH_PESO_NIVEIS = [
+  { nome: "Mãos e Linha",        capacidade: 15,  preco: 0 },
+  { nome: "Reforço de Couro",    capacidade: 40,  preco: 180 },
+  { nome: "Malha de Ferro",      capacidade: 90,  preco: 550 },
+  { nome: "Armadura do Abismo",  capacidade: 170, preco: 1400 }
+];
+function fishLinhaMax() { var l = (pescaSave && typeof pescaSave.linha === "number") ? pescaSave.linha : LINHA_BASE_M; return Math.max(LINHA_BASE_M, Math.min(LINHA_TETO_M, l)); }
+function fishIscaNv() { return (pescaSave && typeof pescaSave.isca === "number") ? Math.max(0, Math.min(FISH_ISCAS.length - 1, pescaSave.isca)) : 0; }
+function fishPesoNv() { return (pescaSave && typeof pescaSave.pesoNv === "number") ? Math.max(0, Math.min(FISH_PESO_NIVEIS.length - 1, pescaSave.pesoNv)) : 0; }
+function fishCapacidade() { return FISH_PESO_NIVEIS[fishPesoNv()].capacidade; }
+/* v5.54 — LANTERNA DA ISCA (feedback do Rafael jogando a v5.53): o
+   fundo escurece de verdade conforme afunda (ver fishEscuridao) e a
+   lanterna, comprada e subida de nível NESTE quarto balcão da Loja,
+   clareia o caminho: cada nível aumenta o RAIO de luz ao redor do
+   anzol/isca; no nível máximo (Farol de Magnus) o raio é o maior e
+   a escuridão ambiente ainda cai (fator 0,8 no alfa). Sem lanterna,
+   só o brilho da isca (raio 46). Valores PROPOSTA na seção 8 do
+   EXPANSAO-PESCA-VALORES.md — total 3.900 moedas. */
+var FISH_LANTERNAS = [
+  { nome: "Sem Lanterna",        preco: 0,    raio: 46,  fator: 1 },
+  { nome: "Lanterna a Óleo",     preco: 150,  raio: 85,  fator: 1 },
+  { nome: "Lanterna de Mergulho", preco: 450, raio: 125, fator: 1 },
+  { nome: "Lanterna do Abismo",  preco: 1100, raio: 170, fator: 1 },
+  { nome: "Farol de Magnus",     preco: 2200, raio: 225, fator: 0.8 }
+];
+function fishLanternaNv() { return (pescaSave && typeof pescaSave.lanterna === "number") ? Math.max(0, Math.min(FISH_LANTERNAS.length - 1, pescaSave.lanterna)) : 0; }
+function fishLuzRaio() { return FISH_LANTERNAS[fishLanternaNv()].raio; }
+/* v5.54 — ESCURIDÃO PROGRESSIVA do fundo: alfa da camada escura por
+   profundidade do anzol, linear por trechos: 0 até 18 m; rampa
+   0->0,45 entre 18-30 m; 0,45->0,72 entre 30-70 m; 0,72->0,86
+   entre 70-130 m; 0,86->0,92 entre 130-200 m */
+function fishEscuridao(profM) {
+  if (profM <= 18) return 0;
+  if (profM <= 30) return 0.45 * (profM - 18) / 12;
+  if (profM <= 70) return 0.45 + 0.27 * (profM - 30) / 40;
+  if (profM <= 130) return 0.72 + 0.14 * (profM - 70) / 60;
+  if (profM <= 200) return 0.86 + 0.06 * (profM - 130) / 70;
+  return 0.92;
+}
+function fishPesoNvPreciso(peso) { for (var i = 0; i < FISH_PESO_NIVEIS.length; i++) if (peso <= FISH_PESO_NIVEIS[i].capacidade) return i; return -1; }
+function fishRollPeso(sp) { return Math.round((sp.pesoMin + Math.random() * (sp.pesoMax - sp.pesoMin)) * 10) / 10; }
+function fishFmtKg(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",") + " kg"; }
+
 /* v5.52 — EXIBIÇÃO DOS PONTOS NA PESCA (pedido do Rafael, 2026-12-26:
    "pode deixar metros e a pontuação por peixe tambem"): os METROS
    (profundidade) seguem exibidos exatamente como já eram — nada
@@ -9817,7 +9927,7 @@ var FLECHA_OPCOES = [
    rendiam moeda demais pra espada de 60 — o preço da forja subiu pra 500 */
 var ESPADA_PRECO = 500;
 function fishSpeciesById(id) { for (var i = 0; i < FISH_SPECIES.length; i++) if (FISH_SPECIES[i].id === id) return FISH_SPECIES[i]; return null; }
-function fishLayerOf(depthM) { return depthM < 8 ? 0 : (depthM < 18 ? 1 : 2); }
+function fishLayerOf(depthM) { return depthM < 8 ? 0 : (depthM < 18 ? 1 : (depthM < 30 ? 2 : (depthM < 70 ? 3 : (depthM < 130 ? 4 : 5)))); } /* v5.53: zonas do abismo */
 function fishFmtM(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",") + " m"; }
 function fishFmtCm(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",").replace(",0", "") + " cm"; }
 
@@ -9839,6 +9949,19 @@ function semanaChaveAtual() {
 }
 function semanaZerada() {
   return { chave: semanaChaveAtual(), treino_arco: 0, treino_espada: 0, treino_escudo: 0, treino_circuito: 0, pesca: 0 };
+}
+/* v5.53 — a chave da semana ANTERIOR (domingo passado), mesmo cálculo */
+function semanaChaveAnterior() {
+  var d = new Date(Date.now() - 3 * 60 * 60 * 1000);
+  d.setUTCDate(d.getUTCDate() - d.getUTCDay() - 7);
+  return d.toISOString().slice(0, 10);
+}
+/* v5.53 — sanitiza um objeto de semana vindo do save (mesmo padrão
+   defensivo da leitura da semana corrente); devolve null se inválido */
+function semanaSanitiza(s) {
+  if (!s || typeof s !== "object" || typeof s.chave !== "string") return null;
+  function n(v) { return (typeof v === "number" && v > 0) ? Math.floor(v) : 0; }
+  return { chave: s.chave, treino_arco: n(s.treino_arco), treino_espada: n(s.treino_espada), treino_escudo: n(s.treino_escudo), treino_circuito: n(s.treino_circuito), pesca: n(s.pesca) };
 }
 function pescaLoad() {
   var d = lsGet("emberule_pesca_" + pescaChave());
@@ -9872,6 +9995,16 @@ function pescaLoad() {
      outra semana ou o campo não existe, a semana nasce zerada —
      a virada zera AQUI, sem tocar em nenhum campo de todos os tempos */
   var semanaLida = semanaZerada();
+  /* v5.53 — SEMANA PASSADA guardada: o save pode trazer uma semana
+     passada já arquivada (semanaPassada); e se a SEMANA salva é de
+     uma semana que já FECHOU, é ela quem vira a semana passada na
+     virada (a corrente nasce zerada, como sempre) */
+  var semanaPassadaLida = semanaSanitiza(d.semanaPassada);
+  if (semanaPassadaLida && semanaPassadaLida.chave === semanaChaveAtual()) semanaPassadaLida = null;
+  if (d.semana && typeof d.semana === "object" && d.semana.chave !== semanaChaveAtual()) {
+    var semanaFechada = semanaSanitiza(d.semana);
+    if (semanaFechada) semanaPassadaLida = semanaFechada;
+  }
   if (d.semana && typeof d.semana === "object" && d.semana.chave === semanaChaveAtual()) {
     semanaLida = {
       chave: d.semana.chave,
@@ -9936,7 +10069,21 @@ function pescaLoad() {
     /* v5.51 — O PLACAR DA SEMANA (melhor marca da semana em cada
        minijogo + pontos somados da pesca), lido/zerado acima. Mora
        no mesmo caderno, então sobe pra nuvem junto com o resto */
-    semana: semanaLida
+    semana: semanaLida,
+    /* v5.53 — A SEMANA PASSADA (placar final arquivado na virada,
+       lido acima): alimenta a aba "Semana passada" dos rankings e,
+     * pelo save na nuvem, a agregação do servidor (worker v3.9) */
+    semanaPassada: semanaPassadaLida,
+    /* v5.53 — LOJA DA PESCA: linha comprada (metros; base 30, teto
+       200), nível da isca (0–3) e nível do equipamento de peso
+       (0–3). Saves antigos não têm nada disso: linha de 30 m, isca
+       comum e equipamento base — exatamente o jogo de hoje */
+    linha: (typeof d.linha === "number" && d.linha > LINHA_BASE_M) ? Math.min(LINHA_TETO_M, Math.floor(d.linha)) : LINHA_BASE_M,
+    isca: (typeof d.isca === "number" && d.isca > 0) ? Math.min(FISH_ISCAS.length - 1, Math.floor(d.isca)) : 0,
+    pesoNv: (typeof d.pesoNv === "number" && d.pesoNv > 0) ? Math.min(FISH_PESO_NIVEIS.length - 1, Math.floor(d.pesoNv)) : 0,
+    /* v5.54 — LANTERNA da isca (0-4): save antigo não tem o campo e
+       nasce sem lanterna, exatamente como isca/pesoNv nasceram */
+    lanterna: (typeof d.lanterna === "number" && d.lanterna > 0) ? Math.min(FISH_LANTERNAS.length - 1, Math.floor(d.lanterna)) : 0
   };
 }
 var pescaSave = pescaLoad();
@@ -9965,7 +10112,7 @@ function pescaNivel() {
   for (var i = 0; i < FISH_LEVEL_XP.length; i++) if (xp >= FISH_LEVEL_XP[i]) n = i + 1;
   return n;
 }
-function fishCatchLimit() { return pescaNivel() >= 3 ? 4 : 3; } /* Anzol Duplo (Nv 3) */
+function fishCatchLimit() { return (pescaNivel() >= 3 ? 4 : 3) + (FISH_ISCAS[fishIscaNv()].extras || 0); } /* Anzol Duplo (Nv 3) + extras da ISCA da Loja (v5.53) */
 /* peso de sorteio de uma espécie na geração da descida: a Isca
    Cheirosa (Nv 2) empurra Incomuns/Raros ×1,5 e reduz os Comuns na
    mesma proporção; a Isca Dourada (Nv 6) soma ×1,25 pros Raros.
@@ -9978,6 +10125,18 @@ function fishSpeciesWeight(sp) {
     else if (sp.rar === "Comum") w /= 1.5;
   }
   if (nv >= 6 && sp.rar === "Raro") w *= 1.25;
+  /* v5.53 — a ISCA da Loja empurra os peixes raros e valiosos
+     (Raro/Épico/Lendário — o Dourado já saiu acima, com regra
+     própria): ×(1 + 0,35 por nível de isca) */
+  var isc = fishIscaNv();
+  if (isc > 0 && (sp.rar === "Raro" || sp.rar === "Épico" || sp.rar === "Lendário")) w *= 1 + 0.35 * isc;
+  /* v5.55 — PESO DE SORTEIO POR ESPÉCIE (campo sorteio): calibra
+     quem aparece mais na faixa sem mexer nas contagens — o Polvo
+     vale 3 (mantém as ~8 aparições da v5.54 dividindo a faixa com
+     a Água-Viva) e os LENDÁRIOS VENDÁVEIS valem menos que os
+     épicos (Ancestral 0,5 · Tamboril 0,35): aparecem mais raro.
+     Sem o campo, vale 1 — faixas rasas idênticas às de sempre */
+  w *= (sp.sorteio || 1);
   return w;
 }
 function fishPickDaBanda(pool) {
@@ -9993,6 +10152,12 @@ function fishPickDaBanda(pool) {
    ponto único da regra, fácil de provar com sorteio forçado */
 function fishDouradoChance(nv) { return nv >= 6 ? 0.5 : 0.2; }
 function fishDouradoAparece(nv) { return Math.random() < fishDouradoChance(nv); }
+/* v5.55 — o sorteio da aparição da OSTRA DE PÉROLAS numa descida:
+   0,5% (1 em 200), no mesmo estilo do Dourado — Math.random puro,
+   ponto único da regra. Quem chama (fishNewRun) ainda exige a
+   linha além dos 30 m: sem linha comprida, nem sorteio há */
+function fishOstraChance() { return 0.005; }
+function fishOstraAparece() { return Math.random() < fishOstraChance(); }
 /* ---------- Encomendas da Kim: rodízio determinístico por rodada ---------- */
 var KIM_ENC_XP = 80;
 var KIM_ENCOMENDAS = [
@@ -10077,7 +10242,7 @@ function fishFanfare() {
 function pescaReload() {
   pescaSave = pescaLoad();
   pescaRefreshShieldTag();
-  if (fishingOpen) { renderFishMissao(); renderFishEncomendas(); renderFishPescador(); renderFishLivro(); renderFishRanking(); fishSyncMissionChip(); }
+  if (fishingOpen) { renderFishMissao(); renderFishEncomendas(); renderFishPescador(); renderFishLivro(); renderFishRanking(); renderFishLoja(); fishSyncMissionChip(); }
 }
 /* v4.9: a função virou a faxina GERAL do equipamento na (re)leitura do
    save — carrega as mãos salvas (gearLoad), desmonta com segurança
@@ -10802,6 +10967,33 @@ function rankGlobalSemanaPescaRows() {
   }
   return out;
 }
+/* v5.53 — RANKING DA SEMANA PASSADA GLOBAL: o worker v3.9 devolve
+   também semanaPassada: { chave, treinos: { treino_*: [{u, rec}] },
+   pesca: [{u, pontos}] }, agregado do campo semanaPassada que o
+   cliente v5.53+ arquiva no próprio save na virada de domingo. Com
+   o worker antigo (sem o campo), os leitores devolvem vazio e a
+   aba mostra só o placar arquivado do próprio jogador, sem erro */
+function rankGlobalPassadaTreinoRows(recKey) {
+  var d = rankGlobal.data; if (!d || !d.semanaPassada || !d.semanaPassada.treinos) return [];
+  var arr = d.semanaPassada.treinos[recKey] || [];
+  var out = [];
+  if (arr && arr.length) for (var i = 0; i < arr.length; i++) {
+    var r = arr[i] || {};
+    var at = r.u || r.at, rec = (typeof r.rec === "number") ? r.rec : ((typeof r.valor === "number") ? r.valor : r.score);
+    if (typeof at === "string" && typeof rec === "number" && isFinite(rec)) out.push({ at: at, rec: Math.floor(rec) });
+  }
+  return out;
+}
+function rankGlobalPassadaPescaRows() {
+  var d = rankGlobal.data; if (!d || !d.semanaPassada || !d.semanaPassada.pesca || !d.semanaPassada.pesca.length) return [];
+  var out = [];
+  for (var i = 0; i < d.semanaPassada.pesca.length; i++) {
+    var r = d.semanaPassada.pesca[i] || {};
+    var at = r.u || r.at;
+    if (typeof at === "string" && typeof r.pontos === "number" && isFinite(r.pontos)) out.push({ at: at, pontos: Math.floor(r.pontos) });
+  }
+  return out;
+}
 function nivelDeXp(xp) {
   var n = 1;
   for (var i = 0; i < FISH_LEVEL_XP.length; i++) if ((xp || 0) >= FISH_LEVEL_XP[i]) n = i + 1;
@@ -10859,6 +11051,19 @@ function treinoSemanaRows(g) {
   rows.sort(function (x, y) { return y.rec - x.rec; });
   return rows;
 }
+/* v5.53 — linhas do ranking da SEMANA PASSADA de um minijogo: o
+   placar arquivado do próprio jogador (só vale se o arquivo é da
+   semana passada mesmo) mesclado com o global do servidor */
+function treinoPassadaRows(g) {
+  var map = {};
+  function put(at, rec) { if (typeof at === "string" && rec > 0 && (map[at] || 0) < rec) map[at] = rec; }
+  if (identity && pescaSave.semanaPassada && pescaSave.semanaPassada.chave === semanaChaveAnterior()) put(identity.at, pescaSave.semanaPassada[g.rec] || 0);
+  rankGlobalPassadaTreinoRows(g.rec).forEach(function (r) { put(r.at, r.rec); });
+  var rows = [];
+  for (var a in map) rows.push({ at: a, rec: map[a] });
+  rows.sort(function (x, y) { return y.rec - x.rec; });
+  return rows;
+}
 function trainShowRanking(gameId, from) {
   var g = trainGameById(gameId);
   if (!g) return;
@@ -10882,10 +11087,11 @@ function trainRenderRanking(gameId) {
   /* v5.51: no topo, a alternância Semana/Geral (botões .fish-tab,
      `on` no modo ativo); no modo "semana" as linhas são as melhores
      marcas DESTA semana, no "geral" o ranking de sempre */
-  var rows = (trainRankModo === "semana") ? treinoSemanaRows(g) : treinoRankRows(g);
+  var rows = (trainRankModo === "semana") ? treinoSemanaRows(g) : ((trainRankModo === "passada") ? treinoPassadaRows(g) : treinoRankRows(g));
   var html = '<div class="fish-tabs" style="margin-top:0;margin-bottom:10px">'
     + '<button class="fish-tab' + (trainRankModo === "semana" ? " on" : "") + '" id="trainRankSemanaBtn" type="button">Semana</button>'
-    + '<button class="fish-tab' + (trainRankModo === "geral" ? " on" : "") + '" id="trainRankGeralBtn" type="button">Geral</button></div>';
+    + '<button class="fish-tab' + (trainRankModo === "geral" ? " on" : "") + '" id="trainRankGeralBtn" type="button">Geral</button>'
+    + '<button class="fish-tab' + (trainRankModo === "passada" ? " on" : "") + '" id="trainRankPassadaBtn" type="button">Semana passada</button></div>';
   html += '<table class="rank-table"><thead><tr><th>#</th><th>Jogador</th><th class="score">Pontos</th></tr></thead><tbody>';
   if (!rows.length) {
     html += '<tr><td class="empty" colspan="3">—</td></tr>';
@@ -10905,6 +11111,7 @@ function trainRenderRanking(gameId) {
      alternância são religados aqui, trocando o modo e redesenhando */
   document.getElementById("trainRankSemanaBtn").addEventListener("click", function () { initAudio(); trainRankModo = "semana"; trainRenderRanking(gameId); });
   document.getElementById("trainRankGeralBtn").addEventListener("click", function () { initAudio(); trainRankModo = "geral"; trainRenderRanking(gameId); });
+  document.getElementById("trainRankPassadaBtn").addEventListener("click", function () { initAudio(); trainRankModo = "passada"; trainRenderRanking(gameId); }); /* v5.53 */
 }
 function trainHideRanking() {
   trainRankOpen = false;
@@ -13815,7 +14022,7 @@ function rankMerge(at, prof, cm, peixe, escudo) {
   if (typeof at !== "string" || at.charAt(0) !== "@" || at.length > 40) return;
   prof = +prof; cm = +cm;
   if (!isFinite(prof) || !isFinite(cm)) return;
-  prof = clamp(prof, 0, FISH_MAX_M); cm = clamp(cm, 0, 120);
+  prof = clamp(prof, 0, FISH_LAKE_M); cm = clamp(cm, 0, 400); /* v5.53: o abismo leva a profundidade a 200 m e o maior peixe a 340 cm */
   /* o nome do peixe de um recorde REMOTO só vale se for uma espécie
      conhecida do livro — qualquer outro texto é descartado (o dado
      vem da sala e nunca entra cru em HTML) */
@@ -13864,7 +14071,7 @@ function closeFishing() {
   lakeQuestSync(); /* v4.6: voltando pra vila, o objetivo reflete o estado da missão (inclusive a celebração do resgate) */
 }
 document.getElementById("fishClose").addEventListener("click", function () { initAudio(); closeFishing(); talkSound(); });
-["fishTabPlay", "fishTabMissao", "fishTabEncomendas", "fishTabPescador", "fishTabLivro", "fishTabRanking"].forEach(function (id) {
+["fishTabPlay", "fishTabMissao", "fishTabEncomendas", "fishTabPescador", "fishTabLivro", "fishTabRanking", "fishTabLoja"].forEach(function (id) {
   document.getElementById(id).addEventListener("click", function () {
     initAudio();
     fishShowTab(document.getElementById(id).getAttribute("data-tab"));
@@ -13873,7 +14080,7 @@ document.getElementById("fishClose").addEventListener("click", function () { ini
 });
 function fishShowTab(name) {
   fishTab = name;
-  ["play", "missao", "encomendas", "pescador", "livro", "ranking"].forEach(function (t) {
+  ["play", "missao", "encomendas", "pescador", "livro", "ranking", "loja"].forEach(function (t) {
     document.getElementById("fishTab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("on", t === name);
     document.getElementById("fishView" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== name);
   });
@@ -13882,6 +14089,7 @@ function fishShowTab(name) {
   if (name === "pescador") renderFishPescador();
   if (name === "livro") renderFishLivro();
   if (name === "ranking") renderFishRanking();
+  if (name === "loja") renderFishLoja();
 }
 function fishSyncMissionChip() {
   var chip = document.getElementById("fishMissionChip");
@@ -13898,12 +14106,16 @@ function fishMkFish(sp, depthM) {
   return {
     sp: sp, x: 36 + Math.random() * (FISH_W - 72), baseY: depthM * FISH_PX_M,
     y: depthM * FISH_PX_M, dir: Math.random() < 0.5 ? -1 : 1,
-    spd: sp.id === "dourado" ? 60 : 20 + Math.random() * 24,
-    ph: Math.random() * 7, gone: false
+    spd: sp.id === "dourado" ? 60 : (sp.forma === "aguaviva" ? 8 + Math.random() * 6 : 20 + Math.random() * 24), /* v5.55: a água-viva flutua devagar (8–14) */
+    ph: Math.random() * 7, gone: false,
+    peso: fishRollPeso(sp) /* v5.53: o peso DESTE peixe, sorteado uma vez — é ele que a melhoria de peso precisa aguentar */
   };
 }
 function fishNewRun(phase) {
   var obs = [], ents = [], d, i, L;
+  /* v5.53: a descida só é gerada até onde a LINHA do jogador alcança
+     (a linha comprada na Loja; o lago inteiro tem 200 m) */
+  var profMax = Math.min(FISH_LAKE_M, fishLinhaMax());
   var tipos = ["pedra", "tronco", "alga", "lixo"];
   /* v4.1 — O LAGO FICOU BRAVO (pedido do Rafael: "tá muito fácil"):
      as fileiras de obstáculos nascem MAIS JUNTAS conforme afunda
@@ -13915,18 +14127,21 @@ function fishNewRun(phase) {
      passagem de ~70–86 px no meio — passar exige precisão, mas a
      passagem SEMPRE existe (nada de parede fechada nem sorte). */
   d = 2.3;
-  while (d < 29.5) {
+  while (d < profMax - 0.5) {
     var lay = fishLayerOf(d);
-    var step = lay === 0 ? 1.12 : (lay === 1 ? 0.92 : 0.8);
-    if (lay === 2 && Math.random() < 0.26) {
+    /* v5.53: abaixo dos 30 m o lago segue apertando — fileiras um
+       pouco mais juntas, mais trechos estreitos e mais obstáculos
+       móveis a cada zona nova */
+    var step = [1.12, 0.92, 0.8, 0.78, 0.74, 0.7][lay];
+    if (lay >= 2 && Math.random() < [0.26, 0.26, 0.26, 0.3, 0.34, 0.38][lay]) {
       var gapC = 62 + Math.random() * (FISH_W - 124);
       var gapH = 35 + Math.random() * 8;
       var rL = 15 + Math.random() * 6, rR = 15 + Math.random() * 6;
       obs.push({ x: clamp(gapC - gapH - rL, -4, FISH_W + 4), y: d * FISH_PX_M, r: rL, t: "pedra", seed: Math.random() * 10, mv: 0 });
       obs.push({ x: clamp(gapC + gapH + rR, -4, FISH_W + 4), y: d * FISH_PX_M, r: rR, t: "pedra", seed: Math.random() * 10, mv: 0 });
-    } else if (Math.random() < (lay === 0 ? 0.55 : (lay === 1 ? 0.68 : 0.8))) {
+    } else if (Math.random() < [0.55, 0.68, 0.8, 0.82, 0.85, 0.88][lay]) {
       var mv = 0;
-      if (lay === 2 && Math.random() < 0.45) mv = (Math.random() < 0.5 ? -1 : 1) * (26 + Math.random() * 22);
+      if (lay >= 2 && Math.random() < [0, 0, 0.45, 0.5, 0.55, 0.6][lay]) mv = (Math.random() < 0.5 ? -1 : 1) * (26 + Math.random() * 22);
       obs.push({ x: 30 + Math.random() * (FISH_W - 60), y: d * FISH_PX_M, r: 13 + Math.random() * 8, t: tipos[(Math.random() * tipos.length) | 0], seed: Math.random() * 10, mv: mv });
     }
     d += step;
@@ -13937,11 +14152,18 @@ function fishNewRun(phase) {
      dos pesos de sorteio de fishSpeciesWeight). Isca Dourada (Nv 6):
      +1 Raro no Fundo. */
   var nvRun = pescaNivel();
-  var bands = [[0.7, 7.5], [8.5, 17.5], [18.5, 28.6]], counts = [7, 8, 7];
-  if (nvRun >= 2) counts = [6, 9, 8];
-  if (nvRun >= 6) counts = [6, 9, 9];
-  for (L = 0; L < 3; L++) {
-    var pool = FISH_SPECIES.filter(function (s) { return s.layer === L; });
+  /* v5.53: as faixas ganham as três zonas do abismo (contagens
+     próprias, menores — fera do fundo é rara); faixa cuja zona a
+     linha não alcança nem é gerada, e espécie com iscaMin maior
+     que a isca do jogador NÃO entra no sorteio (nem aparece) */
+  var bands = [[0.7, 7.5], [8.5, 17.5], [18.5, 28.6], [30.5, 68], [71, 128], [132, 196]], counts = [7, 8, 7, 11, 6, 5]; /* v5.54: faixa 3 com 8 (feedback: "vi pouco polvos") · v5.55: faixas do abismo mais povoadas com as espécies novas — 11/6/5; com sorteio 3 do Polvo, ele mantém ~8 aparições e a Água-Viva entra com ~3 */
+  if (nvRun >= 2) { counts[0] = 6; counts[1] = 9; counts[2] = 8; }
+  if (nvRun >= 6) counts[2] = 9;
+  var iscRun = fishIscaNv();
+  for (L = 0; L < bands.length; L++) {
+    if (bands[L][0] >= profMax) continue;
+    var pool = FISH_SPECIES.filter(function (s) { return s.layer === L && (s.iscaMin || 0) <= iscRun; });
+    if (!pool.length) continue;
     for (i = 0; i < counts[L]; i++) ents.push(fishMkFish(fishPickDaBanda(pool), bands[L][0] + Math.random() * (bands[L][1] - bands[L][0])));
   }
   /* v4.6 — O DOURADO FICOU RARO DE VERDADE (o Rafael fisgou 3 seguidos
@@ -13957,14 +14179,23 @@ function fishNewRun(phase) {
     if (nvRun >= 6) { douEnt.spd = 24; douEnt.calmo = true; douEnt.x = FISH_W / 2; } /* Isca Dourada: quando ele vem, ele ESPERA no fundo, no meio do lago */
     ents.push(douEnt);
   }
+  /* v5.55 — A OSTRA DE PÉROLAS (captura especial do Rafael): 0,5%
+     por descida, sorteada SÓ pra quem tem linha além dos 30 m.
+     Quando sai, UMA ostra espera brilhando numa profundidade
+     sorteada entre 32 m e o alcance da linha (teto 196 m) */
+  if (profMax > 30 && fishOstraAparece()) {
+    var ostraProf = 32 + Math.random() * (Math.min(profMax - 2, 196) - 32);
+    ents.push(fishMkFish(fishSpeciesById("ostra"), ostraProf));
+  }
   return {
     phase: phase, t: 0,
     hookX: FISH_W / 2, hookY: 6, targetX: FISH_W / 2, boatX: FISH_W / 2,
-    depth: 0, maxDepth: 0, lineMax: FISH_MAX_M,
+    depth: 0, maxDepth: 0, lineMax: fishLinhaMax(), /* v5.53: a linha DESTA descida é a linha comprada do jogador */
+    escapes: 0, /* v5.53: peixes que escaparam por peso nesta descida */
     snagsDown: 0, freeze: 0, invuln: 0,
     snagSaved: false, /* v4.5: a Linha Reforçada (Nv 4) já salvou o 1º enrosco desta descida? */
     xpFinal: null,    /* v4.5: XP congelado no fim da partida (pro HUD não recalcular com o Livro já salvo) */
-    catch: [], shieldGot: false, shieldPresent: true, shieldAvisado: false, shieldX: 80 + Math.random() * (FISH_W - 160),
+    catch: [], shieldGot: false, shieldPresent: true, shieldAvisado: false, shieldX: 40 + Math.random() * 52, /* v5.53: o escudo espera na PRATELEIRA esquerda dos 30 m */
     obs: obs, ents: ents, camY: -150, layer: 0, layerFlash: 0,
     floats: [], bubbles: [], over: false
   };
@@ -14097,24 +14328,26 @@ function fishUpdate(dt) {
       var dx = f.targetX - f.hookX, maxStep = 310 * dt;
       f.hookX += clamp(dx, -maxStep, maxStep);
       if (f.phase === "down") {
-        var floorY = FISH_MAX_M * FISH_PX_M - 4;
+        var floorY = FISH_LAKE_M * FISH_PX_M - 4; /* v5.53: o fundo de verdade fica aos 200 m */
         var lineY = f.lineMax * FISH_PX_M;
         /* v4.1: a descida ACELERA com a profundidade — 54 px/s na
            superfície até ~105 px/s no fundo: menos tempo pra reagir
            justamente onde os obstáculos estão mais juntos.
            v4.5 Mão Firme (Nv 5): a descida inteira fica ~12% mais
            lenta — o mesmo lago, com mais tempo pra desviar. */
-        var sinkSpd = 54 + f.depth * 1.7;
+        /* v5.53: no abismo a aceleração cresce DEVAGAR (0,35/m além
+           dos 30) — o trecho conhecido segue com a curva de sempre */
+        var sinkSpd = 54 + Math.min(f.depth, 30) * 1.7 + Math.max(0, f.depth - 30) * 0.35;
         if (pescaNivel() >= 5) sinkSpd *= 0.88;
         if (f.hookY < floorY && f.hookY < lineY) f.hookY += sinkSpd * dt;
-        if (f.hookY >= lineY && f.lineMax < FISH_MAX_M) { f.hookY = lineY; fishStartUp(); fishFloat(f.hookX, f.hookY - 18, "A linha acabou — subindo!", "#ffe9ad"); }
-        else if (f.hookY >= floorY) f.hookY = floorY; /* pousou no fundo: o escudo e o Dourado estão aqui */
+        if (f.hookY >= lineY && f.lineMax < FISH_LAKE_M) { f.hookY = lineY; fishStartUp(); fishFloat(f.hookX, f.hookY - 18, "A linha acabou — subindo!", "#ffe9ad"); }
+        else if (f.hookY >= floorY) f.hookY = floorY; /* pousou no fundo do abismo (200 m) */
       } else {
-        f.hookY -= 84 * dt;
+        f.hookY -= (84 + Math.max(0, f.depth - 30) * 1.6) * dt; /* v5.53: a subida acelera no trecho profundo (no trecho conhecido é os 84 de sempre) */
         if (f.hookY <= 2) { f.hookY = 2; fishFinish("superficie"); }
       }
     }
-    f.depth = clamp(f.hookY / FISH_PX_M, 0, FISH_MAX_M);
+    f.depth = clamp(f.hookY / FISH_PX_M, 0, FISH_LAKE_M); /* v5.53: até 200 m */
     if (f.depth > f.maxDepth) f.maxDepth = f.depth;
     var li = fishLayerOf(f.depth);
     if (li !== f.layer) {
@@ -14124,7 +14357,7 @@ function fishUpdate(dt) {
     if (f.freeze <= 0 && !f.over) fishCollide();
   }
   /* câmera acompanha o anzol */
-  var camT = (f.phase === "ready") ? -150 : clamp(f.hookY - FISH_H * 0.40, -150, FISH_MAX_M * FISH_PX_M + 76 - FISH_H);
+  var camT = (f.phase === "ready") ? -150 : clamp(f.hookY - FISH_H * 0.40, -150, FISH_LAKE_M * FISH_PX_M + 76 - FISH_H); /* v5.53: a câmera desce o lago inteiro */
   f.camY += (camT - f.camY) * Math.min(1, dt * 5);
 }
 function fishCollide() {
@@ -14142,7 +14375,7 @@ function fishCollide() {
      antiga não bloqueia mais quem perdeu o escudo: sem escudo no
      inventário, o resgate acontece e ele entra na contagem. */
   if (f.phase === "down" && f.shieldPresent && !f.shieldGot) {
-    var sx = f.shieldX, sy = FISH_MAX_M * FISH_PX_M - 16;
+    var sx = f.shieldX, sy = FISH_SHELF_M * FISH_PX_M - 16; /* v5.53: o escudo mora na prateleira dos 30 m */
     if (dist(f.hookX, f.hookY, sx, sy) < 30) {
       if (hasShield()) {
         if (!f.shieldAvisado) {
@@ -14169,17 +14402,32 @@ function fishCollide() {
     if (e.gone) continue;
     d = dist(f.hookX, f.hookY, e.x, e.y);
     if (d < 15 * e.sp.size + 9) {
+      /* v5.53 — TRAVA DE PESO (desenho do Rafael): peixe mais pesado
+         que a capacidade do equipamento ESCAPA na fisgada — some,
+         com aviso claro na tela, e a descida/subida continua. A
+         melhoria compatível se compra na Loja da Pesca */
+      if ((e.peso || 0) > fishCapacidade()) {
+        e.gone = true;
+        f.escapes = (f.escapes || 0) + 1;
+        fishFloat(e.x, e.y - 22, "PESADO DEMAIS! " + e.sp.name + " escapou (" + fishFmtKg(e.peso) + ")", "#ff9d7a");
+        pluck(140, 0.2, 0.12, "sawtooth");
+        return;
+      }
       if (f.phase === "down") {
         e.gone = true;
-        f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp) });
-        fishFloat(e.x, e.y - 20, "Fisgou: " + e.sp.name + "! +" + (FISH_PONTOS[e.sp.id] || 0) + " pts", "#ffe9ad"); /* v5.52: pontos do peixe junto do aviso da fisgada */
+        f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp), peso: e.peso });
+        /* v5.55: a Ostra de Pérolas tem fisgada própria — texto em
+           destaque e fanfarra na hora (o resto segue o aviso comum) */
+        if (e.sp.id === "ostra") { fishFloat(e.x, e.y - 24, "OSTRA DE PÉROLAS! +1.000", "#fff3cf"); fishFanfare(); }
+        else fishFloat(e.x, e.y - 20, "Fisgou: " + e.sp.name + "! +" + (FISH_PONTOS[e.sp.id] || 0) + " pts", "#ffe9ad"); /* v5.52: pontos do peixe junto do aviso da fisgada */
         fishCatchSound();
         fishStartUp();
         return;
       } else if (f.catch.length < fishCatchLimit()) { /* v4.5: 3, ou 4 com o Anzol Duplo (Nv 3) */
         e.gone = true;
-        f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp) });
-        fishFloat(e.x, e.y - 20, "+ " + e.sp.name + " · +" + (FISH_PONTOS[e.sp.id] || 0) + " pts", "#ffe9ad"); /* v5.52: pontos do peixe junto do aviso da subida */
+        f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp), peso: e.peso });
+        if (e.sp.id === "ostra") { fishFloat(e.x, e.y - 24, "OSTRA DE PÉROLAS! +1.000", "#fff3cf"); fishFanfare(); } /* v5.55: idem, na subida */
+        else fishFloat(e.x, e.y - 20, "+ " + e.sp.name + " · +" + (FISH_PONTOS[e.sp.id] || 0) + " pts", "#ffe9ad"); /* v5.52: pontos do peixe junto do aviso da subida */
         fishCatchSound();
         return;
       }
@@ -14256,7 +14504,7 @@ function fishFinish(reason) {
        Dourado incluído, com os 50 dele. O pescaStore() do fim da
        função persiste junto com o resto */
     if (pescaSave.semana) pescaSave.semana.pesca = (pescaSave.semana.pesca || 0) + (FISH_PONTOS[c.sp.id] || 0);
-    xpLinhas.push({ sp: c.sp, cm: c.cm, xp: xpF, novo: isNew });
+    xpLinhas.push({ sp: c.sp, cm: c.cm, xp: xpF, novo: isNew, peso: c.peso }); /* v5.53: o peso da captura vai pra linha do resultado */
     if (c.sp.id === "dourado") { pescaSave.dourado = (pescaSave.dourado || 0) + 1; douNesta++; }
     /* v4.7 — CESTO: a prioridade é da encomenda da Kim. O peixe que
        ela ainda precisa conta pra encomenda; o EXCEDENTE (e tudo de
@@ -14299,6 +14547,12 @@ function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound
     html += '<div class="fish-banner trofeu">TROFÉU DO DOURADO! Captura nº ' + res.douTotal + ' do Dourado de Magnus — o selo do peixinho dourado ×' + res.douTotal + ' já brilha junto da sua plaquinha.</div>';
     if (res.douAntes < 5 && res.douTotal >= 5) html += '<div class="fish-banner trofeu">Você é agora um CAÇADOR DO DOURADO! Título raro, de quem já fisgou 5 Dourados de Magnus — o peixinho dourado da sua plaquinha conta a história.</div>';
   }
+  /* v5.55: a Ostra de Pérolas tem celebração própria no resultado —
+     ela está no cesto e vale 1.000 moedas na Feira e 1.000 pontos */
+  var ostraNesta = got.some(function (c) { return c.sp.id === "ostra"; });
+  if (ostraNesta) {
+    html += '<div class="fish-banner trofeu">OSTRA DE PÉROLAS! O tesouro de 1 em 200 descidas subiu no seu anzol: ela está no seu <b>cesto</b> e vale <b>1.000 moedas</b> na Feira de Alimentos — e <b>1.000 pontos</b> no ranking da semana.</div>';
+  }
   if (reason === "linha") {
     html += '<div class="fish-sec-title">A linha arrebentou!</div><p class="fish-empty">Três enroscos foram demais e a linha partiu — você voltou à superfície de mãos vazias. Na próxima, desvie com mais calma: o fundo guarda o Escudo e o Dourado pra quem desce limpo.</p>';
   } else if (!got.length) {
@@ -14307,10 +14561,10 @@ function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound
     html += '<div class="fish-sec-title">Pesca da descida</div>';
     res.xpLinhas.forEach(function (xl) {
       var c = xl;
-      html += '<div class="fish-catch-row"><canvas width="184" height="104" data-fishrow="' + c.sp.id + '"></canvas>'
+      html += '<div class="fish-catch-row"' + (c.sp.id === "ostra" ? ' style="border:1px solid #f5c542;background:rgba(245,197,66,.16);border-radius:10px;box-shadow:0 0 14px rgba(245,197,66,.35)"' : '') + '><canvas width="184" height="104" data-fishrow="' + c.sp.id + '"></canvas>'
         + '<div><div class="fc-name">' + c.sp.name + (c.novo ? '<span class="fc-new">NOVO!</span>' : '') + '</div>'
-        + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[c.sp.rar] + '">' + c.sp.rar + '</span> · ' + ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"][c.sp.layer]
-        + ' · <b>+' + c.xp + ' XP</b> · <b>+' + (FISH_PONTOS[c.sp.id] || 0) + ' pts</b>' + (c.novo ? ' (inclui +' + FISH_XP_NOVA + ' de espécie nova)' : '') + '</div></div>' /* v5.52: pontos do peixe junto do +XP da linha */
+        + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[c.sp.rar] + '">' + c.sp.rar + '</span> · ' + FISH_LAYER_NAMES[c.sp.layer]
+        + ' · <b>+' + c.xp + ' XP</b> · <b>+' + (FISH_PONTOS[c.sp.id] || 0) + ' pts</b>' + (typeof c.peso === "number" ? ' · ' + fishFmtKg(c.peso) : '') + (c.novo ? ' (inclui +' + FISH_XP_NOVA + ' de espécie nova)' : '') + '</div></div>' /* v5.52: pontos do peixe junto do +XP da linha · v5.53: camada pelo nome global e o peso da captura */
         + '<div class="fc-cm">' + fishFmtCm(c.cm) + '</div></div>';
     });
   }
@@ -14328,12 +14582,17 @@ function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound
   if (res.cestoNesta > 0) {
     html += '<div class="fish-banner">' + res.cestoNesta + (res.cestoNesta === 1 ? ' peixe foi' : ' peixes foram') + ' pro seu <b>cesto</b> — venda na <b>Feira de Alimentos</b>, na quadra leste, e transforme em moedas.</div>';
   }
+  /* v5.53: peixe que escapou por peso nesta descida — o aviso aponta
+     a causa e o caminho (a melhoria da Loja) */
+  if (fish && fish.escapes > 0) {
+    html += '<div class="fish-banner">' + fish.escapes + (fish.escapes === 1 ? ' peixe escapou' : ' peixes escaparam') + ' por <b>peso</b>: seu equipamento aguenta até <b>' + fishFmtKg(fishCapacidade()) + '</b>. A melhoria de peso está na <b>Loja da Pesca</b>, na aba Loja.</div>';
+  }
   /* v4.5: subiu de nível de pescador — o banner nomeia a melhoria */
   if (res.nivelDepois > res.nivelAntes) {
     var pkUp = FISH_PERKS[res.nivelDepois];
     html += '<div class="fish-banner levelup">Subiu de nível! Agora você é <b>Pescador Nv ' + res.nivelDepois + '</b>' + (pkUp ? ' — melhoria liberada: <b>' + pkUp.nome + '</b>. ' + pkUp.desc : '') + '</div>';
   }
-  if (res.encFeitas.length || res.nivelDepois > res.nivelAntes || res.douNesta > 0) fishFanfare();
+  if (res.encFeitas.length || res.nivelDepois > res.nivelAntes || res.douNesta > 0 || ostraNesta) fishFanfare(); /* v5.55: a ostra também fanfarra */
   html += '<div class="fish-actions"><button class="big-btn" id="fishAgainBtn" type="button">Pescar de novo</button><button class="ghost-btn" id="fishBookBtn" type="button">Ver o Livro</button></div>';
   el.innerHTML = html;
   el.classList.remove("hidden");
@@ -14391,6 +14650,260 @@ function drawFishShape(c, x, y, sp, dir, scale, silhueta) {
   c.translate(x, y);
   if (dir < 0) c.scale(-1, 1);
   var corpo = silhueta ? "#0b0e13" : sp.cor, detalhe = silhueta ? "#0b0e13" : sp.cor2;
+  /* v5.53 — FORMAS DO ABISMO: o polvo e o tubarão têm desenho próprio */
+  if (sp.forma === "polvo") {
+    c.fillStyle = corpo;
+    c.beginPath();
+    c.moveTo(-L * 0.34, L * 0.05);
+    c.quadraticCurveTo(-L * 0.36, -L * 0.42, 0, -L * 0.46);
+    c.quadraticCurveTo(L * 0.36, -L * 0.42, L * 0.34, L * 0.05);
+    c.quadraticCurveTo(0, L * 0.22, -L * 0.34, L * 0.05);
+    c.fill();
+    c.strokeStyle = detalhe; c.lineWidth = Math.max(1.6, L * 0.075); c.lineCap = "round";
+    for (var tI = -2; tI <= 2; tI++) {
+      var tx = tI * L * 0.15, onda = Math.sin(tI * 1.7) * L * 0.10;
+      c.beginPath();
+      c.moveTo(tx, L * 0.12);
+      c.quadraticCurveTo(tx + onda, L * 0.34, tx - onda, L * 0.52);
+      c.stroke();
+    }
+    c.lineCap = "butt";
+    if (!silhueta) {
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(-L * 0.13, -L * 0.12, L * 0.075, 0, 7); c.arc(L * 0.13, -L * 0.12, L * 0.075, 0, 7); c.fill();
+      c.fillStyle = "#10131a"; c.beginPath(); c.arc(-L * 0.12, -L * 0.12, L * 0.04, 0, 7); c.arc(L * 0.14, -L * 0.12, L * 0.04, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,255,255,.30)";
+      [-0.2, 0, 0.2].forEach(function (fx2) { c.beginPath(); c.arc(L * fx2, -L * 0.28, L * 0.035, 0, 7); c.fill(); });
+    }
+    c.restore();
+    return;
+  }
+  if (sp.forma === "tubarao") {
+    c.fillStyle = detalhe;
+    c.beginPath();
+    c.moveTo(-L * 0.40, 0); c.lineTo(-L * 0.72, -L * 0.34); c.lineTo(-L * 0.60, 0); c.lineTo(-L * 0.70, L * 0.30);
+    c.closePath(); c.fill();
+    c.fillStyle = corpo;
+    c.beginPath();
+    c.moveTo(-L * 0.52, 0);
+    c.quadraticCurveTo(-L * 0.05, -L * 0.30, L * 0.36, -L * 0.16);
+    c.quadraticCurveTo(L * 0.60, -L * 0.05, L * 0.62, 0);
+    c.quadraticCurveTo(L * 0.60, L * 0.07, L * 0.36, L * 0.15);
+    c.quadraticCurveTo(-L * 0.05, L * 0.30, -L * 0.52, 0);
+    c.fill();
+    c.fillStyle = "rgba(255,255,255,.35)";
+    c.beginPath();
+    c.moveTo(-L * 0.30, L * 0.10); c.quadraticCurveTo(0, L * 0.24, L * 0.40, L * 0.08);
+    c.quadraticCurveTo(0, L * 0.17, -L * 0.30, L * 0.10); c.fill();
+    c.fillStyle = detalhe;
+    c.beginPath(); c.moveTo(-L * 0.08, -L * 0.24); c.lineTo(L * 0.06, -L * 0.50); c.lineTo(L * 0.20, -L * 0.20); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(L * 0.08, L * 0.12); c.lineTo(L * 0.24, L * 0.34); c.lineTo(L * 0.30, L * 0.10); c.closePath(); c.fill();
+    if (!silhueta) {
+      c.strokeStyle = "rgba(16,19,26,.45)"; c.lineWidth = Math.max(1, L * 0.03);
+      for (var gI = 0; gI < 3; gI++) { c.beginPath(); c.moveTo(L * (0.22 + gI * 0.07), -L * 0.12); c.lineTo(L * (0.22 + gI * 0.07), L * 0.10); c.stroke(); }
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(L * 0.40, -L * 0.04, L * 0.06, 0, 7); c.fill();
+      c.fillStyle = "#10131a"; c.beginPath(); c.arc(L * 0.42, -L * 0.04, L * 0.033, 0, 7); c.fill();
+      c.fillStyle = "#ffffff";
+      c.beginPath(); c.moveTo(L * 0.50, L * 0.05); c.lineTo(L * 0.54, L * 0.10); c.lineTo(L * 0.57, L * 0.05); c.closePath(); c.fill();
+    }
+    c.restore();
+    return;
+  }
+  /* v5.55 — FORMAS NOVAS DO ABISMO (mesmo traço das formas da
+     v5.53): água-viva, peixe-espada, enguia, lula, tamboril e ostra */
+  if (sp.forma === "aguaviva") {
+    c.save();
+    if (!silhueta) c.globalAlpha = 0.85;
+    c.fillStyle = corpo;
+    c.beginPath();
+    c.moveTo(-L * 0.42, L * 0.08);
+    c.quadraticCurveTo(-L * 0.44, -L * 0.48, 0, -L * 0.50);
+    c.quadraticCurveTo(L * 0.44, -L * 0.48, L * 0.42, L * 0.08);
+    c.quadraticCurveTo(0, L * 0.20, -L * 0.42, L * 0.08);
+    c.fill();
+    c.restore();
+    c.strokeStyle = detalhe; c.lineWidth = Math.max(1.4, L * 0.05); c.lineCap = "round";
+    for (var aI = -2; aI <= 2; aI++) {
+      var aTx = aI * L * 0.17, aOnda = Math.sin(aI * 1.9) * L * 0.09;
+      c.beginPath();
+      c.moveTo(aTx, L * 0.10);
+      c.quadraticCurveTo(aTx + aOnda, L * 0.34, aTx - aOnda, L * 0.58);
+      c.quadraticCurveTo(aTx, L * 0.72, aTx + aOnda * 0.6, L * 0.84);
+      c.stroke();
+    }
+    c.lineCap = "butt";
+    if (!silhueta) {
+      c.fillStyle = "rgba(255,255,255,.5)";
+      c.beginPath(); c.arc(-L * 0.14, -L * 0.22, L * 0.07, 0, 7); c.arc(L * 0.10, -L * 0.30, L * 0.05, 0, 7); c.fill();
+      c.fillStyle = "#ffe3f4"; c.shadowColor = "rgba(255,160,220,.9)"; c.shadowBlur = 8;
+      c.beginPath(); c.arc(0, -L * 0.12, L * 0.09, 0, 7); c.fill();
+      c.shadowBlur = 0;
+    }
+    c.restore();
+    return;
+  }
+  if (sp.forma === "espada") {
+    /* o bico: longo, reto e fino, saindo do focinho */
+    c.fillStyle = detalhe;
+    c.beginPath();
+    c.moveTo(L * 0.28, -L * 0.035); c.lineTo(L * 1.08, 0); c.lineTo(L * 0.28, L * 0.05);
+    c.closePath(); c.fill();
+    /* cauda em meia-lua */
+    c.beginPath();
+    c.moveTo(-L * 0.52, 0); c.lineTo(-L * 0.80, -L * 0.30); c.lineTo(-L * 0.68, 0); c.lineTo(-L * 0.80, L * 0.30);
+    c.closePath(); c.fill();
+    /* corpo longo e fino */
+    c.fillStyle = corpo;
+    c.beginPath();
+    c.moveTo(-L * 0.58, 0);
+    c.quadraticCurveTo(-L * 0.1, -L * 0.20, L * 0.30, -L * 0.10);
+    c.quadraticCurveTo(L * 0.44, -L * 0.04, L * 0.44, 0);
+    c.quadraticCurveTo(L * 0.44, L * 0.05, L * 0.30, L * 0.11);
+    c.quadraticCurveTo(-L * 0.1, L * 0.20, -L * 0.58, 0);
+    c.fill();
+    /* dorsal alta, de vela */
+    c.fillStyle = detalhe;
+    c.beginPath(); c.moveTo(-L * 0.22, -L * 0.13); c.lineTo(-L * 0.04, -L * 0.54); c.lineTo(L * 0.14, -L * 0.11); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(L * 0.02, L * 0.09); c.lineTo(L * 0.18, L * 0.30); c.lineTo(L * 0.24, L * 0.07); c.closePath(); c.fill();
+    if (!silhueta) {
+      c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = Math.max(1, L * 0.04);
+      c.beginPath(); c.moveTo(-L * 0.46, L * 0.01); c.quadraticCurveTo(0, L * 0.07, L * 0.34, L * 0.01); c.stroke();
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(L * 0.30, -L * 0.04, L * 0.06, 0, 7); c.fill();
+      c.fillStyle = "#10131a"; c.beginPath(); c.arc(L * 0.32, -L * 0.04, L * 0.032, 0, 7); c.fill();
+    }
+    c.restore();
+    return;
+  }
+  if (sp.forma === "enguia") {
+    /* corpo comprido em onda senoidal, desenhado como traço grosso */
+    c.strokeStyle = corpo; c.lineWidth = Math.max(2.4, L * 0.20); c.lineCap = "round";
+    c.beginPath();
+    for (var eI = 0; eI <= 16; eI++) {
+      var eX = -L * 0.85 + (eI / 16) * L * 1.55;
+      var eY = Math.sin(eI * 0.85) * L * 0.16 * (1 - eI / 22);
+      if (eI === 0) c.moveTo(eX, eY); else c.lineTo(eX, eY);
+    }
+    c.stroke();
+    c.strokeStyle = detalhe; c.lineWidth = Math.max(1.2, L * 0.07);
+    c.beginPath();
+    for (var eJ = 0; eJ <= 16; eJ++) {
+      var eX2 = -L * 0.85 + (eJ / 16) * L * 1.55;
+      var eY2 = Math.sin(eJ * 0.85) * L * 0.16 * (1 - eJ / 22) - L * 0.10;
+      if (eJ === 0) c.moveTo(eX2, eY2); else c.lineTo(eX2, eY2);
+    }
+    c.stroke();
+    c.lineCap = "butt";
+    if (!silhueta) {
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(L * 0.60, -L * 0.01, L * 0.055, 0, 7); c.fill();
+      c.fillStyle = "#10131a"; c.beginPath(); c.arc(L * 0.62, -L * 0.01, L * 0.03, 0, 7); c.fill();
+    }
+    c.restore();
+    return;
+  }
+  if (sp.forma === "lula") {
+    /* tentáculos curtos, na frente */
+    c.strokeStyle = detalhe; c.lineWidth = Math.max(1.5, L * 0.06); c.lineCap = "round";
+    for (var lI = -2; lI <= 2; lI++) {
+      var lOnda = Math.sin(lI * 1.8) * L * 0.07;
+      c.beginPath();
+      c.moveTo(L * 0.14, lI * L * 0.07);
+      c.quadraticCurveTo(L * 0.36, lI * L * 0.10 + lOnda, L * 0.52, lI * L * 0.13 - lOnda);
+      c.stroke();
+    }
+    c.lineCap = "butt";
+    /* manto triangular */
+    c.fillStyle = corpo;
+    c.beginPath();
+    c.moveTo(-L * 0.62, 0);
+    c.quadraticCurveTo(-L * 0.30, -L * 0.30, L * 0.05, -L * 0.22);
+    c.quadraticCurveTo(L * 0.24, -L * 0.10, L * 0.24, 0);
+    c.quadraticCurveTo(L * 0.24, L * 0.10, L * 0.05, L * 0.22);
+    c.quadraticCurveTo(-L * 0.30, L * 0.30, -L * 0.62, 0);
+    c.fill();
+    /* nadadeiras do manto */
+    c.fillStyle = detalhe;
+    c.beginPath(); c.moveTo(-L * 0.44, -L * 0.14); c.lineTo(-L * 0.60, -L * 0.36); c.lineTo(-L * 0.24, -L * 0.24); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-L * 0.44, L * 0.14); c.lineTo(-L * 0.60, L * 0.36); c.lineTo(-L * 0.24, L * 0.24); c.closePath(); c.fill();
+    if (!silhueta) {
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(L * 0.06, -L * 0.03, L * 0.075, 0, 7); c.fill();
+      c.fillStyle = "#10131a"; c.beginPath(); c.arc(L * 0.08, -L * 0.03, L * 0.042, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,255,255,.28)";
+      [-0.34, -0.16].forEach(function (lx) { c.beginPath(); c.arc(L * lx, -L * 0.06, L * 0.04, 0, 7); c.fill(); });
+    }
+    c.restore();
+    return;
+  }
+  if (sp.forma === "tamboril") {
+    /* corpo redondo e achatado */
+    c.fillStyle = corpo;
+    c.beginPath(); c.arc(-L * 0.02, L * 0.03, L * 0.42, 0, 7); c.fill();
+    c.fillStyle = detalhe;
+    c.beginPath();
+    c.moveTo(-L * 0.40, L * 0.10); c.lineTo(-L * 0.66, L * 0.28); c.lineTo(-L * 0.58, L * 0.02); c.lineTo(-L * 0.64, -L * 0.24);
+    c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-L * 0.10, -L * 0.34); c.lineTo(L * 0.04, -L * 0.52); c.lineTo(L * 0.16, -L * 0.30); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(L * 0.02, L * 0.30); c.lineTo(L * 0.18, L * 0.48); c.lineTo(L * 0.26, L * 0.24); c.closePath(); c.fill();
+    if (!silhueta) {
+      /* a bocarra, aberta na frente */
+      c.fillStyle = "#241407";
+      c.beginPath(); c.arc(L * 0.20, L * 0.08, L * 0.21, -1.05, 1.05); c.closePath(); c.fill();
+      c.fillStyle = "#f3e6c8";
+      for (var dI = 0; dI < 3; dI++) {
+        var dA = -0.8 + dI * 0.55, dX = L * 0.20 + Math.cos(dA) * L * 0.20, dY = L * 0.08 + Math.sin(dA) * L * 0.20;
+        c.beginPath(); c.moveTo(dX - L * 0.03, dY); c.lineTo(dX + L * 0.03, dY); c.lineTo(dX, dY + L * 0.07); c.closePath(); c.fill();
+      }
+      /* olho */
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(L * 0.10, -L * 0.20, L * 0.065, 0, 7); c.fill();
+      c.fillStyle = "#10131a"; c.beginPath(); c.arc(L * 0.12, -L * 0.20, L * 0.035, 0, 7); c.fill();
+    }
+    /* a haste com a pontinha luminosa — a isca do tamboril */
+    c.strokeStyle = detalhe; c.lineWidth = Math.max(1, L * 0.04);
+    c.beginPath(); c.moveTo(L * 0.06, -L * 0.36); c.quadraticCurveTo(L * 0.26, -L * 0.58, L * 0.42, -L * 0.50); c.stroke();
+    if (!silhueta) {
+      c.fillStyle = "#ffd98a"; c.shadowColor = "rgba(255,200,90,.95)"; c.shadowBlur = 10;
+      c.beginPath(); c.arc(L * 0.44, -L * 0.48, L * 0.08, 0, 7); c.fill();
+      c.shadowBlur = 0;
+    } else {
+      c.fillStyle = detalhe; c.beginPath(); c.arc(L * 0.44, -L * 0.48, L * 0.07, 0, 7); c.fill();
+    }
+    c.restore();
+    return;
+  }
+  if (sp.forma === "ostra") {
+    /* valva de cima, aberta */
+    c.fillStyle = detalhe;
+    c.beginPath();
+    c.moveTo(-L * 0.40, -L * 0.02);
+    c.quadraticCurveTo(-L * 0.30, -L * 0.52, L * 0.10, -L * 0.55);
+    c.quadraticCurveTo(L * 0.38, -L * 0.50, L * 0.40, -L * 0.06);
+    c.quadraticCurveTo(0, -L * 0.20, -L * 0.40, -L * 0.02);
+    c.fill();
+    /* valva de baixo, a concha aberta */
+    c.fillStyle = corpo;
+    c.beginPath();
+    c.moveTo(-L * 0.46, -L * 0.04);
+    c.quadraticCurveTo(-L * 0.40, L * 0.34, 0, L * 0.38);
+    c.quadraticCurveTo(L * 0.40, L * 0.34, L * 0.46, -L * 0.04);
+    c.quadraticCurveTo(0, L * 0.10, -L * 0.46, -L * 0.04);
+    c.fill();
+    if (!silhueta) {
+      c.fillStyle = "rgba(253,246,236,.5)";
+      c.beginPath();
+      c.moveTo(-L * 0.34, -L * 0.02);
+      c.quadraticCurveTo(0, L * 0.16, L * 0.34, -L * 0.02);
+      c.quadraticCurveTo(0, L * 0.24, -L * 0.34, -L * 0.02);
+      c.fill();
+      /* a pérola, redonda e brilhante, no meio da ostra aberta */
+      c.fillStyle = "#fdf6ec"; c.shadowColor = "rgba(255,240,200,.95)"; c.shadowBlur = 10;
+      c.beginPath(); c.arc(0, L * 0.02, L * 0.16, 0, 7); c.fill();
+      c.shadowBlur = 0;
+      c.fillStyle = "rgba(255,255,255,.95)";
+      c.beginPath(); c.arc(-L * 0.05, -L * 0.03, L * 0.05, 0, 7); c.fill();
+    } else {
+      c.fillStyle = detalhe; c.beginPath(); c.arc(0, L * 0.02, L * 0.15, 0, 7); c.fill();
+    }
+    c.restore();
+    return;
+  }
   if (!silhueta && sp.id === "dourado") { c.shadowColor = "rgba(245,197,66,.85)"; c.shadowBlur = 16; }
   /* cauda */
   c.fillStyle = detalhe;
@@ -14426,6 +14939,13 @@ function drawFishShape(c, x, y, sp, dir, scale, silhueta) {
     if (sp.id === "dourado") { /* o anel da coroa de Magnus, na boca do lendário */
       c.strokeStyle = "#ffe9ad"; c.lineWidth = 2;
       c.beginPath(); c.arc(L * 0.62, L * 0.10, L * 0.09, 0, 7); c.stroke();
+    }
+    if (sp.forma === "lanterna") { /* v5.53: a haste com a luz do peixe-lanterna */
+      c.strokeStyle = detalhe; c.lineWidth = Math.max(1, L * 0.04);
+      c.beginPath(); c.moveTo(L * 0.30, -L * 0.30); c.quadraticCurveTo(L * 0.44, -L * 0.52, L * 0.56, -L * 0.44); c.stroke();
+      c.fillStyle = "#bfe8ff"; c.shadowColor = "rgba(160,220,255,.9)"; c.shadowBlur = 10;
+      c.beginPath(); c.arc(L * 0.58, -L * 0.42, L * 0.09, 0, 7); c.fill();
+      c.shadowBlur = 0;
     }
   }
   c.restore();
@@ -14538,8 +15058,23 @@ function fishDraw() {
     }
     c.restore();
   }
-  /* o piso do lago, aos 30 m */
-  var floorSy = FISH_MAX_M * FISH_PX_M - camY;
+  /* v5.53: a PRATELEIRA dos 30 m — o antigo fundo virou uma soleira
+     de pedra com a GARGANTA no meio, por onde a linha desce pro
+     abismo; o escudo espera sobre a prateleira, à esquerda */
+  var shelfSy = FISH_SHELF_M * FISH_PX_M - camY;
+  if (shelfSy < FISH_H && shelfSy > -30) {
+    c.fillStyle = "#241a10";
+    c.fillRect(0, shelfSy, FISH_W / 2 - 65, 14);
+    c.fillRect(FISH_W / 2 + 65, shelfSy, FISH_W / 2 - 65, 14);
+    c.fillStyle = "#3a2c1a";
+    c.fillRect(0, shelfSy, FISH_W / 2 - 65, 5);
+    c.fillRect(FISH_W / 2 + 65, shelfSy, FISH_W / 2 - 65, 5);
+    c.fillStyle = "rgba(255,255,255,.16)";
+    c.font = "700 10px Cinzel, serif"; c.textAlign = "center";
+    c.fillText("· A GARGANTA DO ABISMO ·", FISH_W / 2, shelfSy - 8);
+  }
+  /* o piso do lago, no fundo do abismo (200 m) */
+  var floorSy = FISH_LAKE_M * FISH_PX_M - camY;
   if (floorSy < FISH_H) {
     c.fillStyle = "#241a10";
     c.fillRect(0, floorSy, FISH_W, FISH_H - floorSy);
@@ -14550,11 +15085,11 @@ function fishDraw() {
     c.lineTo(FISH_W, floorSy + 10); c.lineTo(0, floorSy + 10); c.closePath(); c.fill();
     c.fillStyle = "rgba(255,255,255,.14)";
     c.font = "700 11px Cinzel, serif"; c.textAlign = "center";
-    c.fillText("· O FUNDO DO LAGO ·", FISH_W / 2, floorSy + 30);
+    c.fillText("· O FUNDO DO ABISMO ·", FISH_W / 2, floorSy + 30);
   }
   /* o ESCUDO no fundo, esperando resgate */
   if (f.shieldPresent && !f.shieldGot) {
-    var shY = FISH_MAX_M * FISH_PX_M - 16 - camY;
+    var shY = FISH_SHELF_M * FISH_PX_M - 16 - camY; /* v5.53: sobre a prateleira dos 30 m */
     if (shY > -30 && shY < FISH_H + 30) {
       var pulse = 1 + Math.sin(f.t * 3) * 0.05;
       drawShieldShape(c, f.shieldX, shY, 1.15 * pulse, true);
@@ -14574,6 +15109,25 @@ function fishDraw() {
   /* bolhas */
   c.fillStyle = "rgba(255,255,255,.4)";
   f.bubbles.forEach(function (b) { var sy = b.y - camY; if (sy > -6 && sy < FISH_H + 6) { c.beginPath(); c.arc(b.x, sy, b.r, 0, 7); c.fill(); } });
+  /* v5.54 — ESCURIDÃO PROGRESSIVA do fundo: camada escura SOBRE o
+     mundo (água, peixes, obstáculos e bolhas somem nela conforme
+     afunda), desenhada ANTES da linha, do barquinho, dos peixes
+     fisgados, do anzol, da régua e dos textos — esses ficam POR
+     CIMA, sempre legíveis, e o jogo segue jogável. O círculo de luz
+     ao redor do anzol tem o raio do nível da LANTERNA do jogador
+     (fishLuzRaio); o Farol de Magnus ainda reduz o alfa (fator). */
+  var alfaEsc = fishEscuridao(f.depth) * (FISH_LANTERNAS[fishLanternaNv()].fator || 1);
+  if (alfaEsc > 0.01) {
+    var hookSyEsc = f.hookY - camY;
+    var raioLuz = fishLuzRaio();
+    var outerR = Math.sqrt(Math.pow(Math.max(f.hookX, FISH_W - f.hookX), 2) + Math.pow(Math.max(hookSyEsc, FISH_H - hookSyEsc), 2)) + 4;
+    var dg = c.createRadialGradient(f.hookX, hookSyEsc, 0, f.hookX, hookSyEsc, outerR);
+    dg.addColorStop(0, "rgba(1,3,8,0)");
+    dg.addColorStop(Math.min(1, (raioLuz * 0.55) / outerR), "rgba(1,3,8,0)");
+    dg.addColorStop(Math.min(1, raioLuz / outerR), "rgba(1,3,8," + alfaEsc.toFixed(3) + ")");
+    dg.addColorStop(1, "rgba(1,3,8," + alfaEsc.toFixed(3) + ")");
+    c.fillStyle = dg; c.fillRect(0, 0, FISH_W, FISH_H);
+  }
   /* a linha, do barquinho até o anzol */
   var hookSy = f.hookY - camY;
   var surfSy = -camY;
@@ -14599,7 +15153,7 @@ function fishDraw() {
     drawFishShape(c, f.hookX + Math.sin(f.t * 6 + i * 2) * 3, hookSy + 16 + i * 17, ct.sp, i % 2 ? -1 : 1, 0.55, false);
   });
   /* o anzol, com a isca brilhando (no escuro, ela é a luz do pescador) */
-  var prof = clamp(f.depth / FISH_MAX_M, 0, 1);
+  var prof = clamp(f.depth / 45, 0, 1); /* v5.53: o brilho do anzol acende já no Fundo Escuro */
   if (prof > 0.45) {
     var hg = c.createRadialGradient(f.hookX, hookSy, 2, f.hookX, hookSy, 52);
     hg.addColorStop(0, "rgba(255,240,190,.34)"); hg.addColorStop(1, "rgba(255,240,190,0)");
@@ -14612,9 +15166,35 @@ function fishDraw() {
   c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 2); c.arc(-2.5, 2, 4.5, -0.4, 2.6); c.stroke();
   c.fillStyle = "#ffcf5c"; c.beginPath(); c.arc(0, -8, 3.4, 0, 7); c.fill();
   c.restore();
+  /* v5.55 — O BRILHO DA OSTRA DE PÉROLAS (pedido expresso do
+     Rafael: "seria legal ela brilhar na tela"): halo dourado
+     PULSANTE e faisquinhas ao redor, desenhados POR CIMA da
+     camada de escuridão da v5.54 — e o corpo da ostra é
+     redesenhado neste mesmo passe, pra não ficar apagado:
+     no fundo escuro do abismo, ela se vê brilhando de longe */
+  f.ents.forEach(function (e) {
+    if (e.gone || e.sp.id !== "ostra") return;
+    var osy = e.y - camY;
+    if (osy < -60 || osy > FISH_H + 60) return;
+    var pulso = 0.72 + Math.sin(f.t * 3.4) * 0.28;
+    var og = c.createRadialGradient(e.x, osy, 2, e.x, osy, 52);
+    og.addColorStop(0, "rgba(255,238,180," + (0.55 * pulso + 0.25).toFixed(3) + ")");
+    og.addColorStop(0.55, "rgba(245,197,66," + (0.30 * pulso).toFixed(3) + ")");
+    og.addColorStop(1, "rgba(245,197,66,0)");
+    c.fillStyle = og; c.beginPath(); c.arc(e.x, osy, 52, 0, 7); c.fill();
+    c.fillStyle = "rgba(255,244,200,.95)";
+    for (var sk = 0; sk < 6; sk++) {
+      var sa = f.t * 1.6 + sk * 1.047, sr2 = 30 + Math.sin(f.t * 2.2 + sk * 2.1) * 7;
+      var sxk = e.x + Math.cos(sa) * sr2, syk = osy + Math.sin(sa) * sr2 * 0.72, ss = 2.2 + Math.sin(f.t * 4 + sk) * 0.9;
+      c.beginPath();
+      c.moveTo(sxk, syk - ss); c.lineTo(sxk + ss * 0.38, syk - ss * 0.38); c.lineTo(sxk + ss, syk); c.lineTo(sxk + ss * 0.38, syk + ss * 0.38); c.lineTo(sxk, syk + ss); c.lineTo(sxk - ss * 0.38, syk + ss * 0.38); c.lineTo(sxk - ss, syk); c.lineTo(sxk - ss * 0.38, syk - ss * 0.38);
+      c.closePath(); c.fill();
+    }
+    drawFishShape(c, e.x, osy, e.sp, e.dir, 1, false);
+  });
   /* régua de profundidade, na borda direita */
   c.textAlign = "right";
-  for (var m = 0; m <= FISH_MAX_M; m += 2) {
+  for (var m = 0; m <= FISH_LAKE_M; m += 2) { /* v5.53: a régua desce o lago inteiro */
     var my = m * FISH_PX_M - camY;
     if (my < 8 || my > FISH_H - 4) continue;
     c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1;
@@ -14683,7 +15263,7 @@ function renderFishMissao() {
     + '<div class="fish-records">'
     + '<div class="nc-stat"><span>Maior profundidade</span><b>' + fishFmtM(pescaSave.bestDepth) + '</b></div>'
     + '<div class="nc-stat"><span>Maior peixe</span><b>' + (pescaSave.bestFishCm > 0 ? fishFmtCm(pescaSave.bestFishCm) : "—") + '</b></div>'
-    + '<div class="nc-stat"><span>Espécies no livro</span><b>' + speciesN + ' de 8</b></div>'
+    + '<div class="nc-stat"><span>Espécies no livro</span><b>' + speciesN + ' de ' + FISH_SPECIES.length + '</b> /* v5.53: total acompanha o Livro (12 com o abismo) */</div>'
     + '</div>';
   el.innerHTML = html;
   var go = document.getElementById("fishMissionGo");
@@ -14704,7 +15284,7 @@ function renderFishEncomendas() {
     var have = Math.min(pescaSave.encProg[it.id] || 0, it.qtd);
     html += '<div class="fish-catch-row"><canvas width="184" height="104" data-encfish="' + it.id + '"></canvas>'
       + '<div><div class="fc-name">' + sp.name + '</div>'
-      + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[sp.rar] + '">' + sp.rar + '</span> · ' + ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"][sp.layer] + '</div></div>'
+      + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[sp.rar] + '">' + sp.rar + '</span> · ' + FISH_LAYER_NAMES[sp.layer] + '</div></div>'
       + '<div class="fc-cm">' + have + '/' + it.qtd + '</div></div>';
   });
   html += '<p class="fish-mission-status">RECOMPENSA: +' + KIM_ENC_XP + ' XP DE PESCADOR</p>'
@@ -14759,7 +15339,7 @@ function renderFishPescador() {
 /* ---------- aba Livro dos Peixes ---------- */
 function renderFishLivro() {
   var el = document.getElementById("fishViewLivro");
-  var layerNames = ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"];
+  var layerNames = FISH_LAYER_NAMES;
   var html = '<div class="fish-sec-title">Livro dos Peixes do Lago</div><div class="fish-book-grid">';
   FISH_SPECIES.forEach(function (sp) {
     var b = pescaSave.book[sp.id];
@@ -14782,6 +15362,121 @@ function renderFishLivro() {
     c2.setTransform(2, 0, 0, 2, 0, 0);
     drawFishShape(c2, 46, 26, fishSpeciesById(cv.getAttribute("data-bookfish")), 1, 1.15, cv.getAttribute("data-silhueta") === "1");
   });
+}
+
+/* ---------- aba Loja da Pesca (v5.53) ---------- */
+/* Os três balcões do desenho do Rafael: LINHA (+10 m por compra,
+   preço crescente, teto 200 m), ISCAS (mais peixes por subida,
+   raros mais frequentes, feras liberadas) e PESO (capacidade em
+   kg). Compra gasta as moedas do caderno, salva na hora pelo
+   pescaStore() de sempre (local + nuvem) e tilinta com coinSound,
+   igual às outras compras do reino */
+var fishLojaMsg = null;
+function renderFishLoja() {
+  var el = document.getElementById("fishViewLoja");
+  if (!el) return;
+  var saldo = pescaSave.moedas || 0;
+  var html = '<div class="fish-sec-title">Loja da Pesca</div>'
+    + '<div class="shop-saldo">' + COIN_SVG + '<span>' + saldo + ' Moedas</span></div>';
+  if (fishLojaMsg) html += '<div class="fish-banner">' + fishLojaMsg.txt + '</div>';
+  /* LINHA */
+  var linha = fishLinhaMax();
+  var compras = Math.round((linha - LINHA_BASE_M) / LINHA_PASSO_M);
+  html += '<div class="fish-mission-card" style="margin-top:10px">'
+    + '<div class="fish-mission-status">LINHA DE PROFUNDIDADE</div>'
+    + '<p>Sua linha alcança <b>' + linha + ' m</b>. Cada compra desce <b>+10 m</b> — e a próxima custa mais que a anterior. Abaixo dos 30 m mora o abismo: o lago inteiro tem <b>200 m</b>.</p>';
+  if (linha >= LINHA_TETO_M) html += '<p class="fish-mission-status">LINHA MÁXIMA — você alcança o fundo do abismo.</p>';
+  else html += '<div class="fish-actions"><button class="big-btn" id="lojaLinhaBtn" type="button">Comprar +10 m de linha · ' + fishLinhaPreco(compras) + ' moedas</button></div>';
+  html += '</div>';
+  /* ISCAS */
+  var isc = fishIscaNv();
+  html += '<div class="fish-mission-card" style="margin-top:10px">'
+    + '<div class="fish-mission-status">ISCAS</div>'
+    + '<p>Isca melhor segura <b>mais peixes por subida</b>, chama os <b>raros e valiosos</b> e libera as feras do abismo.</p>';
+  FISH_ISCAS.forEach(function (it, i) {
+    html += '<div class="fish-perk' + (i === isc ? ' on' : '') + '"><div class="fp-nv">' + (i === 0 ? 'Base' : 'Nv ' + i) + '</div>'
+      + '<div><div class="fp-name">' + it.nome + (i === isc ? ' · A SUA' : '') + '</div>'
+      + '<div class="fp-desc">' + it.desc + (it.preco > 0 ? ' · ' + it.preco + ' moedas' : '') + '</div></div></div>';
+  });
+  if (isc + 1 < FISH_ISCAS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaIscaBtn" type="button">Comprar ' + FISH_ISCAS[isc + 1].nome + ' · ' + FISH_ISCAS[isc + 1].preco + ' moedas</button></div>';
+  else html += '<p class="fish-mission-status">ISCA MÁXIMA — o lago inteiro sente o cheiro.</p>';
+  html += '</div>';
+  /* PESO */
+  var pn = fishPesoNv();
+  html += '<div class="fish-mission-card" style="margin-top:10px">'
+    + '<div class="fish-mission-status">EQUIPAMENTO DE PESO</div>'
+    + '<p>Peixe mais pesado que a capacidade do equipamento <b>escapa</b> na fisgada. O seu aguenta <b>' + fishFmtKg(fishCapacidade()) + '</b> — o Polvo do Abismo pesa 16 a 34 kg; o Tubarão Ancestral, 95 a 160 kg.</p>';
+  FISH_PESO_NIVEIS.forEach(function (it, i) {
+    html += '<div class="fish-perk' + (i === pn ? ' on' : '') + '"><div class="fp-nv">' + (i === 0 ? 'Base' : 'Nv ' + i) + '</div>'
+      + '<div><div class="fp-name">' + it.nome + (i === pn ? ' · O SEU' : '') + '</div>'
+      + '<div class="fp-desc">Aguenta peixes de até ' + it.capacidade + ' kg' + (it.preco > 0 ? ' · ' + it.preco + ' moedas' : '') + '</div></div></div>';
+  });
+  if (pn + 1 < FISH_PESO_NIVEIS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaPesoBtn" type="button">Comprar ' + FISH_PESO_NIVEIS[pn + 1].nome + ' · ' + FISH_PESO_NIVEIS[pn + 1].preco + ' moedas</button></div>';
+  else html += '<p class="fish-mission-status">EQUIPAMENTO MÁXIMO — nem o Tubarão Ancestral escapa.</p>';
+  html += '</div>';
+  /* LANTERNA (v5.54: quarto balcão) */
+  var ln = fishLanternaNv();
+  html += '<div class="fish-mission-card" style="margin-top:10px">'
+    + '<div class="fish-mission-status">LANTERNA DA ISCA</div>'
+    + '<p>O fundo do lago <b>escurece de verdade</b> conforme você desce — bem fundo, quase nada se enxerga longe do anzol. A lanterna presa à isca clareia o caminho: <b>cada nível aumenta a luz</b> ao redor do anzol. Sem lanterna, só o brilho da isca; no nível máximo, a área ao redor fica bem clara.</p>';
+  FISH_LANTERNAS.forEach(function (it, i) {
+    html += '<div class="fish-perk' + (i === ln ? ' on' : '') + '"><div class="fp-nv">' + (i === 0 ? 'Base' : 'Nv ' + i) + '</div>'
+      + '<div><div class="fp-name">' + it.nome + (i === ln ? ' · A SUA' : '') + '</div>'
+      + '<div class="fp-desc">Luz ao redor do anzol: ' + it.raio + ' px' + (it.fator < 1 ? ' · e a escuridão ao redor cai' : '') + (it.preco > 0 ? ' · ' + it.preco + ' moedas' : '') + '</div></div></div>';
+  });
+  if (ln + 1 < FISH_LANTERNAS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaLanternaBtn" type="button">Comprar ' + FISH_LANTERNAS[ln + 1].nome + ' · ' + FISH_LANTERNAS[ln + 1].preco + ' moedas</button></div>';
+  else html += '<p class="fish-mission-status">LANTERNA MÁXIMA — o Farol de Magnus acende o abismo.</p>';
+  html += '</div>';
+  el.innerHTML = html;
+  var bL = document.getElementById("lojaLinhaBtn");
+  if (bL) bL.addEventListener("click", function () { fishLojaComprar("linha"); });
+  var bI = document.getElementById("lojaIscaBtn");
+  if (bI) bI.addEventListener("click", function () { fishLojaComprar("isca"); });
+  var bP = document.getElementById("lojaPesoBtn");
+  if (bP) bP.addEventListener("click", function () { fishLojaComprar("peso"); });
+  var bLan = document.getElementById("lojaLanternaBtn");
+  if (bLan) bLan.addEventListener("click", function () { fishLojaComprar("lanterna"); });
+}
+function fishLojaComprar(tipo) {
+  initAudio();
+  var saldo = pescaSave.moedas || 0;
+  function falta(preco) {
+    fishLojaMsg = { txt: 'Moedas insuficientes: <b>faltam ' + (preco - saldo) + ' moedas</b>. Pesque e venda o cesto na Feira de Alimentos, na quadra leste.' };
+    renderFishLoja();
+  }
+  if (tipo === "linha") {
+    var linha = fishLinhaMax();
+    if (linha >= LINHA_TETO_M) return;
+    var precoL = fishLinhaPreco(Math.round((linha - LINHA_BASE_M) / LINHA_PASSO_M));
+    if (saldo < precoL) return falta(precoL);
+    pescaSave.moedas = saldo - precoL;
+    pescaSave.linha = linha + LINHA_PASSO_M;
+    fishLojaMsg = { txt: 'Linha comprida na vara: agora você alcança <b>' + pescaSave.linha + ' m</b>! Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
+  } else if (tipo === "isca") {
+    var proxI = fishIscaNv() + 1;
+    if (proxI >= FISH_ISCAS.length) return;
+    if (saldo < FISH_ISCAS[proxI].preco) return falta(FISH_ISCAS[proxI].preco);
+    pescaSave.moedas = saldo - FISH_ISCAS[proxI].preco;
+    pescaSave.isca = proxI;
+    fishLojaMsg = { txt: '<b>' + FISH_ISCAS[proxI].nome + '</b> na vara! ' + FISH_ISCAS[proxI].desc + ' Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
+  } else if (tipo === "peso") {
+    var proxP = fishPesoNv() + 1;
+    if (proxP >= FISH_PESO_NIVEIS.length) return;
+    if (saldo < FISH_PESO_NIVEIS[proxP].preco) return falta(FISH_PESO_NIVEIS[proxP].preco);
+    pescaSave.moedas = saldo - FISH_PESO_NIVEIS[proxP].preco;
+    pescaSave.pesoNv = proxP;
+    fishLojaMsg = { txt: '<b>' + FISH_PESO_NIVEIS[proxP].nome + '</b> vestida: agora você aguenta peixes de até <b>' + FISH_PESO_NIVEIS[proxP].capacidade + ' kg</b>. Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
+  } else if (tipo === "lanterna") {
+    var proxLan = fishLanternaNv() + 1;
+    if (proxLan >= FISH_LANTERNAS.length) return;
+    if (saldo < FISH_LANTERNAS[proxLan].preco) return falta(FISH_LANTERNAS[proxLan].preco);
+    pescaSave.moedas = saldo - FISH_LANTERNAS[proxLan].preco;
+    pescaSave.lanterna = proxLan;
+    fishLojaMsg = { txt: '<b>' + FISH_LANTERNAS[proxLan].nome + '</b> presa à isca: a luz ao redor do anzol agora alcança <b>' + FISH_LANTERNAS[proxLan].raio + ' px</b>. Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
+  } else return;
+  pescaStore();
+  coinSound();
+  renderFishLoja();
 }
 
 /* ---------- aba Ranking ---------- */
@@ -14829,12 +15524,25 @@ function renderFishRanking() {
     for (var sa in semMap) semRows.push({ at: sa, pontos: semMap[sa] });
     semRows.sort(function (x, y) { return y.pontos - x.pontos; });
   }
-  var showRows = (fishRankModo === "semana") ? semRows : rows;
+  /* v5.53 — modo SEMANA PASSADA: mesma montagem da semana, com o
+     placar ARQUIVADO (do próprio caderno, se o arquivo é da semana
+     passada, + o global do servidor via worker v3.9) */
+  var pasRows = [];
+  if (fishRankModo === "passada") {
+    var pasMap = {};
+    function putPas(at, pontos) { if (typeof at === "string" && pontos > 0 && (pasMap[at] || 0) < pontos) pasMap[at] = pontos; }
+    if (identity && pescaSave.semanaPassada && pescaSave.semanaPassada.chave === semanaChaveAnterior()) putPas(identity.at, pescaSave.semanaPassada.pesca || 0);
+    rankGlobalPassadaPescaRows().forEach(function (g) { putPas(g.at, g.pontos); });
+    for (var pa in pasMap) pasRows.push({ at: pa, pontos: pasMap[pa] });
+    pasRows.sort(function (x, y) { return y.pontos - x.pontos; });
+  }
+  var showRows = (fishRankModo === "semana") ? semRows : ((fishRankModo === "passada") ? pasRows : rows);
   /* v5.51: no topo, a alternância Semana/Geral (botões .fish-tab,
      `on` no modo ativo) */
   var html = '<div class="fish-tabs" style="margin-top:0;margin-bottom:10px">'
     + '<button class="fish-tab' + (fishRankModo === "semana" ? " on" : "") + '" id="fishRankSemanaBtn" type="button">Semana</button>'
-    + '<button class="fish-tab' + (fishRankModo === "geral" ? " on" : "") + '" id="fishRankGeralBtn" type="button">Geral</button></div>';
+    + '<button class="fish-tab' + (fishRankModo === "geral" ? " on" : "") + '" id="fishRankGeralBtn" type="button">Geral</button>'
+    + '<button class="fish-tab' + (fishRankModo === "passada" ? " on" : "") + '" id="fishRankPassadaBtn" type="button">Semana passada</button></div>';
   html += '<table class="rank-table"><thead><tr><th>#</th><th>Jogador</th><th class="score">Pontos</th></tr></thead><tbody>';
   if (!showRows.length) {
     html += '<tr><td class="empty" colspan="3">—</td></tr>';
@@ -14843,7 +15551,7 @@ function renderFishRanking() {
       var me = identity && row.at === identity.at;
       /* v5.51: na semana a coluna mostra o número INTEIRO de pontos
          somados; no geral, o formato de sempre (cm/profundidade) */
-      var score = (fishRankModo === "semana") ? row.pontos : (row.cm > 0 ? fishFmtCm(row.cm) : fishFmtM(row.prof));
+      var score = (fishRankModo !== "geral") ? row.pontos : (row.cm > 0 ? fishFmtCm(row.cm) : fishFmtM(row.prof)); /* v5.53: semana passada também é por pontos */
       html += '<tr' + (me ? ' class="me"' : '') + '><td class="pos">' + (i + 1) + 'º</td>'
         + '<td class="at">' + fishEsc(row.at) + '</td>'
         + '<td class="score">' + score + '</td></tr>';
@@ -14857,6 +15565,7 @@ function renderFishRanking() {
      alternância são religados aqui, trocando o modo e redesenhando */
   document.getElementById("fishRankSemanaBtn").addEventListener("click", function () { initAudio(); fishRankModo = "semana"; renderFishRanking(); });
   document.getElementById("fishRankGeralBtn").addEventListener("click", function () { initAudio(); fishRankModo = "geral"; renderFishRanking(); });
+  document.getElementById("fishRankPassadaBtn").addEventListener("click", function () { initAudio(); fishRankModo = "passada"; renderFishRanking(); }); /* v5.53 */
   /* busca o ranking global uma vez (cache de 30s) e redesenha
      quando ele chega, se a aba Ranking continua aberta */
   if (cloudUser && (!rankGlobal.data || Date.now() - rankGlobal.t > 30000)) {
