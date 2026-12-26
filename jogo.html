@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.44</title>
+    <title>Joguinho de Emberule — Amostra v5.52</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1488,7 +1488,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.44</span></div>
+        <div><span class="ver-badge">v5.52</span></div>
       </div>
     </div>
 
@@ -1566,7 +1566,7 @@
             <span id="fishSnag">Enroscos <b>0/3</b></span>
             <span>Peixes <b id="fishCatchN">0/3</b></span>
           </div>
-          <div class="fish-lvl-line" id="fishLvlLine">Pescador <b>Nv 1</b> · +0 XP nesta descida</div>
+          <div class="fish-lvl-line" id="fishLvlLine">Pescador <b>Nv 1</b> · +0 XP nesta descida · <b>0 pts</b> na semana</div>
           <div class="fish-mission-chip hidden" id="fishMissionChip">Missão da Kim ativa: desça até o fundo do lago (30 m) e resgate o <b>Escudo</b>.</div>
           <div class="fish-canvas-wrap">
             <canvas id="fishCanvas" width="720" height="1040" aria-label="Corte vertical do lago: arraste o dedo pra guiar o anzol"></canvas>
@@ -9790,6 +9790,22 @@ var FISH_RAR_CLASS = { "Comum": "rar-comum", "Incomum": "rar-incomum", "Raro": "
    Alimentos (por peixe). O Dourado de Magnus NÃO tem preço: é troféu,
    não entra no cesto e não se vende. E os preços das conquistas. */
 var FISH_PRECOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14 };
+/* v5.51 — PONTOS DO RANKING SEMANAL DA PESCA (decreto do Rafael,
+   2026-12-26): cada peixe pescado soma estes pontos no placar da
+   SEMANA (pescaSave.semana.pesca). É tabela SEPARADA dos preços de
+   venda acima — preço nenhum muda. O Dourado entra aqui com 50:
+   ele segue troféu, não se vende; a captura só soma os 50 pontos. */
+var FISH_PONTOS = { lambari: 2, tilapia: 3, carpa: 5, truta: 5, bagre: 6, traira: 10, lucio: 14, dourado: 50 };
+/* v5.52 — EXIBIÇÃO DOS PONTOS NA PESCA (pedido do Rafael, 2026-12-26:
+   "pode deixar metros e a pontuação por peixe tambem"): os METROS
+   (profundidade) seguem exibidos exatamente como já eram — nada
+   muda neles — e os pontos DESTA tabela passam a aparecer TAMBÉM
+   pro jogador: no texto flutuante da captura, nas linhas do
+   resultado da descida (junto do +XP), no cesto da Feira de
+   Alimentos (junto das moedas) e, como total da semana
+   (pescaSave.semana.pesca), na linha do HUD da pesca. É SÓ
+   exibição: a soma semanal da v5.51, os preços (FISH_PRECOS),
+   as moedas e os recordes não mudam em nada. */
 /* v4.9 — TABELA DE FLECHAS da barraca (Rafael, 2026-12-22): três opções,
    substituindo o pacote único de 10 por 15 da v4.7 */
 var FLECHA_OPCOES = [
@@ -9807,6 +9823,23 @@ function fishFmtCm(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".",
 
 /* ---------- caderno de pesca do jogador (salvo no aparelho, por @) ---------- */
 function pescaChave() { return identity ? identity.at.replace(/^@+/, "").toLowerCase() : "visitante"; }
+/* v5.51 — A SEMANA DO REINO (decreto do Rafael, 2026-12-26): a semana
+   vai de DOMINGO 00:00 a SÁBADO 23:59 em America/Sao_Paulo. A chave
+   da semana é a data do DOMINGO corrente ("AAAA-MM-DD"), calculada
+   com UTC-3 fixo (sem horário de verão): desloca o relógio em -3h,
+   volta pro domingo via getUTCDay/setUTCDate e fatia o ISO. O estado
+   semanal mora DENTRO do caderno (pescaSave.semana): quando a chave
+   salva é de outra semana, a leitura já devolve tudo zerado — a
+   virada acontece sozinha, sem tocar em NENHUM recorde de todos os
+   tempos, e o campo sobe pra nuvem pelo fluxo de save de sempre. */
+function semanaChaveAtual() {
+  var d = new Date(Date.now() - 3 * 60 * 60 * 1000);
+  d.setUTCDate(d.getUTCDate() - d.getUTCDay());
+  return d.toISOString().slice(0, 10);
+}
+function semanaZerada() {
+  return { chave: semanaChaveAtual(), treino_arco: 0, treino_espada: 0, treino_escudo: 0, treino_circuito: 0, pesca: 0 };
+}
 function pescaLoad() {
   var d = lsGet("emberule_pesca_" + pescaChave());
   if (!d || typeof d !== "object") d = {};
@@ -9833,6 +9866,22 @@ function pescaLoad() {
          boolean espada passa a ser derivado da quantidade (>= 1).
        · MÃOS: espada salva nas duas mãos com menos de 2 espadas no
          inventário perde a mão direita — item fantasma não equipa. */
+  /* v5.51 — ESTADO SEMANAL na leitura: se o campo semana existe e a
+     chave dele é a semana CORRENTE, aproveita os números (inteiros
+     >= 0, mesmo padrão defensivo dos treino_*); se a chave é de
+     outra semana ou o campo não existe, a semana nasce zerada —
+     a virada zera AQUI, sem tocar em nenhum campo de todos os tempos */
+  var semanaLida = semanaZerada();
+  if (d.semana && typeof d.semana === "object" && d.semana.chave === semanaChaveAtual()) {
+    semanaLida = {
+      chave: d.semana.chave,
+      treino_arco: (typeof d.semana.treino_arco === "number" && d.semana.treino_arco > 0) ? Math.floor(d.semana.treino_arco) : 0,
+      treino_espada: (typeof d.semana.treino_espada === "number" && d.semana.treino_espada > 0) ? Math.floor(d.semana.treino_espada) : 0,
+      treino_escudo: (typeof d.semana.treino_escudo === "number" && d.semana.treino_escudo > 0) ? Math.floor(d.semana.treino_escudo) : 0,
+      treino_circuito: (typeof d.semana.treino_circuito === "number" && d.semana.treino_circuito > 0) ? Math.floor(d.semana.treino_circuito) : 0,
+      pesca: (typeof d.semana.pesca === "number" && d.semana.pesca > 0) ? Math.floor(d.semana.pesca) : 0
+    };
+  }
   var temEscudo = !!d.shield;
   var missaoOk = (d.mission === "aceita" || d.mission === "concluida") ? d.mission : "oferecida";
   if (temEscudo) missaoOk = "concluida";
@@ -9883,7 +9932,11 @@ function pescaLoad() {
     treino_arco: (typeof d.treino_arco === "number" && d.treino_arco > 0) ? Math.floor(d.treino_arco) : 0,
     treino_espada: (typeof d.treino_espada === "number" && d.treino_espada > 0) ? Math.floor(d.treino_espada) : 0,
     treino_escudo: (typeof d.treino_escudo === "number" && d.treino_escudo > 0) ? Math.floor(d.treino_escudo) : 0,
-    treino_circuito: (typeof d.treino_circuito === "number" && d.treino_circuito > 0) ? Math.floor(d.treino_circuito) : 0
+    treino_circuito: (typeof d.treino_circuito === "number" && d.treino_circuito > 0) ? Math.floor(d.treino_circuito) : 0,
+    /* v5.51 — O PLACAR DA SEMANA (melhor marca da semana em cada
+       minijogo + pontos somados da pesca), lido/zerado acima. Mora
+       no mesmo caderno, então sobe pra nuvem junto com o resto */
+    semana: semanaLida
   };
 }
 var pescaSave = pescaLoad();
@@ -10224,7 +10277,7 @@ function renderShop() {
       var tot = q * FISH_PRECOS[sp.id];
       html += "<div class=\"shop-row\"><canvas width=\"148\" height=\"84\" data-shopish=\"" + sp.id + "\"></canvas>"
         + "<div><div class=\"sr-name\">" + sp.name + "</div>"
-        + "<div class=\"sr-meta\">×" + q + " no cesto · " + FISH_PRECOS[sp.id] + " moedas cada</div></div>"
+        + "<div class=\"sr-meta\">×" + q + " no cesto · " + FISH_PRECOS[sp.id] + " moedas cada · " + (FISH_PONTOS[sp.id] || 0) + " pts cada</div></div>" /* v5.52: pontos da espécie junto das moedas no cesto */
         + "<button class=\"shop-btn sr-buy\" type=\"button\" data-vender=\"" + sp.id + "\">Vender · " + tot + "</button></div>";
     });
     if (!algum) {
@@ -10616,7 +10669,15 @@ function trainFinish(quitEarly) {
   var g = train.g, recKey = g.rec;
   var old = pescaSave[recKey] || 0;
   var isRec = train.score > old;
-  if (isRec) { pescaSave[recKey] = train.score; pescaStore(); }
+  /* v5.51 — a MELHOR MARCA DA SEMANA anda junto: se a pontuação
+     supera o placar semanal deste minijogo, ele atualiza também —
+     e o caderno salva quando QUALQUER um dos dois recordes muda
+     (antes o store só acontecia com recorde de todos os tempos) */
+  var semOld = (pescaSave.semana && typeof pescaSave.semana[recKey] === "number") ? pescaSave.semana[recKey] : 0;
+  var isSemRec = train.score > semOld;
+  if (isRec) pescaSave[recKey] = train.score;
+  if (isSemRec && pescaSave.semana) pescaSave.semana[recKey] = train.score;
+  if (isRec || isSemRec) pescaStore();
   var el = document.getElementById("trainResult"), html = "";
   html += "<div class=\"fish-banner" + (isRec ? " levelup" : "") + "\"><b>" + (quitEarly ? "Treino encerrado." : "Fim do treino!") + "</b> "
     + "Pontuação: <b>" + train.score + "</b>. "
@@ -10659,6 +10720,9 @@ function trainFinish(quitEarly) {
 var trainRankOpen = false;
 var trainRankReturn = "menu";
 var trainRankGame = null;
+/* v5.51: alternância Semana/Geral do ranking de treino — o padrão é
+   "geral" (o ranking de todos os tempos de sempre) */
+var trainRankModo = "geral";
 var rankGlobal = { t: 0, data: null, pending: null };
 function rankFetchGlobal(force) {
   if (!cloudUser || !cloudPass) return Promise.resolve(null);
@@ -10710,6 +10774,34 @@ function rankGlobalPescaRows() {
   }
   return out;
 }
+/* v5.51 — RANKING SEMANAL GLOBAL: o POST /ranking passa a devolver
+   também semana: { chave, treinos: { treino_*: [{u, rec}] }, pesca:
+   [{u, pontos}] }. Leitores tolerantes, no mesmo estilo dos de cima:
+   aceitam u|at e rec|valor|score (treino) e u|at e pontos (pesca).
+   Se o servidor ainda for o antigo e `semana` não vier na resposta,
+   devolvem vazio — as tabelas da semana mostram então só o placar
+   do próprio jogador, vindo do save local, sem erro nenhum. */
+function rankGlobalSemanaTreinoRows(recKey) {
+  var d = rankGlobal.data; if (!d || !d.semana || !d.semana.treinos) return [];
+  var arr = d.semana.treinos[recKey] || [];
+  var out = [];
+  if (arr && arr.length) for (var i = 0; i < arr.length; i++) {
+    var r = arr[i] || {};
+    var at = r.u || r.at, rec = (typeof r.rec === "number") ? r.rec : ((typeof r.valor === "number") ? r.valor : r.score);
+    if (typeof at === "string" && typeof rec === "number" && isFinite(rec)) out.push({ at: at, rec: Math.floor(rec) });
+  }
+  return out;
+}
+function rankGlobalSemanaPescaRows() {
+  var d = rankGlobal.data; if (!d || !d.semana || !d.semana.pesca || !d.semana.pesca.length) return [];
+  var out = [];
+  for (var i = 0; i < d.semana.pesca.length; i++) {
+    var r = d.semana.pesca[i] || {};
+    var at = r.u || r.at;
+    if (typeof at === "string" && typeof r.pontos === "number" && isFinite(r.pontos)) out.push({ at: at, pontos: Math.floor(r.pontos) });
+  }
+  return out;
+}
 function nivelDeXp(xp) {
   var n = 1;
   for (var i = 0; i < FISH_LEVEL_XP.length; i++) if ((xp || 0) >= FISH_LEVEL_XP[i]) n = i + 1;
@@ -10753,6 +10845,20 @@ function treinoRankRows(g) {
   rows.sort(function (x, y) { return y.rec - x.rec; });
   return rows;
 }
+/* v5.51 — linhas do ranking SEMANAL de um minijogo: a melhor marca
+   da semana do próprio jogador (do caderno, só com login, como no
+   geral) mesclada com o ranking semanal global do servidor, pelo
+   maior valor de cada @, do maior pro menor */
+function treinoSemanaRows(g) {
+  var map = {};
+  function put(at, rec) { if (typeof at === "string" && rec > 0 && (map[at] || 0) < rec) map[at] = rec; }
+  if (identity && pescaSave.semana) put(identity.at, pescaSave.semana[g.rec] || 0);
+  rankGlobalSemanaTreinoRows(g.rec).forEach(function (r) { put(r.at, r.rec); });
+  var rows = [];
+  for (var a in map) rows.push({ at: a, rec: map[a] });
+  rows.sort(function (x, y) { return y.rec - x.rec; });
+  return rows;
+}
 function trainShowRanking(gameId, from) {
   var g = trainGameById(gameId);
   if (!g) return;
@@ -10773,8 +10879,14 @@ function trainRenderRanking(gameId) {
   var g = trainGameById(gameId);
   var el = document.getElementById("trainRankingBody");
   if (!g || !el) return;
-  var rows = treinoRankRows(g);
-  var html = '<table class="rank-table"><thead><tr><th>#</th><th>Jogador</th><th class="score">Pontos</th></tr></thead><tbody>';
+  /* v5.51: no topo, a alternância Semana/Geral (botões .fish-tab,
+     `on` no modo ativo); no modo "semana" as linhas são as melhores
+     marcas DESTA semana, no "geral" o ranking de sempre */
+  var rows = (trainRankModo === "semana") ? treinoSemanaRows(g) : treinoRankRows(g);
+  var html = '<div class="fish-tabs" style="margin-top:0;margin-bottom:10px">'
+    + '<button class="fish-tab' + (trainRankModo === "semana" ? " on" : "") + '" id="trainRankSemanaBtn" type="button">Semana</button>'
+    + '<button class="fish-tab' + (trainRankModo === "geral" ? " on" : "") + '" id="trainRankGeralBtn" type="button">Geral</button></div>';
+  html += '<table class="rank-table"><thead><tr><th>#</th><th>Jogador</th><th class="score">Pontos</th></tr></thead><tbody>';
   if (!rows.length) {
     html += '<tr><td class="empty" colspan="3">—</td></tr>';
   } else {
@@ -10789,6 +10901,10 @@ function trainRenderRanking(gameId) {
   /* v5.40: visitante vê o aviso pra entrar pro reino; morador não */
   if (!identity) html += '<p class="rank-guest-note">Pra aparecer no ranking, siga no Instagram e entre pro reino.</p>';
   el.innerHTML = html;
+  /* v5.51: o corpo é reconstruído a cada render — os cliques da
+     alternância são religados aqui, trocando o modo e redesenhando */
+  document.getElementById("trainRankSemanaBtn").addEventListener("click", function () { initAudio(); trainRankModo = "semana"; trainRenderRanking(gameId); });
+  document.getElementById("trainRankGeralBtn").addEventListener("click", function () { initAudio(); trainRankModo = "geral"; trainRenderRanking(gameId); });
 }
 function trainHideRanking() {
   trainRankOpen = false;
@@ -14056,14 +14172,14 @@ function fishCollide() {
       if (f.phase === "down") {
         e.gone = true;
         f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp) });
-        fishFloat(e.x, e.y - 20, "Fisgou: " + e.sp.name + "!", "#ffe9ad");
+        fishFloat(e.x, e.y - 20, "Fisgou: " + e.sp.name + "! +" + (FISH_PONTOS[e.sp.id] || 0) + " pts", "#ffe9ad"); /* v5.52: pontos do peixe junto do aviso da fisgada */
         fishCatchSound();
         fishStartUp();
         return;
       } else if (f.catch.length < fishCatchLimit()) { /* v4.5: 3, ou 4 com o Anzol Duplo (Nv 3) */
         e.gone = true;
         f.catch.push({ sp: e.sp, cm: fishRollCm(e.sp) });
-        fishFloat(e.x, e.y - 20, "+ " + e.sp.name, "#ffe9ad");
+        fishFloat(e.x, e.y - 20, "+ " + e.sp.name + " · +" + (FISH_PONTOS[e.sp.id] || 0) + " pts", "#ffe9ad"); /* v5.52: pontos do peixe junto do aviso da subida */
         fishCatchSound();
         return;
       }
@@ -14135,6 +14251,11 @@ function fishFinish(reason) {
     var xpF = (c.sp.xp || 0) + (isNew ? FISH_XP_NOVA : 0);
     pescaSave.xp = (pescaSave.xp || 0) + xpF;
     xpPartida += xpF;
+    /* v5.51 — PONTOS DA SEMANA: todo peixe que subiu soma os pontos
+       da espécie (FISH_PONTOS) no placar semanal da pesca — o
+       Dourado incluído, com os 50 dele. O pescaStore() do fim da
+       função persiste junto com o resto */
+    if (pescaSave.semana) pescaSave.semana.pesca = (pescaSave.semana.pesca || 0) + (FISH_PONTOS[c.sp.id] || 0);
     xpLinhas.push({ sp: c.sp, cm: c.cm, xp: xpF, novo: isNew });
     if (c.sp.id === "dourado") { pescaSave.dourado = (pescaSave.dourado || 0) + 1; douNesta++; }
     /* v4.7 — CESTO: a prioridade é da encomenda da Kim. O peixe que
@@ -14189,7 +14310,7 @@ function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound
       html += '<div class="fish-catch-row"><canvas width="184" height="104" data-fishrow="' + c.sp.id + '"></canvas>'
         + '<div><div class="fc-name">' + c.sp.name + (c.novo ? '<span class="fc-new">NOVO!</span>' : '') + '</div>'
         + '<div class="fc-meta"><span class="' + FISH_RAR_CLASS[c.sp.rar] + '">' + c.sp.rar + '</span> · ' + ["Margem Clara", "Águas Verdes", "Fundo Escuro", "O Fundo (30 m)"][c.sp.layer]
-        + ' · <b>+' + c.xp + ' XP</b>' + (c.novo ? ' (inclui +' + FISH_XP_NOVA + ' de espécie nova)' : '') + '</div></div>'
+        + ' · <b>+' + c.xp + ' XP</b> · <b>+' + (FISH_PONTOS[c.sp.id] || 0) + ' pts</b>' + (c.novo ? ' (inclui +' + FISH_XP_NOVA + ' de espécie nova)' : '') + '</div></div>' /* v5.52: pontos do peixe junto do +XP da linha */
         + '<div class="fc-cm">' + fishFmtCm(c.cm) + '</div></div>';
     });
   }
@@ -14245,7 +14366,10 @@ function fishHud() {
   var snagTxt = fish.snagsDown + "/3";
   var lim = fishCatchLimit();
   var nv = pescaNivel(), runXp = fishRunXp(fish);
-  var key = fish.depth.toFixed(1) + "|" + fish.lineMax + "|" + snagTxt + "|" + fish.catch.length + "|" + lim + "|" + nv + "|" + runXp;
+  /* v5.52: o total de pontos da SEMANA (pescaSave.semana.pesca) entra
+     na chave do cache pra linha atualizar assim que a descida fecha */
+  var semPts = (pescaSave.semana && pescaSave.semana.pesca) || 0;
+  var key = fish.depth.toFixed(1) + "|" + fish.lineMax + "|" + snagTxt + "|" + fish.catch.length + "|" + lim + "|" + nv + "|" + runXp + "|" + semPts;
   if (key === fishHudCache) return;
   fishHudCache = key;
   document.getElementById("fishDepth").textContent = fishFmtM(fish.depth);
@@ -14256,7 +14380,7 @@ function fishHud() {
   document.getElementById("fishCatchN").textContent = fish.catch.length + "/" + lim;
   /* v4.5: a linha do nível mora FORA da grade 2×2 (altura fixa própria):
      a grade continua intocada e sem tremer, como na v4.3 */
-  document.getElementById("fishLvlLine").innerHTML = "Pescador <b>Nv " + nv + "</b> · +" + runXp + " XP nesta descida";
+  document.getElementById("fishLvlLine").innerHTML = "Pescador <b>Nv " + nv + "</b> · +" + runXp + " XP nesta descida · <b>" + semPts + " pts</b> na semana"; /* v5.52: total semanal de pontos na mesma linha, mesmo estilo */
 }
 
 /* ---------- desenho dos peixes, do escudo e dos obstáculos ---------- */
@@ -14662,6 +14786,9 @@ function renderFishLivro() {
 
 /* ---------- aba Ranking ---------- */
 var FISH_SHIELD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z" fill="currentColor" fill-opacity=".25"/></svg>';
+/* v5.51: alternância Semana/Geral do ranking da pesca — o padrão é
+   "geral" (o ranking de todos os tempos de sempre) */
+var fishRankModo = "geral";
 function renderFishRanking() {
   var el = document.getElementById("fishViewRanking");
   /* v5.38: o ranking da pesca agora MESCLA o ranking GLOBAL do
@@ -14688,13 +14815,35 @@ function renderFishRanking() {
   var rows = [];
   for (var a in map) rows.push(map[a]);
   rows.sort(function (x, y) { return (y.cm - x.cm) || (y.prof - x.prof); });
-  var html = '<table class="rank-table"><thead><tr><th>#</th><th>Jogador</th><th class="score">Pontos</th></tr></thead><tbody>';
-  if (!rows.length) {
+  /* v5.51 — modo SEMANA: as linhas são {at, pontos} — os pontos
+     somados da semana do próprio jogador (do caderno, só com
+     login, como no geral) mesclados com o ranking semanal global
+     do servidor, pelo maior valor de cada @; só entra quem tem
+     pontos > 0, do maior pro menor */
+  var semRows = [];
+  if (fishRankModo === "semana") {
+    var semMap = {};
+    function putSem(at, pontos) { if (typeof at === "string" && pontos > 0 && (semMap[at] || 0) < pontos) semMap[at] = pontos; }
+    if (identity && pescaSave.semana) putSem(identity.at, pescaSave.semana.pesca || 0);
+    rankGlobalSemanaPescaRows().forEach(function (g) { putSem(g.at, g.pontos); });
+    for (var sa in semMap) semRows.push({ at: sa, pontos: semMap[sa] });
+    semRows.sort(function (x, y) { return y.pontos - x.pontos; });
+  }
+  var showRows = (fishRankModo === "semana") ? semRows : rows;
+  /* v5.51: no topo, a alternância Semana/Geral (botões .fish-tab,
+     `on` no modo ativo) */
+  var html = '<div class="fish-tabs" style="margin-top:0;margin-bottom:10px">'
+    + '<button class="fish-tab' + (fishRankModo === "semana" ? " on" : "") + '" id="fishRankSemanaBtn" type="button">Semana</button>'
+    + '<button class="fish-tab' + (fishRankModo === "geral" ? " on" : "") + '" id="fishRankGeralBtn" type="button">Geral</button></div>';
+  html += '<table class="rank-table"><thead><tr><th>#</th><th>Jogador</th><th class="score">Pontos</th></tr></thead><tbody>';
+  if (!showRows.length) {
     html += '<tr><td class="empty" colspan="3">—</td></tr>';
   } else {
-    rows.forEach(function (row, i) {
+    showRows.forEach(function (row, i) {
       var me = identity && row.at === identity.at;
-      var score = row.cm > 0 ? fishFmtCm(row.cm) : fishFmtM(row.prof);
+      /* v5.51: na semana a coluna mostra o número INTEIRO de pontos
+         somados; no geral, o formato de sempre (cm/profundidade) */
+      var score = (fishRankModo === "semana") ? row.pontos : (row.cm > 0 ? fishFmtCm(row.cm) : fishFmtM(row.prof));
       html += '<tr' + (me ? ' class="me"' : '') + '><td class="pos">' + (i + 1) + 'º</td>'
         + '<td class="at">' + fishEsc(row.at) + '</td>'
         + '<td class="score">' + score + '</td></tr>';
@@ -14704,6 +14853,10 @@ function renderFishRanking() {
   /* v5.40: visitante vê o aviso pra entrar pro reino; morador não */
   if (!identity) html += '<p class="rank-guest-note">Pra aparecer no ranking, siga no Instagram e entre pro reino.</p>';
   el.innerHTML = html;
+  /* v5.51: o corpo é reconstruído a cada render — os cliques da
+     alternância são religados aqui, trocando o modo e redesenhando */
+  document.getElementById("fishRankSemanaBtn").addEventListener("click", function () { initAudio(); fishRankModo = "semana"; renderFishRanking(); });
+  document.getElementById("fishRankGeralBtn").addEventListener("click", function () { initAudio(); fishRankModo = "geral"; renderFishRanking(); });
   /* busca o ranking global uma vez (cache de 30s) e redesenha
      quando ele chega, se a aba Ranking continua aberta */
   if (cloudUser && (!rankGlobal.data || Date.now() - rankGlobal.t > 30000)) {
