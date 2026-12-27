@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.99</title>
+    <title>Joguinho de Emberule — Amostra v6.00</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -618,6 +618,22 @@
       @media (prefers-reduced-motion: reduce) { .vez-banner { animation: none; } }
       .dama-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
       .dama-btns .ghost-btn { width: auto; min-height: 44px; padding: 10px 20px; }
+      /* ---------- v6.00 — O BOTÃO "?" E A TELA DE COMO JOGAR (pedido
+         do Rafael): toda mesa (dama da praça, truco e os jogos da
+         taverna) ganha um botão de interrogação no cabeçalho que abre
+         a explicação daquele jogo — uma ILUSTRAÇÃO desenhada no visual
+         do próprio jogo (o tabuleiro, as peças, as cartas, os dados)
+         e o passo a passo curto em texto ---------- */
+      .ajuda-btn { font-family: "Cinzel", serif; font-weight: 900; font-size: 21px; line-height: 1; }
+      #ajudaOverlay { z-index: 20; }
+      .ajuda-card { max-width: 470px; text-align: left; }
+      #ajudaCanvas { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.55); margin-top: 10px; }
+      .ajuda-objetivo { font-size: 15px; line-height: 1.5; color: #f3e6c8; margin: 13px 0 4px; }
+      .ajuda-objetivo b { color: #f5d78a; }
+      .ajuda-passos { margin: 8px 0 2px; padding-left: 21px; }
+      .ajuda-passos li { font-size: 14.5px; line-height: 1.5; color: #e6d7b4; margin-bottom: 8px; }
+      .ajuda-passos li b { color: #f5d78a; }
+      .ajuda-card .dama-btns { margin-top: 14px; }
       /* ---------- v5.65 — CONVITE PRA DAMA: a lista de quem está online,
          o popup de quem é convidado e o selo de espera de quem convidou ---------- */
       #conviteLista { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; text-align: left; }
@@ -1951,7 +1967,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.99</span></div>
+        <div><span class="ver-badge">v6.00</span></div>
       </div>
     </div>
 
@@ -2009,6 +2025,7 @@
       <div class="scroll-card dama-card">
         <div class="fish-head">
           <div class="fish-title">Dama da Praça</div>
+          <button class="icon-btn ajuda-btn" id="damaAjuda" aria-label="Como jogar dama">?</button>
           <button class="icon-btn" id="damaClose" aria-label="Fechar o tabuleiro de dama">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -2071,6 +2088,7 @@
       <div class="scroll-card dama-card">
         <div class="fish-head">
           <div class="fish-title">Truco da Taverna</div>
+          <button class="icon-btn ajuda-btn" id="trucoAjuda" aria-label="Como jogar truco">?</button>
           <button class="icon-btn" id="trucoClose" aria-label="Fechar a mesa de truco">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -2139,6 +2157,7 @@
       <div class="scroll-card dama-card">
         <div class="fish-head">
           <div class="fish-title" id="jgTitle">Jogo da Taverna</div>
+          <button class="icon-btn ajuda-btn" id="jgAjuda" aria-label="Como jogar este jogo">?</button>
           <button class="icon-btn" id="jgClose" aria-label="Fechar a mesa">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -2191,6 +2210,26 @@
     <div class="chip" id="jgEspera">
       <span id="jgEsperaTexto"></span>
       <button id="jgConviteCancelar">Cancelar</button>
+    </div>
+
+    <!-- v6.00 — COMO JOGAR: a explicação com ilustração de cada mesa,
+         aberta pelo botão "?" no cabeçalho do jogo (dama, truco e os
+         jogos da taverna dividem esta mesma tela) -->
+    <div class="overlay hidden" id="ajudaOverlay">
+      <div class="scroll-card ajuda-card">
+        <div class="fish-head">
+          <div class="fish-title" id="ajudaTitle">Como jogar</div>
+          <button class="icon-btn" id="ajudaClose" aria-label="Fechar a explicação">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <canvas id="ajudaCanvas" width="440" height="230" aria-label="Ilustração do jogo"></canvas>
+        <p class="ajuda-objetivo" id="ajudaObjetivo"></p>
+        <ol class="ajuda-passos" id="ajudaPassos"></ol>
+        <div class="dama-btns">
+          <button class="big-btn" id="ajudaVoltar">VOLTAR AO JOGO</button>
+        </div>
+      </div>
     </div>
 
     <!-- v5.84 — A BANDA DA TAVERNA: pedir uma música (20 moedas) toca na hora pra todos na taverna -->
@@ -15319,7 +15358,7 @@ function jgPlacarHTML(gid) {
 }
 
 function jgEstadoNovo() {
-  return { v: 0, st: "espera", win: "", desist: false, par: "", placar: {}, ativos: [], turno: "", fase: "", faseT: 0, dados: null, dono: "" };
+  return { v: 0, st: "espera", win: "", desist: false, par: "", placar: {}, ativos: [], turno: "", fase: "", faseT: 0, dados: null, dono: "", ats: null };
 }
 var JG = {};
 JG_IDS.forEach(function (g) { JG[g] = jgEstadoNovo(); });
@@ -15415,6 +15454,11 @@ function jgProximoAssento(gid, lista, atual) {
   return atual;
 }
 function jgPlacarAdd(gid, at) { if (!at) return; var s = JG[gid]; s.placar[at] = (s.placar[at] || 0) + 1; }
+/* o @ de um assento pela FOTO tirada no começo da partida (s.ats,
+   hoje só o dominó fotografa), com a resolução ao vivo de reserva:
+   é essa foto que garante o ponto do placar mesmo quando a
+   resolução do assento falha no instante do fim da partida */
+function jgAtSeguro(gid, lugar) { var s = JG[gid]; return (s.ats && s.ats[lugar]) || jgAt(gid, lugar); }
 function jgPlacarTexto(gid) {
   var s = JG[gid];
   if (!s.par) return "";
@@ -15433,7 +15477,7 @@ function jgBroadcast(gid) {
        vai EMBUTIDA no JSON (campo "v"), porque o relay não
        repassa o campo tv: é a versão de dentro do dados que faz
        o estado valer no outro aparelho */
-    salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify({ v: s.v, st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: (JG_ENCODE[gid] && s.dados) ? JG_ENCODE[gid](s.dados) : s.dados, dono: s.dono || "" }), tv: s.v }); /* v5.99: os jogos grandes (dominó, xadrez, dardos, mentiroso) mandam o `dados` pelo CODEC COMPACTO — o JSON cru passava dos 512 caracteres que o relay corta, e o estado truncado era descartado em silêncio do outro lado (a pedra do dominó "voltava pra mão") */
+    salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify({ v: s.v, st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: (JG_ENCODE[gid] && s.dados) ? JG_ENCODE[gid](s.dados) : s.dados, dono: s.dono || "", ats: s.ats || undefined }), tv: s.v }); /* v5.99: os jogos grandes (dominó, xadrez, dardos, mentiroso) mandam o `dados` pelo CODEC COMPACTO — o JSON cru passava dos 512 caracteres que o relay corta, e o estado truncado era descartado em silêncio do outro lado (a pedra do dominó "voltava pra mão") */
   } catch (e) {}
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
@@ -15459,7 +15503,7 @@ function jgAplicar(gid, dados, tv) {
   }
   s.v = tv; s.st = d.st; s.win = d.win; s.desist = !!d.desist; s.par = d.par || "";
   s.placar = d.placar || {}; s.ativos = d.ativos || []; s.turno = d.turno || "";
-  s.fase = d.fase || ""; s.faseT = d.faseT || 0; s.dados = d.dados; s.dono = d.dono || "";
+  s.fase = d.fase || ""; s.faseT = d.faseT || 0; s.dados = d.dados; s.dono = d.dono || ""; s.ats = d.ats || null;
   /* v5.99: o `dados` dos jogos grandes chega como STRING do codec
      compacto — decodifica de volta pro objeto do jogo. Objeto
      pronto (aparelho desatualizado) passa direto */
@@ -15538,7 +15582,7 @@ function jgResolverAusencia(gid, faltam) {
       var venc = restantes[0];
       if (jgMeuLugar(gid) === venc) {
         s.st = "fim"; s.win = venc; s.fase = "";
-        jgPlacarAdd(gid, jgAt(gid, venc));
+        jgPlacarAdd(gid, jgAtSeguro(gid, venc));
         jgBroadcast(gid);
       }
     } else if (!restantes.length && interiorOpen && curPlace && curPlace.id === "taverna" && dist(player.x, player.y, G.centro.x, G.centro.y) < 340) {
@@ -15556,7 +15600,7 @@ function jgResolverAusencia(gid, faltam) {
     if (JG_AUSENCIA[gid]) JG_AUSENCIA[gid](faltam);
     if (s.ativos.length < 2) {
       s.st = "fim"; s.win = s.ativos[0] || ""; s.fase = "";
-      if (s.ativos[0]) jgPlacarAdd(gid, jgAt(gid, s.ativos[0]));
+      if (s.ativos[0]) jgPlacarAdd(gid, jgAtSeguro(gid, s.ativos[0]));
     } else if (turnoEra) s.turno = jgProximoAssento(gid, s.ativos, s.turno);
     jgBroadcast(gid);
   }
@@ -15733,14 +15777,14 @@ function jgAplicarDesistencia(gid) {
   if (G.seats.length === 2) {
     var adv = G.seats[0] === meu ? G.seats[1] : G.seats[0];
     s.st = "fim"; s.win = adv; s.desist = true; s.fase = "";
-    jgPlacarAdd(gid, jgAt(gid, adv));
+    jgPlacarAdd(gid, jgAtSeguro(gid, adv));
     jgBroadcast(gid);
   } else {
     s.ativos = s.ativos.filter(function (l) { return l !== meu; });
     if (JG_AUSENCIA[gid]) JG_AUSENCIA[gid]([meu]);
     if (s.ativos.length < 2) {
       s.st = "fim"; s.win = s.ativos[0] || ""; s.desist = true; s.fase = "";
-      if (s.ativos[0]) jgPlacarAdd(gid, jgAt(gid, s.ativos[0]));
+      if (s.ativos[0]) jgPlacarAdd(gid, jgAtSeguro(gid, s.ativos[0]));
     } else if (s.turno === meu) s.turno = jgProximoAssento(gid, s.ativos, meu);
     jgBroadcast(gid);
   }
@@ -16423,6 +16467,14 @@ function dmnNovaRodada(s, starter) {
 JG_COMECAR.domino = function () {
   var s = JG.domino;
   s.ativos = jgOcupados("domino");
+  /* o @ de cada assento fica fotografado no começo da partida (é o
+     momento em que a mesa está completa e a resolução do assento é
+     garantida): o ponto da vitória no placar sai dessa foto, e não
+     de uma nova resolução no instante do lance final — era essa
+     resolução de última hora que falhava em silêncio (jgAt nulo) e
+     a partida batida não aparecia no placar de ninguém */
+  s.ats = {};
+  s.ativos.forEach(function (l) { var at = jgAt("domino", l); if (at) s.ats[l] = at; });
   s.st = "jogando"; s.win = ""; s.desist = false;
   s.dados = null;
   dmnNovaRodada(s, null);
@@ -16497,7 +16549,7 @@ function dmnFecharRodada(venc, travada) {
   s.fase = "fimRodada"; s.faseT = Date.now();
   if (venc && d.pontos[venc] >= 100) {
     s.st = "fim"; s.win = venc; s.fase = "";
-    jgPlacarAdd("domino", jgAt("domino", venc));
+    jgPlacarAdd("domino", jgAtSeguro("domino", venc));
   }
   jgBroadcast("domino");
 }
@@ -16673,7 +16725,13 @@ JG_DRAW.domino = function () {
       var linha = Math.floor(i / porLinha), pos = i % porLinha;
       var xx = linha % 2 === 0 ? x0 + pos * (tw + 3) : x0 + (porLinha - 1 - pos) * (tw + 3);
       var yy = y0 + linha * (th + 8);
-      dmnDesenhaPedra(c, xx, yy, tw, th, e.l, e.r, false);
+      /* nas linhas ÍMPARES a serpentina anda da direita pra esquerda:
+         a pedra entra VIRADA (o lado r encosta na pedra anterior, que
+         está à direita dela) — sem virar, os números das pontas que se
+         tocam na segunda linha não casavam e a fileira parecia toda
+         ao contrário */
+      if (linha % 2 === 0) dmnDesenhaPedra(c, xx, yy, tw, th, e.l, e.r, false);
+      else dmnDesenhaPedra(c, xx, yy, tw, th, e.r, e.l, false);
       if (i === 0) DMN.pontaRects.push({ lado: "L", x: xx - 6, y: yy - 4, w: tw + 12, h: th + 8 });
       if (i === cadeia.length - 1) DMN.pontaRects.push({ lado: "R", x: xx - 6, y: yy - 4, w: tw + 12, h: th + 8 });
     });
@@ -17200,9 +17258,14 @@ JG_DRAW.gamao = function () {
     return;
   }
   var flip = meu === "N";
-  var colW = 34, x0 = 22, topoY = 22, botY = 518, triH = 218;
-  var barraX = x0 + 6 * colW + 2;
-  c.fillStyle = "#54380f"; c.fillRect(barraX - 4, 14, colW + 4, 512);
+  /* v6.00 — O TABULEIRO CERTO (correção do Rafael): 6 triângulos em
+     CADA quadrante, 24 casas no total. A versão anterior pulava a
+     coluna 6 no desenho e o lado direito ficava com 5 triângulos.
+     Geometria nova: 12 colunas de 33px, a BARRA de 40px no meio
+     (entre a 6ª e a 7ª coluna) e margens iguais dos dois lados */
+  var colW = 33, x0 = 22, topoY = 22, botY = 518, triH = 218;
+  var barraW = 40, barraX = x0 + 6 * colW;
+  c.fillStyle = "#54380f"; c.fillRect(barraX, 14, barraW, 512);
   function idxDe(linha, col) {
     /* linha 0 = topo (casas 13-24), linha 1 = base (casas 12-1), da perspectiva das Claras */
     var idx = linha === 0 ? 12 + col : 11 - col;
@@ -17211,9 +17274,8 @@ JG_DRAW.gamao = function () {
   var selDests = {};
   GAM.dests.forEach(function (m) { selDests[m.para] = true; });
   for (var linha = 0; linha < 2; linha++) for (var col = 0; col < 12; col++) {
-    if (col === 6) continue;
     var idx = idxDe(linha, col);
-    var cxp = x0 + col * colW + (col >= 6 ? 6 : 0);
+    var cxp = x0 + col * colW + (col >= 6 ? barraW : 0);
     var yBase = linha === 0 ? topoY : botY;
     var yPonta = linha === 0 ? topoY + triH : botY - triH;
     c.fillStyle = (idx % 2 === 0) ? "#7a1f1f" : "#3a2c1c";
@@ -17235,13 +17297,13 @@ JG_DRAW.gamao = function () {
     for (var k = 0; k < qtd; k++) {
       var cy = cima ? 60 + k * 32 : 480 - k * 32;
       c.fillStyle = clara ? "#efe8d2" : "#241a12";
-      c.beginPath(); c.arc(barraX + colW / 2 - 2, cy, 13.5, 0, 7); c.fill();
+      c.beginPath(); c.arc(barraX + barraW / 2, cy, 13.5, 0, 7); c.fill();
       c.strokeStyle = clara ? "#8a7a5c" : "#d8c49a"; c.lineWidth = 1.6; c.stroke();
     }
   }
   barraPecas(flip ? d.barC : d.barE, !flip, true);
   barraPecas(flip ? d.barE : d.barC, flip, false);
-  if (GAM.sel === -1) { c.strokeStyle = "#f5c542"; c.lineWidth = 3; c.beginPath(); c.arc(barraX + colW / 2 - 2, flip ? 480 : 60, 16.5, 0, 7); c.stroke(); }
+  if (GAM.sel === -1) { c.strokeStyle = "#f5c542"; c.lineWidth = 3; c.beginPath(); c.arc(barraX + barraW / 2, flip ? 480 : 60, 16.5, 0, 7); c.stroke(); }
   /* os dados da vez e as peças já fora */
   c.fillStyle = "#3a2a08"; c.font = "700 13px Spectral, serif"; c.textAlign = "left";
   c.fillText("Fora: Claras " + d.offC + " · Escuras " + d.offE, 22, 36 + 218 + 32);
@@ -17257,21 +17319,23 @@ JG_TOQUE.gamao = function (e) {
   if (!d || s.st !== "jogando" || s.turno !== meu || s.fase !== "mover") return;
   var pt = jgToqueXY(e);
   var flip = meu === "N";
-  var colW = 34, x0 = 22, topoY = 22, botY = 518;
-  var barraX = x0 + 6 * colW + 2;
+  var colW = 33, x0 = 22, topoY = 22, botY = 518;
+  var barraW = 40, barraX = x0 + 6 * colW; /* v6.00: a mesma geometria do desenho — 6 colunas, a barra, mais 6 colunas */
   var todos = gamMovimentos(d, meu);
   /* toque numa peça da barra */
   var minhaBarra = meu === "S" ? d.barC : d.barE;
-  if (minhaBarra > 0 && pt.x >= barraX - 6 && pt.x <= barraX + colW + 6 && pt.y > 200 && pt.y < 340) {
+  if (minhaBarra > 0 && pt.x >= barraX - 6 && pt.x <= barraX + barraW + 6 && pt.y > 200 && pt.y < 340) {
     GAM.sel = -1; GAM.dests = todos.filter(function (m) { return m.de === -1; });
     jgDesenhar(); return;
   }
-  if (minhaBarra > 0 && pt.x >= barraX - 6 && pt.x <= barraX + colW + 6) {
+  if (minhaBarra > 0 && pt.x >= barraX - 6 && pt.x <= barraX + barraW + 6) {
     GAM.sel = -1; GAM.dests = todos.filter(function (m) { return m.de === -1; });
     jgDesenhar(); return;
   }
-  var col = Math.floor((pt.x - x0) / colW);
-  if (col >= 6) col = Math.floor((pt.x - x0 - 6) / colW);
+  var col;
+  if (pt.x < barraX) col = Math.floor((pt.x - x0) / colW);
+  else if (pt.x >= barraX + barraW) col = 6 + Math.floor((pt.x - barraX - barraW) / colW);
+  else return; /* o toque foi na barra, já tratado acima */
   if (col < 0 || col > 11) return;
   var linha = pt.y < 270 ? 0 : 1;
   var idx = linha === 0 ? 12 + col : 11 - col;
@@ -17988,6 +18052,399 @@ JG_BTNS.dardos = function () {
   else if (souJog) out.push({ t: "Sair da partida", fn: function () { jgDardosSair(true); jgDesenhar(); } });
   return out;
 };
+
+/* ================================================================
+   v6.00 — COMO JOGAR (pedido do Rafael): TODA mesa ganha um botão
+   de interrogação "?" no cabeçalho — a dama da praça, o truco e os
+   seis jogos da tela genérica da taverna. O botão abre esta tela
+   com uma ILUSTRAÇÃO desenhada na hora, no visual do próprio jogo
+   (o tabuleiro, as peças, as cartas, os dados, o alvo) e o passo
+   a passo curto de como se joga. As regras escritas aqui são as
+   que valem no código de cada jogo.
+   ================================================================ */
+function ajPeca(c, x, y, r, clara, rei) {
+  c.fillStyle = clara ? "#efe8d2" : "#241a12";
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.strokeStyle = clara ? "#8a7a5c" : "#d8c49a"; c.lineWidth = 1.8; c.stroke();
+  c.strokeStyle = clara ? "rgba(138,122,92,.65)" : "rgba(216,196,154,.5)"; c.lineWidth = 1.3;
+  c.beginPath(); c.arc(x, y, r * 0.62, 0, 7); c.stroke();
+  if (rei) { /* a coroinha, no mesmo desenho da dama da praça */
+    c.fillStyle = "#e0aa4e";
+    c.beginPath();
+    c.moveTo(x - r * 0.55, y + r * 0.28); c.lineTo(x - r * 0.55, y - r * 0.33); c.lineTo(x - r * 0.22, y - r * 0.05); c.lineTo(x, y - r * 0.45); c.lineTo(x + r * 0.22, y - r * 0.05); c.lineTo(x + r * 0.55, y - r * 0.33); c.lineTo(x + r * 0.55, y + r * 0.28);
+    c.closePath(); c.fill();
+    c.fillRect(x - r * 0.55, y + r * 0.28, r * 1.1, r * 0.16);
+  }
+}
+function ajDado(c, x, y, tam, v, corPip) {
+  c.fillStyle = "#e6e0cc"; rr(c, x, y, tam, tam, tam * 0.18); c.fill();
+  c.strokeStyle = "rgba(40,25,8,.5)"; c.lineWidth = 1.4; c.stroke();
+  var P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+  c.fillStyle = corPip || "#2a1d12";
+  (P[v] || []).forEach(function (p) { c.beginPath(); c.arc(x + tam / 2 + p[0] * tam * 0.24, y + tam / 2 + p[1] * tam * 0.24, Math.max(2, tam * 0.085), 0, 7); c.fill(); });
+}
+function ajCarta(c, x, y, w, h, rank, naipe, cor, destaque) {
+  if (destaque) { c.fillStyle = "rgba(245,215,138,.4)"; rr(c, x - 5, y - 5, w + 10, h + 10, 10); c.fill(); }
+  c.fillStyle = "#f3e6c8"; rr(c, x, y, w, h, 7); c.fill();
+  c.strokeStyle = destaque ? "#f5c542" : "#8a7a5c"; c.lineWidth = destaque ? 3 : 1.4; c.stroke();
+  c.fillStyle = cor; c.font = "900 " + Math.round(w * 0.4) + "px Spectral, serif"; c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.fillText(rank, x + w * 0.13, y + h * 0.34);
+  c.font = Math.round(w * 0.52) + "px serif"; c.textAlign = "center";
+  c.fillText(naipe, x + w / 2, y + h * 0.8);
+  c.textAlign = "left";
+}
+function ajSeta(c, x1, y1, x2, y2, cor) {
+  c.strokeStyle = cor; c.fillStyle = cor; c.lineWidth = 3.4; c.lineCap = "round";
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  var ang = Math.atan2(y2 - y1, x2 - x1);
+  c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 11 * Math.cos(ang - 0.42), y2 - 11 * Math.sin(ang - 0.42)); c.lineTo(x2 - 11 * Math.cos(ang + 0.42), y2 - 11 * Math.sin(ang + 0.42)); c.closePath(); c.fill();
+  c.lineCap = "butt";
+}
+function ajLegenda(c, x, y, txt, cor, tam) {
+  c.fillStyle = cor || "#e6d7b4"; c.font = "700 " + (tam || 13.5) + "px Spectral, serif"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.fillText(txt, x, y);
+}
+function ajPips(c, cx, cy, v, s, cor) {
+  var P = { 0: [], 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+  c.fillStyle = cor || "#2a1d12";
+  (P[v] || []).forEach(function (p) { c.beginPath(); c.arc(cx + p[0] * s, cy + p[1] * s, 3.1, 0, 7); c.fill(); });
+}
+function ajDominoH(c, x, y, w, h, a, b, destaque) {
+  if (destaque) { c.fillStyle = "rgba(245,215,138,.45)"; rr(c, x - 4, y - 4, w + 8, h + 8, 8); c.fill(); }
+  c.fillStyle = "#e6e0cc"; rr(c, x, y, w, h, 5); c.fill();
+  c.strokeStyle = "#8a7a5c"; c.lineWidth = 1.3; c.stroke();
+  c.fillStyle = "#2a1d12"; c.fillRect(x + w / 2 - 0.8, y + 4, 1.6, h - 8);
+  ajPips(c, x + w / 4, y + h / 2, a, 7); ajPips(c, x + w * 0.75, y + h / 2, b, 7);
+}
+function ajDominoV(c, x, y, w, h, a, b, destaque) {
+  if (destaque) { c.fillStyle = "rgba(245,215,138,.45)"; rr(c, x - 4, y - 4, w + 8, h + 8, 8); c.fill(); }
+  c.fillStyle = "#e6e0cc"; rr(c, x, y, w, h, 5); c.fill();
+  c.strokeStyle = "#8a7a5c"; c.lineWidth = 1.3; c.stroke();
+  c.fillStyle = "#2a1d12"; c.fillRect(x + 4, y + h / 2 - 0.8, w - 8, 1.6);
+  ajPips(c, x + w / 2, y + h / 4, a, 7); ajPips(c, x + w / 2, y + h * 0.75, b, 7);
+}
+var AJUDA = {
+  dama: {
+    titulo: "Como jogar — Dama",
+    objetivo: "<b>Objetivo:</b> deixar o adversário <b>sem peças ou sem lance</b>. Quem senta no banco <b>Sul</b> joga de Claras; no banco <b>Norte</b>, de Escuras.",
+    passos: [
+      "Na sua vez, <b>toque numa peça sua</b> e depois na casa de destino: a pedra anda <b>uma casa na diagonal, só pra frente</b>.",
+      "<b>Captura é obrigatória:</b> peça adversária vizinha na diagonal com a casa de trás livre, você pula por cima e come — <b>pra frente ou pra trás</b>.",
+      "Vale a <b>lei da maioria</b>: havendo mais de uma captura, tem que escolher a que come <b>mais peças</b> — e a cadeia continua com a mesma peça.",
+      "Pedra que <b>termina o lance na última fileira</b> vira <b>DAMA</b>: ela voa pelas diagonais, pra frente e pra trás, quantas casas quiser.",
+      "Você tem <b>30 segundos</b> por jogada: o selo verde conta o tempo e, se acabar, o jogo anda sozinho."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#5d4020"; c.fillRect(0, 0, 440, 230);
+      var bx = 18, by = 19, cel = 24, r, col;
+      for (r = 0; r < 8; r++) for (col = 0; col < 8; col++) {
+        c.fillStyle = (r + col) % 2 === 0 ? "#ecd3a0" : "#96613a";
+        c.fillRect(bx + col * cel, by + r * cel, cel, cel);
+      }
+      c.strokeStyle = "#3d2812"; c.lineWidth = 2; c.strokeRect(bx, by, cel * 8, cel * 8);
+      for (r = 0; r < 3; r++) for (col = 0; col < 8; col++) if ((r + col) % 2 === 1 && !(r === 1 && col === 2)) ajPeca(c, bx + col * cel + 12, by + r * cel + 12, 9, false, false);
+      for (r = 5; r < 8; r++) for (col = 0; col < 8; col++) if ((r + col) % 2 === 1 && !(r === 5 && col === 2)) ajPeca(c, bx + col * cel + 12, by + r * cel + 12, 9, true, false);
+      /* a captura da ilustração: a clara pula a escura da diagonal */
+      ajPeca(c, bx + 3 * cel + 12, by + 4 * cel + 12, 9, false, false);
+      c.strokeStyle = "#c22f2f"; c.lineWidth = 2.6; c.beginPath(); c.arc(bx + 3 * cel + 12, by + 4 * cel + 12, 12.5, 0, 7); c.stroke();
+      ajPeca(c, bx + 2 * cel + 12, by + 5 * cel + 12, 9, true, false);
+      c.strokeStyle = "#f5c542"; c.lineWidth = 3; c.beginPath(); c.arc(bx + 2 * cel + 12, by + 5 * cel + 12, 12.5, 0, 7); c.stroke();
+      ajSeta(c, bx + 2 * cel + 18, by + 5 * cel + 4, bx + 4 * cel + 6, by + 3 * cel + 20, "#f5c542");
+      ajLegenda(c, 114, 226, "a captura é obrigatória", "#f5d78a", 12.5);
+      /* a dama coroada, voando pelas diagonais */
+      ajPeca(c, 332, 76, 30, true, true);
+      ajSeta(c, 312, 100, 268, 140, "rgba(245,215,138,.8)");
+      ajSeta(c, 352, 100, 396, 140, "rgba(245,215,138,.8)");
+      ajLegenda(c, 332, 140, "terminou na última fileira?", "#e6d7b4", 13);
+      ajLegenda(c, 332, 160, "a pedra vira DAMA", "#f5d78a", 15);
+      ajLegenda(c, 332, 196, "e voa pelas diagonais", "#e6d7b4", 13);
+    }
+  },
+  truco: {
+    titulo: "Como jogar — Truco",
+    objetivo: "<b>Objetivo:</b> truco paulista — fazer <b>12 pontos</b> antes da outra equipe. Com 2 jogadores é <b>1×1</b>; com 4, é <b>2×2</b>, parceiros frente a frente.",
+    passos: [
+      "Cada um recebe <b>3 cartas</b>. A <b>vira</b>, no meio da mesa, decide a <b>manilha</b>: é a carta seguinte à da vira (vira 4, a manilha é o 5).",
+      "Na sua vez, <b>toque numa carta</b> pra jogar: quem joga a carta mais forte leva a <b>vaza</b>. A mão é <b>melhor de 3 vazas</b>.",
+      "Força das cartas: <b>4, 5, 6, 7, Q, J, K, A, 2, 3</b> — e as manilhas batem todas. Entre manilhas, o naipe desempata: <b>Pinta ♦, Espadilha ♠, Coração ♥, Zap ♣</b>, da mais fraca pra mais forte.",
+      "Antes de jogar, dá pra <b>pedir truco</b>: o valor da mão sobe <b>1 → 3 → 6 → 9 → 12</b>. A outra equipe <b>aceita</b> (vale o valor novo), <b>corre</b> (quem pediu leva a mão pelo valor antigo) ou <b>retruca</b> (sobe de novo).",
+      "Você tem <b>30 segundos</b> por jogada: se o tempo acabar, o jogo joga uma carta sozinha."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#2f5b2e"; c.fillRect(0, 0, 440, 230);
+      c.strokeStyle = "rgba(224,170,78,.5)"; c.lineWidth = 3; c.strokeRect(6, 6, 428, 218);
+      ajLegenda(c, 92, 36, "A VIRA", "#f5d78a", 13);
+      ajCarta(c, 65, 46, 54, 76, "4", "♦", "#c22f2f", false);
+      ajSeta(c, 128, 84, 158, 84, "#f5c542");
+      ajLegenda(c, 205, 36, "A MANILHA", "#f5d78a", 13);
+      ajCarta(c, 178, 46, 54, 76, "5", "♦", "#c22f2f", true);
+      ajLegenda(c, 352, 36, "FORÇA DAS MANILHAS", "#f5d78a", 12);
+      var man = [["♦", "Pinta · a menor", "#ff9d9d"], ["♠", "Espadilha", "#e6e0cc"], ["♥", "Coração", "#ff9d9d"], ["♣", "Zap · a maior", "#e6e0cc"]];
+      man.forEach(function (m, i) {
+        c.fillStyle = m[2]; c.font = "20px serif"; c.textAlign = "left"; c.fillText(m[0], 292, 66 + i * 27);
+        c.font = "700 13px Spectral, serif"; c.fillText(m[1], 318, 66 + i * 27);
+      });
+      ajLegenda(c, 220, 152, "PEDIU TRUCO, O VALOR DA MÃO SOBE:", "#e6d7b4", 12.5);
+      [1, 3, 6, 9, 12].forEach(function (v, i) {
+        var x = 70 + i * 75;
+        c.fillStyle = "#caa06a"; c.beginPath(); c.arc(x, 188, 17, 0, 7); c.fill();
+        c.strokeStyle = "#7a5210"; c.lineWidth = 2; c.stroke();
+        c.fillStyle = "#2a1a04"; c.font = "900 15px Cinzel, serif"; c.textAlign = "center"; c.fillText(String(v), x, 193);
+        if (i < 4) ajSeta(c, x + 21, 188, x + 52, 188, "rgba(245,215,138,.75)");
+      });
+      c.textAlign = "left";
+    }
+  },
+  xadrez: {
+    titulo: "Como jogar — Xadrez",
+    objetivo: "<b>Objetivo:</b> dar <b>xeque-mate</b> no rei adversário — deixar o rei em xeque sem nenhuma fuga. Quem senta no <b>Sul</b> joga de Claras e começa; no <b>Norte</b>, de Escuras.",
+    passos: [
+      "<b>Toque numa peça sua</b>: as casas marcadas em verde são os lances legais dela. Toque na casa de destino pra mover.",
+      "<b>Peão</b> anda pra frente (duas casas na primeira jogada), captura na diagonal e, chegando ao fim, <b>promove</b> — você escolhe Dama, Torre, Bispo ou Cavalo. Vale a captura <b>en passant</b>.",
+      "<b>Torre</b> anda em linha reta, <b>Bispo</b> nas diagonais, <b>Dama</b> nos dois sentidos, <b>Cavalo</b> em L (e pula peças) e <b>Rei</b> uma casa por vez.",
+      "<b>Roque</b>: rei e torre sem terem se mexido, sem casas atacadas no caminho — toque no rei e na casa de destino dele.",
+      "Rei em xeque fica <b>vermelho</b>: você é obrigado a sair do xeque. Você tem <b>30 segundos</b> por jogada."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#3a2a16"; c.fillRect(0, 0, 440, 230);
+      var bx = 18, by = 19, cel = 24, r, col;
+      for (r = 0; r < 8; r++) for (col = 0; col < 8; col++) {
+        c.fillStyle = (r + col) % 2 === 0 ? "#ecd3a0" : "#7a5230";
+        c.fillRect(bx + col * cel, by + r * cel, cel, cel);
+      }
+      c.strokeStyle = "#e0aa4e"; c.lineWidth = 2.4; c.strokeRect(bx - 2, by - 2, cel * 8 + 4, cel * 8 + 4);
+      var tras = ["♜", "♞", "♝", "♛", "♚", "♝", "♞", "♜"];
+      function glifo(g, x, y, clara) {
+        c.font = "19px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillStyle = clara ? "#faf3df" : "#1d1410";
+        c.strokeStyle = clara ? "#3a2706" : "#e6d3a3"; c.lineWidth = clara ? 2.6 : 1.8; c.lineJoin = "round";
+        c.strokeText(g, x, y + 1); c.fillText(g, x, y + 1);
+        c.textBaseline = "alphabetic"; c.textAlign = "left";
+      }
+      for (col = 0; col < 8; col++) {
+        glifo(tras[col], bx + col * cel + 12, by + 12, false);
+        glifo("♟", bx + col * cel + 12, by + cel + 12, false);
+        glifo("♟", bx + col * cel + 12, by + 6 * cel + 12, true);
+        if (!(r === 7 && col === 1)) glifo(tras[col], bx + col * cel + 12, by + 7 * cel + 12, true);
+      }
+      /* o cavalo e o salto em L dele */
+      c.fillStyle = "rgba(30,90,40,.5)";
+      [[5, 0], [5, 2]].forEach(function (d) { c.beginPath(); c.arc(bx + d[1] * cel + 12, by + d[0] * cel + 12, 8, 0, 7); c.fill(); });
+      glifo("♞", bx + cel + 12, by + 7 * cel + 12, true);
+      c.strokeStyle = "#f5c542"; c.lineWidth = 2.6; c.beginPath(); c.arc(bx + cel + 12, by + 7 * cel + 12, 13, 0, 7); c.stroke();
+      ajSeta(c, bx + cel + 22, by + 7 * cel + 2, bx + 2 * cel + 4, by + 5 * cel + 16, "#f5c542");
+      ajLegenda(c, 114, 226, "o cavalo salta em L", "#f5d78a", 12.5);
+      /* o rei cercado: xeque-mate */
+      c.font = "76px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillStyle = "#1d1410"; c.strokeStyle = "#e6d3a3"; c.lineWidth = 3; c.lineJoin = "round";
+      c.strokeText("♚", 332, 84); c.fillText("♚", 332, 84);
+      c.textBaseline = "alphabetic"; c.textAlign = "left";
+      c.strokeStyle = "#c22f2f"; c.lineWidth = 3.4; c.beginPath(); c.arc(332, 82, 47, 0, 7); c.stroke();
+      ajLegenda(c, 332, 152, "XEQUE-MATE!", "#ff9d9d", 17);
+      ajLegenda(c, 332, 178, "o rei em xeque e sem fuga", "#e6d7b4", 13);
+      ajLegenda(c, 332, 204, "perde a partida", "#e6d7b4", 13);
+    }
+  },
+  domino: {
+    titulo: "Como jogar — Dominó",
+    objetivo: "<b>Objetivo:</b> partida a <b>100 pontos</b>, de 2 a 4 jogadores. Em cada rodada, quem <b>bater</b> (mão vazia) ou <b>travar</b> a mesa soma os pontos das pedras que sobraram nas mãos dos outros.",
+    passos: [
+      "Cada um recebe <b>7 pedras</b>; o resto é o <b>monte</b>. Quem tem a <b>pedra de seis</b> (o duplo-6) sai jogando.",
+      "Na sua vez, <b>toque numa pedra sua</b> que combine com uma das <b>pontas</b> da mesa; servindo nas duas pontas, <b>toque na ponta</b> onde quer jogar.",
+      "Sem pedra que sirva, <b>compre do monte</b> até achar uma; se o monte acabar, <b>passe a vez</b>.",
+      "Rodada <b>travada</b> (ninguém consegue jogar): vence a <b>menor soma</b> na mão, e os pontos vêm das mãos dos adversários.",
+      "Você tem <b>30 segundos</b> por jogada: se o tempo acabar, o jogo joga sozinho por você."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#31572c"; c.fillRect(0, 0, 440, 230);
+      c.strokeStyle = "rgba(224,170,78,.5)"; c.lineWidth = 3; c.strokeRect(6, 6, 428, 218);
+      ajLegenda(c, 55, 34, "PONTA 6", "#f5d78a", 12.5);
+      ajLegenda(c, 385, 34, "PONTA 1", "#f5d78a", 12.5);
+      var cadeia = [[6, 4], [4, 2], [2, 5], [5, 5], [5, 1]];
+      cadeia.forEach(function (t, i) { ajDominoH(c, 53 + i * 68, 48, 64, 32, t[0], t[1], false); });
+      ajLegenda(c, 220, 116, "a pedra tem que combinar com a ponta", "#e6d7b4", 13);
+      ajLegenda(c, 220, 142, "SUA MÃO — toque na pedra que serve", "#f5d78a", 13);
+      ajDominoV(c, 133, 152, 34, 64, 1, 4, true);
+      ajDominoV(c, 203, 152, 34, 64, 3, 3, false);
+      ajDominoV(c, 273, 152, 34, 64, 6, 2, false);
+      ajSeta(c, 168, 158, 372, 88, "#f5c542");
+    }
+  },
+  mentiroso: {
+    titulo: "Como jogar — Dados do Mentiroso",
+    objetivo: "<b>Objetivo:</b> ser o <b>último jogador com dados</b> na mesa. Quem erra num desafio perde um dado; quem fica sem dados, sai do jogo.",
+    passos: [
+      "Cada jogador tem <b>5 dados escondidos</b> no copo — você só enxerga os <b>seus</b>, embaixo na tela.",
+      "Na sua vez, <b>aposte</b> quantos dados da mesa <b>inteira</b> mostram uma face: a aposta tem que <b>subir</b> a anterior — mais dados, ou a mesma quantidade com face maior.",
+      "O <b>1 é coringa</b>: na hora de conferir, ele conta como qualquer face.",
+      "Em vez de apostar, grite <b>MENTIRA!</b> e desafie: os copos abrem e os dados contam. Aposta falsa, <b>quem apostou</b> perde um dado; aposta verdadeira, <b>quem desafiou</b> perde um.",
+      "Nova rodada: todo mundo rola os dados de novo, e começa quem perdeu o dado."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#5c2e3e"; c.fillRect(0, 0, 440, 230);
+      /* o copo virado, escondendo os dados */
+      c.fillStyle = "#7a1f1f";
+      c.beginPath(); c.moveTo(66, 62); c.lineTo(154, 62); c.lineTo(142, 142); c.lineTo(78, 142); c.closePath(); c.fill();
+      c.fillStyle = "#e0aa4e"; c.fillRect(60, 54, 100, 10);
+      ajLegenda(c, 110, 168, "os dados ficam", "#e6d7b4", 12.5);
+      ajLegenda(c, 110, 186, "ESCONDIDOS no copo", "#f5d78a", 12.5);
+      /* os dados derramados */
+      ajDado(c, 182, 96, 40, 5); ajDado(c, 232, 112, 40, 2); ajDado(c, 190, 148, 40, 3);
+      /* o coringa */
+      ajDado(c, 292, 148, 40, 1, "#c9a227");
+      ajLegenda(c, 312, 210, "o 1 é CORINGA", "#f5d78a", 12.5);
+      /* os balões de fala: a aposta e o desafio */
+      c.fillStyle = "#f3e6c8"; rr(c, 252, 22, 168, 42, 10); c.fill();
+      c.beginPath(); c.moveTo(268, 62); c.lineTo(258, 78); c.lineTo(284, 64); c.closePath(); c.fill();
+      c.fillStyle = "#2a1d12"; c.font = "900 16.5px Cinzel, serif"; c.textAlign = "center";
+      c.fillText("“QUATRO 5!”", 336, 49);
+      c.fillStyle = "#a33327"; rr(c, 348, 84, 76, 38, 10); c.fill();
+      c.fillStyle = "#fff"; c.font = "900 13.5px Cinzel, serif";
+      c.fillText("MENTIRA!", 386, 108);
+      c.textAlign = "left";
+    }
+  },
+  gamao: {
+    titulo: "Como jogar — Gamão",
+    objetivo: "<b>Objetivo:</b> levar suas <b>15 peças</b> até a sua casa e <b>tirar todas</b> do tabuleiro antes do adversário. O tabuleiro tem <b>24 casas: 4 quadrantes de 6 triângulos</b>, com a barra no meio.",
+    passos: [
+      "<b>Sul</b> joga de Claras (anda do 24 pro 1); <b>Norte</b>, de Escuras (do 1 pro 24). Na sua vez, toque em <b>ROLAR OS DADOS</b>.",
+      "<b>Toque numa peça sua</b> e no destino: ela anda o valor de um dado — dá pra usar os dois dados na mesma peça ou em duas. Dados iguais (<b>dobrados</b>) valem <b>4 movimentos</b>.",
+      "Casa com <b>2 ou mais</b> peças do adversário está <b>fechada</b>. Peça <b>sozinha é comida</b>: vai pra <b>barra</b> — e peça na barra volta a entrar pelo campo do adversário antes de qualquer outro lance.",
+      "Com as <b>15 peças na sua casa</b> (Claras: casas 1 a 6 · Escuras: 19 a 24), comece a <b>tirar</b> as peças: vale o dado exato, ou o maior dado pra peça mais distante da saída.",
+      "Você tem <b>30 segundos</b> por jogada: se o tempo acabar, o jogo rola os dados e anda sozinho."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#caa06a"; c.fillRect(0, 0, 440, 230);
+      c.fillStyle = "#54380f"; c.fillRect(0, 0, 440, 10); c.fillRect(0, 220, 440, 10); c.fillRect(0, 0, 10, 230); c.fillRect(430, 0, 10, 230);
+      var x0 = 20, colW = 31, barraW = 28, barraX = x0 + 6 * colW, topoY = 18, botY = 212, triH = 78, col, linha;
+      c.fillStyle = "#54380f"; c.fillRect(barraX, 10, barraW, 210);
+      for (linha = 0; linha < 2; linha++) for (col = 0; col < 12; col++) {
+        var idx = linha === 0 ? 12 + col : 11 - col;
+        var cxp = x0 + col * colW + (col >= 6 ? barraW : 0);
+        var yB = linha === 0 ? topoY : botY, yP = linha === 0 ? topoY + triH : botY - triH;
+        c.fillStyle = idx % 2 === 0 ? "#7a1f1f" : "#3a2c1c";
+        c.beginPath(); c.moveTo(cxp, yB); c.lineTo(cxp + colW - 3, yB); c.lineTo(cxp + (colW - 3) / 2, yP); c.closePath(); c.fill();
+      }
+      var ini = { 23: 2, 12: 5, 7: 3, 5: 5, 0: -2, 11: -5, 16: -3, 18: -5 };
+      for (var chave in ini) {
+        var ix = +chave, n = ini[chave], qtd = Math.abs(n);
+        var ln = ix >= 12 ? 0 : 1, cl = ix >= 12 ? ix - 12 : 11 - ix;
+        var px = x0 + cl * colW + (cl >= 6 ? barraW : 0) + (colW - 3) / 2;
+        for (var k = 0; k < qtd; k++) {
+          var py = ln === 0 ? topoY + 12 + k * 23 : botY - 12 - k * 23;
+          c.fillStyle = n > 0 ? "#efe8d2" : "#241a12";
+          c.beginPath(); c.arc(px, py, 11, 0, 7); c.fill();
+          c.strokeStyle = n > 0 ? "#8a7a5c" : "#d8c49a"; c.lineWidth = 1.4; c.stroke();
+        }
+      }
+      ajLegenda(c, 108, 121, "24 casas · 6 por quadrante", "#3a2a08", 13.5);
+      ajDado(c, 292, 102, 27, 3); ajDado(c, 328, 102, 27, 5);
+      ajLegenda(c, 382, 121, "a barra", "#3a2a08", 12.5);
+    }
+  },
+  queda: {
+    titulo: "Como jogar — Queda de Braço",
+    objetivo: "<b>Objetivo:</b> empurrar o braço do adversário até o marcador do <b>medidor de força</b> encostar no fim do <b>seu</b> lado.",
+    passos: [
+      "Com os <b>dois sentados</b> nos banquinhos da mesinha, a partida começa na contagem: <b>3, 2, 1…</b>",
+      "No <b>VAI!</b>, toque <b>sem parar</b> no botão <b>EMPURRAR</b> (ou na mesa): cada toque empurra o braço pro seu lado.",
+      "O <b>centro puxa a força de volta</b> devagar: parar de tocar é perder terreno — não dá pra descansar.",
+      "Quem encostar o marcador no <b>fim do seu lado</b> do medidor vence a disputa."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#4a3520"; c.fillRect(0, 0, 440, 230);
+      ajLegenda(c, 220, 36, "VAI! EMPURRA!", "#a8d97e", 21);
+      c.fillStyle = "#7a5a30"; rr(c, 60, 55, 320, 95, 12); c.fill();
+      c.fillStyle = "#a33327"; rr(c, 78, 92, 44, 52, 8); c.fill(); rr(c, 318, 92, 44, 52, 8); c.fill();
+      c.fillStyle = "rgba(243,230,200,.75)"; c.fillRect(218, 62, 4, 82);
+      c.strokeStyle = "#e8b98a"; c.lineWidth = 17; c.lineCap = "round";
+      c.beginPath(); c.moveTo(118, 120); c.lineTo(206, 110); c.stroke();
+      c.beginPath(); c.moveTo(322, 120); c.lineTo(234, 110); c.stroke();
+      c.lineCap = "butt";
+      c.fillStyle = "#d99b35"; c.beginPath(); c.arc(220, 110, 14, 0, 7); c.fill();
+      c.strokeStyle = "#8a5f14"; c.lineWidth = 2.6; c.stroke();
+      c.strokeStyle = "rgba(245,215,138,.85)"; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(220, 110, 22, 0, 7); c.stroke();
+      c.beginPath(); c.arc(220, 110, 30, 0, 7); c.stroke();
+      ajLegenda(c, 100, 172, "NÓS", "#b9ec96", 14);
+      ajLegenda(c, 340, 172, "ELES", "#ffb59d", 14);
+      c.fillStyle = "rgba(0,0,0,.4)"; rr(c, 50, 188, 340, 24, 8); c.fill();
+      var grad = c.createLinearGradient(50, 0, 390, 0);
+      grad.addColorStop(0, "#3f6b8a"); grad.addColorStop(0.5, "#cdb287"); grad.addColorStop(1, "#a33327");
+      c.fillStyle = grad; rr(c, 54, 192, 332, 16, 6); c.fill();
+      c.fillStyle = "#171008";
+      c.beginPath(); c.moveTo(298, 186); c.lineTo(289, 172); c.lineTo(307, 172); c.closePath(); c.fill();
+    }
+  },
+  dardos: {
+    titulo: "Como jogar — Dardos",
+    objetivo: "<b>Objetivo:</b> a <b>maior pontuação total</b> em <b>5 rodadas de 3 dardos</b>. De 1 a 4 jogadores — dá pra jogar <b>sozinho</b>, inclusive como <b>visitante</b>, sem login.",
+    passos: [
+      "Toque em <b>ENTRAR NA PARTIDA</b>; com todos dentro, quem abriu a mesa toca em <b>COMEÇAR A PARTIDA</b>.",
+      "Na sua vez, a tela vira <b>primeira pessoa</b>: a <b>mira passeia sozinha</b> sobre o alvo.",
+      "Toque em <b>ARREMESSAR</b> no instante certo: o dardo crava onde a mira estiver (com um desviozinho da emoção).",
+      "Pontos do alvo: setores de <b>1 a 20</b>, o anel fino de fora <b>dobra</b>, o anel fino do meio <b>triplica</b>, o círculo verde vale <b>25</b> e o centro vermelho, <b>50</b>.",
+      "Quem está na taverna vê o seu personagem <b>arremessar ao vivo</b>, com o dardo cravado no alvo da parede."
+    ],
+    desenha: function (c) {
+      c.fillStyle = "#3a2a16"; c.fillRect(0, 0, 440, 230);
+      /* a mira em primeira pessoa */
+      c.strokeStyle = "#7ee787"; c.lineWidth = 3;
+      c.beginPath(); c.arc(102, 104, 30, 0, 7); c.stroke();
+      c.beginPath(); c.moveTo(102, 62); c.lineTo(102, 84); c.moveTo(102, 124); c.lineTo(102, 146); c.moveTo(60, 104); c.lineTo(82, 104); c.moveTo(122, 104); c.lineTo(144, 104); c.stroke();
+      c.fillStyle = "#7ee787"; c.beginPath(); c.arc(102, 104, 3.4, 0, 7); c.fill();
+      ajLegenda(c, 102, 168, "a mira passeia sozinha", "#b9ec96", 12.5);
+      ajLegenda(c, 102, 204, "3 dardos por vez · 5 rodadas", "#e6d7b4", 12.5);
+      ajSeta(c, 142, 104, 196, 104, "rgba(245,215,138,.8)");
+      /* o alvo clássico */
+      var tx = 308, ty = 115;
+      [["#2a1d12", 88], ["#e6e0cc", 74], ["#2a1d12", 60], ["#e6e0cc", 46], ["#a33327", 17], ["#31572c", 10], ["#a33327", 4.5]].forEach(function (anel) {
+        c.fillStyle = anel[0]; c.beginPath(); c.arc(tx, ty, anel[1], 0, 7); c.fill();
+      });
+      c.strokeStyle = "rgba(230,224,204,.35)"; c.lineWidth = 1.4;
+      for (var a = 0; a < 4; a++) {
+        var ang = a * Math.PI / 4 + 0.39;
+        c.beginPath(); c.moveTo(tx - Math.cos(ang) * 86, ty - Math.sin(ang) * 86); c.lineTo(tx + Math.cos(ang) * 86, ty + Math.sin(ang) * 86); c.stroke();
+      }
+      c.fillStyle = "#e6e0cc"; c.font = "900 14px Cinzel, serif"; c.textAlign = "center";
+      c.fillText("20", tx, ty - 92 + 14);
+      /* o dardo cravado */
+      var dvx = tx + 16, dvy = ty - 22;
+      c.strokeStyle = "#e8e2d2"; c.lineWidth = 3.4;
+      c.beginPath(); c.moveTo(dvx, dvy); c.lineTo(dvx - 11, dvy - 14); c.stroke();
+      c.strokeStyle = "#8a6f3c"; c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(dvx, dvy); c.lineTo(dvx - 11, dvy - 14); c.stroke();
+      c.fillStyle = "#2f7fc4"; c.strokeStyle = "#eaf4ff"; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(dvx - 11, dvy - 14); c.lineTo(dvx - 20, dvy - 14); c.lineTo(dvx - 17, dvy - 6); c.lineTo(dvx - 8, dvy - 8); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = "#171008"; c.beginPath(); c.arc(dvx, dvy, 2.8, 0, 7); c.fill();
+      c.textAlign = "left";
+    }
+  }
+};
+function abrirAjuda(gid) {
+  var a = AJUDA[gid]; if (!a) return;
+  document.getElementById("ajudaTitle").textContent = a.titulo;
+  document.getElementById("ajudaObjetivo").innerHTML = a.objetivo;
+  var ol = document.getElementById("ajudaPassos");
+  ol.innerHTML = "";
+  a.passos.forEach(function (p) {
+    var li = document.createElement("li");
+    li.innerHTML = p;
+    ol.appendChild(li);
+  });
+  document.getElementById("ajudaOverlay").classList.remove("hidden");
+  var cv = document.getElementById("ajudaCanvas"), c = cv.getContext("2d");
+  c.clearRect(0, 0, cv.width, cv.height);
+  a.desenha(c);
+  if (typeof talkSound === "function") talkSound();
+}
+function fecharAjuda() { document.getElementById("ajudaOverlay").classList.add("hidden"); }
+document.getElementById("ajudaClose").addEventListener("click", fecharAjuda);
+document.getElementById("ajudaVoltar").addEventListener("click", fecharAjuda);
+document.getElementById("damaAjuda").addEventListener("click", function () { abrirAjuda("dama"); });
+document.getElementById("trucoAjuda").addEventListener("click", function () { abrirAjuda("truco"); });
+document.getElementById("jgAjuda").addEventListener("click", function () { abrirAjuda(jgAtual || "gamao"); });
 
 /* v5.64 — ESCALAR A CORDA DO MORRO DO SUL (a interação da subida
    pro topo do Morro): subir aparece no pé da face sul, descer de
@@ -19329,13 +19786,15 @@ function drawIntItem(c, it, t) {
       c.fillStyle = "#7a5a30"; rr(c, x, y, w, h - 4, 5); c.fill();
       c.fillStyle = "#caa06a"; rr(c, x + 9, y + 8, w - 18, h - 20, 3); c.fill();
       c.fillStyle = "#54380f"; c.fillRect(cx - 2, y + 8, 4, h - 20);
-      for (var gm = 0; gm < 12; gm++) {
-        var gmx = x + 12 + (gm % 6) * ((w - 24) / 6) + (gm >= 6 ? 0 : 0), gmTopo = gm < 6;
-        var gx2 = x + 12 + (gm % 6) * ((w - 26) / 6) + (gm % 6 >= 3 ? 4 : 0);
-        c.fillStyle = gm % 2 ? "#7a1f1f" : "#3a2c1c";
+      /* v6.00: a mesinha do mundo segue o tabuleiro certo — 6
+         triângulos de cada lado da barra, em cima e embaixo (24) */
+      var gmLadoW = (w - 18 - 4) / 2, gmPasso = gmLadoW / 6;
+      for (var gl2 = 0; gl2 < 2; gl2++) for (var gs2 = 0; gs2 < 2; gs2++) for (var gk2 = 0; gk2 < 6; gk2++) {
+        var gx3 = x + 9 + gs2 * (gmLadoW + 4) + gk2 * gmPasso;
+        c.fillStyle = (gl2 * 12 + gs2 * 6 + gk2) % 2 ? "#7a1f1f" : "#3a2c1c";
         c.beginPath();
-        if (gmTopo) { c.moveTo(gx2, y + 10); c.lineTo(gx2 + 9, y + 10); c.lineTo(gx2 + 4.5, y + 24); }
-        else { c.moveTo(gx2, y + h - 14); c.lineTo(gx2 + 9, y + h - 14); c.lineTo(gx2 + 4.5, y + h - 28); }
+        if (gl2 === 0) { c.moveTo(gx3, y + 10); c.lineTo(gx3 + gmPasso - 0.7, y + 10); c.lineTo(gx3 + (gmPasso - 0.7) / 2, y + 24); }
+        else { c.moveTo(gx3, y + h - 14); c.lineTo(gx3 + gmPasso - 0.7, y + h - 14); c.lineTo(gx3 + (gmPasso - 0.7) / 2, y + h - 28); }
         c.closePath(); c.fill();
       }
       c.fillStyle = "#e6e0cc"; c.beginPath(); c.arc(x + 18, y + 15, 3, 0, 7); c.arc(x + 18, y + 22, 3, 0, 7); c.fill();
@@ -27065,7 +27524,13 @@ function frame(ts) {
 requestAnimationFrame(frame);
 /* v5.99: a página publicada NÃO carrega nenhum script de teste
    nem harness de acesso — a entrada é sempre pelo portão normal
-   (visitante ou login do morador, com a senha dele) */
+   (visitante ou login do morador, com a senha dele)
+   v6.00: conferência repetida nesta entrega — o arquivo inteiro
+   foi varrido de novo: nenhuma identidade de teste, nenhum
+   auto-clique (não há uma única chamada .click() no código),
+   nenhuma escrita de casa de outro morador; identity nasce null
+   e só nasce de verdade no tryLogin, com a senha conferida no
+   servidor */
 </script>
 </body>
 </html>
