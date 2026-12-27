@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.80</title>
+    <title>Joguinho de Emberule — Amostra v5.81</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1145,7 +1145,7 @@
       #fishing .fish-card > .fish-tabs .fish-tab:nth-child(6) { flex-grow: 8; }  /* Pescador */
       #fishing .fish-card > .fish-tabs .fish-tab:nth-child(7) { flex-grow: 5; }  /* Livro */
       #fishViewPlay .fish-hud {
-        display: grid; grid-template-columns: 1.3fr .72fr 1fr .82fr;
+        display: grid; grid-template-columns: 1.25fr .6fr .95fr .7fr 1fr;
         gap: 0 6px; align-items: center; align-content: center;
         height: 22px; min-height: 22px; margin-bottom: 0; padding: 0 8px;
         font-size: 10.5px; line-height: 22px;
@@ -1816,7 +1816,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.80</span></div>
+        <div><span class="ver-badge">v5.81</span></div>
       </div>
     </div>
 
@@ -1957,6 +1957,7 @@
             <span>Linha <b id="fishLine">30 m</b></span>
             <span id="fishSnag">Enroscos <b>0/3</b></span>
             <span>Peixes <b id="fishCatchN">0/3</b></span>
+            <span id="fishProt"><svg viewBox="0 0 24 24" width="11" height="11" style="vertical-align:-1px" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z" fill="rgba(125,211,252,.3)"/></svg> Proteção <b>×0</b></span>
           </div>
           <div class="fish-lvl-line" id="fishLvlLine">Pescador <b>Nv 1</b> · +0 XP nesta descida · <b>0 pts</b> na semana</div>
           <div class="fish-mission-chip hidden" id="fishMissionChip">Missão da Kim ativa: desça até o fundo do lago (30 m) e resgate o <b>Escudo</b>.</div>
@@ -1974,7 +1975,7 @@
             <button class="fish-boost" id="fishBoostBtn" type="button" aria-label="Recolher a linha — segurar apertado recolhe no dobro da velocidade">2×</button>
           </div>
           <div class="fish-result hidden" id="fishResult"></div>
-          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas. Pra recolher a linha, toque no medalhão da carretilha: com a linha descendo, ele começa a subida; segurando ele apertado, a linha sobe no dobro da velocidade — soltou, volta ao normal.</p>
+          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas. Pra recolher a linha, toque no medalhão da carretilha: com a linha descendo, ele começa a subida; segurando ele apertado, a linha sobe no dobro da velocidade — soltou, volta ao normal. Na Loja também tem a Proteção da Isca (Nv 1 a 5): cada nível segura uma batida por descida sem perder o peixe, e as cargas restantes aparecem no escudinho do topo da tela. E repare na vara: tudo que você compra aparece desenhado de verdade — a linha fica mais grossa e forte, a chumbada cresce acima do anzol, a isca muda de material e cor, a lanterna pendura na ponta da vara do barquinho e o anel da proteção brilha ao redor da isca, perdendo um arco a cada batida que ele segura.</p>
         </div>
 
         <div class="fish-view hidden" id="fishViewMissao"></div>
@@ -10305,6 +10306,31 @@ function fishIcoLanterna(nv) {
   if (nv === 4) s += '<path d="M7 7l.9 2.3L10.2 10l-2.3.9L7 13.2l-.9 -2.3L3.8 10l2.3 -.7z" fill="#ffe9ad"/><path d="M41 33l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#ffe9ad"/>';
   return s + '</svg>';
 }
+/* v5.81 — DESENHO DA PROTEÇÃO DA ISCA (SVG por nível, o mesmo da
+   Loja, da mochila e do anzol no jogo): um ANEL-ESCUDO em volta da
+   isca que fica mais fechado, mais grosso e mais brilhante a cada
+   nível — os arcos do anel são EXATAMENTE o nível (1 arco no Nv 1,
+   5 arcos no Nv 5), e a cor sobe de ferro pra prata, ciano, ouro e
+   ouro radiante. Nv 0: sem anel, só o anzol simples */
+function fishIcoProtecao(nv) {
+  var cores = ["#565d66", "#9aa3ab", "#7dd3fc", "#5eead4", "#f5c542", "#ffd94d"];
+  var s = '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round">'
+    + '<path d="M25 4v17a8 8 0 1 1 -8 -8" stroke="#cfd6dd" stroke-width="2.4"/>'
+    + '<ellipse cx="27.5" cy="26" rx="4.4" ry="6.2" fill="#7ec850" transform="rotate(18 27.5 26)"/>';
+  if (nv >= 1) {
+    var R = 15.5, cx = 24, cy = 24;
+    for (var i = 0; i < nv; i++) {
+      var a0 = -Math.PI / 2 + (Math.PI * 2 * i) / nv + 0.16, a1 = -Math.PI / 2 + (Math.PI * 2 * (i + 1)) / nv - 0.16;
+      s += '<path d="M' + (cx + Math.cos(a0) * R).toFixed(1) + ' ' + (cy + Math.sin(a0) * R).toFixed(1)
+        + ' A' + R + ' ' + R + ' 0 0 1 ' + (cx + Math.cos(a1) * R).toFixed(1) + ' ' + (cy + Math.sin(a1) * R).toFixed(1)
+        + '" stroke="' + cores[nv] + '" stroke-width="' + (1.7 + nv * 0.35).toFixed(2) + '" opacity="' + (0.55 + nv * 0.09).toFixed(2) + '"/>';
+    }
+    s += '<path d="M24 33.5l4.4 1.6v3.4c0 2.8-1.9 4.7-4.4 5.7-2.5-1-4.4-2.9-4.4-5.7v-3.4z" fill="' + cores[nv] + '" opacity=".9"/>';
+    if (nv >= 4) s += '<circle cx="24" cy="24" r="20.5" fill="' + cores[nv] + '" opacity=".12"/>';
+    if (nv === 5) s += '<path d="M40 5l.9 2.3 2.3.7 -2.3.9L40 11.2l-.9 -2.3 -2.3 -.9 2.3 -.7z" fill="#ffe9ad"/><path d="M8 34l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#ffe9ad"/>';
+  }
+  return s + '</svg>';
+}
 /* v5.57: o slot da MADEIRA (toras empilhadas) e o peixe genérico
    do cesto (silhueta na cor da espécie) */
 var WOOD_SVG = '<svg viewBox="0 0 24 24"><circle cx="7.6" cy="16.4" r="4" fill="#8a5a2b"/><circle cx="7.6" cy="16.4" r="2.5" fill="#d9b078"/><circle cx="7.6" cy="16.4" r="1" fill="#8a5a2b"/><circle cx="16.4" cy="16.4" r="4" fill="#8a5a2b"/><circle cx="16.4" cy="16.4" r="2.5" fill="#d9b078"/><circle cx="16.4" cy="16.4" r="1" fill="#8a5a2b"/><circle cx="12" cy="9.2" r="4" fill="#9c6a33"/><circle cx="12" cy="9.2" r="2.5" fill="#e3bc82"/><circle cx="12" cy="9.2" r="1" fill="#9c6a33"/></svg>';
@@ -10401,6 +10427,7 @@ function renderBackpack() {
   gear += packCell(fishIcoIsca(fishIscaNv()), "Isca", "Nv " + fishIscaNv(), FISH_ISCAS[fishIscaNv()].nome.replace("Isca ", ""), false);
   gear += packCell(fishIcoPeso(fishPesoNv()), "Peso", "Nv " + fishPesoNv(), fishFmtKg(fishCapacidade()), false);
   gear += packCell(fishIcoLanterna(fishLanternaNv()), "Lanterna", "Nv " + fishLanternaNv(), FISH_LANTERNAS[fishLanternaNv()].nome.replace("Lanterna ", "").replace("Sem Lanterna", "—"), false);
+  gear += packCell(fishIcoProtecao(fishProtecaoNv()), "Proteção", "Nv " + fishProtecaoNv(), fishProtecaoNv() ? fishProtecaoNv() + (fishProtecaoNv() === 1 ? " batida" : " batidas") : "—", false);
   gear += '</div>';
   document.getElementById("packFishGear").innerHTML = gear;
 }
@@ -15429,6 +15456,24 @@ var FISH_LANTERNAS = [
 ];
 function fishLanternaNv() { return (pescaSave && typeof pescaSave.lanterna === "number") ? Math.max(0, Math.min(FISH_LANTERNAS.length - 1, pescaSave.lanterna)) : 0; }
 function fishLuzRaio() { return FISH_LANTERNAS[fishLanternaNv()].raio; }
+/* v5.81 — PROTEÇÃO DA ISCA (pedido do Rafael, 2026-12-27): o fundo
+   estava difícil demais. Quinto balcão da Loja, níveis 1 a 5: o
+   nível é quantas BATIDAS (enroscos) a isca suporta por descida
+   SEM perder o peixe — cada batida que derrubaria um peixe (ou
+   comeria/romperia a linha na descida) consome 1 carga em vez
+   disso, e as cargas RENOVAM a cada nova pescaria. Preço fixo do
+   Rafael: Nv1 = 1.000 moedas e cada melhoria seguinte +1.000
+   (Nv2 2.000 · Nv3 3.000 · Nv4 4.000 · Nv5 5.000). Nível 0 = sem
+   proteção, comportamento de sempre. */
+var FISH_PROTECAO = [
+  { nome: "Sem Proteção",          preco: 0 },
+  { nome: "Proteção da Isca Nv 1", preco: 1000 },
+  { nome: "Proteção da Isca Nv 2", preco: 2000 },
+  { nome: "Proteção da Isca Nv 3", preco: 3000 },
+  { nome: "Proteção da Isca Nv 4", preco: 4000 },
+  { nome: "Proteção da Isca Nv 5", preco: 5000 }
+];
+function fishProtecaoNv() { return (pescaSave && typeof pescaSave.protecao === "number") ? Math.max(0, Math.min(FISH_PROTECAO.length - 1, pescaSave.protecao)) : 0; }
 /* v5.54 — ESCURIDÃO PROGRESSIVA do fundo: alfa da camada escura por
    profundidade do anzol, linear por trechos: 0 até 18 m; rampa
    0->0,45 entre 18-30 m; 0,45->0,72 entre 30-70 m; 0,72->0,86
@@ -15626,7 +15671,10 @@ function pescaLoad() {
     pesoNv: (typeof d.pesoNv === "number" && d.pesoNv > 0) ? Math.min(FISH_PESO_NIVEIS.length - 1, Math.floor(d.pesoNv)) : 0,
     /* v5.54 — LANTERNA da isca (0-4): save antigo não tem o campo e
        nasce sem lanterna, exatamente como isca/pesoNv nasceram */
-    lanterna: (typeof d.lanterna === "number" && d.lanterna > 0) ? Math.min(FISH_LANTERNAS.length - 1, Math.floor(d.lanterna)) : 0
+    lanterna: (typeof d.lanterna === "number" && d.lanterna > 0) ? Math.min(FISH_LANTERNAS.length - 1, Math.floor(d.lanterna)) : 0,
+    /* v5.81 — PROTEÇÃO DA ISCA (0–5): save antigo não tem o campo
+       e nasce sem proteção, exatamente como lanterna nasceu */
+    protecao: (typeof d.protecao === "number" && d.protecao > 0) ? Math.min(FISH_PROTECAO.length - 1, Math.floor(d.protecao)) : 0
   };
 }
 var pescaSave = pescaLoad();
@@ -19735,6 +19783,7 @@ function fishNewRun(phase) {
     hookX: FISH_W / 2, hookY: 6, targetX: FISH_W / 2, boatX: FISH_W / 2,
     depth: 0, maxDepth: 0, lineMax: fishLinhaMax(), /* v5.53: a linha DESTA descida é a linha comprada do jogador */
     escapes: 0, /* v5.53: peixes que escaparam por peso nesta descida */
+    protNv: fishProtecaoNv(), protCargas: fishProtecaoNv(), /* v5.81: PROTEÇÃO DA ISCA — as cargas desta descida nascem cheias (= nível comprado) e renovam a cada nova pescaria */
     snagsDown: 0, freeze: 0, invuln: 0,
     snagSaved: false, /* v4.5: a Linha Reforçada (Nv 4) já salvou o 1º enrosco desta descida? */
     xpFinal: null,    /* v4.5: XP congelado no fim da partida (pro HUD não recalcular com o Livro já salvo) */
@@ -20025,6 +20074,21 @@ function fishSnag(o) {
     setTimeout(function () { pluck(660, 0.12, 0.08, "square"); }, 90);
     return;
   }
+  /* v5.81 — PROTEÇÃO DA ISCA: com carga sobrando, a batida que
+     PERDERIA algo (na descida: comeria 3 m de linha ou romperia a
+     linha; na subida: derrubaria o último peixe) consome 1 carga
+     e NÃO perde nada — sem contar enrosco, sem comer linha, sem
+     derrubar peixe. Na subida de mãos vazias a batida não perde
+     nada, então NÃO gasta carga. As cargas renovam na próxima
+     descida (fishNewRun). */
+  if ((f.protCargas || 0) > 0 && (f.phase === "down" || f.catch.length > 0)) {
+    f.protCargas--;
+    f.freeze = 0.3; f.invuln = 1.4;
+    fishFloat(f.hookX, f.hookY - 22, "A Proteção da Isca segurou! Restam " + f.protCargas + (f.protCargas === 1 ? " carga" : " cargas"), "#7dd3fc");
+    pluck(740, 0.12, 0.09, "square");
+    setTimeout(function () { pluck(988, 0.14, 0.08, "square"); }, 90);
+    return;
+  }
   f.freeze = 0.5; f.invuln = 1.4;
   pluck(130, 0.22, 0.14, "sawtooth");
   if (f.phase === "down") {
@@ -20200,11 +20264,14 @@ function fishHud() {
   /* v5.52: o total de pontos da SEMANA (pescaSave.semana.pesca) entra
      na chave do cache pra linha atualizar assim que a descida fecha */
   var semPts = (pescaSave.semana && pescaSave.semana.pesca) || 0;
-  var key = fish.depth.toFixed(1) + "|" + fish.lineMax + "|" + snagTxt + "|" + fish.catch.length + "|" + lim + "|" + nv + "|" + runXp + "|" + semPts;
+  var key = fish.depth.toFixed(1) + "|" + fish.lineMax + "|" + snagTxt + "|" + fish.catch.length + "|" + lim + "|" + nv + "|" + runXp + "|" + semPts + "|" + (fish.protCargas || 0) + "|" + (fish.protNv || 0);
   if (key === fishHudCache) return;
   fishHudCache = key;
   document.getElementById("fishDepth").textContent = fishFmtM(fish.depth);
   document.getElementById("fishLine").textContent = fish.lineMax + " m";
+  /* v5.81: as cargas RESTANTES da Proteção da Isca, no HUD */
+  var protEl = document.getElementById("fishProt");
+  if (protEl) protEl.innerHTML = '<svg viewBox="0 0 24 24" width="11" height="11" style="vertical-align:-1px" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z" fill="rgba(125,211,252,.3)"/></svg> Proteção <b>×' + (fish.protCargas || 0) + '</b>';
   var snagEl = document.getElementById("fishSnag");
   snagEl.innerHTML = "Enroscos <b>" + snagTxt + "</b>";
   snagEl.classList.toggle("fh-warn", fish.snagsDown >= 2);
@@ -20700,11 +20767,20 @@ function fishDraw() {
     dg.addColorStop(1, "rgba(1,3,8," + alfaEsc.toFixed(3) + ")");
     c.fillStyle = dg; c.fillRect(0, 0, FISH_W, FISH_H);
   }
-  /* a linha, do barquinho até o anzol */
+  /* a linha, do barquinho até o anzol — v5.81: a linha COMPRADA
+     aparece de verdade: quanto mais metros comprados na Loja, mais
+     GROSSA e mais FORTE a linha desenha (o fio claro e fino de 30 m
+     vira fio dourado reforçado e, no teto, fio azul-aço trançado) */
   var hookSy = f.hookY - camY;
   var surfSy = -camY;
-  c.strokeStyle = "rgba(245,240,225,.8)"; c.lineWidth = 1.3;
+  var comprasLin = Math.round((fishLinhaMax() - LINHA_BASE_M) / LINHA_PASSO_M);
+  var linhaCor = comprasLin <= 0 ? "rgba(245,240,225,.8)" : (comprasLin <= 5 ? "rgba(242,231,200,.88)" : (comprasLin <= 11 ? "rgba(255,220,130,.92)" : (comprasLin <= 16 ? "rgba(207,232,255,.92)" : "rgba(174,233,255,.96)")));
+  c.strokeStyle = linhaCor; c.lineWidth = 1.3 + Math.min(1.9, comprasLin * 0.12);
   c.beginPath(); c.moveTo(f.boatX + 20, surfSy - 30); c.lineTo(f.hookX, hookSy); c.stroke();
+  if (comprasLin >= 12) { /* o fio mais forte ganha o filete trançado */
+    c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 0.7;
+    c.beginPath(); c.moveTo(f.boatX + 21.5, surfSy - 30); c.lineTo(f.hookX + 1.5, hookSy); c.stroke();
+  }
   /* o barquinho na superfície, seguindo o anzol */
   if (surfSy > -70) {
     var bx = f.boatX, by = surfSy;
@@ -20719,6 +20795,32 @@ function fishDraw() {
     c.fillStyle = "#e8b98a"; c.beginPath(); c.arc(bx, by - 34, 5.5, 0, 7); c.fill();
     c.strokeStyle = "#54380f"; c.lineWidth = 2;
     c.beginPath(); c.moveTo(bx + 3, by - 26); c.lineTo(bx + 20, by - 30); c.stroke();
+    /* v5.81 — A LANTERNA EQUIPADA APARECE: pendurada na ponta da
+       vara, com o corpo e o brilho crescendo por nível (o mesmo
+       desenho da Loja/mochila, em miniatura sobre o barco). Sem
+       lanterna comprada, nada pendura na vara */
+    var lnvB = fishLanternaNv();
+    if (lnvB > 0) {
+      var lx = bx + 20, ly = by - 30;
+      var lglow = 9 + lnvB * 4.5;
+      var lg = c.createRadialGradient(lx, ly + 9, 1, lx, ly + 9, lglow + 6);
+      lg.addColorStop(0, "rgba(255,217,77," + (0.25 + lnvB * 0.09).toFixed(2) + ")"); lg.addColorStop(1, "rgba(255,217,77,0)");
+      c.fillStyle = lg; c.beginPath(); c.arc(lx, ly + 9, lglow + 6, 0, 7); c.fill();
+      c.strokeStyle = "rgba(40,30,16,.85)"; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx, ly + 4); c.stroke();
+      var lwB = 3.4 + lnvB * 0.55, lhB = 5 + lnvB * 0.9;
+      c.fillStyle = lnvB >= 3 ? "#5d4a22" : "#4a3a20";
+      c.fillRect(lx - lwB / 2 - 0.8, ly + 4, lwB + 1.6, lhB + 1.6);
+      c.fillStyle = "#ffd94d"; c.fillRect(lx - lwB / 2, ly + 4.8, lwB, lhB);
+      if (lnvB >= 3) { c.strokeStyle = "#f5c542"; c.lineWidth = 0.8; c.strokeRect(lx - lwB / 2 - 0.8, ly + 4, lwB + 1.6, lhB + 1.6); }
+      if (lnvB === 4) {
+        c.strokeStyle = "rgba(255,233,173,.75)"; c.lineWidth = 1;
+        for (var lri = 0; lri < 4; lri++) {
+          var la = lri * Math.PI / 2 + 0.4;
+          c.beginPath(); c.moveTo(lx + Math.cos(la) * (lglow * 0.55), ly + 9 + Math.sin(la) * (lglow * 0.55)); c.lineTo(lx + Math.cos(la) * lglow, ly + 9 + Math.sin(la) * lglow); c.stroke();
+        }
+      }
+    }
   }
   /* os peixes fisgados sobem pendurados no anzol */
   f.catch.forEach(function (ct, i) {
@@ -20734,9 +20836,85 @@ function fishDraw() {
   var shake = f.freeze > 0 ? Math.sin(f.t * 55) * 2.2 : 0;
   c.save();
   c.translate(f.hookX + shake, hookSy);
-  c.strokeStyle = "#e8e2d2"; c.lineWidth = 2; c.lineCap = "round";
+  /* v5.81 — O ANZOL DESENHA O EQUIPAMENTO EQUIPADO DE VERDADE
+     (pedido do Rafael: a melhoria comprada tem que APARECER na
+     vara), nos mesmos materiais/cores dos desenhos da Loja:
+     · CHUMBADA (pesoNv) pendurada na linha logo acima do anzol,
+       crescendo por nível: pedrinha → couro → ferro → abismo;
+     · ANZOL + ISCA pelo nível da isca: o metal muda (ferro,
+       bronze, prata, ouro) e a isca muda de cor e tamanho, com
+       faisquinhas do Nv 2 em diante;
+     · PROTEÇÃO: o anel-escudo ao redor da isca, com UM ARCO POR
+       CARGA RESTANTE — bateu e segurou, um arco some; as cargas
+       acabaram, o anel some até a próxima descida */
+  var pnD = fishPesoNv();
+  if (pnD >= 0) {
+    var sinkR = 2.2 + pnD * 1.15;
+    var sinkFill = ["#8d8578", "#8a5a2b", "#7d8894", "#2e2a33"][pnD];
+    c.fillStyle = sinkFill;
+    c.beginPath();
+    c.moveTo(0, -15 - sinkR);
+    c.quadraticCurveTo(sinkR, -13, sinkR * 0.72, -9.5);
+    c.quadraticCurveTo(sinkR * 0.5, -6.5, 0, -6.2);
+    c.quadraticCurveTo(-sinkR * 0.5, -6.5, -sinkR * 0.72, -9.5);
+    c.quadraticCurveTo(-sinkR, -13, 0, -15 - sinkR);
+    c.fill();
+    if (pnD === 3) { c.fillStyle = "#5eead4"; c.beginPath(); c.arc(0, -10.6, 1.5, 0, 7); c.fill(); c.strokeStyle = "#f5c542"; c.lineWidth = 0.7; c.beginPath(); c.arc(0, -10.8, sinkR * 0.92, 0, 7); c.stroke(); }
+    if (pnD === 2) { c.strokeStyle = "rgba(20,24,30,.55)"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(-sinkR * 0.6, -11.5); c.lineTo(sinkR * 0.6, -11.5); c.moveTo(-sinkR * 0.5, -9); c.lineTo(sinkR * 0.5, -9); c.stroke(); }
+    if (pnD === 1) { c.strokeStyle = "#5d3c17"; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-sinkR * 0.55, -10.8); c.lineTo(sinkR * 0.55, -10.8); c.stroke(); }
+  }
+  var iscD = fishIscaNv();
+  var hookMetal = ["#9aa3ab", "#d8b25c", "#e8eef4", "#f5c542"][iscD];
+  var baitCor = ["#7a6a55", "#7ec850", "#5eead4", "#ffd94d"][iscD];
+  c.strokeStyle = hookMetal; c.lineWidth = 2 + iscD * 0.35; c.lineCap = "round";
   c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 2); c.arc(-2.5, 2, 4.5, -0.4, 2.6); c.stroke();
+  /* a fisga do anzol, no metal do nível */
+  c.beginPath(); c.moveTo(-6.6, 0.4); c.lineTo(-4.4, 3.4); c.stroke();
+  /* a isca de verdade, presa na curva do anzol */
+  var baitR = 3 + iscD * 0.8;
+  c.save();
+  c.translate(1.6, 3.4); c.rotate(0.32);
+  c.fillStyle = baitCor;
+  c.beginPath(); c.ellipse(0, 0, baitR * 0.78, baitR * 1.18, 0, 0, 7); c.fill();
+  c.fillStyle = "rgba(255,255,255,.35)";
+  c.beginPath(); c.ellipse(-baitR * 0.25, -baitR * 0.4, baitR * 0.28, baitR * 0.45, 0, 0, 7); c.fill();
+  c.restore();
+  if (iscD >= 2) { /* faisquinhas da isca brilhante/real */
+    c.fillStyle = iscD >= 3 ? "#ffe9ad" : "#bfe9ff";
+    for (var isk = 0; isk < 3; isk++) {
+      var ia = f.t * 2 + isk * 2.1, ir = 8.5 + Math.sin(f.t * 3 + isk) * 1.6;
+      var ix = Math.cos(ia) * ir, iy = 1 + Math.sin(ia) * ir * 0.8, isz = 1.5 + Math.sin(f.t * 4 + isk * 1.7) * 0.6;
+      c.beginPath();
+      c.moveTo(ix, iy - isz); c.lineTo(ix + isz * 0.36, iy - isz * 0.36); c.lineTo(ix + isz, iy); c.lineTo(ix + isz * 0.36, iy + isz * 0.36); c.lineTo(ix, iy + isz); c.lineTo(ix - isz * 0.36, iy + isz * 0.36); c.lineTo(ix - isz, iy); c.lineTo(ix - isz * 0.36, iy - isz * 0.36);
+      c.closePath(); c.fill();
+    }
+  }
   c.fillStyle = "#ffcf5c"; c.beginPath(); c.arc(0, -8, 3.4, 0, 7); c.fill();
+  /* o ANEL-ESCUDO da Proteção da Isca: um arco por carga restante */
+  var protD = f.protNv || 0, cargasD = f.protCargas || 0;
+  if (protD > 0 && cargasD > 0) {
+    var protCor = ["", "#9aa3ab", "#7dd3fc", "#5eead4", "#f5c542", "#ffd94d"][protD];
+    var ringR = 11.5 + protD * 1.1;
+    var pulseP = 0.78 + Math.sin(f.t * 3.2) * 0.22;
+    if (protD >= 4) { c.fillStyle = protCor; c.globalAlpha = 0.10 * pulseP; c.beginPath(); c.arc(0, 0, ringR + 3.5, 0, 7); c.fill(); c.globalAlpha = 1; }
+    c.strokeStyle = protCor; c.lineWidth = 1.5 + protD * 0.28; c.globalAlpha = 0.55 + 0.4 * pulseP;
+    for (var par = 0; par < cargasD; par++) {
+      var pa0 = -Math.PI / 2 + (Math.PI * 2 * par) / protD + 0.17, pa1 = -Math.PI / 2 + (Math.PI * 2 * (par + 1)) / protD - 0.17;
+      c.beginPath(); c.arc(0, 0, ringR, pa0, pa1); c.stroke();
+    }
+    c.globalAlpha = 1;
+    /* o escudinho na base do anel, do Nv 3 em diante */
+    if (protD >= 3) {
+      c.fillStyle = protCor;
+      c.beginPath();
+      c.moveTo(0, ringR + 1.5);
+      c.lineTo(3.6, ringR + 3.2); c.lineTo(3.6, ringR + 6);
+      c.quadraticCurveTo(3.6, ringR + 9.4, 0, ringR + 11);
+      c.quadraticCurveTo(-3.6, ringR + 9.4, -3.6, ringR + 6);
+      c.lineTo(-3.6, ringR + 3.2);
+      c.closePath(); c.fill();
+    }
+  }
   c.restore();
   /* v5.55 — O BRILHO DA OSTRA DE PÉROLAS (pedido expresso do
      Rafael: "seria legal ela brilhar na tela"): halo dourado
@@ -21020,6 +21198,22 @@ function renderFishLoja() {
   if (ln + 1 < FISH_LANTERNAS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaLanternaBtn" type="button">Comprar ' + FISH_LANTERNAS[ln + 1].nome + ' · ' + FISH_LANTERNAS[ln + 1].preco + ' moedas</button></div>';
   else html += '<p class="fish-mission-status">LANTERNA MÁXIMA</p>';
   html += '</div>';
+  /* v5.81 — PROTEÇÃO DA ISCA: o QUINTO balcão. Um cartão por nível
+     (o anel-escudo ganha um arco por nível) e o preço da regra do
+     Rafael: Nv1 1.000, e cada melhoria seguinte +1.000 */
+  var pr = fishProtecaoNv();
+  html += '<div class="fish-mission-card" style="margin-top:10px">'
+    + '<div class="fish-mission-status">PROTEÇÃO DA ISCA</div>'
+    + '<div class="shop-sec-note">Cada nível segura <b>1 batida sem perder o peixe</b> por descida — as cargas renovam a cada pescaria.</div><div class="shop-grid">';
+  FISH_PROTECAO.forEach(function (it, i) {
+    html += shopCell(fishIcoProtecao(i), i === 0 ? 'Sem proteção' : 'Nv ' + i, i === 0 ? 'Base' : (i === 1 ? 'segura 1 batida' : 'segura ' + i + ' batidas'),
+      i <= pr ? '' : (i === pr + 1 ? it.preco + ' moedas' : ''),
+      i === pr ? 'owned' : (i === pr + 1 ? 'next' : ''), i === pr ? 'A SUA' : '');
+  });
+  html += '</div>';
+  if (pr + 1 < FISH_PROTECAO.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaProtecaoBtn" type="button">Comprar Proteção Nv ' + (pr + 1) + ' · ' + FISH_PROTECAO[pr + 1].preco + ' moedas</button></div>';
+  else html += '<p class="fish-mission-status">PROTEÇÃO MÁXIMA</p>';
+  html += '</div>';
   el.innerHTML = html;
   var bL = document.getElementById("lojaLinhaBtn");
   if (bL) bL.addEventListener("click", function () { fishLojaComprar("linha"); });
@@ -21029,6 +21223,8 @@ function renderFishLoja() {
   if (bP) bP.addEventListener("click", function () { fishLojaComprar("peso"); });
   var bLan = document.getElementById("lojaLanternaBtn");
   if (bLan) bLan.addEventListener("click", function () { fishLojaComprar("lanterna"); });
+  var bPr = document.getElementById("lojaProtecaoBtn");
+  if (bPr) bPr.addEventListener("click", function () { fishLojaComprar("protecao"); });
 }
 function fishLojaComprar(tipo) {
   initAudio();
@@ -21066,6 +21262,13 @@ function fishLojaComprar(tipo) {
     pescaSave.moedas = saldo - FISH_LANTERNAS[proxLan].preco;
     pescaSave.lanterna = proxLan;
     fishLojaMsg = { txt: '<b>' + FISH_LANTERNAS[proxLan].nome + '</b> presa à isca: a luz ao redor do anzol agora alcança <b>' + FISH_LANTERNAS[proxLan].raio + ' px</b>. Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
+  } else if (tipo === "protecao") {
+    var proxPr = fishProtecaoNv() + 1;
+    if (proxPr >= FISH_PROTECAO.length) return;
+    if (saldo < FISH_PROTECAO[proxPr].preco) return falta(FISH_PROTECAO[proxPr].preco);
+    pescaSave.moedas = saldo - FISH_PROTECAO[proxPr].preco;
+    pescaSave.protecao = proxPr;
+    fishLojaMsg = { txt: '<b>Proteção da Isca Nv ' + proxPr + '</b> na vara: o anel-escudo ao redor da isca agora segura <b>' + proxPr + (proxPr === 1 ? ' batida' : ' batidas') + ' sem perder o peixe</b> por descida. Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
   } else return;
   pescaStore();
   coinSound();
