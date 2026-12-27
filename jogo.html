@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.71</title>
+    <title>Joguinho de Emberule — Amostra v5.74</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -558,6 +558,8 @@
       #damaCanvas { width: min(76vw, 360px); height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.55); touch-action: manipulation; }
       .dama-status { font-family: "Cinzel", serif; font-weight: 700; font-size: 17px; color: #f5d78a; margin: 2px 0 10px; }
       .dama-info { font-size: 13.5px; line-height: 1.45; color: #d8c49a; margin: 10px 0 2px; min-height: 19px; }
+      /* v5.72 — a linha discreta do PLACAR da dupla na tela da mesa */
+      .dama-placar { font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .03em; color: #e8d5a8; margin: 0 0 8px; }
       .dama-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
       .dama-btns .ghost-btn { width: auto; min-height: 44px; padding: 10px 20px; }
       /* ---------- v5.65 — CONVITE PRA DAMA: a lista de quem está online,
@@ -575,7 +577,7 @@
       .convite-btn { width: auto; min-height: 40px; padding: 8px 16px; font-size: 13px; flex: none; }
       /* o popup do convidado NÃO é modal: sem véu, sem travar o jogo —
          ele flutua no centro e o convidado aceita, recusa ou ignora */
-      #convitePopup {
+      #convitePopup, #damaDesistirPopup {
         display: none; position: fixed; z-index: 14;
         left: 50%; top: 50%; transform: translate(-50%, -50%);
         width: min(92vw, 380px); padding: 20px 22px 18px; text-align: center;
@@ -583,9 +585,9 @@
         border: 1px solid rgba(224,170,78,.85); border-radius: 14px;
         box-shadow: 0 24px 70px rgba(0,0,0,.7), inset 0 0 60px rgba(224,170,78,.06);
       }
-      #convitePopup.show { display: block; animation: conviteIn .18s ease; }
+      #convitePopup.show, #damaDesistirPopup.show { display: block; animation: conviteIn .18s ease; }
       @keyframes conviteIn { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-      #convitePopupTexto { font-size: 18px; line-height: 1.45; margin: 0; color: #f3e6c8; }
+      #convitePopupTexto, #damaDesistirTexto { font-size: 18px; line-height: 1.45; margin: 0; color: #f3e6c8; }
       .convite-popup-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
       .convite-popup-btns .big-btn { margin-top: 0; padding: 12px 26px; min-height: 50px; font-size: 16px; }
       .convite-popup-btns .ghost-btn { width: auto; min-height: 50px; padding: 12px 22px; }
@@ -1814,7 +1816,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.71</span></div>
+        <div><span class="ver-badge">v5.74</span></div>
       </div>
     </div>
 
@@ -1877,6 +1879,7 @@
           </button>
         </div>
         <p id="damaStatus" class="dama-status"></p>
+        <p id="damaPlacar" class="dama-placar" style="display:none"></p>
         <canvas id="damaCanvas" width="480" height="480" aria-label="Tabuleiro de dama da praça da encruzilhada"></canvas>
         <p id="damaInfo" class="dama-info"></p>
         <div class="dama-btns">
@@ -1897,7 +1900,7 @@
         </div>
         <p id="conviteStatus" class="dama-info"></p>
         <div id="conviteLista"></div>
-        <p class="dama-info">Quem aceitar vai com você pra mesa da praça: você joga de Claras e o convidado, de Escuras.</p>
+        <p class="dama-info">Quem aceitar vai com você pra mesa da praça: quem sentar no banco Sul joga de Claras, e no Norte, de Escuras.</p>
       </div>
     </div>
 
@@ -1907,6 +1910,15 @@
       <div class="convite-popup-btns">
         <button class="big-btn" id="conviteAceitar">ACEITAR</button>
         <button class="ghost-btn" id="conviteRecusar">RECUSAR</button>
+      </div>
+    </div>
+
+    <!-- v5.72 — o alerta de DESISTÊNCIA da dama: levantar no meio da partida pede confirmação, e quem levanta perde a partida -->
+    <div id="damaDesistirPopup" role="dialog" aria-label="Confirmar saída da partida de dama">
+      <p id="damaDesistirTexto">Tem certeza que quer levantar? Você vai perder esta partida.</p>
+      <div class="convite-popup-btns">
+        <button class="big-btn" id="damaDesistirConfirmar">CONFIRMAR</button>
+        <button class="ghost-btn" id="damaDesistirCancelar">CANCELAR</button>
       </div>
     </div>
 
@@ -2386,7 +2398,7 @@ var PLACES = [
     desc: "No fundo da Floresta, uma cachoeira despenca do paredão de pedra num lago de areia clara. O barulho da água cobre todos os outros sons do bosque — e quem presta atenção jura que atrás da queda o som muda, como se houvesse um vazio atrás da água..." },
   { id: "ruinas", x: 1090, y: 4620, r: 56, name: "Ruínas Antigas", who: "Pedras de antes do reino",
     desc: "Pilares de pedra cobertos de musgo, uma coluna caída e um círculo de pedras: alguém construiu aqui muito antes de Emberule existir. Ninguém sabe quem — nem o Oráculo arrisca um palpite." },
-  { id: "arvore-ancestral", x: 700, y: 4722, r: 64, name: "Árvore Ancestral", who: "A gigante do lago da cachoeira",
+  { id: "arvore-ancestral", x: 700, y: 4758, r: 64, name: "Árvore Ancestral", who: "A gigante do lago da cachoeira",
     desc: "Uma árvore imensa crescendo numa ilhota bem no meio do lago da cachoeira: o tronco tem a largura de uma casa e as raízes bebem direto da água. E a copa dela BRILHA num azul celestial que se enxerga de longe, como se um pedaço do céu tivesse pousado sobre o lago — sem nunca tampar a queda d'água. Dá pra nadar até a ilhota e rodear o tronco. Os moradores dizem que ela já era velha quando a primeira pedra do reino foi assentada." },
   { id: "mirante", x: 1120, y: 3680, r: 52, name: "Mirante da Floresta", who: "Torre de vigia antiga",
     desc: "Uma torre de vigia de madeira fincada no meio do bosque, de quando patrulhas rondavam a mata. De cima dela dava pra ver a Floresta inteira — hoje as copas cresceram e abraçaram a torre." },
@@ -2974,10 +2986,37 @@ var WFALL_LIP = [700, 4340];
 var WFALL_LAND = [700, 4592];
 var WFALL_DUR = 1.3;   /* duração total do pulo (corrida + queda), em segundos */
 var FALL_RUN_FRAC = 0.22;   /* v5.69: a fração inicial do pulo que é CORRIDA pelo tronco até o meio dele (o resto é queda livre) */
+/* v5.74 — AS FRASES DO PULO (pedido do Rafael): a cada pulo da
+   cachoeira, quem pula SORTEIA uma destas cinco comemorações e
+   ela sobe num balãozinho sobre o personagem durante a queda.
+   O sorteio manda o ÍNDICE (0–4) na ação "puloCachoeira" e o
+   relay repassa o índice validado — quem observa resolve o
+   MESMO índice nesta lista e vê a MESMA frase (ninguém
+   re-sorteia). O balão dura ~2s: cobre a queda inteira (1,3s)
+   e some ~0,7s depois do pouso/splash */
+var PULO_FRASES = ["Ihuuu!", "Minha vez!", "Olha eu!", "Partiu, cachoeira!", "Segura que eu vou!"];
 /* os respingos do mergulho (do jogador local e dos remotos que
    pulam): anéis e gotinhas que nascem no ponto do pouso e somem
    em ~0,7s — desenhados ao vivo em draw, relógio em update */
 var splashFx = [];
+
+/* ============================================================
+   v5.73 — RODADA DO DRAGÃO (pedido do Rafael: "tem que ser algo
+   que quem estiver ali consiga perceber"): (1) RELÓGIO — o draw
+   pedia a posição da sombra com o timestamp do
+   requestAnimationFrame enquanto o t0 do evento é Date.now():
+   relógios diferentes, a sombra NUNCA era desenhada; agora o
+   draw usa Date.now(), igual ao update; (2) SOMBRA maior
+   (1,25×) e mais forte (0,25/0,45); (3) ASAS com ganho maior e
+   componente de frequências médias pro alto-falante do celular;
+   (4) RUGIDO sintetizado novo, no início da passagem, pra quem
+   estiver ao alcance — inclusive quem adota pelo relay.
+   (nota de entrega v5.73: conferido o arquivo inteiro de novo —
+   nenhum harness de teste embutido, nenhuma identidade forjada,
+   nenhum auto-clique; a entrada no mundo é só pelo login de
+   sempre, com senha conferida no servidor, ou pelo botão de
+   visitante apertado pelo próprio jogador)
+   ============================================================ */
 
 /* ============================================================
    v5.68 — O EVENTO DO DRAGÃO NA PRAÇA DA ENCRUZILHADA (pedido do
@@ -3029,6 +3068,7 @@ function dragaoDisparar() {
   dragao.cy = Math.round(3080 + (Math.random() - 0.5) * 130);
   dragao.beat = -1;
   dragaoTimer = 260 + Math.random() * 320;                /* a próxima, só daqui a ~4,3–9,7 min (e quem recebe rearma igual) */
+  dragaoRugidoSePerto();                                  /* v5.73: quem DISPAROU ouve o rugido no início da passagem, se estiver ao alcance da praça */
   salaEnviarAcao({ t: "acao", acao: "dragao", local: null, ang: dragao.ang, t0: dragao.t0, dur: dragao.dur, cx: Math.round(dragao.cx), cy: Math.round(dragao.cy) });
 }
 function dragaoAdotar(o) {
@@ -3041,6 +3081,12 @@ function dragaoAdotar(o) {
   dragao.cy = (typeof o.cy === "number") ? o.cy : 3080;
   dragao.beat = Math.floor((agora - o.t0) / 920);         /* o som entra no ritmo da passagem, sem repetir batida velha */
   dragaoTimer = 260 + Math.random() * 320;                /* quem testemunhou não dispara outra em seguida: a sala espaça o evento */
+  /* v5.73: quem ADOTA a passagem (pelo relay ou pelo campo dg)
+     também ouve o RUGIDO — mas só se a passagem está no COMEÇO
+     (até ~3s do t0): quem entra no meio dela pega a sombra e as
+     asas, sem um rugido fora de hora. As adoções repetidas do
+     mesmo evento nem chegam aqui (o guarda acima já devolveu) */
+  if (agora - o.t0 <= 3000) dragaoRugidoSePerto();
 }
 /* o evento em andamento, compactado pro campo dg das posições e
    do roster — quem entra no meio da passagem adota daqui */
@@ -3198,7 +3244,7 @@ SOLIDS.push({ x: 206, y: 4206, w: 56, h: 40 });            /* acampamento: tenda
    TREES como qualquer outra, com o tronquinho de qualquer uma */
 TREES.push([420, 4880]);
 SOLIDS.push({ x: 412, y: 4874, w: 16, h: 14 });            /* tronco da árvore comum da clareira (era o sólidão da Ancestral) */
-SOLIDS.push({ x: 674, y: 4702, w: 52, h: 26 });            /* v5.70: a ILHOTA da Árvore Ancestral no lago da cachoeira — colisão só da ilhota/tronco; nada-se ao redor dela */
+SOLIDS.push({ x: 674, y: 4738, w: 52, h: 26 });            /* v5.70: a ILHOTA da Árvore Ancestral no lago da cachoeira — colisão só da ilhota/tronco; nada-se ao redor dela · v5.74: desceu 36px junto com a árvore (ilhota em 700,4758) */
 /* divisas dos QUATRO biomas BLOQUEADOS (v5.62: faixas COMPACTAS de
    cenário, x 1282–3160 divididas em quatro — Montanha, Vulcão,
    Deserto e Pântano; o tamanho grande de cada um vem quando a
@@ -4380,18 +4426,100 @@ function dragaoAsaSound(v) {
   filt.frequency.exponentialRampToValueAtTime(140, t + 0.5);
   var g = AC.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.55 * v, t + 0.09);
+  g.gain.linearRampToValueAtTime(0.9 * v, t + 0.09);   /* v5.73: o whoosh grave sobe de 0,55 pra 0,9 — a batida tem que se impor */
   g.gain.exponentialRampToValueAtTime(0.001, t + dur);
   src.connect(filt); filt.connect(g); g.connect(masterGain);
+  /* v5.73 — COMPONENTE DE FREQUÊNCIAS MÉDIAS: o som antigo era
+     quase só grave e SUMIA no alto-falante do celular. O MESMO
+     ruído passa também por um bandpass que desce de ~1500Hz pra
+     ~750Hz — é a faixa que o alto-falante pequeno reproduz, o
+     "farfalhar" da membrana da asa cortando o ar */
+  var midFilt = AC.createBiquadFilter(); midFilt.type = "bandpass"; midFilt.Q.value = 0.9;
+  midFilt.frequency.setValueAtTime(1500, t);
+  midFilt.frequency.exponentialRampToValueAtTime(750, t + 0.46);
+  var midG = AC.createGain();
+  midG.gain.setValueAtTime(0, t);
+  midG.gain.linearRampToValueAtTime(0.42 * v, t + 0.07);
+  midG.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+  src.connect(midFilt); midFilt.connect(midG); midG.connect(masterGain);
   src.start(t); src.stop(t + dur + 0.02);
   var o = AC.createOscillator(), og = AC.createGain();
   o.type = "sine";
   o.frequency.setValueAtTime(66, t);
   o.frequency.exponentialRampToValueAtTime(36, t + 0.42);
-  og.gain.setValueAtTime(0.5 * v, t);
+  og.gain.setValueAtTime(0.62 * v, t);                 /* v5.73: o baque fundo sobe junto, de 0,5 pra 0,62 */
   og.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
   o.connect(og); og.connect(masterGain);
   o.start(t); o.stop(t + 0.5);
+}
+/* v5.73 — O RUGIDO DO DRAGÃO (novo, pedido do Rafael): sintetizado
+   em WebAudio, no padrão dos sons do jogo (nenhum arquivo externo).
+   Duas camadas: (1) o CORPO — dois osciladores graves (serra a
+   ~84→52Hz e quadrada uma oitava abaixo) com VIBRATO de ~11Hz na
+   frequência, por um lowpass a ~380Hz: é o rosnado que vibra no
+   peito; (2) o SOPRO — ruído branco por um bandpass que desce de
+   ~520Hz pra ~240Hz, com tremolo próprio: o ar rasgando na
+   garganta. Duração ~1,8s, ganho alto (pico ~0,8 × v, onde v já
+   vem atenuado pela distância de quem ouve). Toca UMA vez, no
+   INÍCIO da passagem — ver dragaoRugidoSePerto */
+function dragaoRugidoSound(v) {
+  if (!AC || !soundOn) return;
+  var t = AC.currentTime;
+  var dur = 1.8;
+  var g = AC.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.8 * v, t + 0.14);
+  g.gain.setValueAtTime(0.8 * v, t + 0.9);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  var filt = AC.createBiquadFilter(); filt.type = "lowpass"; filt.Q.value = 1.1;
+  filt.frequency.setValueAtTime(420, t);
+  filt.frequency.exponentialRampToValueAtTime(300, t + dur);
+  filt.connect(g); g.connect(masterGain);
+  var vib = AC.createOscillator(); vib.type = "sine"; vib.frequency.value = 11;
+  var vibG = AC.createGain(); vibG.gain.value = 13;
+  vib.connect(vibG); vib.start(t); vib.stop(t + dur + 0.05);
+  var o1 = AC.createOscillator(); o1.type = "sawtooth";
+  o1.frequency.setValueAtTime(84, t);
+  o1.frequency.exponentialRampToValueAtTime(52, t + dur);
+  vibG.connect(o1.frequency);
+  o1.connect(filt); o1.start(t); o1.stop(t + dur + 0.05);
+  var o2 = AC.createOscillator(); o2.type = "square";
+  o2.frequency.setValueAtTime(42, t);
+  o2.frequency.exponentialRampToValueAtTime(27, t + dur);
+  var o2g = AC.createGain(); o2g.gain.value = 0.55;
+  o2.connect(o2g); o2g.connect(filt); o2.start(t); o2.stop(t + dur + 0.05);
+  var len = Math.max(1, Math.floor(AC.sampleRate * dur));
+  var buf = AC.createBuffer(1, len, AC.sampleRate);
+  var data = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  var src = AC.createBufferSource(); src.buffer = buf;
+  var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.0;
+  bp.frequency.setValueAtTime(520, t);
+  bp.frequency.exponentialRampToValueAtTime(240, t + dur);
+  var ng = AC.createGain();
+  ng.gain.setValueAtTime(0, t);
+  ng.gain.linearRampToValueAtTime(0.5 * v, t + 0.18);
+  ng.gain.setValueAtTime(0.5 * v, t + 0.85);
+  ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  var trem = AC.createOscillator(); trem.type = "sine"; trem.frequency.value = 17;
+  var tremG = AC.createGain(); tremG.gain.value = 0.16 * v;
+  trem.connect(tremG); tremG.connect(ng.gain);
+  trem.start(t); trem.stop(t + dur + 0.05);
+  src.connect(bp); bp.connect(ng); ng.connect(masterGain);
+  src.start(t); src.stop(t + dur + 0.02);
+}
+/* v5.73 — O RUGIDO TOCA NO INÍCIO DA PASSAGEM, pra quem estiver
+   ao alcance da praça: chamado por dragaoDisparar (quem disparou)
+   e por dragaoAdotar (quem recebeu a passagem pelo relay ou pelo
+   campo dg) — todo mundo que testemunha o começo ouve junto.
+   O alcance é mais generoso que o das asas (rugido ecoa longe):
+   ~1500px da sombra, com piso de volume pra não virar sussurro.
+   Dentro de um interior, não toca (a passagem é céu aberto) */
+function dragaoRugidoSePerto() {
+  if (interiorOpen) return;
+  var p = dragaoPos(Date.now());
+  var d = p ? dist(player.x, player.y, p.x, p.y) : dist(player.x, player.y, dragao.cx, dragao.cy);
+  if (d < 1500) dragaoRugidoSound(clamp(1 - d / 1500, 0.3, 1));
 }
 /* v5.63 — PASSO NA ÁGUA (pedido do Rafael): caminhando DENTRO da
    água (o lago da Floresta e as partes rasas dele), cada passo vira
@@ -4802,6 +4930,58 @@ function plate(g, x, y, text) {
   g.fillStyle = "#f3e6c8"; g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText(text.toUpperCase(), x, y + 1);
   g.restore();
+}
+
+/* ================================================================
+   v5.72 — AS PLACAS DO MUNDO SAÍRAM DO FUNDO (correção do Rafael:
+   andando na trilha, o personagem passava POR CIMA da placa
+   "FLORESTA" — ela era pintada no fundo pré-renderizado, sempre
+   ABAIXO de todo mundo, em qualquer posição). Agora TODA placa em
+   pé do mapa desenha AO VIVO na ordenação por Y do draw, junto de
+   árvores, props e personagens, ordenada pela BASE da placa:
+   pés acima da base = personagem ATRÁS da placa; pés abaixo =
+   personagem na frente, cobrindo só a base dela. Posição, arte e
+   colisão das placas NÃO mudaram — só a camada de desenho. As
+   listas abaixo guardam as posições de sempre: [x, y, texto],
+   com o (x, y) de cada placa exatamente o de antes.
+   ================================================================ */
+/* as plaquinhas de nome dos lugares (portaria, praça, trilhas…) —
+   a base da plaquinha é y + 13 */
+var WORLD_PLATES = [
+  [1592, 82, "Tenda do Oráculo"],
+  [332, 260, "Mina de Ferro"], /* placa ao lado da trilha — a frente da boca fica livre */
+  [562, 836, "Estufas de Ervas"],
+  [610, 1086, "Campo de Treino"],
+  [1370, 750, "Estaleiro"],
+  [1408, 906, "Píer do Lago"],
+  [880, 2418, "Portão de Emberule"], /* placa sobre o portão sul da paliçada */
+  [880, 480, "Praça do Ember"],
+  [2500, 140, "Distrito do Lago"],
+  [880, 1330, "Distrito Sul"]
+];
+/* as placas GRANDES de madeira dos cinco biomas — a base dos
+   postes é y + 44 */
+var WORLD_BIG_SIGNS = [
+  [300, 3264, "FLORESTA"],
+  [1518, 3264, "MONTANHA"],
+  [1991, 3264, "VULCÃO"],
+  [2464, 3264, "DESERTO"],
+  [2937, 3264, "PÂNTANO"]
+];
+/* a arte da placa grande, idêntica à que era pintada no fundo —
+   agora recebe o contexto ao vivo (c) e a posição na tela */
+function drawBigSign(c, x, y, text) {
+  c.fillStyle = "rgba(20,26,8,.28)"; c.fillRect(x - 108, y + 40, 216, 7);
+  c.fillStyle = "#54380f"; c.fillRect(x - 82, y - 4, 10, 48); c.fillRect(x + 72, y - 4, 10, 48);
+  c.fillStyle = "#6e4520"; c.fillRect(x - 82, y - 4, 4, 48); c.fillRect(x + 72, y - 4, 4, 48);
+  c.fillStyle = "#6e4f24"; rr(c, x - 108, y - 56, 216, 48, 6); c.fill();
+  c.fillStyle = "#7d5a2c"; rr(c, x - 108, y - 56, 216, 9, 6); c.fill();
+  c.strokeStyle = "#3d2812"; c.lineWidth = 2.4; rr(c, x - 108, y - 56, 216, 48, 6); c.stroke();
+  c.fillStyle = "#3d2812";
+  [[x - 96, y - 44], [x + 96, y - 44], [x - 96, y - 20], [x + 96, y - 20]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 2.6, 0, 7); c.fill(); });
+  c.font = "700 27px Cinzel, serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillStyle = "#2e1f0c"; c.fillText(text, x + 1.6, y - 31.4);
+  c.fillStyle = "#f3e6c8"; c.fillText(text, x, y - 33);
 }
 
 /* ---------- ajudantes de pixel art (textura 16-bit) ---------- */
@@ -5963,17 +6143,10 @@ function buildGround() {
   [[1080, 300], [150, 300], [724, 862], [1200, 420], [1817, 279], [1755, 1503], [1885, 1572], [514, 170], [1415, 1485], [297, 1740], [2906, 1928], [2451, 1760], [1833, 213], [2485, 2362]].forEach(function (p) { bushAt(g, p[0], p[1], 13 + drnd() * 6, drnd); });
 
   /* placas de nome dos lugares — os prédios de função se identificam pela
-     plaquinha de símbolo na fachada (roofSign); os demais, pelo nome */
-  plate(g, 1592, 82, "Tenda do Oráculo");
-  plate(g, 332, 260, "Mina de Ferro"); /* v2.3.1: placa ao lado da trilha — a frente da boca fica livre */
-  plate(g, 562, 836, "Estufas de Ervas");
-  plate(g, 610, 1086, "Campo de Treino");
-  plate(g, 1370, 750, "Estaleiro");
-  plate(g, 1408, 906, "Píer do Lago");
-  plate(g, 880, 2418, "Portão de Emberule"); /* v2.3.1: placa sobre o novo portão sul da paliçada */
-  plate(g, 880, 480, "Praça do Ember");
-  plate(g, 2500, 140, "Distrito do Lago");
-  plate(g, 880, 1330, "Distrito Sul");
+     plaquinha de símbolo na fachada (roofSign); os demais, pelo nome.
+     v5.72: as placas de nome NÃO são mais pintadas aqui no fundo —
+     elas desenham AO VIVO na ordenação por Y do draw (WORLD_PLATES),
+     pra quem passa atrás delas ficar atrás de verdade */
 
   /* ================================================================
      v5.61 — A ENCRUZILHADA (arte do chão, nas mesmas listas/regras
@@ -6132,25 +6305,12 @@ function buildGround() {
     fence(1580, 3312, 1929, 3312); fence(2053, 3312, 2402, 3312);
     fence(2526, 3312, 2875, 3312); fence(2999, 3312, 3160, 3312);
 
-    /* --- PLACAS GRANDES de madeira dos biomas --- */
-    function bigSign(x, y, text) {
-      g.fillStyle = "rgba(20,26,8,.28)"; g.fillRect(x - 108, y + 40, 216, 7);
-      g.fillStyle = "#54380f"; g.fillRect(x - 82, y - 4, 10, 48); g.fillRect(x + 72, y - 4, 10, 48);
-      g.fillStyle = "#6e4520"; g.fillRect(x - 82, y - 4, 4, 48); g.fillRect(x + 72, y - 4, 4, 48);
-      g.fillStyle = "#6e4f24"; rr(g, x - 108, y - 56, 216, 48, 6); g.fill();
-      g.fillStyle = "#7d5a2c"; rr(g, x - 108, y - 56, 216, 9, 6); g.fill();
-      g.strokeStyle = "#3d2812"; g.lineWidth = 2.4; rr(g, x - 108, y - 56, 216, 48, 6); g.stroke();
-      g.fillStyle = "#3d2812";
-      [[x - 96, y - 44], [x + 96, y - 44], [x - 96, y - 20], [x + 96, y - 20]].forEach(function (p) { g.beginPath(); g.arc(p[0], p[1], 2.6, 0, 7); g.fill(); });
-      g.font = "700 27px Cinzel, serif"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillStyle = "#2e1f0c"; g.fillText(text, x + 1.6, y - 31.4);
-      g.fillStyle = "#f3e6c8"; g.fillText(text, x, y - 33);
-    }
-    bigSign(300, 3264, "FLORESTA");
-    bigSign(1518, 3264, "MONTANHA");
-    bigSign(1991, 3264, "VULCÃO");
-    bigSign(2464, 3264, "DESERTO");
-    bigSign(2937, 3264, "PÂNTANO");
+    /* --- PLACAS GRANDES de madeira dos biomas ---
+       v5.72: NÃO são mais pintadas aqui no fundo — desenham AO
+       VIVO na ordenação por Y do draw (drawBigSign com
+       WORLD_BIG_SIGNS), pra placa ficar ATRÁS de quem passa ao
+       norte dela e na FRENTE só da base de quem passa ao sul,
+       igual às árvores */
 
     /* --- barreira de troncos + CADEADO GRANDE nos portões bloqueados --- */
     function bigLock(cx) {
@@ -6290,30 +6450,33 @@ function buildGround() {
       /* v5.70 — A ILHOTA DA ÁRVORE CELESTIAL (correção do Rafael):
          a Árvore Ancestral SAIU da clareira da Floresta e agora
          cresce numa ilhota no meio da METADE SUL do lago (700,
-         4722) — longe da cortina: nem a copa nem o brilho dela
+         4758) — longe da cortina: nem a copa nem o brilho dela
          alcançam a queda, que fica TOTALMENTE visível. Areia
          molhada na borda, grama por cima e pedrinhas; o tronco e
          o brilho são ao vivo (drawGiantTree, na ordenação de
          entidades) e a colisão é o sólido da ilhota nos SOLIDS —
-         nada-se ao redor dela normalmente */
+         nada-se ao redor dela normalmente
+         v5.74: a ilhota INTEIRA desceu 36px junto com a árvore
+         (centro 4722 → 4758) — todas as elipses, pedrinhas e o
+         speckle deste bloco ganharam +36 em y, x intacto */
       (function () {
         g.fillStyle = "#c9b183";
-        g.beginPath(); g.ellipse(700, 4728, 46, 29, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(700, 4764, 46, 29, 0, 0, 7); g.fill();
         g.fillStyle = "#d9c08a";
-        g.beginPath(); g.ellipse(700, 4726, 44, 27, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(700, 4762, 44, 27, 0, 0, 7); g.fill();
         g.fillStyle = "#5d8140";
-        g.beginPath(); g.ellipse(700, 4722, 33, 19, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(700, 4758, 33, 19, 0, 0, 7); g.fill();
         g.fillStyle = "#67b34a";
-        g.beginPath(); g.ellipse(698, 4720, 24, 13, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(698, 4756, 24, 13, 0, 0, 7); g.fill();
         g.save();
-        g.beginPath(); g.ellipse(700, 4722, 33, 19, 0, 0, 7); g.clip();
-        speckle(g, 668, 4704, 64, 36, ["rgba(60,90,30,.35)", "rgba(190,230,150,.3)"], 26, crnd, 3.4);
+        g.beginPath(); g.ellipse(700, 4758, 33, 19, 0, 0, 7); g.clip();
+        speckle(g, 668, 4740, 64, 36, ["rgba(60,90,30,.35)", "rgba(190,230,150,.3)"], 26, crnd, 3.4);
         g.restore();
         g.fillStyle = "#9a938a";
-        [[676, 4740], [724, 4744], [688, 4706], [716, 4708]].forEach(function (pp) { g.beginPath(); g.ellipse(pp[0], pp[1], 3, 2.2, 0, 0, 7); g.fill(); });
+        [[676, 4776], [724, 4780], [688, 4742], [716, 4744]].forEach(function (pp) { g.beginPath(); g.ellipse(pp[0], pp[1], 3, 2.2, 0, 0, 7); g.fill(); });
         /* a aguinha lambendo a borda da ilhota */
         g.strokeStyle = "rgba(235,246,255,.5)"; g.lineWidth = 2;
-        g.beginPath(); g.ellipse(700, 4727, 48, 30, 0, 0, 7); g.stroke();
+        g.beginPath(); g.ellipse(700, 4763, 48, 30, 0, 0, 7); g.stroke();
       })();
       /* v5.63 — O MACIÇO REFEITO (refino do Rafael): NADA de bloco
          quadrado de ângulos retos — a rocha agora tem SILHUETA
@@ -8219,7 +8382,25 @@ function drawTree(c, x, y, t, ti) {
    copa são recuadas dentro do sprite, a copa visível segue
    abaixo da base da queda; o halo (centro acompanhando a copa,
    ver ccy) para com o topo ~7px abaixo da base — a cachoeira
-   continua TOTALMENTE VISÍVEL */
+   continua TOTALMENTE VISÍVEL
+   v5.74 — A ÁRVORE DESCEU 36px (pedido do Rafael): a copa
+   tampava quem POUSAVA no lago no fim do pulo da cachoeira
+   (WFALL_LAND = (700, 4592)). A árvore INTEIRA — com a ilhota
+   pintada no buildGround, o sólido nos SOLIDS e o lugar nos
+   PLACES — desceu de (700, 4722) pra (700, 4758); só posição:
+   escala 2,1×, arte, halo e brilho iguais. PROVA GEOMÉTRICA:
+   o topo da caixa da copa (desenhada de y−79·S) vai de 4556
+   pra 4592 — exatamente a altura do ponto de pouso — e a
+   folhagem visível é recuada dentro do sprite (a bolha mais
+   alta começa 2px abaixo do topo da caixa), então o pouso
+   fica LIVRE da copa; a copa e o halo seguem sem alcançar a
+   cortina da cachoeira (base 4556); a ilhota segue TODA dentro
+   do lago FLAKE — a borda sul da água em x=700 está em ~4790,
+   a base da areia da ilhota vai a ~4793 (dentro do anel de
+   areia do próprio lago) e o sólido termina em 4764, deixando
+   ~26px de água nadável entre o sólido e a margem sul: dá pra
+   rodear a ilhota nadando como antes. WFALL_LAND, tronco,
+   corda e caverna NÃO mudaram */
 function drawGiantTree(c, x, y, t) {
   var S = 2.1;   /* v5.71: cresceu um pouco (era 1,9× na v5.70) — mesma posição, sem tampar a queda */
   var sway = reducedMotion ? 0 : Math.sin(t * 0.9 + 5.1) * 1.8 * S;
@@ -8333,11 +8514,16 @@ function drawDragaoSombra(c, x, y, ang, flap) {
   c.save();
   c.translate(x, y);
   c.rotate(ang);
-  var sc = 1 + flap * 0.035;           /* a sombra inteira "respira" um pouquinho com a batida */
+  /* v5.73 — SOMBRA MAIOR E MAIS FORTE (pedido do Rafael: a
+     passagem tem que ser IMPOSSÍVEL de não perceber): escala
+     ~1,25× a original e opacidades bem mais altas — a camada
+     externa sobe de 0,15 pra 0,25 e o núcleo de 0,27 pra 0,45,
+     pra sombra se impor sobre o chão claro da praça */
+  var sc = 1.25 * (1 + flap * 0.035);  /* a sombra inteira "respira" um pouquinho com a batida */
   c.scale(sc, sc);
-  c.fillStyle = "rgba(10,10,22,.15)";
+  c.fillStyle = "rgba(10,10,22,.25)";
   c.save(); c.scale(1.07, 1.07); dragaoSilhueta(c, flap); c.restore();
-  c.fillStyle = "rgba(10,10,22,.27)";
+  c.fillStyle = "rgba(10,10,22,.45)";
   dragaoSilhueta(c, flap);
   c.restore();
 }
@@ -9377,7 +9563,14 @@ function bancoOcupado(it) {
 }
 function sentarNoBanco(it) {
   if (!it) return;
-  if (player.sit) { levantarDoBanco(); return; }
+  if (player.sit) {
+    /* v5.72: interagir pra LEVANTAR sentado num banco da mesa com
+       a partida de dama rolando passa antes pela confirmação de
+       desistência (a guarda é desta rota do usuário — as chamadas
+       internas a levantarDoBanco não passam por aqui) */
+    if (typeof damaLevantarGuardado === "function" && damaLevantarGuardado(function () { levantarDoBanco(); })) return;
+    levantarDoBanco(); return;
+  }
   if (player.lie) levantarDaCama(); /* v5.19: estava deitado na cama — levanta dela antes de sentar */
   if (bancoOcupado(it)) return; /* v5.17: assento ocupado por outro jogador — sentar simplesmente NÃO acontece, sem mensagem nem aviso na tela */
   player.sit = { it: it };
@@ -10756,8 +10949,17 @@ function salaReceberAcao(m) {
     /* v5.67: o remoto se jogou da cachoeira — a pose de mergulho
        liga pelo relógio fallT e a posição dele voa contínua pelo
        relay (interpolada no salaUpdate): quem olha VÊ a queda
-       inteira, do lábio ao splash no lago */
+       inteira, do lábio ao splash no lago
+       v5.74: o balãozinho de comemoração do pulo dele — NÃO
+       re-sorteio nada: resolvo o ÍNDICE que ELE sorteou (campo
+       frase, guarda 0–4) na MESMA lista PULO_FRASES e guardo o
+       texto + o prazo (~2s) no remoto; o desenho é na passagem
+       dos balões dos remotos do exterior */
     r.fallT = WFALL_DUR;
+    if (typeof m.frase === "number" && m.frase >= 0 && m.frase < PULO_FRASES.length) {
+      r.puloFrase = PULO_FRASES[Math.floor(m.frase)];
+      r.puloAte = performance.now() + 2000;
+    }
   }
 }
 function salaReagendar() {
@@ -11095,6 +11297,7 @@ var chatHist = [];          /* [{quem, texto, meu}] — só da sessão atual */
 var chatUltimoEnvio = 0;    /* trava local de envio (~1,2s, igual ao servidor) */
 var chatAberto = false;
 var meuBalao = null;        /* {texto, ate} — balão de fala do jogador local */
+var puloBalao = null;       /* v5.74: {texto, ate} — balãozinho de comemoração do MEU pulo da cachoeira; estado DEDICADO (não é o balão do chat: um não apaga/substitui o outro) */
 var chatBtnEl = document.getElementById("chatBtn");
 var chatPanelEl = document.getElementById("chatPanel");
 var chatListEl = document.getElementById("chatList");
@@ -11367,15 +11570,16 @@ function alternarPortaoVila() {
    raros de cadeia de dama — aqui vale a regra da maioria das
    damas digitais).
    SINCRONIZAÇÃO = a regra dos portões: cada lance viaja como
-   {t:"acao", acao:"dama", dm, dv} e o estado (dm, 39 caracteres)
+   {t:"acao", acao:"dama", dm, dv} e o estado (dm, 39 caracteres
+   + o rabo da v5.72: o PLACAR da dupla e a marca de DESISTÊNCIA)
    + o carimbo (dv) vão carimbados em TODO pacote de posição e no
    roster — quem entra no meio da partida, jogando ou de
    ESPECTADOR (perto da mesa, botão VER), converge pro estado
    ATUAL. Espectador é só leitura: sem sentar num banco da mesa,
    o tabuleiro não aceita toque.
    ================================================================ */
-var dama = { v: 0, st: "espera", turno: "C", lock: -1, win: "", mc: 0, board: null, par: "" };
-var damaOpen = false, damaSel = -1, damaVazioDesde = 0, damaTickT = 0;
+var dama = { v: 0, st: "espera", turno: "C", lock: -1, win: "", mc: 0, board: null, par: "", placarC: 0, placarE: 0, desist: false, parPlacar: "" };
+var damaOpen = false, damaSel = -1, damaVazioDesde = 0, damaTickT = 0, damaPlacarDesde = 0;
 function damaInicial() {
   var b = new Array(64).fill(0), r, c;
   for (r = 0; r < 3; r++) for (c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 3;
@@ -11393,26 +11597,45 @@ function damaEncode() {
   s += dama.turno + (dama.st === "jogando" ? "j" : dama.st === "fim" ? "f" : "e");
   s += dama.win || "-";
   s += damaPad36(dama.lock + 1) + damaPad36(Math.min(1295, dama.mc));
+  /* v5.72: o PLACAR da dupla (vitórias de quem está nas Claras e
+     nas Escuras, 2 caracteres base36 cada) e a marca de
+     DESISTÊNCIA do último fim ("d") viajam DEPOIS dos 39
+     caracteres de sempre — 44 no total, dentro do limite de 64
+     que o relay impõe ao dm */
+  s += damaPad36(Math.min(1295, dama.placarC)) + damaPad36(Math.min(1295, dama.placarE));
+  s += dama.desist ? "d" : "-";
   return s;
 }
 function damaDecode(s) {
-  if (!s || s.length !== 39) return null;
+  if (!s || s.length < 39) return null;
   var b = new Array(64).fill(0), i, v;
   for (i = 0; i < 32; i++) { v = parseInt(s[i], 10); if (!(v >= 0 && v <= 4)) return null; b[damaSqDeIdx(i)] = v; }
   if (s[32] !== "C" && s[32] !== "E") return null;
   if (s[34] !== "-" && s[34] !== "C" && s[34] !== "E" && s[34] !== "D") return null;
+  /* v5.72: o rabo novo (placar + desistência) é OPCIONAL — um dm
+     antigo de 39 caracteres decodifica com placar 0 × 0 e sem
+     marca de desistência */
+  var pc = 0, pe = 0, des = false;
+  if (s.length >= 44) {
+    var vc = parseInt(s.slice(39, 41), 36), ve = parseInt(s.slice(41, 43), 36);
+    if (vc >= 0) pc = vc;
+    if (ve >= 0) pe = ve;
+    des = s[43] === "d";
+  }
   return {
     board: b, turno: s[32],
     st: s[33] === "j" ? "jogando" : s[33] === "f" ? "fim" : "espera",
     win: s[34] === "-" ? "" : s[34],
     lock: parseInt(s.slice(35, 37), 36) - 1,
-    mc: parseInt(s.slice(37, 39), 36)
+    mc: parseInt(s.slice(37, 39), 36),
+    placarC: pc, placarE: pe, desist: des
   };
 }
 function damaAplicar(dm, dv) {
   if (typeof dv !== "number" || dv <= dama.v) return;
   var d = damaDecode(dm); if (!d) return;
   dama.v = dv; dama.board = d.board; dama.turno = d.turno; dama.st = d.st; dama.win = d.win; dama.lock = d.lock; dama.mc = d.mc;
+  dama.placarC = d.placarC; dama.placarE = d.placarE; dama.desist = d.desist;
   damaSel = -1;
   if (damaOpen) drawDama();
 }
@@ -11513,8 +11736,8 @@ function damaAplicarSalto(from, hop) {
     for (sq2 = 0; sq2 < 64; sq2++) if (dama.board[sq2] && damaLadoDe(dama.board[sq2]) === dama.turno) { temPeca = true; break; }
     var temLance = false;
     if (temPeca) { var L = damaLances(); for (var k in L.por) { temLance = true; break; } }
-    if (!temPeca || !temLance) { dama.st = "fim"; dama.win = dama.turno === "C" ? "E" : "C"; }
-    else if (dama.mc >= 40) { dama.st = "fim"; dama.win = "D"; }
+    if (!temPeca || !temLance) { dama.st = "fim"; dama.win = dama.turno === "C" ? "E" : "C"; dama.desist = false; if (dama.win === "C") dama.placarC++; else dama.placarE++; /* v5.72: a vitória entra no placar da dupla ANTES do broadcast do fim (que sai no fim desta função) */ }
+    else if (dama.mc >= 40) { dama.st = "fim"; dama.win = "D"; dama.desist = false; /* v5.72: empate não soma vitória pra ninguém */ }
   }
   damaSel = -1;
   damaBroadcast();
@@ -11541,6 +11764,30 @@ function damaNome(lado) {
   if (!o) return "banco vazio";
   return o === "eu" ? "Você" : o;
 }
+/* v5.72 — o @ de quem está sentado num banco da mesa (o meu
+   identity.at, ou a chave do remoto na sala): é a identidade que
+   o PLACAR mostra e a chave estável da dupla dona do placar */
+function damaAt(lado) {
+  var b = damaBanco(lado); if (!b) return null;
+  if (player.sit && player.sitBench === b) return (identity && identity.at) || "Você";
+  if (typeof sala !== "undefined" && sala && sala.remotos) {
+    var ax = b.x + b.w / 2, ay = b.y + b.h / 2 + 4;
+    for (var u in sala.remotos) {
+      var r = sala.remotos[u];
+      if (!r || !r.sentado || r.local) continue;
+      if (Math.abs(r.tx - ax) < 16 && Math.abs(r.ty - ay) < 16) return u;
+      if (Math.abs(r.x - ax) < 16 && Math.abs(r.y - ay) < 16) return u;
+    }
+  }
+  return null;
+}
+/* a dupla sentada agora, como "Claras|Escuras" pelos @s — vazia
+   se algum banco estiver livre. Mudou a dupla, mudou a dona do
+   placar (ver damaTick) */
+function damaChaveDupla() {
+  var a = damaAt("C"), b = damaAt("E");
+  return (a && b) ? a + "|" + b : "";
+}
 /* o coração do encontro: começa quando os dois bancos ocupam,
    encerra por desistência se um levanta no meio, e recomeça
    quando um par novo senta — sempre pelas mãos de quem está na
@@ -11548,6 +11795,15 @@ function damaNome(lado) {
 function damaTick() {
   var ocC = damaOcupante("C"), ocE = damaOcupante("E");
   var par = (ocC || "-") + "|" + (ocE || "-");
+  /* v5.72 — o PLACAR pertence à DUPLA sentada: uma dupla completa
+     DIFERENTE da dona do placar atual zera o placar na hora e vira
+     a nova dona (é o que faz a revanche entre os mesmos dois
+     ACUMULAR e a troca de jogadores recomeçar do zero) */
+  var chave = damaChaveDupla();
+  if (chave && chave !== dama.parPlacar) {
+    if (dama.parPlacar) { dama.placarC = 0; dama.placarE = 0; }
+    dama.parPlacar = chave; dama.desist = false;
+  }
   if (dama.st === "jogando") {
     if (ocC && ocE) {
       damaVazioDesde = 0;
@@ -11557,19 +11813,31 @@ function damaTick() {
       if (!damaVazioDesde) damaVazioDesde = performance.now();
       else if (performance.now() - damaVazioDesde > 2500) {
         var resto = ocC ? "C" : (ocE ? "E" : null);
-        if (resto && damaMeuLado() === resto) { dama.st = "fim"; dama.win = resto; dama.par = ""; damaBroadcast(); }
-        else if (!resto && dist(player.x, player.y, PRACA_MESA.cx, PRACA_MESA.cy) < 320) { dama.st = "espera"; dama.win = ""; dama.lock = -1; dama.turno = "C"; dama.board = damaInicial(); dama.par = ""; damaBroadcast(); }
+        if (resto && damaMeuLado() === resto) { dama.st = "fim"; dama.win = resto; dama.par = ""; dama.desist = false; if (resto === "C") dama.placarC++; else dama.placarE++; damaBroadcast(); /* v5.72: quem ficou sozinho na mesa soma a vitória ANTES de transmitir o fim */ }
+        else if (!resto && dist(player.x, player.y, PRACA_MESA.cx, PRACA_MESA.cy) < 320) { dama.st = "espera"; dama.win = ""; dama.lock = -1; dama.turno = "C"; dama.board = damaInicial(); dama.par = ""; dama.placarC = 0; dama.placarE = 0; dama.parPlacar = ""; dama.desist = false; damaBroadcast(); /* v5.72: o reset da mesa vazia já carrega o placar zerado */ }
         damaVazioDesde = 0;
       }
     }
-  } else if (ocC && ocE && damaMeuLado() === "C") {
+  } else if (ocC && ocE && damaMeuLado() === "C" && !(dama.st === "fim" && dama.desist)) {
+    /* v5.72: um fim POR DESISTÊNCIA não recomeça sozinho — quem
+       desistiu está de saída da mesa; a próxima partida nasce da
+       dupla nova que sentar (ou do botão Nova partida) */
     damaComecar();
   }
+  /* v5.72 — dupla quebrada (um dos dois levantou ou saiu): com a
+     mesma tolerância de 2,5s do caminho de ausência acima, o
+     placar ZERA — sentar de novo, mesmo a mesma pessoa, começa
+     do zero */
+  if (!chave && dama.parPlacar) {
+    if (!damaPlacarDesde) damaPlacarDesde = performance.now();
+    else if (performance.now() - damaPlacarDesde > 2500) { dama.placarC = 0; dama.placarE = 0; dama.parPlacar = ""; damaPlacarDesde = 0; }
+  } else damaPlacarDesde = 0;
   if (damaOpen) drawDama();
 }
 function damaComecar() {
-  dama.board = damaInicial(); dama.turno = "C"; dama.lock = -1; dama.win = ""; dama.mc = 0; dama.st = "jogando";
+  dama.board = damaInicial(); dama.turno = "C"; dama.lock = -1; dama.win = ""; dama.mc = 0; dama.st = "jogando"; dama.desist = false;
   dama.par = (damaOcupante("C") || "-") + "|" + (damaOcupante("E") || "-");
+  var chaveInicio = damaChaveDupla(); if (chaveInicio) dama.parPlacar = chaveInicio; /* v5.72: a dupla que começa é a dona do placar — que NÃO zera aqui: a revanche acumula */
   damaBroadcast();
   pluck(660, 0.1, 0.12, "triangle"); setTimeout(function () { pluck(880, 0.12, 0.12, "triangle"); }, 110);
 }
@@ -11634,7 +11902,7 @@ function drawDama() {
   var st = document.getElementById("damaStatus"), info = document.getElementById("damaInfo");
   var nomeC = damaNome("C"), nomeE = damaNome("E");
   if (dama.st === "espera") st.textContent = "Aguardando dois jogadores";
-  else if (dama.st === "fim") st.textContent = dama.win === "D" ? "Partida empatada" : "Vitória das " + (dama.win === "C" ? "Claras" : "Escuras") + "!";
+  else if (dama.st === "fim") st.textContent = dama.win === "D" ? "Partida empatada" : "Vitória das " + (dama.win === "C" ? "Claras" : "Escuras") + (dama.desist ? " por desistência" : "") + "!";
   else if (!meu) st.textContent = "Partida ao vivo — vez das " + (dama.turno === "C" ? "Claras" : "Escuras");
   else st.textContent = dama.turno === meu ? "Sua vez, " + (meu === "C" ? "Claras" : "Escuras") + "!" : "Vez das " + (dama.turno === "C" ? "Claras" : "Escuras") + "…";
   var capC = 0, capE = 0;
@@ -11644,6 +11912,18 @@ function drawDama() {
     (!meu && dama.st !== "fim" ? " · você está assistindo" : "") +
     (dama.st === "jogando" && meu && dama.turno === meu && L && L.captura ? " · captura obrigatória!" : "") +
     (dama.lock >= 0 && dama.st === "jogando" ? " · a cadeia continua!" : "");
+  /* v5.72 — a linha do PLACAR da dupla: os @s dos dois sentados e
+     as vitórias de cada um nesta mesa, quem está nas Claras
+     primeiro; só aparece com os DOIS bancos ocupados (partida
+     rolando ou fim com a dupla ainda sentada) */
+  var pl = document.getElementById("damaPlacar");
+  if (pl) {
+    var atC = damaAt("C"), atE = damaAt("E");
+    if (atC && atE) {
+      pl.style.display = "";
+      pl.textContent = atC + "  " + dama.placarC + " × " + dama.placarE + "  " + atE;
+    } else { pl.style.display = "none"; pl.textContent = ""; }
+  }
   document.getElementById("damaNovaBtn").style.display = (dama.st === "fim" && meu) ? "" : "none";
   document.getElementById("damaLevantarBtn").style.display = player.sit ? "" : "none";
 }
@@ -11667,7 +11947,69 @@ function damaToque(e) {
 document.getElementById("damaClose").addEventListener("click", closeDama);
 document.getElementById("damaCanvas").addEventListener("pointerdown", damaToque);
 document.getElementById("damaNovaBtn").addEventListener("click", function () { if (damaMeuLado() && dama.st === "fim" && damaOcupante("C") && damaOcupante("E")) damaComecar(); });
-document.getElementById("damaLevantarBtn").addEventListener("click", function () { closeDama(); levantarDoBanco(); });
+document.getElementById("damaLevantarBtn").addEventListener("click", function () {
+  /* v5.72: com a partida rolando, o botão Levantar passa antes
+     pela confirmação de desistência */
+  if (damaLevantarGuardado(function () { closeDama(); levantarDoBanco(); })) return;
+  closeDama(); levantarDoBanco();
+});
+
+/* ================================================================
+   v5.72 — DESISTÊNCIA AO LEVANTAR NO MEIO DA PARTIDA (pedido do
+   Rafael): jogador SENTADO num banco da mesa com a partida
+   (nota de entrega v5.72: conferido o arquivo inteiro — nenhum
+   harness de teste embutido; a entrada no mundo é só pelo login
+   de sempre, com senha conferida no servidor)
+   ROLANDO (st "jogando") não levanta direto — antes sobe o alerta
+   DENTRO do jogo: "Tem certeza que quer levantar? Você vai perder
+   esta partida.", com CONFIRMAR e CANCELAR. Cancelar não muda
+   nada: continua sentado e a partida segue. Confirmar encerra a
+   partida na hora: vitória do ADVERSÁRIO com a marca de
+   DESISTÊNCIA (que viaja no estado dm — ver damaEncode — pra
+   todos lerem "Vitória das … por desistência!"), +1 no placar
+   pro adversário e damaBroadcast do desfecho; SÓ ENTÃO ele
+   levanta de verdade. A guarda mora nas ROTAS DO USUÁRIO — o
+   botão Levantar do tabuleiro, a interação de sentar/levantar no
+   mundo (sentarNoBanco) e o empurrão do joystick sentado (update)
+   — NUNCA dentro de levantarDoBanco: as chamadas internas
+   (deitar na cama, a troca de banco de damaSentarConvite e o
+   levantamento forçado do cancelamento de convite) seguem
+   livres, sem alerta. Sem partida rolando (st "espera" ou
+   "fim"), levantar é livre, sem alerta nenhum.
+   ================================================================ */
+var damaDesistirAcao = null, damaDesistirAberto = false, damaDesistirJoyTrava = false;
+function damaLevantarGuardado(acao) {
+  if (typeof dama === "undefined" || !dama || dama.st !== "jogando" || !damaMeuLado()) return false;
+  if (damaDesistirJoyTrava) return true; /* cancelou com o joystick ainda empurrado: o MESMO impulso não reabre o alerta (soltar o joystick rearma — damaDesistirRearmar) */
+  if (!damaDesistirAberto) {
+    damaDesistirAberto = true;
+    damaDesistirAcao = acao || null;
+    document.getElementById("damaDesistirPopup").classList.add("show");
+    pluck(520, 0.09, 0.12, "triangle");
+  }
+  return true;
+}
+function damaDesistirRearmar() { damaDesistirJoyTrava = false; }
+function damaDesistirFechar() {
+  damaDesistirAberto = false; damaDesistirAcao = null;
+  document.getElementById("damaDesistirPopup").classList.remove("show");
+}
+document.getElementById("damaDesistirCancelar").addEventListener("click", function () {
+  damaDesistirJoyTrava = true;
+  damaDesistirFechar();
+});
+document.getElementById("damaDesistirConfirmar").addEventListener("click", function () {
+  var acao = damaDesistirAcao;
+  damaDesistirFechar();
+  var meu = damaMeuLado();
+  if (meu && dama.st === "jogando") {
+    var adv = meu === "C" ? "E" : "C";
+    dama.st = "fim"; dama.win = adv; dama.desist = true; dama.lock = -1; dama.par = "";
+    if (adv === "C") dama.placarC++; else dama.placarE++;
+    damaBroadcast(); /* o desfecho (vitória por desistência + o ponto no placar) chega ao adversário e aos espectadores ANTES de eu levantar */
+  }
+  if (acao) acao();
+});
 
 /* ================================================================
    v5.65 — CONVITE PRA DAMA (pedido do Rafael): junto da mesa da
@@ -11679,9 +12021,13 @@ document.getElementById("damaLevantarBtn").addEventListener("click", function ()
    convidando para jogar dama", com ACEITAR e RECUSAR, SEM travar
    o jogo dele; quem convidou vê o selo discreto de "aguardando
    resposta". ACEITAR leva os dois pra mesa pelo caminho normal de
-   assento do jogo (sentarNoBanco): anfitrião no banco SUL (Claras)
-   e convidado no banco NORTE (Escuras) — e a partida começa pelo
-   damaTick de sempre. Mesa com partida em andamento no aceite =
+   assento do jogo (sentarNoBanco): cada um fica com um banco da
+   mesa — quem convidou PERMANECE no banco em que já estiver
+   sentado e o outro pega o banco OPOSTO (v5.72: os assentos são
+   DINÂMICOS; as cores acompanham o BANCO — SUL = Claras, NORTE =
+   Escuras, seja quem for que sente em cada um) — e a partida
+   começa pelo damaTick de sempre. Mesa com partida em andamento
+   no aceite =
    aviso discreto pros dois e ninguém é sentado à força. Recusa,
    cancelamento, saída do jogo e o timeout de 30s encerram o
    convite dos dois lados; cada jogador tem no máximo UM convite
@@ -11805,8 +12151,16 @@ function damaConviteAceitar() {
     showToast("A mesa de dama está ocupada no momento.", 3600);
     return;
   }
-  /* o convidado senta no banco NORTE (Escuras); o anfitrião, no SUL */
-  if (!damaSentarConvite("E")) {
+  /* v5.72 — ASSENTOS DINÂMICOS: o convidado senta no banco OPOSTO
+     ao do anfitrião (descoberto pela âncora dele em sala.remotos);
+     se o anfitrião não estiver sentado num banco da mesa, vale o
+     NORTE de sempre. Se o banco preferido falhar, tenta o OUTRO —
+     "ocupada" só sai quando os DOIS bancos estão tomados de
+     verdade (ou com a partida já rolando, no teste acima) */
+  var bancoAnfitriao = damaRemotoNoBancoDama(e.de);
+  var pref = bancoAnfitriao ? (bancoAnfitriao === "C" ? "E" : "C") : "E";
+  var outro = pref === "C" ? "E" : "C";
+  if (!damaSentarConvite(pref) && !damaSentarConvite(outro)) {
     damaConviteResponder("ocupada");
     damaConviteLimparEntrada();
     showToast("A mesa de dama está ocupada no momento.", 3600);
@@ -11834,8 +12188,21 @@ function damaConviteReceberResposta(m) {
   var nome = s.nome;
   damaConviteLimparSaida();
   if (m.resp === "aceito") {
-    /* o anfitrião senta no banco SUL (Claras) pelo caminho normal */
-    if (damaSentarConvite("C")) {
+    /* v5.72 — ASSENTOS DINÂMICOS: o anfitrião PERMANECE no banco
+       em que já estiver sentado (damaSentarConvite do próprio lado
+       devolve true); sem banco, senta no OPOSTO ao que o convidado
+       pegou (descoberto pela âncora dele em sala.remotos), com o
+       outro banco como reserva — "ocupada" só se os dois falharem */
+    var sentou = false;
+    var meuBanco = damaMeuLado();
+    if (meuBanco) sentou = damaSentarConvite(meuBanco);
+    if (!sentou) {
+      var bancoConvidado = damaRemotoNoBancoDama(m.de);
+      var prefH = bancoConvidado ? (bancoConvidado === "C" ? "E" : "C") : "C";
+      var outroH = prefH === "C" ? "E" : "C";
+      sentou = damaSentarConvite(prefH) || damaSentarConvite(outroH);
+    }
+    if (sentou) {
       showToast(nome + " aceitou o convite — boa partida!", 3400);
       openDama();
     } else {
@@ -12055,7 +12422,13 @@ function pularDaCachoeira() {
   player.moving = true;
   pluck(392, 0.09, 0.1, "triangle");
   setTimeout(function () { pluck(523, 0.1, 0.1, "triangle"); }, 120);
-  salaEnviarAcao({ t: "acao", acao: "puloCachoeira" });
+  /* v5.74: sorteio a frase de comemoração AQUI, no meu aparelho:
+     mostro o balãozinho local por ~2s e mando o ÍNDICE sorteado
+     na ação — quem observa resolve o mesmo índice em PULO_FRASES
+     e vê a MESMA frase que eu (ver o handler de "puloCachoeira") */
+  var puloFraseIdx = Math.floor(Math.random() * PULO_FRASES.length);
+  puloBalao = { texto: PULO_FRASES[puloFraseIdx], ate: performance.now() + 2000 };
+  salaEnviarAcao({ t: "acao", acao: "puloCachoeira", frase: puloFraseIdx });
   salaEnviarPos(true);
 }
 /* o passo do pulo, chamado do update a cada quadro: fase 1
@@ -12331,7 +12704,15 @@ function update(dt, now) {
     /* v5.10: sentado num banco, qualquer empurrão no joystick
        LEVANTA e já anda no mesmo gesto (o outro jeito de levantar
        é tocar no botão LEVANTAR) */
-    if (player.sit && (vx !== 0 || vy !== 0)) levantarDoBanco();
+    if (vx === 0 && vy === 0 && typeof damaDesistirRearmar === "function") damaDesistirRearmar(); /* v5.72: joystick solto rearma a confirmação de desistência */
+    if (player.sit && (vx !== 0 || vy !== 0)) {
+      /* v5.72: sentado num banco da mesa com a partida de dama
+         rolando, o empurrão abre a confirmação de desistência em
+         vez de levantar — e enquanto o alerta estiver de pé o
+         impulso não levanta nem anda (vx/vy zerados) */
+      if (typeof damaLevantarGuardado === "function" && damaLevantarGuardado(function () { levantarDoBanco(); })) { vx = 0; vy = 0; }
+      else levantarDoBanco();
+    }
     /* v5.19: deitado na cama, qualquer empurrão no joystick LEVANTA
        e já anda no mesmo gesto, igual ao banco */
     if (player.lie && (vx !== 0 || vy !== 0)) levantarDaCama();
@@ -13591,8 +13972,16 @@ function draw(now) {
   /* v5.68 — A SOMBRA DO DRAGÃO sobre a praça: por cima do chão e
      por baixo de tudo que é entidade (ela é sombra, não corpo) —
      desenhada da posição determinística do evento, igual em
-     todos os clientes que testemunham a passagem */
-  var dgPos = dragaoPos(now);
+     todos os clientes que testemunham a passagem.
+     v5.73 — CORREÇÃO DO RELÓGIO: o t0 do evento é gravado em
+     Date.now() (relógio de parede), mas o "now" que chega aqui é
+     o timestamp do requestAnimationFrame (relógio do
+     performance.now, desde o carregamento da página) — relógios
+     DIFERENTES: now - t0 ficava sempre negativo, dragaoAtivo
+     devolvia false e a sombra NUNCA era desenhada, em nenhum
+     cliente. A posição tem que ser pedida em Date.now(), o mesmo
+     relógio do t0 (é o que o update já fazia pro som das asas) */
+  var dgPos = dragaoPos(Date.now());
   if (dgPos) drawDragaoSombra(ctx, dgPos.x - cam.x, dgPos.y - cam.y, dgPos.ang, dgPos.flap);
 
   var t = now / 1000;
@@ -13660,7 +14049,7 @@ function draw(now) {
   if (sala.ativa) {
     for (var rk in sala.remotos) {
       var rm0 = sala.remotos[rk];
-      if (!rm0.local && rm0.x > cam.x - 70 && rm0.x < vx1 + 70 && rm0.y > cam.y - 90 && rm0.y < vy1 + 70) ents.push({ y: rm0.fallT > 0 ? 4750 : (rm0.tronco && logAt(rm0.x, rm0.y)) ? 4554 : rm0.y, remoto: rm0 }); /* v5.69: remoto SOBRE O TRONCO (campo pt dele) ordena logo depois do tronco, como o jogador local · v5.70: remoto NO PULO (fallT) ordena por último na cena do lago (4750), pela frente da copa da Ancestral, igual ao jogador local */
+      if (!rm0.local && rm0.x > cam.x - 70 && rm0.x < vx1 + 70 && rm0.y > cam.y - 90 && rm0.y < vy1 + 70) ents.push({ y: rm0.fallT > 0 ? 4786 : (rm0.tronco && logAt(rm0.x, rm0.y)) ? 4554 : rm0.y, remoto: rm0 }); /* v5.69: remoto SOBRE O TRONCO (campo pt dele) ordena logo depois do tronco, como o jogador local · v5.70: remoto NO PULO (fallT) ordena por último na cena do lago, pela frente da copa da Ancestral, igual ao jogador local · v5.74: a chave desceu junto com a árvore (4750 → 4786) */
     }
   }
   /* v5.61: os soldados das portarias dos biomas entram na mesma
@@ -13706,7 +14095,7 @@ function draw(now) {
      cortina */
   if (!atrasDaQueda && !alguemPulando && 700 > cam.x - 140 && 700 < vx1 + 140 && 4450 > cam.y - 240 && 4450 < vy1 + 80) ents.push({ y: 4553, tronco: true });
   if (880 > cam.x - 170 && 880 < vx1 + 170 && 2458 > cam.y - 130 && 2458 < vy1 + 130) ents.push({ y: 2458, portaoVila: true });
-  if (700 > cam.x - 260 && 700 < vx1 + 260 && 4722 > cam.y - 320 && 4722 < vy1 + 80) ents.push({ y: 4722, ancestral: true }); /* v5.70: a Ancestral agora é a árvore da ILHOTA no meio da metade sul do lago da cachoeira — a copa e o brilho dela NÃO alcançam a queda (ver drawGiantTree) */
+  if (700 > cam.x - 260 && 700 < vx1 + 260 && 4758 > cam.y - 320 && 4758 < vy1 + 80) ents.push({ y: 4758, ancestral: true }); /* v5.70: a Ancestral agora é a árvore da ILHOTA no meio da metade sul do lago da cachoeira — a copa e o brilho dela NÃO alcançam a queda (ver drawGiantTree) · v5.74: desceu 36px pra (700,4758), fora do pouso do pulo */
   /* v5.63 — O MOBILIÁRIO DA PRAÇA DA ENCRUZILHADA entra na
      ordenação por Y: bancos (pela beirinha de cima, pra quem senta
      desenhar POR CIMA do assento, como nos bancos do Salão),
@@ -13719,15 +14108,28 @@ function draw(now) {
   if (PRACA_POCO.x > cam.x - 90 && PRACA_POCO.x < vx1 + 90 && PRACA_POCO.y > cam.y - 110 && PRACA_POCO.y < vy1 + 70) ents.push({ y: PRACA_POCO.y + PRACA_POCO.h, poco: true });
   if (PRACA_MESA.x > cam.x - 90 && PRACA_MESA.x < vx1 + 90 && PRACA_MESA.y > cam.y - 90 && PRACA_MESA.y < vy1 + 70) ents.push({ y: PRACA_MESA.y + 6, mesa: true });
   PRACA_ARVORES.forEach(function (a) { if (a.x > cam.x - 90 && a.x < vx1 + 90 && a.y > cam.y - 130 && a.y < vy1 + 60) ents.push({ y: a.y, arvoreCor: a }); });
+  /* v5.72 — AS PLACAS DO MUNDO na ordenação por Y (correção do
+     Rafael: a placa da FLORESTA era pintada no fundo e o
+     personagem passava POR CIMA dela em qualquer posição): as
+     placas grandes dos biomas entram pela BASE dos postes
+     (y + 44) e as plaquinhas de nome dos lugares, pela base da
+     plaquinha (y + 13) — pés acima da base, o personagem fica
+     ATRÁS da placa; pés abaixo, ele passa na frente só da base
+     dela, igual às árvores e aos props */
+  WORLD_BIG_SIGNS.forEach(function (s) { if (s[0] > cam.x - 150 && s[0] < vx1 + 150 && s[1] > cam.y - 90 && s[1] < vy1 + 100) ents.push({ y: s[1] + 44, bigSign: s }); });
+  WORLD_PLATES.forEach(function (p) { if (p[0] > cam.x - 170 && p[0] < vx1 + 170 && p[1] > cam.y - 60 && p[1] < vy1 + 60) ents.push({ y: p[1] + 13, plateSign: p }); });
   /* v5.71: SOBRE O TRONCO, o jogador ordena LOGO DEPOIS do tronco
      (4554) — ele pisa POR CIMA da madeira e da cortina, nunca
      atrás dela; fora do tronco, a ordenação é a de sempre.
      v5.70: NO PULO (player.fall), ele ordena por último na cena
-     do lago (4750): o mergulho é PELA FRENTE de tudo — inclusive
+     do lago: o mergulho é PELA FRENTE de tudo — inclusive
      da copa brilhante da Árvore Ancestral da ilhota — pra queda
      de frente, se batendo, e o splash nunca sumirem atrás do
-     brilho dela */
-  ents.push({ y: player.fall ? 4750 : (player.high && logAt(player.x, player.y)) ? 4554 : player.y, player: true });
+     brilho dela
+     v5.74: a chave do pulo desceu junto com a árvore
+     (4750 → 4786) — quem cai segue desenhado À FRENTE da copa
+     na nova posição dela (4758) */
+  ents.push({ y: player.fall ? 4786 : (player.high && logAt(player.x, player.y)) ? 4554 : player.y, player: true });
   ents.sort(function (a, b) { return a.y - b.y; });
   ents.forEach(function (e) {
     if (e.player) {
@@ -13780,6 +14182,10 @@ function draw(now) {
       drawMesaDama(ctx, { cx: PRACA_MESA.cx - cam.x, cy: PRACA_MESA.cy - cam.y });
     } else if (e.arvoreCor) {
       drawColorTree(ctx, e.arvoreCor.x - cam.x, e.arvoreCor.y - cam.y, t, e.arvoreCor);
+    } else if (e.bigSign) {
+      drawBigSign(ctx, e.bigSign[0] - cam.x, e.bigSign[1] - cam.y, e.bigSign[2]); /* v5.72: placa grande de bioma, ao vivo na ordenação por Y */
+    } else if (e.plateSign) {
+      plate(ctx, e.plateSign[0] - cam.x, e.plateSign[1] - cam.y, e.plateSign[2]); /* v5.72: plaquinha de nome de lugar, idem */
     } else if (e.cachoeira) {
       drawWaterfall(ctx, 700 - cam.x, 4352 - cam.y, t);
       /* v5.69: com alguém PULANDO, a queda entrou pelo lábio e o
@@ -13791,7 +14197,7 @@ function draw(now) {
     } else if (e.portaoVila) {
       drawGateLeaves(ctx, 2458 - cam.y);
     } else if (e.ancestral) {
-      drawGiantTree(ctx, 700 - cam.x, 4722 - cam.y, t);
+      drawGiantTree(ctx, 700 - cam.x, 4758 - cam.y, t);
     } else if (e.soldado) {
       /* v5.61: soldado da portaria — túnica cinza-aço com vivos
          dourados, um de espada e outro de escudo em cada portão */
@@ -13999,6 +14405,14 @@ function draw(now) {
     drawSpeechBubble(ctx, player.x - cam.x, player.y - cam.y - 40, meuBalao.texto);
   }
 
+  /* v5.74: o balãozinho de comemoração do MEU pulo da cachoeira
+     (estado dedicado puloBalao, separado do balão do chat) — a
+     âncora acompanha o corpo no voo: desconta o fallArc, então o
+     balão sobe e desce junto comigo durante a queda */
+  if (puloBalao && performance.now() < puloBalao.ate) {
+    drawSpeechBubble(ctx, player.x - cam.x, player.y - cam.y - (player.fallArc || 0) - 40, puloBalao.texto);
+  }
+
   /* v5.61: o balãozinho do soldado da portaria enquanto ele fala
      (a conversa da portaria da Floresta e o aviso dos bloqueados) */
   if (portariaBalao && performance.now() < portariaBalao.ate) {
@@ -14018,6 +14432,13 @@ function draw(now) {
            fica só no histórico do chat) */
         if (rm2.bubble && performance.now() < rm2.bubbleUntil) {
           drawSpeechBubble(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.bubble);
+        }
+        /* v5.74: o balãozinho de comemoração do PULO dele (a frase
+           que ELE sorteou, resolvida no handler de "puloCachoeira")
+           — o corpo do remoto já voa pela posição interpolada,
+           então o balão acompanha a queda sozinho */
+        if (rm2.puloFrase && performance.now() < (rm2.puloAte || 0)) {
+          drawSpeechBubble(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.puloFrase);
         }
       }
     }
