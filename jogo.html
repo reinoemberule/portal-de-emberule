@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.60</title>
+    <title>Joguinho de Emberule — Amostra v5.63</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -553,6 +553,13 @@
         box-shadow: 0 24px 70px rgba(0,0,0,.7), inset 0 0 60px rgba(224,170,78,.06);
         padding: clamp(22px, 5vw, 40px);
       }
+      /* v5.63 — a tela da DAMA DA PRAÇA (jogador e espectador) */
+      .dama-card { max-width: 460px; }
+      #damaCanvas { width: min(76vw, 360px); height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.55); touch-action: manipulation; }
+      .dama-status { font-family: "Cinzel", serif; font-weight: 700; font-size: 17px; color: #f5d78a; margin: 2px 0 10px; }
+      .dama-info { font-size: 13.5px; line-height: 1.45; color: #d8c49a; margin: 10px 0 2px; min-height: 19px; }
+      .dama-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+      .dama-btns .ghost-btn { width: auto; min-height: 44px; padding: 10px 20px; }
       .flame-mark { width: 54px; height: 54px; margin: 0 auto 6px; }
       .ver-badge {
         display: inline-block; margin-top: 16px;
@@ -741,6 +748,60 @@
       /* v4.9: aviso em VERMELHO (regra dos equipamentos únicos: "Você já
          tem este equipamento.") */
       #toast.warn { color: #ffb9a6; border-color: rgba(255,96,64,.85); background: linear-gradient(160deg, rgba(96,20,8,.96), rgba(52,10,4,.96)); }
+
+      /* ---------- v5.61: cartões da ENCRUZILHADA (bioma bloqueado e portaria) ---------- */
+      .cartao-bioma {
+        display: none;
+        position: fixed; left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(430px, 92vw);
+        max-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px) - max(env(safe-area-inset-bottom, 0px), 20px));
+        overflow-y: auto;
+        z-index: 90;
+        background: linear-gradient(165deg, #3a2a12, #211505 70%);
+        border: 2px solid rgba(224,170,78,.85);
+        border-radius: 16px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.65), inset 0 0 40px rgba(224,170,78,.06);
+        color: #f3e6c8;
+        cursor: pointer;
+      }
+      .cartao-bioma.show { display: block; animation: cbIn .18s ease; }
+      @keyframes cbIn { from { opacity: 0; transform: translate(-50%, -47%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+      .cartao-bioma img {
+        display: block; width: 100%; height: auto;
+        border-radius: 14px 14px 0 0;
+        border-bottom: 2px solid rgba(224,170,78,.6);
+      }
+      .cb-body { padding: 14px 18px 16px; text-align: center; }
+      .cb-title {
+        font-family: "Cinzel", serif; font-weight: 900;
+        font-size: 21px; color: #f5d78a; letter-spacing: .02em; line-height: 1.2;
+      }
+      .cb-text { font-size: 15.5px; line-height: 1.45; color: #ecdcba; margin: 9px 0 0; }
+      .cb-text b { color: #ffe9ad; }
+      .cb-close {
+        margin-top: 14px; padding: 11px 34px; min-height: 46px;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .06em;
+        color: #171008; background: linear-gradient(180deg, #f5d78a, #d99b35);
+        border: 1px solid #8a5f14; border-radius: 10px; cursor: pointer;
+      }
+      .cb-close:active { transform: scale(.96); }
+      .cb-lock { font-size: 40px; line-height: 1; text-align: center; padding-top: 16px; }
+      /* itens da checagem da portaria — os MESMOS ícones da mochila */
+      .pc-item {
+        display: flex; align-items: center; gap: 12px;
+        margin-top: 10px; padding: 9px 12px;
+        background: rgba(0,0,0,.32); border: 1px solid rgba(224,170,78,.35);
+        border-radius: 10px; text-align: left;
+      }
+      .pc-item .pc-ico { width: 38px; height: 38px; flex: none; color: #f5d78a; display: grid; place-items: center; }
+      .pc-item .pc-ico svg { width: 34px; height: 34px; }
+      .pc-item.falta .pc-ico { color: #8d8272; }
+      .pc-nome { flex: 1; font-family: "Cinzel", serif; font-weight: 700; font-size: 16px; color: #f3e6c8; line-height: 1.15; }
+      .pc-nome small { display: block; font-family: inherit; font-weight: 400; font-size: 12px; color: #cdb287; margin-top: 2px; }
+      .pc-status { flex: none; font-family: "Cinzel", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .04em; }
+      .pc-item.tem .pc-status { color: #9fe870; }
+      .pc-item.falta .pc-status { color: #ff9d85; }
 
       #dlg-text { font-size: 16.5px; }
 
@@ -1646,6 +1707,29 @@
       <p class="nc-feitos" id="ncFeitos"></p>
     </div>
 
+    <!-- v5.61: CARTÃO ILUSTRADO de bioma bloqueado — imagem produzida
+         em cima, o aviso embaixo; fecha com um toque em qualquer ponto -->
+    <div class="cartao-bioma" id="biomaCard" role="dialog" aria-label="Cartão de bioma bloqueado">
+      <img id="biomaCardImg" src="assets/bioma-montanha.webp" alt="" />
+      <div class="cb-body">
+        <div class="cb-title" id="biomaCardTitle">Bioma bloqueado</div>
+        <p class="cb-text" id="biomaCardText"></p>
+        <button class="cb-close" type="button">FECHAR</button>
+      </div>
+    </div>
+
+    <!-- v5.61: CARTÃO DA PORTARIA DA FLORESTA — a fala dos soldados e a
+         checagem de equipamento (espada e escudo) com os ícones da mochila -->
+    <div class="cartao-bioma" id="portariaCard" role="dialog" aria-label="Portaria da Floresta">
+      <div class="cb-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#f5d78a" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M12 6.2l4.2 1.6v3.6c0 2.9-1.8 5-4.2 6.1-2.4-1.1-4.2-3.2-4.2-6.1V7.8z" stroke="rgba(245,215,138,.45)"/></svg></div>
+      <div class="cb-body">
+        <div class="cb-title">Portaria da Floresta</div>
+        <p class="cb-text" id="portariaFala"></p>
+        <div id="portariaItens"></div>
+        <button class="cb-close" id="portariaBtn" type="button">ENTENDI</button>
+      </div>
+    </div>
+
     <div id="joyBase"></div>
     <div id="joyStick"></div>
     <button id="interactBtn" aria-label="Falar ou interagir">FALAR</button>
@@ -1684,7 +1768,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.60</span></div>
+        <div><span class="ver-badge">v5.63</span></div>
       </div>
     </div>
 
@@ -1735,6 +1819,24 @@
           </div>
         </div>
         <div class="map-hint">Arraste o dedo pra navegar pelo reino · belisque ou use os botões pra dar zoom</div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="damaOverlay">
+      <div class="scroll-card dama-card">
+        <div class="fish-head">
+          <div class="fish-title">Dama da Praça</div>
+          <button class="icon-btn" id="damaClose" aria-label="Fechar o tabuleiro de dama">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p id="damaStatus" class="dama-status"></p>
+        <canvas id="damaCanvas" width="480" height="480" aria-label="Tabuleiro de dama da praça da encruzilhada"></canvas>
+        <p id="damaInfo" class="dama-info"></p>
+        <div class="dama-btns">
+          <button class="ghost-btn" id="damaNovaBtn" style="display:none">Nova partida</button>
+          <button class="ghost-btn" id="damaLevantarBtn" style="display:none">Levantar do banco</button>
+        </div>
       </div>
     </div>
 
@@ -1940,7 +2042,7 @@
    Vila 2D explorável: andar, conversar, visitar os lugares.
    ============================================================ */
 
-var W = 3200, H = 2480; /* v2.3: mapa grande — a vila inteira, com a casa de todos os moradores */
+var W = 3200, H = 5600; /* v2.3: mapa grande — a vila inteira, com a casa de todos os moradores · v5.61 (MODELO DA ENCRUZILHADA): o mundo cresceu 1800px pra SUL — além do portão fica a encruzilhada dos biomas (riacho, ponte, Floresta grande, Montanha e Vulcão bloqueados) · v5.62: o mundo cresceu mais 840px pra SUL — a FLORESTA expandiu (labirinto novo, cachoeira, lago e a caverna atrás da queda d'água); ao sul da Montanha e do Vulcão, mata fechada intransponível · v5.63: o mundo cresceu mais 480px pra SUL — a Floresta ficou um pouco maior e ganhou o MORRO no sul dela (ver HILL) */
 
 /* ---------- utilidades ---------- */
 function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -2197,7 +2299,21 @@ var PLACES = [
   { id: "treino", x: 610, y: 1240, r: 58, name: "Campo de Treino", who: "Geelison · Mestre Escudeiro", train: true,
     desc: "Bonecos de madeira, alvo de arco e escudos alinhados. É aqui que os moradores treinam pra defender a vila — participação que vira nível no reino." },
   { id: "portao", x: 880, y: 2406, r: 52, name: "Portão de Emberule", who: "A estrada para o mundo",
-    desc: "O portão sul da paliçada de madeira que cerca o reino — por aqui você chegou. A estrada além do portão leva a terras que o reino ainda vai desbravar — quando Emberule crescer o bastante." }
+    desc: "O portão sul da paliçada de madeira que cerca o reino — por aqui você chegou. A estrada além do portão leva a terras que o reino ainda vai desbravar — quando Emberule crescer o bastante." },
+  /* v5.62 — LUGARES DE EXPLORAÇÃO DA FLORESTA: pontos de descoberta
+     no meio do bosque (ficha de leitura no VER, como os demais
+     lugares). A caverna NÃO entra aqui de propósito: ela é segredo
+     até no mapa — sem placa, sem nome, sem registro */
+  { id: "cachoeira", x: 700, y: 4552, r: 58, name: "Cachoeira da Floresta", who: "A queda d'água do lago escondido",
+    desc: "No fundo da Floresta, uma cachoeira despenca do paredão de pedra num lago de areia clara. O barulho da água cobre todos os outros sons do bosque — e quem presta atenção jura que atrás da queda o som muda, como se houvesse um vazio atrás da água..." },
+  { id: "ruinas", x: 1090, y: 4620, r: 56, name: "Ruínas Antigas", who: "Pedras de antes do reino",
+    desc: "Pilares de pedra cobertos de musgo, uma coluna caída e um círculo de pedras: alguém construiu aqui muito antes de Emberule existir. Ninguém sabe quem — nem o Oráculo arrisca um palpite." },
+  { id: "arvore-ancestral", x: 420, y: 4880, r: 64, name: "Árvore Ancestral", who: "A mais velha da Floresta",
+    desc: "Uma árvore tão grande que a copa some acima das outras: o tronco tem a largura de uma casa e as raízes viram bancos naturais. Os moradores dizem que ela já era velha quando a primeira pedra do reino foi assentada." },
+  { id: "mirante", x: 1120, y: 3680, r: 52, name: "Mirante da Floresta", who: "Torre de vigia antiga",
+    desc: "Uma torre de vigia de madeira fincada no meio do bosque, de quando patrulhas rondavam a mata. De cima dela dava pra ver a Floresta inteira — hoje as copas cresceram e abraçaram a torre." },
+  { id: "acampamento", x: 180, y: 4180, r: 56, name: "Acampamento Abandonado", who: "Fogueira fria e tendas vazias",
+    desc: "Duas tendas gastas, uma fogueira fria há muito tempo e caixas vazias: alguém acampou aqui e foi embora às pressas — ou não foi embora coisa nenhuma. Ninguém do reino reconhece o acampamento como seu." }
 ];
 /* v2.3: toda casa de HOUSES vira um lugar visitável (porta com placa e interior) */
 HOUSES.forEach(function (h) {
@@ -2237,6 +2353,64 @@ PLACES.forEach(function (p) {
    leem TODOS destas constantes. Margem leste nova: a areia termina em
    x 1864, com 36px de grama antes da trilha vertical (x 1900). */
 var LAKE = { cx: 1600, cy: 950, rx: 240, ry: 170, ring: 24 };
+/* v5.63 — O LAGO DA CACHOEIRA, no fundo da Floresta: formato
+   IRREGULAR de lago natural (pedido do Rafael) — nada de elipse
+   certinha: o contorno é um polígono orgânico de 18 pontas, com
+   entradas, pontas e reentrâncias variadas, e é DELE que tudo
+   deriva: o desenho (buildGround), o NADO (pointFLake, em update
+   e draw), as flechas (arrowHit) e os dois mapas. O anel de areia
+   é o MESMO polígono empurrado pra fora a partir do centróide
+   (ring px em cada vértice), então a margem acompanha o contorno
+   exato da água. E o lago agora é NADÁVEL: a água dele NÃO colide
+   mais — entra-se pela margem, nada-se dentro (mais devagar) e
+   sai-se pela margem; a caverna atrás da queda segue acessível
+   pela faixa de terra ao norte do lago, como sempre. Não dá pra
+   navegar nem pescar nele (é outro lago, longe do píer). */
+var FLAKE = { cx: 700, cy: 4660, ring: 24, pts: [
+  [648, 4548], [700, 4538], [752, 4544], [812, 4572], [856, 4618], [876, 4668],
+  [848, 4706], [864, 4750], [800, 4776], [738, 4766], [690, 4796], [624, 4784],
+  [566, 4740], [538, 4680], [556, 4620], [528, 4584], [574, 4558], [612, 4566]
+] };
+var FLAKE_SAND = FLAKE.pts.map(function (p) {
+  var dx = p[0] - FLAKE.cx, dy = p[1] - FLAKE.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+  return [Math.round(FLAKE.cx + dx * (1 + FLAKE.ring / d)), Math.round(FLAKE.cy + dy * (1 + FLAKE.ring / d))];
+});
+/* v5.63 — A NASCENTE (o laguinho no topo da cachoeira): MESMO
+   tamanho e MESMA posição do laguinho que substituiu o buraco
+   preto (confirmação expressa do Rafael) — muda SÓ o contorno,
+   que era um oval perfeito e agora é IRREGULAR e natural, com
+   entradas e pontas variadas, igual ao lago de baixo. O anel de
+   margem (POND_SAND) deriva do contorno, empurrado ~13px pra fora */
+var POND = { cx: 700, cy: 4286, ring: 13, pts: [
+  [700, 4248], [748, 4256], [782, 4272], [790, 4294], [762, 4314], [724, 4326],
+  [682, 4320], [640, 4328], [612, 4310], [606, 4282], [624, 4258], [664, 4246]
+] };
+var POND_SAND = POND.pts.map(function (p) {
+  var dx = p[0] - POND.cx, dy = p[1] - POND.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+  return [Math.round(POND.cx + dx * (1 + POND.ring / d)), Math.round(POND.cy + dy * (1 + POND.ring / d))];
+});
+/* v5.63: a ÁGUA do laguinho como colisão (quem sobe ao platô anda
+   na margem de areia, mas não pisa dentro da água da nascente) —
+   o contorno da água empurrado só 5px pra fora */
+var POND_MID = POND.pts.map(function (p) {
+  var dx = p[0] - POND.cx, dy = p[1] - POND.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+  return [Math.round(POND.cx + dx * (1 + 5 / d)), Math.round(POND.cy + dy * (1 + 5 / d))];
+});
+function pointInPoly(x, y, pts) {
+  var inside = false;
+  for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    var xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function pointFLake(x, y) { return pointInPoly(x, y, FLAKE.pts); }
+function polyPath(c, pts) {
+  c.beginPath();
+  c.moveTo(pts[0][0], pts[0][1]);
+  for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+  c.closePath();
+}
 /* píer novo (v3.3): deque de x 1330 a 1652, y 928–974 — começa na areia
    (borda oeste da areia em x 1336 na altura do píer) e avança sobre a
    água. v3.9.2: o vão caminhável é EXATAMENTE o retângulo da madeira
@@ -2322,6 +2496,316 @@ var TREES = [
   [1842,122],[1997,60],[2165,65],[2301,67],[2470,122],[2666,87],[2822,55],[3000,95],[52,470],[66,600],[70,180],[60,1010],[919,1497],[912,2041],[2386,2044],[249,2364],[606,2357],[946,2360],[1343,2367],[1641,2365],[2016,2352],[2362,2365],[2714,2353],[66,1330],[42,1540],[74,1750],[69,1960],[3122,2020],[53,2170],[3122,2230],[70,2380],[3132,2440],[1980,771],[2100,495],[2270,730],[2390,498],[2560,796],[2680,497],[2850,793],[2970,505]
 ];
 TREES.forEach(function (t) { SOLIDS.push({ x: t[0] - 8, y: t[1] - 6, w: 16, h: 14 }); });
+
+/* ================================================================
+   v5.61 — MODELO DA ENCRUZILHADA (amostra pro Rafael aprovar; NÃO
+   está no Portal). Além do portão sul da vila (vão x 806–954 em
+   y 2440), a estrada desce até um RIACHO (y 2678–2758) cruzado por
+   uma PONTE de madeira (vão caminhável x 814–946) e chega à PRAÇA
+   DA ENCRUZILHADA (x 560–1200, y 2900–3260), de onde saem os
+   caminhos pros três biomas, cada um com placa grande de madeira,
+   portaria de DOIS SOLDADOS e cerca na divisa (linha y ~3312):
+   · FLORESTA (sudoeste, x 40–1250, y 3320–5080): bioma ABERTO e
+     GRANDE — v5.62: EXPANDIDA pra sul, com labirinto de trilhas e
+     becos sem saída, lugares de exploração (ruínas, árvore
+     ancestral, mirante, acampamento, clareiras escondidas) e a
+     CACHOEIRA caindo no lago — atrás da queda, a CAVERNA (interior
+     secreto, fora do minimapa). A portaria confere o equipamento
+     do save (espada + escudo conquistados) SÓ NA ENTRADA: a saída
+     é livre, com o balãozinho do soldado da frente.
+   · MONTANHA, VULCÃO, DESERTO e PÂNTANO (v5.62: quatro faixas
+     COMPACTAS de cenário, x 1282–3160): VISÍVEIS, com placa,
+     soldados, barreira de troncos e um CADEADO GRANDE na entrada —
+     BLOQUEADOS até a história do reino avançar na página
+     @reinoemberule. Apertar na entrada abre o cartão ilustrado do
+     bioma (assets/bioma-*.webp). No minimapa, os quatro ficam sob
+     NÉVOA — nada do conteúdo deles aparece.
+   O riacho colide fora da ponte (ver collide) e as divisas dos
+   biomas bloqueados são sólidos de verdade: ninguém entra.
+   ================================================================ */
+var BIOME_GATES = [
+  { id: "floresta", nome: "Floresta", x: 300, y: 3320, bloqueado: false },
+  { id: "montanha", nome: "Montanha", x: 1518, y: 3320, bloqueado: true, img: "assets/bioma-montanha.webp" },
+  { id: "vulcao", nome: "Vulcão", x: 1991, y: 3320, bloqueado: true, img: "assets/bioma-vulcao.webp" },
+  { id: "deserto", nome: "Deserto", x: 2464, y: 3320, bloqueado: true, img: "assets/bioma-deserto.webp" },
+  { id: "pantano", nome: "Pântano", x: 2937, y: 3320, bloqueado: true, img: "assets/bioma-pantano.webp" }
+];
+/* v5.63 — A ÁREA DE CENÁRIO de cada bioma e a FONTE ÚNICA DA NÉVOA:
+   os retângulos abaixo são as faixas de cenário dos cinco biomas, e
+   quem diz se um bioma está tampado é SÓ o campo `bloqueado` de
+   BIOME_GATES, lido por biomaBloqueado(). O MINIMAPA e o MAPA
+   GRANDE leem daqui — os dois juntos: quando a história liberar um
+   bioma (bloqueado: false), a névoa sai dos DOIS mapas ao mesmo
+   tempo, sem sobrar mapa revelando o que o outro esconde. (Na
+   v5.62 o mapa grande desenhava o chão puro e revelava tudo: foi a
+   inconsistência que o Rafael achou clicando no minimapa.) */
+var BIOME_AREAS = [
+  { id: "montanha", x: 1330, y: 3320, w: 425, h: 920 },
+  { id: "vulcao", x: 1755, y: 3320, w: 473, h: 920 },
+  { id: "deserto", x: 2228, y: 3320, w: 473, h: 920 },
+  { id: "pantano", x: 2701, y: 3320, w: 459, h: 920 }
+];
+function biomaBloqueado(id) {
+  for (var i = 0; i < BIOME_GATES.length; i++) if (BIOME_GATES[i].id === id) return !!BIOME_GATES[i].bloqueado;
+  return false;
+}
+/* os dois soldados de cada portaria (desenho ao vivo em draw, com a
+   drawPerson do jogo; aqui ficam as posições e a colisão do corpo) */
+var BIOME_SOLDIERS = [
+  { gate: "floresta", x: 256, y: 3314, arma: "espada" }, { gate: "floresta", x: 344, y: 3314, arma: "escudo" },
+  { gate: "montanha", x: 1474, y: 3314, arma: "espada" }, { gate: "montanha", x: 1562, y: 3314, arma: "escudo" },
+  { gate: "vulcao", x: 1947, y: 3314, arma: "espada" }, { gate: "vulcao", x: 2035, y: 3314, arma: "escudo" },
+  { gate: "deserto", x: 2420, y: 3314, arma: "espada" }, { gate: "deserto", x: 2508, y: 3314, arma: "escudo" },
+  { gate: "pantano", x: 2893, y: 3314, arma: "espada" }, { gate: "pantano", x: 2981, y: 3314, arma: "escudo" }
+];
+BIOME_SOLDIERS.forEach(function (s) { SOLIDS.push({ x: s.x - 11, y: s.y - 8, w: 22, h: 20 }); });
+/* borda do mundo na área nova (a paliçada antiga cobria até y 2480) */
+SOLIDS.push({ x: 0, y: 2480, w: 40, h: 3120 });            /* oeste da encruzilhada (v5.63: desce até o novo fundo, y 5600) */
+SOLIDS.push({ x: 3160, y: 2480, w: 40, h: 3120 });         /* leste da encruzilhada (v5.63: idem) */
+SOLIDS.push({ x: 0, y: 5560, w: 3200, h: 40 });            /* fundo do mundo (v5.63: sul da Floresta expandida de novo) */
+/* v5.62 — MATA FECHADA ao sul da Montanha e do Vulcão: os dois biomas
+   seguem terminando em y 4240 (picos e cone desenhados lá); daí pra
+   baixo, até o fundo do mundo, é um blocão de mata intransponível —
+   ninguém entra, ninguém atravessa, é só o paredão verde que se vê
+   da Floresta olhando pra leste */
+SOLIDS.push({ x: 1282, y: 4240, w: 1918, h: 1360 });       /* v5.63: desce até o novo fundo do mundo (y 5600) */
+/* divisas da FLORESTA (cerca y 3304–3336 + lateral leste): o vão do
+   portão (x 238–362) é fechado pela REGRA DA PORTARIA em collide —
+   sem espada e escudo conquistados (e sem a conversa de apto), o
+   vão colide como parede */
+SOLIDS.push({ x: 40, y: 3304, w: 198, h: 32 });
+SOLIDS.push({ x: 362, y: 3304, w: 888, h: 32 });
+SOLIDS.push({ x: 1250, y: 3304, w: 32, h: 2256 });         /* lateral leste da floresta (v5.63: desce até o novo fundo, y 5560) */
+/* v5.62 — O MACIÇO DA CACHOEIRA (x 460–940, y 4200–4440): paredão de
+   pedra no fundo da Floresta, com a GRUTA atrás da queda d'água
+   (x 652–748, y 4340–4440) — é por ela, e só por ela, que se chega
+   à caverna (o gatilho de entrada fica no fundo da gruta, ver
+   update). O lago da cachoeira fica logo ao sul do maciço.
+   v5.63 — O TOPO VIRA LUGAR DE VERDADE (refino do Rafael): o platô
+   do maciço (x 492–908, y 4218–4332, em volta do laguinho) agora é
+   CAMINHÁVEL — mas a encosta é íngreme e colide por todos os
+   lados: só se chega lá em cima pela CORDA da face leste (a
+   interação "corda", ver findNearest/escalarCorda), e é por ela
+   que se desce também. Os sólidos abaixo são o ANEL da encosta
+   (crista norte, flancos oeste/leste e a face sul) + o teto de
+   pedra da gruta, que impede descer do platô pra dentro da gruta
+   pelo lábio da queda. A água do laguinho colide à parte (o teste
+   do polígono POND_MID, em collide). */
+SOLIDS.push({ x: 460, y: 4200, w: 480, h: 18 });           /* crista norte do maciço */
+SOLIDS.push({ x: 460, y: 4218, w: 32, h: 222 });           /* flanco oeste */
+SOLIDS.push({ x: 908, y: 4218, w: 32, h: 222 });           /* flanco leste */
+SOLIDS.push({ x: 492, y: 4332, w: 160, h: 108 });          /* face sul, oeste da gruta */
+SOLIDS.push({ x: 748, y: 4332, w: 160, h: 108 });          /* face sul, leste da gruta */
+SOLIDS.push({ x: 652, y: 4296, w: 96, h: 44 });            /* teto de pedra da gruta */
+
+/* v5.62 — A CAVERNA ATRÁS DA CACHOEIRA como "lugar" do sistema de
+   interiores: entrar nela é enterInterior(CAVERNA_PLACE), igualzinho
+   a entrar na Estalagem — o interior é o INTERIORS.caverna, a porta
+   de saída devolve o viajante pra gruta (returnSpot) e o local da
+   sala vira "caverna" (quem estiver lá dentro se vê, como em
+   qualquer interior). Ela NÃO é um PLACE da vila: não tem porta no
+   mapa, não aparece no minimapa nem no mapa completo — o único
+   caminho é a gruta atrás da queda d'água. */
+var CAVERNA_PLACE = { id: "caverna", name: "Caverna da Cachoeira", enter: "caverna" };
+var cavernaArmada = true;   /* trava do gatilho da gruta: dispara uma vez por visita (rearma ao sair da boca da cachoeira) */
+var portariaDentro = false; /* v5.62: o viajante estava DENTRO da Floresta no quadro anterior (pra detectar a SAÍDA pelo portão) */
+
+/* v5.63 — TRILHAS PEQUENININHAS DA FLORESTA (pedido do Rafael):
+   fios ESTREITOS de terra (~40px) serpenteando pelo bosque denso,
+   ligando a portaria, as clareiras, o lago/cachoeira e os lugares
+   de exploração (Ruínas, Árvore Ancestral, Mirante, Acampamento) —
+   dá pra circular com conforto SEM perder a mata fechada e os
+   becos do labirinto. A geração do bosque NÃO planta árvore sobre
+   elas (filtro no bosque, logo abaixo) e o desenho sai desta mesma
+   lista (buildGround + minimapa). Só visual de chão: nenhuma
+   colisão nasce delas. */
+/* v5.63 (rede revista a pedido do Rafael) — MODELO DAS TRILHAS:
+   toda trilhinha NASCE emendada numa estrada larga, noutra trilha
+   ou num destino (clareira, margem do lago, rampa) e LEVA A ALGUM
+   LUGAR. Nada de trilha solta começando do nada, nada de trilha
+   cruzando POR CIMA de outra, nada de trilha beirando a estrada em
+   paralelo sem destino — a que beirava a estrada virou CONECTOR
+   atravessando a mata de um caminho ao outro. Correções desta
+   revisão: a central→Mirante não corre mais paralela à estrada
+   larga (faz um arco pra dentro da mata); a do beco leste não
+   cruza mais a estrada do Acampamento (termina EMENDADA nela);
+   a do Acampamento nasce emendada na trilha da cachoeira; a da
+   clareira escondida nasce emendada na trilha do Mirante. */
+var F_TRAILS = [
+  [[300, 3510], [388, 3592], [516, 3688], [612, 3784], [640, 3820]],   /* portaria → clareira central */
+  [[660, 3800], [760, 3660], [900, 3600], [1020, 3640], [1096, 3720]], /* clareira central → (arco pela mata) → estrada do Mirante (a torre) */
+  [[618, 3884], [566, 4048], [612, 4212], [668, 4362], [694, 4472]],   /* estrada larga (H1) → cachoeira e lago */
+  [[956, 4102], [966, 4240], [958, 4396]],                            /* clareira do beco leste → estrada do Acampamento */
+  [[884, 4720], [960, 4690], [1020, 4658], [1062, 4634]],              /* margem leste do lago → Ruínas */
+  [[620, 4780], [560, 4820], [505, 4855], [452, 4878]],                /* margem sudoeste do lago → ponta da estrada da Árvore Ancestral */
+  [[612, 4212], [480, 4240], [360, 4270], [302, 4292], [240, 4254], [198, 4208]], /* trilha da cachoeira → (atravessa a mata) → Acampamento */
+  [[880, 3526], [888, 3560], [900, 3600]],                             /* clareira escondida do norte → emenda na trilha do Mirante */
+  [[452, 4900], [492, 5052], [518, 5176], [544, 5292], [576, 5342]]    /* estrada da Árvore Ancestral → base da rampa do Morro */
+];
+function trailDist(px, py, line) {
+  var m = 1e9;
+  for (var i = 0; i < line.length - 1; i++) m = Math.min(m, segPointDist(line[i][0], line[i][1], line[i + 1][0], line[i + 1][1], px, py));
+  return m;
+}
+
+/* v5.63 — O MORRO DA FLORESTA (pedido do Rafael): uma montanhinha
+   DENTRO da Floresta, na parte de BAIXO (sul) dela — NÃO é o bioma
+   Montanha (que segue bloqueado e pequeno). Dá pra SUBIR de
+   verdade: a trilha de subida (HILL_RAMP) serpenteia pela face
+   oeste até o topo (o platô HILL.t*), um espaço aberto e bonito,
+   com o miolo livre — reservado pros segredos que o Rafael vai
+   plantar lá depois (por ora, nenhum segredo inventado). A
+   ENCOSTA íngreme colide (ver collide): só se entra no morro pela
+   rampa ou já estando no topo. hillElevAt dá a altura 0..1 de um
+   ponto (0 no chão, 1 no topo, o meio na rampa) pro desenho
+   desenhar o viajante elevado enquanto sobe. */
+var HILL = { cx: 900, cy: 5310, rx: 310, ry: 185, tcx: 900, tcy: 5290, trx: 195, tryy: 108 };
+var HILL_RAMP = [[576, 5342], [648, 5300], [724, 5338], [806, 5296], [862, 5290]];
+function hillTopAt(x, y) { var ex = (x - HILL.tcx) / HILL.trx, ey = (y - HILL.tcy) / HILL.tryy; return ex * ex + ey * ey <= 1; }
+function hillSlopeAt(x, y) { var ex = (x - HILL.cx) / HILL.rx, ey = (y - HILL.cy) / HILL.ry; return ex * ex + ey * ey <= 1; }
+function hillRampAt(x, y) {
+  var best = 1e9, bestT = -1, acc = 0, total = 0, i, lens = [];
+  for (i = 0; i < HILL_RAMP.length - 1; i++) { var l0 = dist(HILL_RAMP[i][0], HILL_RAMP[i][1], HILL_RAMP[i + 1][0], HILL_RAMP[i + 1][1]); lens.push(l0); total += l0; }
+  for (i = 0; i < HILL_RAMP.length - 1; i++) {
+    var ax = HILL_RAMP[i][0], ay = HILL_RAMP[i][1], bx = HILL_RAMP[i + 1][0], by = HILL_RAMP[i + 1][1];
+    var dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    var tt = l2 > 0 ? clamp(((x - ax) * dx + (y - ay) * dy) / l2, 0, 1) : 0;
+    var ex = ax + dx * tt - x, ey = ay + dy * tt - y, d = Math.sqrt(ex * ex + ey * ey);
+    if (d < best) { best = d; bestT = (acc + lens[i] * tt) / total; }
+    acc += lens[i];
+  }
+  return best <= 27 ? bestT : -1;
+}
+function hillElevAt(x, y) {
+  if (hillTopAt(x, y)) return 1;
+  var t = hillRampAt(x, y);
+  return t >= 0 ? t : 0;
+}
+
+/* v5.62 — O PORTÃO PRINCIPAL DA VILA (vão x 806–954 em y 2440):
+   estado ÚNICO do portão neste aparelho, sincronizado pela sala.
+   · aberto: o estado assentado (true = folhas abertas)
+   · t: fração da animação (0 = fechado, 1 = aberto); alvo: pra onde
+     a animação está indo — enquanto t !== alvo, a animação está
+     TOCANDO e nenhum aperto novo vale (trava da animação)
+   · v: carimbo de versão (relógio de Lamport: toda troca usa
+     max(agora, v+1)) — a sala inteira converge sempre pro MAIOR v:
+     apertos simultâneos não oscilam, quem entra depois adota o
+     estado atual que vem no roster/pos dos moradores, e aperto
+     repetido no mesmo sentido é idempotente (não muda nada) */
+var gateVila = { aberto: false, t: 0, alvo: 0, v: 0 };
+
+/* v5.62 — LUGARES DE EXPLORAÇÃO DA FLORESTA (cenário de descoberta,
+   com a colisão dos seus objetos; o desenho vai em buildGround e os
+   nomes/fichas, na lista PLACES): as RUÍNAS ANTIGAS (pilares de
+   pedra), o MIRANTE (torre de vigia), o ACAMPAMENTO ABANDONADO
+   (tendas) e o tronco da ÁRVORE ANCESTRAL gigante */
+SOLIDS.push({ x: 1019, y: 4552, w: 22, h: 52 });           /* ruínas: pilar oeste de pé */
+SOLIDS.push({ x: 1139, y: 4552, w: 22, h: 52 });           /* ruínas: pilar leste de pé */
+SOLIDS.push({ x: 1046, y: 4670, w: 88, h: 20 });           /* ruínas: a coluna caída */
+SOLIDS.push({ x: 1093, y: 3653, w: 54, h: 54 });           /* mirante da floresta */
+SOLIDS.push({ x: 128, y: 4140, w: 64, h: 44 });            /* acampamento: tenda maior */
+SOLIDS.push({ x: 206, y: 4206, w: 56, h: 40 });            /* acampamento: tenda caída */
+SOLIDS.push({ x: 398, y: 4866, w: 44, h: 28 });            /* tronco da Árvore Ancestral */
+/* divisas dos QUATRO biomas BLOQUEADOS (v5.62: faixas COMPACTAS de
+   cenário, x 1282–3160 divididas em quatro — Montanha, Vulcão,
+   Deserto e Pântano; o tamanho grande de cada um vem quando a
+   história liberar): cerca contínua na linha y 3304 com os vãos dos
+   portões fechados pela barreira de troncos (sólida), e laterais de
+   ponta a ponta entre um bioma e outro, até a mata fechada do sul */
+SOLIDS.push({ x: 1282, y: 3304, w: 174, h: 32 });          /* cerca: do fim da floresta ao portão da Montanha */
+SOLIDS.push({ x: 1580, y: 3304, w: 349, h: 32 });          /* cerca: da Montanha ao Vulcão */
+SOLIDS.push({ x: 2053, y: 3304, w: 349, h: 32 });          /* cerca: do Vulcão ao Deserto */
+SOLIDS.push({ x: 2526, y: 3304, w: 349, h: 32 });          /* cerca: do Deserto ao Pântano */
+SOLIDS.push({ x: 2999, y: 3304, w: 161, h: 32 });          /* cerca: do Pântano à borda leste */
+SOLIDS.push({ x: 1314, y: 3304, w: 32, h: 936 });          /* lateral oeste da Montanha */
+SOLIDS.push({ x: 1739, y: 3304, w: 32, h: 936 });          /* lateral Montanha | Vulcão */
+SOLIDS.push({ x: 2212, y: 3304, w: 32, h: 936 });          /* lateral Vulcão | Deserto */
+SOLIDS.push({ x: 2685, y: 3304, w: 32, h: 936 });          /* lateral Deserto | Pântano */
+SOLIDS.push({ x: 1456, y: 3306, w: 124, h: 36 });          /* barreira de troncos — portão da MONTANHA */
+SOLIDS.push({ x: 1929, y: 3306, w: 124, h: 36 });          /* barreira de troncos — portão do VULCÃO */
+SOLIDS.push({ x: 2402, y: 3306, w: 124, h: 36 });          /* barreira de troncos — portão do DESERTO */
+SOLIDS.push({ x: 2875, y: 3306, w: 124, h: 36 });          /* barreira de troncos — portão do PÂNTANO */
+
+/* ÁRVORES DA ENCRUZILHADA: o BOSQUE da Floresta (denso, com as três
+   clareiras e as trilhas livres) + árvores esparsas do descampado.
+   Entram na lista TREES: ganham colisão (o forEach logo acima roda
+   de novo pra elas aqui embaixo) e o desenho animado de sempre. */
+(function () {
+  var frnd = mulberry32(90210);
+  /* v5.62 — FLORESTA EXPANDIDA (y 3320–5080): as clareiras de sempre
+     (entrada e central), a clareira isolada do monte SAIU (no lugar
+     dela, o labirinto leva ao lago da cachoeira) e entram as
+     clareiras dos lugares de exploração: o beco sem saída do leste,
+     as RUÍNAS, a ÁRVORE ANCESTRAL, o MIRANTE, o ACAMPAMENTO e duas
+     clareiras escondidas sem trilha nenhuma (descoberta pura) */
+  var clearings = [[300, 3470, 132], [640, 3820, 172], [956, 4102, 56], [1090, 4620, 96], [420, 4880, 105], [1120, 3680, 66], [180, 4180, 84], [880, 3520, 58], [180, 4780, 60]];
+  /* as trilhas internas antigas + o LABIRINTO novo: descida da
+     clareira central pro sul, virada pro oeste, becos sem saída e os
+     ramais pros lugares de exploração (mesmos retângulos que o chão
+     desenha via CZ_TRAILS, aqui com a folga da geração) */
+  var trailsCZ = [[262, 3396, 76, 510], [262, 3830, 830, 76], [1022, 3896, 76, 180],
+    [604, 3900, 76, 420], [300, 4252, 380, 76], [300, 4252, 76, 628], [300, 4624, 200, 76],
+    [680, 4064, 240, 76], [1056, 3906, 76, 494], [884, 4364, 248, 76], [300, 4844, 150, 72],
+    [180, 4144, 120, 72], [940, 4584, 150, 72], [1084, 3680, 72, 226], [496, 4446, 408, 62]];
+  function foraDaFloresta(x, y) {
+    for (var i = 0; i < clearings.length; i++) { var c = clearings[i]; if (dist(x, y, c[0], c[1]) < c[2] + 12) return true; }
+    for (var j = 0; j < trailsCZ.length; j++) { var t = trailsCZ[j]; if (x > t[0] - 26 && x < t[0] + t[2] + 26 && y > t[1] - 26 && y < t[1] + t[3] + 26) return true; }
+    if (dist(x, y, 300, 3320) < 74) return true; /* vão do portão e os soldados */
+    if (x > 436 && x < 996 && y > 4176 && y < 4864) return true; /* a zona do maciço, da cachoeira e do lago (com folga) */
+    if (dist(x, y, 700, 4650) < 258) return true; /* o lago da cachoeira + margem + folga */
+    return false;
+  }
+  var bosque = [], tent = 0;
+  while (bosque.length < 430 && tent < 9000) {
+    tent++;
+    var bx = 66 + frnd() * 1150, by = 3380 + frnd() * 1640;
+    if (foraDaFloresta(bx, by)) continue;
+    var ok = true;
+    for (var k = 0; k < bosque.length; k++) { if (dist(bx, by, bosque[k][0], bosque[k][1]) < 37) { ok = false; break; } }
+    if (ok) bosque.push([Math.round(bx), Math.round(by)]);
+  }
+  /* v5.63: nenhuma árvore nasce SOBRE as trilhas pequenininhas —
+     a trilha é estreita, mas o vão dela fica livre de tronco, pra
+     circular com conforto sem abrir clareira nenhuma no bosque */
+  bosque = bosque.filter(function (t) {
+    for (var fi = 0; fi < F_TRAILS.length; fi++) if (trailDist(t[0], t[1], F_TRAILS[fi]) < 36) return false;
+    return true;
+  });
+  /* descampado da encruzilhada: árvores esparsas fora de estrada/praça/caminhos
+     (v5.62: fora as que ficavam bem na frente das placas da Montanha,
+     do Deserto e do Pântano — placa de bioma tem que ler inteira) */
+  [[180, 2560], [420, 2615], [1150, 2560], [1500, 2615], [2100, 2560], [2600, 2615], [3050, 2560],
+   [120, 2900], [150, 3225], [2900, 2900]].forEach(function (p) { bosque.push(p); });
+  /* v5.63 — A FAIXA NOVA DO SUL (y 5040–5540): a Floresta cresceu
+     mais um pouco pra baixo e o bosque continua denso aqui também —
+     fora do MORRO (encosta alargada), da rampa dele e das trilhas */
+  var bandAdded = 0, tent2 = 0;
+  while (bandAdded < 78 && tent2 < 6000) {
+    tent2++;
+    var nx2 = 66 + frnd() * 1150, ny2 = 5040 + frnd() * 500;
+    var hx2 = (nx2 - HILL.cx) / (HILL.rx + 46), hy2 = (ny2 - HILL.cy) / (HILL.ry + 46);
+    if (hx2 * hx2 + hy2 * hy2 < 1) continue;
+    if (hillRampAt(nx2, ny2) >= 0) continue;
+    var onTr = false;
+    for (var fj = 0; fj < F_TRAILS.length; fj++) if (trailDist(nx2, ny2, F_TRAILS[fj]) < 40) { onTr = true; break; }
+    if (onTr) continue;
+    var ok2 = true;
+    for (var k2 = 0; k2 < bosque.length; k2++) { if (dist(nx2, ny2, bosque[k2][0], bosque[k2][1]) < 37) { ok2 = false; break; } }
+    if (ok2) { bosque.push([Math.round(nx2), Math.round(ny2)]); bandAdded++; }
+  }
+  bosque.forEach(function (t) {
+    TREES.push(t);
+    SOLIDS.push({ x: t[0] - 8, y: t[1] - 6, w: 16, h: 14 });
+  });
+})();
+/* v5.63 — AS ÁRVORES DO MORRO: três no topo, junto às bordas (o
+   miolo do platô fica livre, reservado), e outras na encosta e no
+   pé dele — a mata continua em cima do morro, como o Rafael pediu */
+[[770, 5235], [1040, 5260], [980, 5372], [668, 5218], [1152, 5332], [896, 5472], [636, 5410]].forEach(function (t) {
+  TREES.push(t);
+  SOLIDS.push({ x: t[0] - 8, y: t[1] - 6, w: 16, h: 14 });
+});
 /* Regra da v2.1 mantida na v2.2: todo objeto visível e sólido colide — cerca, poste, barril,
    pedra, arbusto. Cada lista abaixo usa as MESMAS coordenadas do desenho, sem adivinhação. */
 /* cercas (os mesmos segmentos que buildGround desenha) */
@@ -3371,6 +3855,31 @@ function swordSound() {
   src.start(t); src.stop(t + dur + 0.02);
 }
 function stepSound() { pluck(82 + Math.random() * 14, 0.07, 0.10, "sine"); }
+/* v5.63 — PASSO NA ÁGUA (pedido do Rafael): caminhando DENTRO da
+   água (o lago da Floresta e as partes rasas dele), cada passo vira
+   um SPLASH curto — ruído branco por um bandpass que desce de
+   ~950Hz pra ~420Hz em 0,13s, envelope bem curto, pelo mesmo
+   sistema de áudio dos outros sons do jogo. Em terra, o passo
+   segue o de sempre, sem som novo nenhum */
+function splashSound() {
+  if (!AC || !soundOn) return;
+  var t = AC.currentTime;
+  var dur = 0.13;
+  var len = Math.max(1, Math.floor(AC.sampleRate * dur));
+  var buf = AC.createBuffer(1, len, AC.sampleRate);
+  var data = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  var src = AC.createBufferSource(); src.buffer = buf;
+  var filt = AC.createBiquadFilter(); filt.type = "bandpass"; filt.Q.value = 0.9;
+  filt.frequency.setValueAtTime(950 + Math.random() * 250, t);
+  filt.frequency.exponentialRampToValueAtTime(420, t + dur);
+  var g = AC.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.32, t + 0.014);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(filt); filt.connect(g); g.connect(masterGain);
+  src.start(t); src.stop(t + dur + 0.02);
+}
 function talkSound() { pluck(430 + Math.random() * 90, 0.16, 0.12); }
 function chime() {
   if (!AC || !soundOn) return;
@@ -3386,7 +3895,7 @@ function startMusic() {
   if (musicTimer) return;
   musicTimer = setInterval(function () {
     syncExtMusic();
-    if (!soundOn || !started || dlg) { musicStep++; return; }
+    if (!soundOn || !started || dlg || document.hidden) { musicStep++; return; }
     if (!interiorOpen) { musicStep++; return; } /* área externa: quem toca é o tema em arquivo (syncExtMusic) */
     var f = MELODY[musicStep % MELODY.length]; musicStep++;
     if (f) { pluck(f, 1.4, 0.055); if (musicStep % 7 === 0) pluck(f / 2, 1.8, 0.035, "sine"); }
@@ -3425,7 +3934,7 @@ function ensureExtGain() {
   } catch (e) {}
 }
 function syncExtMusic() {
-  var want = started && soundOn && !interiorOpen;
+  var want = started && soundOn && !interiorOpen && !document.hidden && !pageGone;
   if (want) {
     if (!extAudio) {
       try {
@@ -3443,6 +3952,44 @@ function syncExtMusic() {
     extAudio.pause();
   }
 }
+/* Ciclo de vida da página (correção do bug relatado pelo Rafael em
+   2026-12-26: "saio da página e fica tocando a música"): a música faz
+   parte do jogo, não é um áudio solto por fora. Diagnóstico: o tema
+   externo é um elemento <audio> em loop e NADA o pausava ao sair da
+   página/aba — os únicos ouvintes de visibilitychange/pagehide do
+   jogo cuidavam do save em nuvem e do multiplayer. Elemento de mídia
+   continua tocando em aba/app em segundo plano, então a "Clareira
+   Serena" seguia soando fora do reino. Correção: aba escondida ou
+   página fechada/saindo (visibilitychange/pagehide) = silêncio
+   imediato — pausa o tema externo e suspende os DOIS contextos de
+   áudio (o extCtx do tema e o AC principal, que carrega a melodia
+   sintetizada dos interiores e o ruído em loop da água: é o mesmo
+   mecanismo, então o silêncio vale pra todas as músicas do jogo).
+   Ao voltar pra aba, retoma SOMENTE se a música estava ligada: os
+   contextos acordam só com soundOn ligado e o syncExtMusic decide
+   pelo estado atual do jogo (iniciado, som ligado, fora de interior,
+   aba visível) se o tema externo volta a tocar; com o som desligado
+   pelo jogador, nada retoma. O pageshow com persisted cobre o
+   retorno do bfcache (página restaurada sem recarregar). */
+var pageGone = false; /* true entre o pagehide e o retorno (pageshow/aba visível): trava extra pra nenhum sync relançar a música com a página já saindo */
+function pauseAudioForHidden() {
+  if (extAudio && !extAudio.paused) { try { extAudio.pause(); } catch (e) {} }
+  if (extCtx && extCtx.state === "running") { try { extCtx.suspend(); } catch (e) {} }
+  if (AC && AC.state === "running") { try { AC.suspend(); } catch (e) {} }
+}
+function resumeAudioForVisible() {
+  pageGone = false;
+  if (!soundOn) { syncExtMusic(); return; }
+  if (extCtx && (extCtx.state === "suspended" || extCtx.state === "interrupted")) { try { extCtx.resume(); } catch (e) {} }
+  if (AC && (AC.state === "suspended" || AC.state === "interrupted")) { try { AC.resume(); } catch (e) {} }
+  syncExtMusic();
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "hidden") pauseAudioForHidden();
+  else if (document.visibilityState === "visible") resumeAudioForVisible();
+});
+window.addEventListener("pagehide", function () { pageGone = true; pauseAudioForHidden(); });
+window.addEventListener("pageshow", function (e) { if (e && e.persisted) resumeAudioForVisible(); });
 /* rede de segurança do áudio: QUALQUER toque na tela tenta acordar o
    contexto. É o que iguala os dois caminhos de entrada — o visitante
    cria o contexto no próprio clique de entrar; o morador logado entra
@@ -3480,8 +4027,93 @@ var TRAILS = [
   [120, 1400, 2960, 54],
   [120, 1675, 2960, 54],
   [120, 1950, 2960, 54],
-  [120, 2225, 2960, 54]
+  [120, 2225, 2960, 54],
+  /* v5.62 — CAMINHOS DA VILA: os dois trechos que faltavam pra rua
+     principal (x 858) ligar a Praça do Ember ao portão sul SEM
+     buraco: da borda sul da praça (y 754) à rua de y 1010, e dela à
+     estrada que desce pro portão (que já existia de y 1180) */
+  [858, 754, 54, 256],
+  [858, 1088, 54, 92]
 ];
+
+/* v5.62 — CAMINHOS DA ENCRUZILHADA E DA FLORESTA (CZ_TRAILS): a
+   rede de trilhas de terra batida FORA da vila, numa fonte só como
+   as TRAILS da vila — buildGround desenha no chão pré-renderizado e
+   o drawMinimap repete no mapinha, sem divergência. É a ROTA DE
+   ACESSO aos biomas: da praça da encruzilhada sai um caminho pra
+   porta de CADA um dos cinco biomas (as descidas até as portarias),
+   e dentro da Floresta as trilhas do labirinto. Só visual de chão:
+   nenhuma colisão nem regra muda por causa delas. */
+var CZ_TRAILS = [
+  [560, 2900, 640, 360],        /* a praça da encruzilhada */
+  [170, 3010, 390, 140],        /* caminho oeste da praça */
+  [1200, 3010, 1740, 140],     /* caminho leste da praça (v5.62: estendido até a descida do Pântano) */
+  [230, 3150, 140, 172],        /* descida pra portaria da FLORESTA */
+  [1448, 3150, 140, 172],       /* descida pra portaria da MONTANHA */
+  [1921, 3150, 140, 172],       /* descida pra portaria do VULCÃO */
+  [2394, 3150, 140, 172],       /* descida pra portaria do DESERTO */
+  [2867, 3150, 140, 172],       /* descida pra portaria do PÂNTANO */
+  /* trilhas internas da Floresta (o labirinto da v5.62) */
+  [262, 3400, 76, 506], [262, 3830, 830, 76], [1022, 3896, 76, 168],
+  [604, 3900, 76, 420], [300, 4252, 380, 76], [300, 4252, 76, 628], [300, 4624, 200, 76],
+  [680, 4064, 240, 76], [1056, 3906, 76, 494], [884, 4364, 248, 76], [300, 4844, 150, 72],
+  [180, 4144, 120, 72], [940, 4584, 150, 72], [1084, 3680, 72, 226], [496, 4446, 408, 62]
+];
+
+/* ================================================================
+   v5.63 — A PRAÇA DA ENCRUZILHADA POVOADA (pedido do Rafael): o
+   espaço depois da ponte deixa de ser um vazio e vira praça de
+   verdade — BARRAQUINHAS ABANDONADAS (decoração com clima de
+   abandono: toldo gasto, caixotes), BANCOS que sentam de verdade
+   (o MESMO sistema de assento do Grande Salão: sentarNoBanco,
+   bancoOcupado e a pose sentada que circula no multiplayer), o
+   POCINHO de pedra e madeira, ÁRVORES COLORIDAS (ipê amarelo,
+   vermelha e cerejeira rosa — o mesmo sprite das árvores, só muda
+   a paleta da copa) e, num canto sossegado, a MESA DE DAMA com
+   seus dois bancos (a partida jogável mora mais abaixo, junto do
+   código da sala). CUIDADO DE POSIÇÃO (regra do Rafael): NADA no
+   meio da passagem — tudo nas ilhas fora das rotas (o corredor da
+   ponte x~785–975, a faixa leste-oeste y3010–3150 e as descidas
+   dos biomas ficam livres), árvores espaçadas, e a colisão é só o
+   corpinho de cada peça, combinando com o desenho.
+   ================================================================ */
+var PRACA_POCO = { x: 716, y: 2932, w: 58, h: 46, cx: 745, cy: 2955 };
+var PRACA_BARRACAS = [
+  { x: 576, y: 2958, w: 66, h: 46, seed: 11 },
+  { x: 1118, y: 2958, w: 66, h: 46, seed: 23 },
+  { x: 586, y: 3176, w: 66, h: 46, seed: 37 }
+];
+/* CORREÇÃO (pedido do Rafael): a mesa de dama saiu do canto sudeste
+   — a copa do ipê AMARELO de (1110,3246) caía bem em cima dela e do
+   banco norte. A ÁRVORE NÃO MUDOU: quem mudou foi a mesa, pro
+   centro-sul da praça (cx 880), equidistante das duas árvores do
+   sul (230px de cada tronco, copas a 140px+ do tabuleiro), fora do
+   corredor da ponte, da faixa leste-oeste e das descidas. Os dois
+   bancos do sul viraram bancos de espectador, um de cada lado da
+   mesa (73px de folga), virados pra partida */
+var PRACA_MESA = { x: 847, y: 3178, w: 66, h: 34, cx: 880, cy: 3195 };
+/* os bancos da praça: itens "sentar" iguais aos do Salão (26×26,
+   face = pra onde quem senta olha). Os dois da mesa carregam o
+   campo dama: o do SUL joga de Claras, o do NORTE, de Escuras */
+var PRACA_BANCOS = [
+  { x: 648, y: 2946, w: 26, h: 26, face: "right", nome: "banco da praça", prep: "o" },
+  { x: 992, y: 2946, w: 26, h: 26, face: "left", nome: "banco da praça", prep: "o" },
+  { x: 748, y: 3182, w: 26, h: 26, face: "right", nome: "banco da praça", prep: "o" },
+  { x: 986, y: 3182, w: 26, h: 26, face: "left", nome: "banco da praça", prep: "o" },
+  { x: 867, y: 3146, w: 26, h: 26, face: "down", nome: "banco da mesa de dama", prep: "o", dama: "E" },
+  { x: 867, y: 3220, w: 26, h: 26, face: "up", nome: "banco da mesa de dama", prep: "o", dama: "C" }
+];
+var PRACA_ARVORES = [
+  { x: 650, y: 2932, cor: "amarela" },
+  { x: 1110, y: 2932, cor: "rosa" },
+  { x: 650, y: 3246, cor: "vermelha" },
+  { x: 1110, y: 3246, cor: "amarela" }
+];
+SOLIDS.push({ x: PRACA_POCO.x + 4, y: PRACA_POCO.y + 8, w: PRACA_POCO.w - 8, h: PRACA_POCO.h - 10 });
+PRACA_BARRACAS.forEach(function (s) { SOLIDS.push({ x: s.x + 5, y: s.y + 16, w: s.w - 10, h: s.h - 18 }); });
+SOLIDS.push({ x: PRACA_MESA.x, y: PRACA_MESA.y + 4, w: PRACA_MESA.w, h: PRACA_MESA.h - 8 });
+PRACA_BANCOS.forEach(function (b) { SOLIDS.push(b); }); /* o MESMO objeto: é a identidade que a graça de colisão do sitBench reconhece */
+PRACA_ARVORES.forEach(function (a) { SOLIDS.push({ x: a.x - 8, y: a.y - 6, w: 16, h: 14 }); });
 
 /* ---------- mundo em blocos (v2.2): o chão é fatiado em blocos e só os blocos
    visíveis ao redor do personagem são desenhados a cada quadro ---------- */
@@ -3810,7 +4442,7 @@ function buildGround() {
   /* caminhos de terra com bordas irregulares, pedrinhas e tufos invadindo */
   var prnd = mulberry32(777);
   function dirtPath(vertical) {
-    var len = vertical ? H : W, steps = Math.ceil(len / 14), s2, k, along, side, gx, gy;
+    var len = vertical ? 3300 : W, steps = Math.ceil(len / 14), s2, k, along, side, gx, gy; /* v5.61: a estrada vertical vai da vila até a praça da encruzilhada (y 3300) — não atravessa os biomas */
     for (s2 = 0; s2 < steps; s2++) {
       var c = vertical ? 880 : 620, half = (vertical ? 84 : 68) + (prnd() - 0.5) * 22;
       var p0 = s2 * 14;
@@ -3837,16 +4469,95 @@ function buildGround() {
 
   /* ruas secundárias e trilhas até as portas (planta v2.2: nada solto no mapa —
      toda construção encosta numa rua ou tem caminho próprio até ela) */
+  /* v5.63 — TRILHA COM CARA DE TRILHA (pedido do Rafael): nada de
+     retângulo liso com borda dura riscado no chão ("rabisco de
+     canetão marrom"). A terra batida agora tem o contorno ONDULADO
+     e irregular (pontos a cada ~24px com desvio sorteado), o miolo
+     pisado mais claro, TEXTURA de verdade (granulado claro/escuro
+     denso, manchinhas de pisada) e pedrinhas ocasionais. Vale pra
+     TODAS as trilhas de retângulo do mundo (TRAILS da vila +
+     CZ_TRAILS da encruzilhada/Floresta), nos mesmos trajetos de
+     sempre — só o acabamento muda */
   function trail(x, y, w, h) {
-    g.fillStyle = "#b57e46"; g.fillRect(x, y, w, h);
     var trnd = mulberry32(Math.round(x * 3 + y * 7));
-    speckle(g, x, y, w, h, ["rgba(140,95,50,.35)", "rgba(203,158,102,.35)"], Math.max(6, Math.round(w * h / 260)), trnd, 4);
+    function wavyPath(inset) {
+      var x0 = x + inset, y0 = y + inset, x1 = x + w - inset, y1 = y + h - inset;
+      g.beginPath();
+      var px = x0, py = y0;
+      g.moveTo(px, py);
+      function edge(ex, ey) {
+        var d = Math.hypot(ex - px, ey - py), n = Math.max(1, Math.round(d / 24));
+        for (var i = 1; i <= n; i++) {
+          var tt = i / n;
+          var jx = (i === n) ? 0 : (trnd() - 0.5) * 6;
+          var jy = (i === n) ? 0 : (trnd() - 0.5) * 6;
+          g.lineTo(px + (ex - px) * tt + jx, py + (ey - py) * tt + jy);
+        }
+        px = ex; py = ey;
+      }
+      edge(x1, y0); edge(x1, y1); edge(x0, y1); edge(x0, y0);
+      g.closePath();
+    }
+    g.fillStyle = "#9c7439"; wavyPath(0); g.fill();            /* borda de terra, irregular */
+    g.fillStyle = "#b57e46"; wavyPath(2.5); g.fill();          /* a terra batida */
+    g.fillStyle = "#c09554"; wavyPath(Math.min(w, h) * 0.20); g.fill(); /* o miolo pisado */
+    g.save(); wavyPath(0); g.clip();
+    speckle(g, x, y, w, h, ["rgba(140,95,50,.4)", "rgba(203,158,102,.4)", "rgba(110,74,36,.3)"], Math.max(10, Math.round(w * h / 150)), trnd, 3.4);
+    /* manchinhas de pisada: ovais escuros suaves espalhados */
+    g.fillStyle = "rgba(120,82,40,.20)";
+    var nF = Math.round(w * h / 5200);
+    for (var fi2 = 0; fi2 < nF; fi2++) {
+      g.beginPath(); g.ellipse(x + 6 + trnd() * Math.max(4, w - 12), y + 6 + trnd() * Math.max(4, h - 12), 4.6, 3.1, trnd() * 3, 0, 7); g.fill();
+    }
+    g.restore();
+    /* pedrinhas ocasionais no meio do caminho */
     g.fillStyle = "#9a938a";
-    var n = Math.round((w + h) / 26);
-    for (var ti2 = 0; ti2 < n; ti2++) g.fillRect(x + trnd() * Math.max(4, w - 5), y + trnd() * Math.max(4, h - 5), 4, 4);
-    g.fillStyle = "rgba(70,45,15,.35)";
-    if (w >= h) { g.fillRect(x, y, w, 3); g.fillRect(x, y + h - 3, w, 3); }
-    else { g.fillRect(x, y, 3, h); g.fillRect(x + w - 3, y, 3, h); }
+    var n = Math.round((w + h) / 30);
+    for (var ti2 = 0; ti2 < n; ti2++) {
+      var gx = x + 4 + trnd() * Math.max(4, w - 9), gy = y + 4 + trnd() * Math.max(4, h - 9);
+      g.beginPath(); g.ellipse(gx, gy, 2.6 + trnd() * 1.8, 2 + trnd() * 1.2, trnd() * 3, 0, 7); g.fill();
+    }
+  }
+  /* v5.63 — a MESMA terra batida pras trilhas de POLILINHA (as
+     pequenininhas da Floresta e a rampa do Morro): em vez de uma
+     faixa lisa de largura fixa com ponta redonda jogada por cima
+     do chão, o caminho é desenhado em camadas macias — um halo de
+     borda suave e semitransparente, a terra por cima com a largura
+     VARIANDO ao longo do trajeto, o miolo pisado mais claro — e
+     por cima a textura (granulado, pisadas, pedrinhas). Nas
+     JUNÇÕES, a trilha nasce DENTRO da estrada/trilha mãe e as
+     camadas macias fundem as duas terras: sem borda por cima, sem
+     ponta solta, sem degrau */
+  function trailPath(pts, wBase, seed) {
+    var rnd = mulberry32(seed);
+    g.lineCap = "round"; g.lineJoin = "round";
+    function pass(color, wf, alpha) {
+      g.strokeStyle = color; g.globalAlpha = alpha;
+      for (var i = 0; i < pts.length - 1; i++) {
+        var wob = 1 + Math.sin(i * 2.3 + seed * 0.7) * 0.15 + (rnd() - 0.5) * 0.14;
+        g.lineWidth = Math.max(6, wBase * wf * wob);
+        g.beginPath(); g.moveTo(pts[i][0], pts[i][1]); g.lineTo(pts[i + 1][0], pts[i + 1][1]); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+    pass("#8a6136", 1.24, 0.45);   /* halo macio: a borda que funde com a grama */
+    pass("#b57e46", 1.0, 1);       /* a terra batida */
+    pass("#c09554", 0.58, 1);      /* o miolo pisado */
+    /* textura ao longo do trajeto: granulado, pisadas e pedrinhas */
+    for (var i = 0; i < pts.length - 1; i++) {
+      var ax = pts[i][0], ay = pts[i][1], bx = pts[i + 1][0], by = pts[i + 1][1];
+      var segLen = Math.hypot(bx - ax, by - ay), nP = Math.round(segLen / 20);
+      for (var j = 0; j < nP; j++) {
+        var tt = (j + rnd()) / Math.max(1, nP);
+        var ox2 = (rnd() - 0.5) * wBase * 0.55, oy2 = (rnd() - 0.5) * wBase * 0.55;
+        var px2 = ax + (bx - ax) * tt + ox2, py2 = ay + (by - ay) * tt + oy2;
+        var r3 = rnd();
+        if (r3 > 0.86) { g.fillStyle = "#9a938a"; g.beginPath(); g.ellipse(px2, py2, 2.4 + rnd() * 1.8, 1.9 + rnd() * 1.2, rnd() * 3, 0, 7); g.fill(); }
+        else if (r3 > 0.72) { g.fillStyle = "rgba(120,82,40,.22)"; g.beginPath(); g.ellipse(px2, py2, 4.4, 3, rnd() * 3, 0, 7); g.fill(); }
+        else { g.fillStyle = rnd() > 0.5 ? "rgba(140,95,50,.4)" : "rgba(203,158,102,.4)"; g.fillRect(px2, py2, 3.2, 2.8); }
+      }
+    }
+    g.lineCap = "butt";
   }
   TRAILS.forEach(function (t) { trail(t[0], t[1], t[2], t[3]); });
 
@@ -4582,19 +5293,16 @@ function buildGround() {
   }
   (function () {
     palisadeH(0, W, 10);                       /* norte */
-    palisadeH(0, 806, H - 38);                 /* sul, a oeste do portão */
-    palisadeH(954, W, H - 38);                 /* sul, a leste do portão */
+    palisadeH(0, 806, 2442);                   /* sul da VILA, a oeste do portão (v5.61: y fixo — o mundo cresceu pra sul com a encruzilhada) */
+    palisadeH(954, W, 2442);                   /* sul da VILA, a leste do portão */
+    palisadeH(0, W, H - 38);                   /* v5.61: cerca do NOVO fundo do mundo (sul da encruzilhada), inteira, sem portão */
     palisadeV(0, H, 10);                       /* oeste */
     palisadeV(0, H, W - 38);                   /* leste */
     PALISADE_TOWERS.forEach(function (t) { watchTower(t[0], t[1]); });
-    /* folhas do portão sul, de madeira, abertas pra dentro do reino */
-    [[806, -1], [954, 1]].forEach(function (lf) {
-      g.save(); g.translate(lf[0], 2458); g.rotate(lf[1] * 0.62);
-      g.fillStyle = "#6e4520"; g.fillRect(0, -5, lf[1] * -58, 26);
-      g.fillStyle = "#8a5a2e"; g.fillRect(lf[1] * -4, -3, lf[1] * -52, 6); g.fillRect(lf[1] * -4, 6, lf[1] * -52, 6); g.fillRect(lf[1] * -4, 15, lf[1] * -52, 6);
-      g.fillStyle = "#5d421f"; g.fillRect(lf[1] * -30, -5, 5, 26);
-      g.restore();
-    });
+    /* v5.62: as folhas do portão sul NÃO são mais pintadas no chão —
+       elas viraram desenho AO VIVO (drawGateLeaves, em draw): o
+       portão agora ABRE e FECHA de verdade, com animação, pelo botão
+       de interação e sincronizado pela sala (ver gateVila) */
   })();
 
   /* cercas decorativas */
@@ -4646,6 +5354,512 @@ function buildGround() {
   plate(g, 880, 480, "Praça do Ember");
   plate(g, 2500, 140, "Distrito do Lago");
   plate(g, 880, 1330, "Distrito Sul");
+
+  /* ================================================================
+     v5.61 — A ENCRUZILHADA (arte do chão, nas mesmas listas/regras
+     da vila): riacho com ponte, praça, caminhos pros biomas, pisos
+     da Floresta/Montanha/Vulcão, placas grandes, cercas das divisas
+     e os CADEADOS GRANDES dos biomas bloqueados.
+     ================================================================ */
+  (function () {
+    var crnd = mulberry32(555111);
+    /* --- pisos dos biomas (sob tudo o mais da encruzilhada) --- */
+    g.fillStyle = "#558c39"; g.fillRect(40, 2840, 430, 480);            /* faixa de bosque a oeste, antes da divisa */
+    g.fillStyle = "#4c8433"; g.fillRect(40, 3320, 1210, 2240);          /* FLORESTA EXPANDIDA (v5.63): chão de mata até y 5560 */
+    speckle(g, 40, 3320, 1210, 2240, ["rgba(24,52,14,.35)", "rgba(110,170,80,.30)", "rgba(60,110,40,.35)"], 3700, crnd, 4);
+    /* v5.62: os biomas BLOQUEADOS viraram FAIXAS COMPACTAS de cenário
+       (o tamanho grande de cada um vem quando a história liberar):
+       Montanha x 1330–1755 · Vulcão x 1755–2228 · Deserto x 2228–2701
+       · Pântano x 2701–3160, todos y 3320–4240 */
+    g.fillStyle = "#8f867a"; g.fillRect(1330, 3320, 425, 920);          /* MONTANHA: chão de pedra */
+    speckle(g, 1330, 3320, 425, 920, ["rgba(70,64,56,.4)", "rgba(190,182,168,.35)", "rgba(120,112,100,.4)"], 700, crnd, 4);
+    g.fillStyle = "#463c34"; g.fillRect(1755, 3320, 473, 920);          /* VULCÃO: chão de cinza escura */
+    speckle(g, 1755, 3320, 473, 920, ["rgba(16,12,10,.45)", "rgba(112,88,70,.35)", "rgba(70,58,48,.4)"], 650, crnd, 4);
+    g.fillStyle = "#d9b878"; g.fillRect(2228, 3320, 473, 920);          /* DESERTO: areia */
+    speckle(g, 2228, 3320, 473, 920, ["rgba(160,120,60,.35)", "rgba(255,240,200,.4)", "rgba(190,150,85,.35)"], 650, crnd, 4);
+    g.fillStyle = "#33402c"; g.fillRect(2701, 3320, 459, 920);          /* PÂNTANO: lama verde-escura */
+    speckle(g, 2701, 3320, 459, 920, ["rgba(14,20,10,.45)", "rgba(90,110,60,.3)", "rgba(50,66,40,.4)"], 650, crnd, 4);
+    /* v5.62 — MATA FECHADA ao sul dos biomas bloqueados (y 4240–5120):
+       o paredão verde intransponível que fecha o fundo do mundo a
+       leste da Floresta — copas escuras apertadas, sem chão de mata */
+    g.fillStyle = "#2e4d20"; g.fillRect(1282, 4240, 1918, 1360);
+    speckle(g, 1282, 4240, 1918, 1360, ["rgba(16,34,8,.5)", "rgba(70,120,45,.35)"], 2300, crnd, 5);
+    for (var mt = 0; mt < 300; mt++) {
+      var mtx = 1300 + crnd() * 1880, mty = 4260 + crnd() * 1310, mtr = 22 + crnd() * 26;
+      g.fillStyle = "rgba(30,58,18,.85)"; g.beginPath(); g.arc(mtx + 2, mty + 3, mtr, 0, 7); g.fill();
+      g.fillStyle = ["#2c5520", "#3a6d29", "#4c8a38"][Math.floor(crnd() * 3)]; g.beginPath(); g.arc(mtx, mty, mtr, 0, 7); g.fill();
+    }
+    /* veios de lava no chão do Vulcão (faixa nova, x 1755–2228) */
+    g.strokeStyle = "rgba(255,106,26,.75)"; g.lineWidth = 3; g.lineCap = "round";
+    for (var lv = 0; lv < 7; lv++) {
+      var lx = 1795 + crnd() * 380, ly = 3420 + crnd() * 700;
+      g.beginPath(); g.moveTo(lx, ly);
+      g.lineTo(lx + (crnd() - 0.5) * 90, ly + 34 + crnd() * 40); g.lineTo(lx + (crnd() - 0.5) * 130, ly + 84 + crnd() * 50); g.stroke();
+    }
+    g.fillStyle = "rgba(255,150,50,.8)";
+    for (var em = 0; em < 30; em++) g.fillRect(1790 + crnd() * 400, 3360 + crnd() * 840, 3.4, 3.4); /* brasinhas no chão */
+    /* dunas do Deserto: lombadas claras de areia varrida */
+    g.fillStyle = "rgba(255,240,200,.30)";
+    [[2330, 3560, 130, 26], [2520, 3860, 160, 32], [2380, 4100, 120, 22], [2600, 3480, 100, 20]].forEach(function (dn) {
+      g.beginPath(); g.ellipse(dn[0], dn[1], dn[2], dn[3], 0, 0, 7); g.fill();
+    });
+    g.strokeStyle = "rgba(160,120,60,.45)"; g.lineWidth = 2.4;
+    [[2330, 3560], [2520, 3860], [2380, 4100]].forEach(function (dn) {
+      g.beginPath(); g.ellipse(dn[0], dn[1] - 4, 90, 15, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    });
+    /* cactos do Deserto (saguões verdes com bracinhos) e o osso de
+       uma criatura antiga meio enterrado na areia */
+    function cacto(x, y, s) {
+      g.fillStyle = "rgba(120,90,40,.35)"; g.beginPath(); g.ellipse(x, y + 4, 16 * s, 5 * s, 0, 0, 7); g.fill();
+      g.fillStyle = "#3e7d3a"; g.fillRect(x - 5 * s, y - 44 * s, 10 * s, 48 * s);
+      g.fillRect(x - 15 * s, y - 34 * s, 6 * s, 16 * s); g.fillRect(x - 15 * s, y - 34 * s, 12 * s, 6 * s);
+      g.fillRect(x + 9 * s, y - 28 * s, 6 * s, 13 * s); g.fillRect(x + 3 * s, y - 28 * s, 12 * s, 6 * s);
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(x - 3 * s, y - 44 * s, 3 * s, 48 * s);
+    }
+    cacto(2320, 3760, 1); cacto(2620, 3660, 0.8); cacto(2440, 4020, 1.15); cacto(2660, 3980, 0.7); cacto(2300, 4180, 0.85);
+    (function () { /* a costela e o crânio, branquinhos no sol */
+      g.strokeStyle = "#efe8d8"; g.lineWidth = 5; g.lineCap = "round";
+      for (var rb = 0; rb < 5; rb++) { g.beginPath(); g.arc(2478 + rb * 13, 3712, 20 - rb, Math.PI * 1.15, Math.PI * 1.95); g.stroke(); }
+      g.fillStyle = "#efe8d8"; g.beginPath(); g.ellipse(2566, 3706, 17, 12, 0.3, 0, 7); g.fill();
+      g.fillStyle = "#8a7a5c"; g.beginPath(); g.arc(2572, 3703, 3.6, 0, 7); g.fill();
+      g.fillStyle = "rgba(160,120,60,.5)"; g.beginPath(); g.ellipse(2520, 3724, 74, 8, 0, 0, 7); g.fill();
+    })();
+    /* poças do Pântano: água parada escura com um fio de luz, e os
+       mangues retorcidos de raízes à mostra e copa escura */
+    [[2820, 3560, 86, 30], [2980, 3820, 104, 36], [2850, 4080, 92, 30], [3060, 3520, 66, 24], [3030, 4180, 80, 26]].forEach(function (pd) {
+      g.fillStyle = "#22303a"; g.beginPath(); g.ellipse(pd[0], pd[1], pd[2], pd[3], 0, 0, 7); g.fill();
+      g.fillStyle = "rgba(190,220,200,.20)"; g.beginPath(); g.ellipse(pd[0] - pd[2] * 0.25, pd[1] - pd[3] * 0.3, pd[2] * 0.45, pd[3] * 0.32, 0, 0, 7); g.fill();
+      g.fillStyle = "#3e6b34"; g.beginPath(); g.arc(pd[0] + pd[2] * 0.3, pd[1] + 4, 7, 0.5, 5.6); g.fill(); g.beginPath(); g.arc(pd[0] - pd[2] * 0.45, pd[1] + pd[3] * 0.4, 5.4, 0.5, 5.6); g.fill();
+    });
+    function mangue(x, y, s) {
+      g.strokeStyle = "#2c241a"; g.lineWidth = 5 * s; g.lineCap = "round";
+      g.beginPath(); g.moveTo(x - 16 * s, y + 6); g.quadraticCurveTo(x - 6 * s, y - 8 * s, x - 2 * s, y - 2); g.stroke();
+      g.beginPath(); g.moveTo(x + 16 * s, y + 6); g.quadraticCurveTo(x + 6 * s, y - 8 * s, x + 2 * s, y - 2); g.stroke();
+      g.lineWidth = 8 * s; g.beginPath(); g.moveTo(x, y + 2); g.quadraticCurveTo(x + 4 * s, y - 22 * s, x - 3 * s, y - 40 * s); g.stroke();
+      g.fillStyle = "#22331c"; g.beginPath(); g.arc(x - 4 * s, y - 48 * s, 24 * s, 0, 7); g.fill();
+      g.fillStyle = "#2c4423"; g.beginPath(); g.arc(x + 8 * s, y - 56 * s, 18 * s, 0, 7); g.arc(x - 16 * s, y - 40 * s, 15 * s, 0, 7); g.fill();
+      g.strokeStyle = "rgba(120,140,90,.5)"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x + 2, y - 62 * s); g.lineTo(x + 3, y - 40 * s); g.stroke();
+      g.beginPath(); g.moveTo(x - 12 * s, y - 58 * s); g.lineTo(x - 11 * s, y - 42 * s); g.stroke();
+    }
+    mangue(2790, 3460, 1); mangue(2950, 3660, 1.2); mangue(3110, 3900, 1); mangue(2830, 3960, 0.9); mangue(3080, 4240 - 60, 1.1); mangue(2920, 4180, 0.8);
+    /* clareiras da floresta: chão mais claro e macio (as de sempre +
+       as dos lugares de exploração e as duas escondidas, v5.62) */
+    [[300, 3470, 132], [640, 3820, 172], [956, 4102, 56], [1090, 4620, 96], [420, 4880, 105], [1120, 3680, 66], [180, 4180, 84], [880, 3520, 58], [180, 4780, 60]].forEach(function (c) {
+      var cg = g.createRadialGradient(c[0], c[1], 10, c[0], c[1], c[2]);
+      cg.addColorStop(0, "rgba(126,184,80,.55)"); cg.addColorStop(1, "rgba(126,184,80,0)");
+      g.fillStyle = cg; g.beginPath(); g.arc(c[0], c[1], c[2], 0, 7); g.fill();
+    });
+    /* florzinhas e cogumelos das clareiras escondidas (só enfeite) */
+    g.fillStyle = "#e88ca0";
+    for (var hf = 0; hf < 26; hf++) { var hx = 880 + (crnd() - 0.5) * 92, hy = 3520 + (crnd() - 0.5) * 92; g.fillRect(hx, hy, 3.6, 3.6); }
+    g.fillStyle = "#c0392b";
+    for (var hm = 0; hm < 9; hm++) { var mx2 = 180 + (crnd() - 0.5) * 96, my2 = 4780 + (crnd() - 0.5) * 96; g.beginPath(); g.arc(mx2, my2, 4.4, Math.PI, 0); g.fill(); g.fillStyle = "#e6e0cc"; g.fillRect(mx2 - 1.4, my2, 2.8, 3.6); g.fillStyle = "#c0392b"; }
+
+    /* --- RIACHO (y 2678–2758, o mapa inteiro) com margens de areia --- */
+    g.fillStyle = "#d9c08a"; g.fillRect(0, 2650, W, 30); g.fillRect(0, 2756, W, 30);
+    speckle(g, 0, 2650, W, 30, ["rgba(150,120,70,.4)"], 130, crnd, 3);
+    speckle(g, 0, 2756, W, 30, ["rgba(150,120,70,.4)"], 130, crnd, 3);
+    var wg = g.createLinearGradient(0, 2678, 0, 2758);
+    wg.addColorStop(0, "#4d86ad"); wg.addColorStop(0.5, "#3f6f8e"); wg.addColorStop(1, "#4d86ad");
+    g.fillStyle = wg; g.fillRect(0, 2678, W, 80);
+    g.fillStyle = "rgba(255,255,255,.20)";
+    for (var ws = 0; ws < 90; ws++) g.fillRect(crnd() * W, 2684 + crnd() * 68, 9 + crnd() * 16, 2.2); /* brilhos da correnteza */
+    g.fillStyle = "rgba(20,40,60,.25)"; g.fillRect(0, 2678, W, 4); g.fillRect(0, 2754, W, 4);
+
+    /* --- PONTE DE MADEIRA sobre o riacho (x 796–964, na estrada) --- */
+    g.fillStyle = "rgba(20,26,8,.30)"; g.fillRect(788, 2652, 184, 148);
+    for (var py2 = 2656; py2 < 2792; py2 += 16) {
+      g.fillStyle = ((py2 / 16) % 2 === 0) ? "#8a5a2e" : "#7c5228";
+      g.fillRect(796, py2, 168, 13);
+      g.fillStyle = "rgba(255,230,180,.16)"; g.fillRect(796, py2, 168, 3);
+      g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(796, py2 + 10, 168, 3);
+    }
+    [794, 958].forEach(function (rx) {           /* corrimãos laterais */
+      g.fillStyle = "#5d421f"; g.fillRect(rx, 2646, 9, 150);
+      g.fillStyle = "#77572e"; g.fillRect(rx, 2646, 3.4, 150);
+      [2646, 2696, 2746, 2788].forEach(function (ry) { g.fillStyle = "#4c3319"; g.fillRect(rx - 2.4, ry, 14, 9); });
+    });
+
+    /* --- PRAÇA DA ENCRUZILHADA e os CAMINHOS (v5.62: todos saem da
+       lista CZ_TRAILS — a mesma que o minimapa desenha: praça, os
+       caminhos leste/oeste, a descida pra portaria de CADA um dos
+       cinco biomas e as trilhas do labirinto da Floresta) --- */
+    CZ_TRAILS.forEach(function (t) { trail(t[0], t[1], t[2], t[3]); });
+    /* v5.63 — as TRILHAS PEQUENININHAS da Floresta (F_TRAILS) com o
+       acabamento de terra batida texturizada do trailPath: largura
+       variando, bordas macias e irregulares, junções fundidas */
+    F_TRAILS.forEach(function (line, li) { trailPath(line, 40, 7700 + li * 131); });
+    g.strokeStyle = "rgba(122,90,48,.5)"; g.lineWidth = 3;              /* anel de pedras da praça */
+    g.beginPath(); g.ellipse(880, 3080, 330, 190, 0, 0, 7); g.stroke();
+    g.fillStyle = "#9a938a";
+    for (var st = 0; st < 26; st++) { var sa = st / 26 * Math.PI * 2; g.fillRect(880 + Math.cos(sa) * 330 - 3, 3080 + Math.sin(sa) * 190 - 3, 6, 6); }
+    /* v5.63 — o chão do mobiliário da praça: terra mais batida no
+       cantinho da dama e embaixo de cada barraquinha, e o anel de
+       pedrinhas em volta do pocinho (o mobiliário em si é ao vivo,
+       na ordenação por Y do draw — aqui é só o chão dele) */
+    trail(818, 3134, 124, 124); /* o cantinho da dama acompanha a mesa no centro-sul (correção: saiu de baixo do ipê amarelo do sudeste) */
+    PRACA_BARRACAS.forEach(function (s) { trail(s.x - 8, s.y + 12, s.w + 16, s.h - 4); });
+    g.fillStyle = "#8f887a";
+    g.beginPath(); g.ellipse(PRACA_POCO.cx, PRACA_POCO.cy + 8, 45, 30, 0, 0, 7); g.fill();
+    g.save();
+    g.beginPath(); g.ellipse(PRACA_POCO.cx, PRACA_POCO.cy + 8, 45, 30, 0, 0, 7); g.clip();
+    speckle(g, PRACA_POCO.cx - 45, PRACA_POCO.cy - 22, 90, 60, ["rgba(60,55,45,.35)", "rgba(230,225,210,.3)"], 46, crnd, 3.6);
+    g.restore();
+
+    /* --- cercas das divisas dos biomas (linha y 3312, com os vãos dos portões) --- */
+    fence(40, 3312, 238, 3312); fence(362, 3312, 1456, 3312);
+    fence(1580, 3312, 1929, 3312); fence(2053, 3312, 2402, 3312);
+    fence(2526, 3312, 2875, 3312); fence(2999, 3312, 3160, 3312);
+
+    /* --- PLACAS GRANDES de madeira dos biomas --- */
+    function bigSign(x, y, text) {
+      g.fillStyle = "rgba(20,26,8,.28)"; g.fillRect(x - 108, y + 40, 216, 7);
+      g.fillStyle = "#54380f"; g.fillRect(x - 82, y - 4, 10, 48); g.fillRect(x + 72, y - 4, 10, 48);
+      g.fillStyle = "#6e4520"; g.fillRect(x - 82, y - 4, 4, 48); g.fillRect(x + 72, y - 4, 4, 48);
+      g.fillStyle = "#6e4f24"; rr(g, x - 108, y - 56, 216, 48, 6); g.fill();
+      g.fillStyle = "#7d5a2c"; rr(g, x - 108, y - 56, 216, 9, 6); g.fill();
+      g.strokeStyle = "#3d2812"; g.lineWidth = 2.4; rr(g, x - 108, y - 56, 216, 48, 6); g.stroke();
+      g.fillStyle = "#3d2812";
+      [[x - 96, y - 44], [x + 96, y - 44], [x - 96, y - 20], [x + 96, y - 20]].forEach(function (p) { g.beginPath(); g.arc(p[0], p[1], 2.6, 0, 7); g.fill(); });
+      g.font = "700 27px Cinzel, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillStyle = "#2e1f0c"; g.fillText(text, x + 1.6, y - 31.4);
+      g.fillStyle = "#f3e6c8"; g.fillText(text, x, y - 33);
+    }
+    bigSign(300, 3264, "FLORESTA");
+    bigSign(1518, 3264, "MONTANHA");
+    bigSign(1991, 3264, "VULCÃO");
+    bigSign(2464, 3264, "DESERTO");
+    bigSign(2937, 3264, "PÂNTANO");
+
+    /* --- barreira de troncos + CADEADO GRANDE nos portões bloqueados --- */
+    function bigLock(cx) {
+      var cy = 3336;
+      for (var lg = 0; lg < 3; lg++) {                                  /* troncos atravessados */
+        g.fillStyle = lg % 2 ? "#77572e" : "#6e4520";
+        rr(g, cx - 74, 3318 + lg * 16, 148, 14, 7); g.fill();
+        g.fillStyle = "rgba(255,230,180,.18)"; g.fillRect(cx - 70, 3320 + lg * 16, 140, 3.4);
+      }
+      g.strokeStyle = "#33373d"; g.lineWidth = 6; g.lineCap = "round";  /* correntes cruzadas */
+      g.beginPath(); g.moveTo(cx - 72, 3318); g.lineTo(cx + 72, 3364); g.stroke();
+      g.beginPath(); g.moveTo(cx + 72, 3318); g.lineTo(cx - 72, 3364); g.stroke();
+      var glow = g.createRadialGradient(cx, cy + 6, 6, cx, cy + 6, 96); /* halo dourado: visível de longe */
+      glow.addColorStop(0, "rgba(255,205,80,.38)"); glow.addColorStop(1, "rgba(255,205,80,0)");
+      g.fillStyle = glow; g.beginPath(); g.arc(cx, cy + 6, 96, 0, 7); g.fill();
+      g.strokeStyle = "#43484f"; g.lineWidth = 14;                      /* arco do cadeado */
+      g.beginPath(); g.arc(cx, cy - 12, 27, Math.PI, 0); g.stroke();
+      g.strokeStyle = "rgba(255,255,255,.28)"; g.lineWidth = 4;
+      g.beginPath(); g.arc(cx, cy - 12, 27, Math.PI * 1.15, Math.PI * 1.55); g.stroke();
+      var bg2 = g.createLinearGradient(cx, cy - 14, cx, cy + 52);      /* corpo dourado */
+      bg2.addColorStop(0, "#ffd968"); bg2.addColorStop(0.55, "#f0b93e"); bg2.addColorStop(1, "#cf8f22");
+      g.fillStyle = bg2; rr(g, cx - 41, cy - 14, 82, 66, 11); g.fill();
+      g.strokeStyle = "#7a5410"; g.lineWidth = 3.4; rr(g, cx - 41, cy - 14, 82, 66, 11); g.stroke();
+      g.strokeStyle = "rgba(122,84,16,.65)"; g.lineWidth = 2; rr(g, cx - 33, cy - 7, 66, 52, 8); g.stroke();
+      g.fillStyle = "#4a3208";                                         /* fechadura */
+      g.beginPath(); g.arc(cx, cy + 12, 7.6, 0, 7); g.fill();
+      g.fillRect(cx - 3.6, cy + 12, 7.2, 15);
+      g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(cx - 34, cy - 8, 9, 40); /* brilho lateral */
+    }
+    bigLock(1518);
+    bigLock(1991);
+    bigLock(2464);
+    bigLock(2937);
+
+    /* --- picos da Montanha no fundo do bioma e o cone do Vulcão
+       (v5.62: nas faixas COMPACTAS dos biomas bloqueados) --- */
+    [[1470, 190, "#98907e"], [1645, 145, "#8a8274"]].forEach(function (pk) {
+      g.fillStyle = pk[2]; g.beginPath();
+      g.moveTo(pk[0] - pk[1] * 0.72, 4240); g.lineTo(pk[0], 4240 - pk[1]); g.lineTo(pk[0] + pk[1] * 0.72, 4240); g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,255,255,.88)"; g.beginPath();
+      g.moveTo(pk[0] - pk[1] * 0.16, 4240 - pk[1] * 0.78); g.lineTo(pk[0], 4240 - pk[1]); g.lineTo(pk[0] + pk[1] * 0.16, 4240 - pk[1] * 0.78);
+      g.lineTo(pk[0] + pk[1] * 0.05, 4240 - pk[1] * 0.70); g.lineTo(pk[0] - pk[1] * 0.05, 4240 - pk[1] * 0.70); g.closePath(); g.fill();
+    });
+    (function () { /* o Vulcão, fumegando no fundo da sua faixa */
+      var vx = 1991;
+      g.fillStyle = "#5a463c"; g.beginPath();
+      g.moveTo(vx - 150, 4240); g.lineTo(vx - 30, 4060); g.lineTo(vx + 30, 4060); g.lineTo(vx + 150, 4240); g.closePath(); g.fill();
+      g.fillStyle = "#6e5546"; g.beginPath();
+      g.moveTo(vx - 150, 4240); g.lineTo(vx - 30, 4060); g.lineTo(vx, 4060); g.lineTo(vx - 42, 4240); g.closePath(); g.fill();
+      g.strokeStyle = "#ff6a1a"; g.lineWidth = 6; g.lineCap = "round";
+      g.beginPath(); g.moveTo(vx - 6, 4072); g.quadraticCurveTo(vx - 18, 4140, vx - 4, 4200); g.stroke();
+      g.beginPath(); g.moveTo(vx + 11, 4072); g.quadraticCurveTo(vx + 24, 4130, vx + 14, 4180); g.stroke();
+      g.fillStyle = "#ffb84e"; g.beginPath(); g.ellipse(vx, 4064, 32, 8, 0, 0, 7); g.fill();
+      g.fillStyle = "rgba(200,195,190,.5)";
+      g.beginPath(); g.ellipse(vx, 4030, 26, 10, 0, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(vx + 14, 4008, 36, 13, 0, 0, 7); g.fill();
+    })();
+
+    /* ================================================================
+       v5.62 — O MACIÇO, A CACHOEIRA E O LAGO DA FLORESTA (o monte da
+       "futura caverna" SAIU: a caverna de verdade é AQUI, atrás da
+       queda d'água). O maciço de pedra (x 460–940, y 4200–4440) tem a
+       gruta escura no meio (x 652–748, y 4320–4440) — a boca atrás da
+       cachoeira. A água do lago é o polígono irregular FLAKE com o
+       anel de areia FLAKE_SAND derivado dele (v5.63: formato de lago
+       natural, e NADÁVEL). A QUEDA em si é desenho ao vivo
+       (drawWaterfall, animada), por cima disto aqui.
+       ================================================================ */
+    (function () {
+      /* o lago: anel de areia + água, no contorno irregular do FLAKE */
+      g.fillStyle = "#d9c08a";
+      polyPath(g, FLAKE_SAND); g.fill();
+      g.save();
+      polyPath(g, FLAKE_SAND); g.clip();
+      speckle(g, 490, 4500, 430, 340, ["rgba(150,120,70,.35)", "rgba(255,244,200,.4)"], 120, crnd, 4);
+      g.restore();
+      var fg = g.createRadialGradient(FLAKE.cx, FLAKE.cy, 20, FLAKE.cx, FLAKE.cy, 215);
+      fg.addColorStop(0, "#5fb2e8"); fg.addColorStop(0.65, "#3f8fd2"); fg.addColorStop(1, "#2f6fb4");
+      g.fillStyle = fg;
+      polyPath(g, FLAKE.pts); g.fill();
+      g.strokeStyle = "rgba(24,74,120,.55)"; g.lineWidth = 3;
+      polyPath(g, FLAKE.pts); g.stroke();
+      g.save();
+      polyPath(g, FLAKE.pts); g.clip();
+      speckle(g, 500, 4510, 410, 320, ["rgba(255,255,255,.20)", "rgba(20,60,120,.18)"], 80, crnd, 4);
+      g.restore();
+      /* v5.63 — O MACIÇO REFEITO (refino do Rafael): NADA de bloco
+         quadrado de ângulos retos — a rocha agora tem SILHUETA
+         IRREGULAR e natural (crista denteada, flancos que avançam
+         e recuam, pé irregular), o PLATÔ do topo com a sua própria
+         beirada orgânica, e a FACE SUL bem ÍNGREME: estratos
+         horizontais ondulados, rachaduras verticais, a sombra
+         funda sob o beiral do platô e a base escurecida — cara de
+         encosta de montanha de verdade, combinando com os sólidos
+         do anel (a subida é só pela corda, desenhada no fim) */
+      (function () {
+        var sil = [[458, 4214], [486, 4196], [528, 4206], [566, 4192], [612, 4204], [652, 4194], [700, 4202], [748, 4190], [796, 4202], [842, 4194], [884, 4206], [918, 4198], [942, 4212], [946, 4260], [936, 4310], [944, 4362], [938, 4408], [946, 4442], [880, 4434], [812, 4444], [748, 4436], [700, 4444], [652, 4436], [596, 4444], [540, 4436], [492, 4442], [456, 4436], [452, 4396], [462, 4348], [454, 4296], [464, 4248]];
+        var sgr = g.createLinearGradient(0, 4190, 0, 4444);
+        sgr.addColorStop(0, "#7b7466"); sgr.addColorStop(0.55, "#6e675c"); sgr.addColorStop(1, "#5b554b");
+        g.fillStyle = sgr;
+        polyPath(g, sil); g.fill();
+        g.save(); polyPath(g, sil); g.clip();
+        speckle(g, 452, 4190, 496, 254, ["rgba(40,36,30,.4)", "rgba(200,192,178,.30)", "rgba(110,102,92,.4)"], 300, crnd, 4);
+        /* os estratos da face íngreme: linhas onduladas de sombra */
+        g.strokeStyle = "rgba(30,26,20,.4)"; g.lineWidth = 3;
+        [4362, 4394, 4422].forEach(function (sy) {
+          g.beginPath();
+          for (var sx = 452; sx <= 948; sx += 28) { var syy = sy + Math.sin(sx * 0.05 + sy) * 2.4; if (sx === 452) g.moveTo(sx, syy); else g.lineTo(sx, syy); }
+          g.stroke();
+        });
+        /* rachaduras verticais da encosta (longe da queda) */
+        g.strokeStyle = "rgba(30,26,20,.45)"; g.lineWidth = 2.2;
+        var crnd2 = mulberry32(4711);
+        for (var fk = 0; fk < 12; fk++) {
+          var fx = 470 + crnd2() * 460; if (fx > 636 && fx < 764) fx += 190;
+          var fy = 4338 + crnd2() * 8, fl = 22 + crnd2() * 34;
+          g.beginPath(); g.moveTo(fx, fy);
+          g.lineTo(fx + (crnd2() - 0.5) * 5, fy + fl * 0.55);
+          g.lineTo(fx + (crnd2() - 0.5) * 5, fy + fl);
+          g.stroke();
+        }
+        /* a sombra funda sob o beiral do platô + a base escurecida */
+        var shg = g.createLinearGradient(0, 4326, 0, 4352);
+        shg.addColorStop(0, "rgba(20,17,12,.5)"); shg.addColorStop(1, "rgba(20,17,12,0)");
+        g.fillStyle = shg; g.fillRect(452, 4326, 496, 26);
+        var bsg = g.createLinearGradient(0, 4400, 0, 4444);
+        bsg.addColorStop(0, "rgba(20,17,12,0)"); bsg.addColorStop(1, "rgba(20,17,12,.42)");
+        g.fillStyle = bsg; g.fillRect(452, 4400, 496, 44);
+        g.restore();
+        /* o PLATÔ do topo: rocha mais clara e gasta, de contorno
+           orgânico, com musgo nas beiradas — é chão caminhável */
+        var plat = [[492, 4224], [548, 4214], [618, 4222], [688, 4212], [762, 4220], [838, 4212], [892, 4222], [908, 4240], [900, 4296], [906, 4330], [748, 4336], [652, 4336], [494, 4330], [486, 4288], [494, 4252]];
+        g.fillStyle = "#877f6f";
+        polyPath(g, plat); g.fill();
+        g.save(); polyPath(g, plat); g.clip();
+        speckle(g, 486, 4212, 422, 124, ["rgba(200,192,178,.35)", "rgba(90,84,74,.35)"], 130, crnd, 4);
+        speckle(g, 486, 4212, 422, 124, ["rgba(96,138,62,.4)", "rgba(70,110,44,.4)"], 60, crnd, 5);
+        g.restore();
+        g.strokeStyle = "rgba(46,42,36,.55)"; g.lineWidth = 2.4;
+        polyPath(g, plat); g.stroke();
+        rockAt(g, 520, 4240, 15, crnd); rockAt(g, 620, 4218, 11, crnd); rockAt(g, 800, 4226, 13, crnd); rockAt(g, 890, 4250, 16, crnd); rockAt(g, 512, 4310, 10, crnd); rockAt(g, 898, 4300, 11, crnd);
+        /* pedra molhada atrás da queda */
+        g.fillStyle = "rgba(24,38,52,.45)"; g.fillRect(640, 4360, 120, 84);
+      })();
+      /* a GRUTA: a boca da caverna atrás da cachoeira — uma abertura
+         NATURAL DE PEDRA BRUTA (v5.63, refino do Rafael): contorno
+         irregular de rocha, dentes de pedra mordendo as bordas e a
+         soleira gasta — nada com cara de porta ou de construção.
+         A queda d'água (desenho ao vivo) cai bem na frente dela, e
+         é por esta abertura que se entra na caverna */
+      (function () {
+        g.fillStyle = "#14110d";
+        g.beginPath();
+        g.moveTo(656, 4330); g.lineTo(678, 4318); g.lineTo(706, 4324); g.lineTo(730, 4316);
+        g.lineTo(746, 4334); g.lineTo(750, 4370); g.lineTo(744, 4410); g.lineTo(748, 4438);
+        g.lineTo(716, 4444); g.lineTo(688, 4438); g.lineTo(660, 4442); g.lineTo(652, 4408);
+        g.lineTo(658, 4366); g.closePath(); g.fill();
+        g.fillStyle = "rgba(0,0,0,.55)";
+        g.beginPath(); g.ellipse(700, 4396, 34, 40, 0, 0, 7); g.fill();
+        /* dentes de rocha bruta nas bordas da abertura */
+        g.fillStyle = "#7d766b";
+        [[656, 4330, 668, 4352, 650, 4350], [746, 4334, 738, 4358, 754, 4356], [660, 4442, 684, 4432, 678, 4450], [748, 4438, 726, 4430, 730, 4450], [678, 4318, 692, 4336, 664, 4334], [730, 4316, 724, 4338, 744, 4332]].forEach(function (tt) {
+          g.beginPath(); g.moveTo(tt[0], tt[1]); g.lineTo(tt[2], tt[3]); g.lineTo(tt[4], tt[5]); g.closePath(); g.fill();
+        });
+        g.fillStyle = "rgba(200,192,178,.35)";
+        [[664, 4326], [738, 4324], [656, 4390], [746, 4396]].forEach(function (pp) { g.fillRect(pp[0], pp[1], 7, 4); });
+        /* soleira de pedra gasta, onde a água escorre */
+        g.fillStyle = "rgba(70,60,45,.55)"; g.fillRect(656, 4436, 90, 8);
+      })();
+      /* v5.63 — A NASCENTE DA CACHOEIRA: o laguinho no TOPO do
+         maciço, de onde a água nasce e desce na queda (pedido do
+         Rafael: no lugar do buraco preto que ficava em cima da
+         queda, um laguinho no estilo do jogo — água com anel de
+         margem de areia, combinando com o lago de baixo — e o fio
+         de água escorrendo dele até o lábio da queda) */
+      (function () {
+        /* v5.63: o contorno do laguinho virou o polígono IRREGULAR
+           POND (mesmo tamanho/posição de antes — só o formato
+           mudou, de oval perfeito pra margem orgânica) */
+        g.fillStyle = "#d9c08a";
+        polyPath(g, POND_SAND); g.fill();
+        g.save();
+        polyPath(g, POND_SAND); g.clip();
+        speckle(g, 594, 4236, 212, 100, ["rgba(150,120,70,.35)", "rgba(255,244,200,.4)"], 40, crnd, 4);
+        g.restore();
+        var pg = g.createRadialGradient(700, 4286, 8, 700, 4286, 95);
+        pg.addColorStop(0, "#5fb2e8"); pg.addColorStop(0.7, "#3f8fd2"); pg.addColorStop(1, "#2f6fb4");
+        g.fillStyle = pg;
+        polyPath(g, POND.pts); g.fill();
+        g.strokeStyle = "rgba(24,74,120,.5)"; g.lineWidth = 2.4;
+        polyPath(g, POND.pts); g.stroke();
+        g.fillStyle = "rgba(255,255,255,.35)";
+        g.fillRect(664, 4272, 16, 2.4); g.fillRect(716, 4294, 12, 2.2); g.fillRect(688, 4306, 9, 2);
+        /* o fio de água: do laguinho até o lábio da queda */
+        var sg = g.createLinearGradient(0, 4312, 0, 4360);
+        sg.addColorStop(0, "#5fb2e8"); sg.addColorStop(1, "#8fc3e8");
+        g.fillStyle = sg;
+        g.beginPath(); g.moveTo(668, 4312); g.lineTo(732, 4312); g.lineTo(750, 4360); g.lineTo(650, 4360); g.closePath(); g.fill();
+        g.fillStyle = "rgba(255,255,255,.4)";
+        g.fillRect(690, 4320, 3.4, 30); g.fillRect(706, 4316, 2.6, 36);
+        /* o lábio da queda: a água transbordando pra queda */
+        g.beginPath(); g.ellipse(700, 4356, 52, 6, 0, 0, 7); g.fill();
+      })();
+      /* v5.63 — A CORDA DA FACE LESTE: é por ela que se sobe ao
+         platô do laguinho (e que se desce) — a interação mora no
+         findNearest/escalarCorda; aqui é o desenho: a estaca e a
+         corda enrolada no beiral, e a corda pendurada face abaixo
+         até a estrada da cachoeira, com nós a cada palmo */
+      (function () {
+        g.strokeStyle = "#8a6f42"; g.lineWidth = 4; g.lineCap = "round";
+        g.beginPath(); g.moveTo(846, 4322); g.quadraticCurveTo(858, 4312, 866, 4324); g.stroke();
+        g.fillStyle = "#6e4c26"; g.fillRect(848, 4316, 7, 16);
+        g.strokeStyle = "#b99b62"; g.lineWidth = 3.4;
+        g.beginPath(); g.moveTo(850, 4330); g.quadraticCurveTo(854, 4396, 851, 4458); g.stroke();
+        g.beginPath(); g.moveTo(856, 4330); g.quadraticCurveTo(859, 4396, 857, 4458); g.stroke();
+        g.strokeStyle = "rgba(90,66,30,.8)"; g.lineWidth = 2;
+        for (var ky = 4352; ky < 4452; ky += 25) { g.beginPath(); g.moveTo(848, ky); g.lineTo(859, ky + 2); g.stroke(); }
+        g.lineCap = "butt";
+        g.fillStyle = "rgba(20,17,12,.3)";
+        g.beginPath(); g.ellipse(854, 4462, 13, 4, 0, 0, 7); g.fill();
+      })();
+    })();
+
+    /* ================================================================
+       v5.63 — O MORRO DA FLORESTA (sul da mata): a encosta em degraus
+       de grama e terra, a trilha de subida (a MESMA HILL_RAMP da
+       colisão e da altura) serpenteando pela face oeste, e o topo —
+       um platô de grama clara e macia, com pedras e arbustos nas
+       bordas e o MIOLO LIVRE, pronto pros segredos que o Rafael vai
+       plantar aqui depois. As árvores de cima são ao vivo (TREES).
+       ================================================================ */
+    (function () {
+      g.fillStyle = "rgba(24,40,10,.35)";
+      g.beginPath(); g.ellipse(HILL.cx + 6, HILL.cy + 10, HILL.rx + 8, HILL.ry + 6, 0, 0, 7); g.fill();
+      g.fillStyle = "#5d8140";
+      g.beginPath(); g.ellipse(HILL.cx, HILL.cy, HILL.rx, HILL.ry, 0, 0, 7); g.fill();
+      g.save();
+      g.beginPath(); g.ellipse(HILL.cx, HILL.cy, HILL.rx, HILL.ry, 0, 0, 7); g.clip();
+      speckle(g, HILL.cx - HILL.rx, HILL.cy - HILL.ry, HILL.rx * 2, HILL.ry * 2, ["rgba(24,52,14,.3)", "rgba(120,180,90,.3)"], 260, crnd, 4);
+      g.restore();
+      g.fillStyle = "#679549";
+      g.beginPath(); g.ellipse(HILL.cx, HILL.cy - 8, HILL.rx * 0.82, HILL.ry * 0.8, 0, 0, 7); g.fill();
+      /* degraus da encosta sul: arcos de sombra que dão a altura */
+      g.strokeStyle = "rgba(30,50,16,.35)"; g.lineWidth = 5; g.lineCap = "round";
+      [0.93, 0.8, 0.67].forEach(function (f) {
+        g.beginPath(); g.ellipse(HILL.cx, HILL.cy - 8, HILL.rx * f, HILL.ry * (f + 0.02), 0, Math.PI * 0.18, Math.PI * 0.82); g.stroke();
+      });
+      g.lineCap = "butt";
+      /* a trilha de subida, no mesmo traçado da colisão, com o
+         acabamento de terra batida texturizada do trailPath */
+      trailPath(HILL_RAMP, 46, 7811);
+      /* o topo: grama clara em degradê, o miolo livre e aberto */
+      var hg = g.createRadialGradient(HILL.tcx, HILL.tcy, 20, HILL.tcx, HILL.tcy, 195);
+      hg.addColorStop(0, "#7cb457"); hg.addColorStop(1, "#679549");
+      g.fillStyle = hg;
+      g.beginPath(); g.ellipse(HILL.tcx, HILL.tcy, HILL.trx, HILL.tryy, 0, 0, 7); g.fill();
+      g.save();
+      g.beginPath(); g.ellipse(HILL.tcx, HILL.tcy, HILL.trx, HILL.tryy, 0, 0, 7); g.clip();
+      speckle(g, HILL.tcx - HILL.trx, HILL.tcy - HILL.tryy, HILL.trx * 2, HILL.tryy * 2, ["rgba(255,255,220,.25)", "rgba(60,110,40,.3)"], 130, crnd, 4);
+      g.restore();
+      g.strokeStyle = "rgba(30,50,16,.4)"; g.lineWidth = 3;
+      g.beginPath(); g.ellipse(HILL.tcx, HILL.tcy, HILL.trx, HILL.tryy, 0, 0, 7); g.stroke();
+      /* pedrinhas e arbustos nas bordas do topo (decoração, sem colisão) */
+      rockAt(g, 742, 5310, 12, crnd); rockAt(g, 1066, 5330, 14, crnd); rockAt(g, 900, 5212, 10, crnd);
+      bushAt(g, 1088, 5246, 13, crnd); bushAt(g, 716, 5352, 12, crnd);
+    })();
+
+    /* ================================================================
+       v5.62 — LUGARES DE EXPLORAÇÃO DA FLORESTA (a arte de chão;
+       colisões na lista SOLIDS, nomes/fichas na lista PLACES)
+       ================================================================ */
+    (function () {
+      /* RUÍNAS ANTIGAS (1090, 4620): círculo de pedras partidas, dois
+         pilares de pé com o capitel quebrado e a coluna caída */
+      g.fillStyle = "#8f8a7d";
+      for (var rs = 0; rs < 14; rs++) { var ra = rs / 14 * Math.PI * 2; g.fillRect(1090 + Math.cos(ra) * 68 - 5, 4620 + Math.sin(ra) * 68 - 4, 10, 8); }
+      g.fillStyle = "#7d766b"; g.fillRect(1019, 4552, 22, 52); g.fillRect(1139, 4552, 22, 52);
+      g.fillStyle = "#8f867a"; g.fillRect(1015, 4544, 30, 10); g.fillRect(1135, 4544, 30, 10);
+      g.fillStyle = "#6b6459"; g.fillRect(1019, 4576, 22, 5);
+      g.fillStyle = "rgba(60,110,40,.4)"; g.fillRect(1022, 4560, 7, 16); g.fillRect(1144, 4580, 6, 14);
+      g.fillStyle = "#8f867a"; rr(g, 1046, 4670, 88, 20, 9); g.fill();
+      g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(1068, 4670, 4, 20); g.fillRect(1100, 4670, 4, 20);
+      speckle(g, 1000, 4530, 180, 180, ["rgba(60,110,40,.35)", "rgba(24,52,14,.3)"], 90, crnd, 4);
+      /* ACAMPAMENTO ABANDONADO (180, 4180): duas tendas gastas (uma
+         caída), a fogueira fria de pedras e cinza, caixas vazias */
+      g.fillStyle = "rgba(20,26,8,.25)"; g.beginPath(); g.ellipse(160, 4192, 44, 9, 0, 0, 7); g.fill();
+      g.fillStyle = "#8a5a3a"; g.beginPath(); g.moveTo(128, 4184); g.lineTo(160, 4136); g.lineTo(192, 4184); g.closePath(); g.fill();
+      g.fillStyle = "#755031"; g.beginPath(); g.moveTo(160, 4136); g.lineTo(192, 4184); g.lineTo(160, 4184); g.closePath(); g.fill();
+      g.fillStyle = "#2e1d0c"; g.beginPath(); g.moveTo(152, 4184); g.lineTo(160, 4162); g.lineTo(168, 4184); g.closePath(); g.fill();
+      g.fillStyle = "#7a6248"; g.beginPath(); g.moveTo(206, 4246); g.lineTo(228, 4212); g.lineTo(262, 4238); g.lineTo(258, 4246); g.closePath(); g.fill();
+      g.strokeStyle = "#54380f"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(228, 4212); g.lineTo(224, 4246); g.stroke();
+      g.fillStyle = "#9a938a";
+      for (var cf = 0; cf < 8; cf++) { var ca = cf / 8 * Math.PI * 2; g.beginPath(); g.arc(180 + Math.cos(ca) * 17, 4232 + Math.sin(ca) * 12, 4.6, 0, 7); g.fill(); }
+      g.fillStyle = "#b9b2a6"; g.beginPath(); g.ellipse(180, 4232, 12, 8, 0, 0, 7); g.fill();
+      g.strokeStyle = "#2c2015"; g.lineWidth = 4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(171, 4226); g.lineTo(189, 4238); g.stroke();
+      g.beginPath(); g.moveTo(189, 4226); g.lineTo(171, 4238); g.stroke();
+      g.fillStyle = "#8a6a38"; g.fillRect(238, 4152, 24, 24);
+      g.strokeStyle = "#54380f"; g.lineWidth = 2; g.strokeRect(240, 4154, 20, 20);
+      /* MIRANTE DA FLORESTA (1120, 3680): a torre de vigia do reino,
+         a mesma arte das torres da paliçada.
+         v5.63 — CORREÇÃO DA "TORRE INVISÍVEL" que o Rafael achou no
+         playteste: a chamada era watchTower(g, 1120, 3680), mas a
+         função é watchTower(cx, cy) e desenha pelo contexto do
+         fechamento — com o contexto ocupando o lugar do cx, TODA
+         coordenada virava NaN e a torre não desenhava NADA, embora
+         a colisão dela (o sólido em SOLIDS) existisse e travasse o
+         caminho. Agora a torre desenha de verdade, no mesmo lugar
+         onde colide — nada de colisão invisível no mapa */
+      watchTower(1120, 3680);
+    })();
+
+    /* --- arbustos, pedras e flores do descampado e das margens --- */
+    [[520, 2560], [1120, 2900], [1330, 2960], [640, 2900], [2260, 2960], [3120, 3060], [90, 3180], [1330, 3220],
+     [1980, 2900], [880, 2620], [420, 2810], [1560, 2820], [2480, 2810], [700, 3360], [1180, 3600], [900, 3980]
+    ].forEach(function (p) { bushAt(g, p[0], p[1], 13 + crnd() * 6, crnd); });
+    [[1450, 3520], [1620, 3760], [1900, 3560], [2150, 3900], [1520, 4080], [1980, 4180]
+    ].forEach(function (p) { rockAt(g, p[0], p[1], 11 + crnd() * 9, crnd); }); /* v5.62: só nas faixas da Montanha e do Vulcão */
+    var florCols = ["#ffffff", "#f5d78a", "#e88ca0", "#c99bd9", "#e8862a"];
+    for (var fl2 = 0; fl2 < 240; fl2++) {                              /* canteiros de flores do descampado */
+      var fx = 60 + crnd() * 3080, fy = 2500 + crnd() * 800;
+      if (fy > 2660 && fy < 2790) continue;                             /* fora do riacho */
+      if (fx > 780 && fx < 980 && fy < 2900) continue;                  /* fora da estrada/ponte */
+      if (fx > 540 && fx < 1220 && fy > 2880 && fy < 3280) continue;    /* fora da praça */
+      g.fillStyle = florCols[Math.floor(crnd() * florCols.length)];
+      g.fillRect(fx, fy, 4.4, 4.4); g.fillRect(fx + 7, fy + 3, 3.4, 3.4);
+      g.fillStyle = "#e8862a"; g.fillRect(fx + 1.4, fy + 1.4, 1.8, 1.8);
+    }
+  })();
 }
 
 /* ============================================================
@@ -5841,25 +7055,362 @@ var TREE_ART = TREES.map(function (t) {
   for (var i2 = 0; i2 < 16; i2++) dots.push([(r() - 0.5) * 56, -58 + r() * 44, r() > 0.5 ? "#7fbf5f" : "#a5d97e"]);
   return { blobs: blobs, dots: dots };
 });
+/* ================================================================
+   v5.62 — SPRITES DAS ÁRVORES (otimização aprovada pelo Rafael, com
+   o visual IDÊNTICO): a arte da árvore era redesenhada por vetor a
+   cada quadro (~36 operações de canvas por árvore; na floresta
+   densa, ~120 árvores por quadro). Agora a arte é pré-renderizada
+   UMA vez em três sprites offscreen e o quadro só faz drawImage:
+   · BASE (sombra do chão + tronco + raízes): não balança;
+   · COPA (silhueta + volumes nos 4 tons): é a MESMA arte pra todas
+     as árvores (os blobs de TREE_ART são idênticos) — desenha com o
+     deslocamento do sway senoidal de sempre;
+   · SOMBRA da base da copa: sprite separado, porque na ordem de
+     desenho original ela pinta POR CIMA das pintinhas de luz.
+   As PINTINHAS de luz são o único traço que varia por árvore
+   (TREE_ART[ti].dots): seguem desenhadas por quadro, como
+   fillRects baratos entre a copa e a sombra — a ordem de pintura e
+   cada coordenada/cor são EXATAMENTE as do drawTree antigo, então
+   o resultado é pixel a pixel o mesmo jogo, só mais leve.
+   ================================================================ */
+var TREE_BASE_SPR = null, TREE_CANOPY_SPR = null, TREE_SHADE_SPR = null;
+(function buildTreeSprites() {
+  function mk(w, h) { var cv = document.createElement("canvas"); cv.width = w; cv.height = h; return cv; }
+  var bc = mk(76, 38).getContext("2d");
+  bc.translate(35, 15); /* a âncora (0,0) da árvore cai em (35,15) do sprite */
+  bc.fillStyle = "rgba(20,30,8,.28)";
+  bc.beginPath(); bc.ellipse(3, 9, 34, 10, 0, 0, 7); bc.fill();
+  bc.fillStyle = "#5d421f"; bc.fillRect(-5, -12, 10, 22);
+  bc.fillStyle = "#77572e"; bc.fillRect(-5, -12, 4, 22);
+  bc.fillStyle = "#4c3319"; bc.fillRect(-9, 4, 6, 5); bc.fillRect(4, 2, 6, 5);
+  TREE_BASE_SPR = bc.canvas;
+  var cc = mk(104, 85).getContext("2d");
+  cc.translate(50, 79); /* a âncora (0,0) da árvore cai em (50,79) do sprite */
+  var blobs = TREE_ART[0].blobs, i, b;
+  cc.fillStyle = "#24491a";
+  for (i = 0; i < blobs.length; i++) { b = blobs[i]; cc.beginPath(); cc.arc(b[0] + 2, b[1] + 3, b[2], 0, 7); cc.fill(); }
+  for (i = 0; i < blobs.length; i++) { b = blobs[i]; cc.fillStyle = TREE_COLS[b[3]]; cc.beginPath(); cc.arc(b[0], b[1], b[2], 0, 7); cc.fill(); }
+  TREE_CANOPY_SPR = cc.canvas;
+  var sc = mk(64, 22).getContext("2d");
+  sc.translate(32, 25); /* a âncora (0,0) da árvore cai em (32,25) do sprite */
+  sc.fillStyle = "rgba(20,40,10,.20)";
+  sc.beginPath(); sc.ellipse(0, -14, 30, 9, 0, 0, 7); sc.fill();
+  TREE_SHADE_SPR = sc.canvas;
+})();
+/* v5.63 — AS COPAS COLORIDAS DA PRAÇA (pedido do Rafael): o MESMO
+   sprite de copa das árvores do jogo (as mesmas bolhas do
+   TREE_ART[0]), pré-renderizado em três paletas novas — AMARELA
+   (ipê), VERMELHA e ROSA (cerejeira). Tronco, sombra e balanço são
+   os sprites de sempre: só a paleta da copa muda */
+var TREE_CANOPY_COL = {};
+(function buildColorCanopies() {
+  var pals = {
+    amarela: { sombra: "#7d5c0d", tons: ["#b57f0a", "#d99e16", "#eab543", "#f6d267"] },
+    vermelha: { sombra: "#5f1f16", tons: ["#8e2b1f", "#b03a2a", "#cd5741", "#e57a63"] },
+    rosa: { sombra: "#96526f", tons: ["#c05c84", "#dd84a6", "#f0a8c4", "#f9cbdd"] }
+  };
+  Object.keys(pals).forEach(function (nome) {
+    var cv = document.createElement("canvas"); cv.width = 104; cv.height = 85;
+    var cc = cv.getContext("2d"); cc.translate(50, 79);
+    var blobs = TREE_ART[0].blobs, i, b, pal = pals[nome];
+    cc.fillStyle = pal.sombra;
+    for (i = 0; i < blobs.length; i++) { b = blobs[i]; cc.beginPath(); cc.arc(b[0] + 2, b[1] + 3, b[2], 0, 7); cc.fill(); }
+    for (i = 0; i < blobs.length; i++) { b = blobs[i]; cc.fillStyle = pal.tons[b[3]]; cc.beginPath(); cc.arc(b[0], b[1], b[2], 0, 7); cc.fill(); }
+    TREE_CANOPY_COL[nome] = cv;
+  });
+})();
+/* a árvore colorida da praça: base e sombra dos sprites comuns, a
+   copa da paleta dela e pontinhos de flor na cor da copa */
+function drawColorTree(c, x, y, t, a) {
+  var spr = TREE_CANOPY_COL[a.cor];
+  var sway = reducedMotion ? 0 : Math.sin(t * 0.9 + x * 0.13 + y * 0.07) * 1.8;
+  c.drawImage(TREE_BASE_SPR, x - 35, y - 15);
+  if (spr) c.drawImage(spr, x + sway - 50, y - 79);
+  var rnd = mulberry32(Math.round(x * 3 + y * 5));
+  c.fillStyle = a.cor === "rosa" ? "rgba(255,230,240,.85)" : a.cor === "amarela" ? "rgba(255,240,180,.85)" : "rgba(255,205,185,.85)";
+  for (var i = 0; i < 9; i++) c.fillRect(x + sway + (rnd() - 0.5) * 74, y - 66 + rnd() * 44, 3.4, 2.8);
+  c.drawImage(TREE_SHADE_SPR, x + sway - 32, y - 25);
+}
+/* v5.63 — O BANCO DA PRAÇA (ao vivo, na ordenação por Y): madeira
+   simples de praça — assento de tábuas, encosto do lado oposto ao
+   olhar de quem senta, perninhas curtas */
+function drawBancoPraca(c, b) {
+  var x = b.x, y = b.y, w = b.w, h = b.h;
+  c.fillStyle = "rgba(20,26,8,.25)";
+  c.beginPath(); c.ellipse(x + w / 2, y + h - 1, w / 2 + 3, 4.6, 0, 0, 7); c.fill();
+  c.fillStyle = "#5d4020";
+  if (b.face === "left" || b.face === "right") { c.fillRect(x + 3, y + h - 6, w - 6, 3.4); }
+  else { c.fillRect(x + 2, y + h - 6, 3.6, 5); c.fillRect(x + w - 6, y + h - 6, 3.6, 5); }
+  c.fillStyle = "#8a6136";
+  if (b.face === "down") { c.fillRect(x, y + 10, w, 11); }
+  else if (b.face === "up") { c.fillRect(x, y + 5, w, 11); }
+  else if (b.face === "right") { c.fillRect(x + 10, y, 11, h); }
+  else { c.fillRect(x + 5, y, 11, h); }
+  c.fillStyle = "rgba(0,0,0,.20)";
+  if (b.face === "down" || b.face === "up") { var ay = b.face === "down" ? y + 13.4 : y + 8.4; c.fillRect(x + 1, ay, w - 2, 1.5); c.fillRect(x + 1, ay + 3.6, w - 2, 1.5); }
+  else { var ax2 = b.face === "right" ? x + 13.4 : x + 8.4; c.fillRect(ax2, y + 1, 1.5, h - 2); c.fillRect(ax2 + 3.6, y + 1, 1.5, h - 2); }
+  c.fillStyle = "#77572e";
+  if (b.face === "down") c.fillRect(x, y, w, 8);
+  else if (b.face === "up") c.fillRect(x, y + h - 8, w, 8);
+  else if (b.face === "right") c.fillRect(x, y, 8, h);
+  else c.fillRect(x + w - 8, y, 8, h);
+  c.fillStyle = "rgba(255,235,190,.20)";
+  if (b.face === "down") c.fillRect(x, y, w, 2);
+  else if (b.face === "up") c.fillRect(x, y + h - 8, w, 2);
+  else if (b.face === "right") c.fillRect(x, y, 2, h);
+  else c.fillRect(x + w - 8, y, 2, h);
+}
+/* v5.63 — A BARRAQUINHA ABANDONADA: balcão de madeira gasta, toldo
+   de lona desbotada e CAÍDO de um lado (com remendo), caixote em
+   cima do balcão e outro tombado no chão — ninguém vende aqui faz
+   tempo. Decoração pura: a colisão é só o corpinho dela (SOLIDS) */
+function drawBarraca(c, s) {
+  var x = s.x, y = s.y, w = s.w, h = s.h, rnd = mulberry32(s.seed * 977 + 13);
+  c.fillStyle = "rgba(20,26,8,.28)";
+  c.beginPath(); c.ellipse(x + w / 2, y + h + 2, w / 2 + 6, 6, 0, 0, 7); c.fill();
+  /* postes de trás */
+  c.fillStyle = "#6b543a";
+  c.fillRect(x + 3, y - 16, 4.6, 34); c.fillRect(x + w - 8, y - 16, 4.6, 34);
+  /* o balcão */
+  c.fillStyle = "#77603c"; c.fillRect(x, y + 20, w, h - 20);
+  c.fillStyle = "#8a6f47"; c.fillRect(x - 2, y + 17, w + 4, 6);
+  c.fillStyle = "rgba(0,0,0,.22)";
+  for (var i = 1; i < 5; i++) c.fillRect(x + i * w / 5, y + 24, 1.6, h - 26);
+  c.fillRect(x, y + 32, w, 1.6);
+  /* caixote em cima do balcão + um tombado no chão */
+  var crateX = x + 8 + rnd() * 14;
+  c.fillStyle = "#967950"; c.fillRect(crateX, y + 5, 15, 12);
+  c.strokeStyle = "rgba(60,40,16,.6)"; c.lineWidth = 1.4; c.strokeRect(crateX, y + 5, 15, 12);
+  c.save(); c.translate(x + w - 6, y + h + 3); c.rotate(0.5 + rnd() * 0.3);
+  c.fillStyle = "#86714e"; c.fillRect(-7, -6, 14, 12); c.strokeRect(-7, -6, 14, 12); c.restore();
+  /* o toldo gasto: lona listrada desbotada, caída do lado direito */
+  var sag = 5 + rnd() * 3, drop = 7 + rnd() * 4;
+  c.beginPath();
+  c.moveTo(x - 6, y - 14);
+  c.quadraticCurveTo(x + w / 2, y - 14 + sag, x + w + 6, y - 14 + drop);
+  c.lineTo(x + w + 3, y + 4 + drop);
+  c.quadraticCurveTo(x + w / 2, y - 2 + sag, x - 3, y + 4);
+  c.closePath();
+  c.fillStyle = "#a08b64"; c.fill();
+  c.save(); c.clip();
+  c.fillStyle = "rgba(122,90,58,.55)";
+  for (var bx = x - 6; bx < x + w + 8; bx += 15) c.fillRect(bx, y - 18, 7, 34 + drop);
+  c.fillStyle = "rgba(70,52,30,.5)"; /* o remendo */
+  c.fillRect(x + w * (0.2 + rnd() * 0.3), y - 10, 13, 10);
+  c.restore();
+  c.strokeStyle = "rgba(80,60,34,.65)"; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(x - 6, y - 14); c.quadraticCurveTo(x + w / 2, y - 14 + sag, x + w + 6, y - 14 + drop); c.stroke();
+  /* a pontinha rasgada balançando no canto */
+  c.fillStyle = "#a08b64";
+  c.beginPath(); c.moveTo(x + w + 3, y + 2 + drop); c.lineTo(x + w + 9, y + 10 + drop); c.lineTo(x + w - 2, y + 8 + drop); c.closePath(); c.fill();
+  /* tufinhos de mato no pé — abandono de verdade */
+  c.strokeStyle = "#4c7a30"; c.lineWidth = 1.8;
+  [[x + 2, y + h + 3], [x + w - 4, y + h + 4], [x + w / 2, y + h + 5]].forEach(function (tp) {
+    c.beginPath(); c.moveTo(tp[0], tp[1]); c.lineTo(tp[0] - 2.4, tp[1] - 6); c.moveTo(tp[0] + 2, tp[1]); c.lineTo(tp[0] + 3, tp[1] - 7); c.stroke();
+  });
+}
+/* v5.63 — O POCINHO DA PRAÇA: pedra cinza com blocos marcados, boca
+   escura com água no fundo, dois postes, travessão com corda e
+   balde, e o telhadinho de telha — no estilo das construções do jogo */
+function drawPoco(c, p) {
+  var cx = p.cx, y = p.y;
+  c.fillStyle = "rgba(20,26,8,.28)";
+  c.beginPath(); c.ellipse(cx, y + p.h + 2, 36, 7, 0, 0, 7); c.fill();
+  /* o corpo de pedra */
+  c.fillStyle = "#8d8578"; c.fillRect(cx - 28, y + 14, 56, 24);
+  c.fillStyle = "#7c7568";
+  c.fillRect(cx - 28, y + 22, 56, 2); c.fillRect(cx - 28, y + 30, 56, 2);
+  c.fillRect(cx - 10, y + 14, 2, 8); c.fillRect(cx + 12, y + 14, 2, 8); c.fillRect(cx - 20, y + 24, 2, 6); c.fillRect(cx + 4, y + 24, 2, 6); c.fillRect(cx + 20, y + 24, 2, 6);
+  c.fillStyle = "#9a927f";
+  c.beginPath(); c.ellipse(cx, y + 14, 30, 10, 0, 0, 7); c.fill();
+  c.fillStyle = "#232a30";
+  c.beginPath(); c.ellipse(cx, y + 14, 20, 6.4, 0, 0, 7); c.fill();
+  c.fillStyle = "rgba(110,180,230,.5)";
+  c.beginPath(); c.ellipse(cx - 4, y + 13, 8, 2.6, 0, 0, 7); c.fill();
+  /* postes, travessão, corda e balde */
+  c.fillStyle = "#6e4c26";
+  c.fillRect(cx - 31, y - 14, 6, 34); c.fillRect(cx + 25, y - 14, 6, 34);
+  c.fillRect(cx - 33, y - 17, 66, 6);
+  c.strokeStyle = "#c9b083"; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(cx, y - 11); c.lineTo(cx, y + 6); c.stroke();
+  c.fillStyle = "#77603c";
+  c.beginPath(); c.moveTo(cx - 6, y + 6); c.lineTo(cx + 6, y + 6); c.lineTo(cx + 4.4, y + 15); c.lineTo(cx - 4.4, y + 15); c.closePath(); c.fill();
+  /* o telhadinho */
+  c.fillStyle = "#8a4f2c";
+  c.beginPath(); c.moveTo(cx - 38, y - 16); c.lineTo(cx, y - 32); c.lineTo(cx + 38, y - 16); c.lineTo(cx + 27, y - 16); c.lineTo(cx, y - 27); c.lineTo(cx - 27, y - 16); c.closePath(); c.fill();
+  c.strokeStyle = "rgba(60,30,10,.45)"; c.lineWidth = 1.4;
+  c.beginPath(); c.moveTo(cx - 24, y - 19.4); c.lineTo(cx + 24, y - 19.4); c.moveTo(cx - 13, y - 24); c.lineTo(cx + 13, y - 24); c.stroke();
+}
+/* v5.63 — A MESA DE DAMA no mundo: mesa de madeira com o tabuleiro
+   pintado em cima e as pecinhas VIVAS da partida (o estado dama —
+   quem passa pela praça vê a partida como ela está) */
+function drawMesaDama(c, m) {
+  var cx = m.cx, cy = m.cy;
+  c.fillStyle = "rgba(20,26,8,.28)";
+  c.beginPath(); c.ellipse(cx, cy + 17, 42, 9, 0, 0, 7); c.fill();
+  c.fillStyle = "#5d4020";
+  c.fillRect(cx - 34, cy + 8, 6, 12); c.fillRect(cx + 28, cy + 8, 6, 12);
+  c.fillStyle = "#7a542c"; c.fillRect(cx - 39, cy - 23, 78, 46);
+  c.fillStyle = "#8a6136"; c.fillRect(cx - 39, cy - 23, 78, 5);
+  c.strokeStyle = "rgba(50,32,10,.6)"; c.lineWidth = 2; c.strokeRect(cx - 39, cy - 23, 78, 46);
+  /* o tabuleiro */
+  var bx = cx - 20, by = cy - 20, cell = 5;
+  for (var r = 0; r < 8; r++) for (var col = 0; col < 8; col++) {
+    c.fillStyle = (r + col) % 2 === 0 ? "#ecd3a0" : "#96613a";
+    c.fillRect(bx + col * cell, by + r * cell, cell, cell);
+  }
+  c.strokeStyle = "#4c3319"; c.lineWidth = 1.6; c.strokeRect(bx, by, 40, 40);
+  /* as pecinhas vivas */
+  if (typeof dama !== "undefined" && dama.board) {
+    for (var sq = 0; sq < 64; sq++) {
+      var p = dama.board[sq]; if (!p) continue;
+      var rr = (sq / 8) | 0, cc2 = sq % 8;
+      var px = bx + cc2 * cell + 2.5, py = by + rr * cell + 2.5;
+      c.beginPath(); c.arc(px, py, 2.1, 0, 7);
+      c.fillStyle = (p === 1 || p === 2) ? "#f5efe0" : "#3a2c20"; c.fill();
+      if (p === 2 || p === 4) { c.fillStyle = "#e0aa4e"; c.fillRect(px - 0.8, py - 0.8, 1.6, 1.6); }
+    }
+  }
+}
 function drawTree(c, x, y, t, ti) {
   var art = TREE_ART[ti];
   var sway = reducedMotion ? 0 : Math.sin(t * 0.9 + ti * 1.7) * 1.8;
-  c.fillStyle = "rgba(20,30,8,.28)";
-  c.beginPath(); c.ellipse(x + 3, y + 9, 34, 10, 0, 0, 7); c.fill();
-  /* tronco com textura e raízes */
-  c.fillStyle = "#5d421f"; c.fillRect(x - 5, y - 12, 10, 22);
-  c.fillStyle = "#77572e"; c.fillRect(x - 5, y - 12, 4, 22);
-  c.fillStyle = "#4c3319"; c.fillRect(x - 9, y + 4, 6, 5); c.fillRect(x + 4, y + 2, 6, 5);
-  /* copa: silhueta escura, depois os volumes em 4 tons de verde */
-  var i, b;
-  c.fillStyle = "#24491a";
-  for (i = 0; i < art.blobs.length; i++) { b = art.blobs[i]; c.beginPath(); c.arc(x + sway + b[0] + 2, y + b[1] + 3, b[2], 0, 7); c.fill(); }
-  for (i = 0; i < art.blobs.length; i++) { b = art.blobs[i]; c.fillStyle = TREE_COLS[b[3]]; c.beginPath(); c.arc(x + sway + b[0], y + b[1], b[2], 0, 7); c.fill(); }
-  /* pintinhas de luz nas folhas */
-  for (i = 0; i < art.dots.length; i++) { var d = art.dots[i]; c.fillStyle = d[2]; c.fillRect(x + sway + d[0], y + d[1], 4, 3); }
-  /* sombra suave na base da copa */
-  c.fillStyle = "rgba(20,40,10,.20)";
-  c.beginPath(); c.ellipse(x + sway, y - 14, 30, 9, 0, 0, 7); c.fill();
+  c.drawImage(TREE_BASE_SPR, x - 35, y - 15);
+  c.drawImage(TREE_CANOPY_SPR, x + sway - 50, y - 79);
+  /* pintinhas de luz nas folhas (variam por árvore — fillRects) */
+  for (var i = 0; i < art.dots.length; i++) { var d = art.dots[i]; c.fillStyle = d[2]; c.fillRect(x + sway + d[0], y + d[1], 4, 3); }
+  c.drawImage(TREE_SHADE_SPR, x + sway - 32, y - 25);
+}
+/* v5.62 — A ÁRVORE ANCESTRAL da Floresta: a MESMA arte das árvores
+   do jogo (os sprites acima), desenhada em escala 2,6× — uma gigante
+   de verdade no meio da clareira dela, com o mesmo balanço de copa */
+function drawGiantTree(c, x, y, t) {
+  var S = 2.6;
+  var sway = reducedMotion ? 0 : Math.sin(t * 0.9 + 5.1) * 1.8 * S;
+  c.drawImage(TREE_BASE_SPR, x - 35 * S, y - 15 * S, 76 * S, 38 * S);
+  c.drawImage(TREE_CANOPY_SPR, x + sway - 50 * S, y - 79 * S, 104 * S, 85 * S);
+  c.drawImage(TREE_SHADE_SPR, x + sway - 32 * S, y - 25 * S, 64 * S, 22 * S);
+}
+/* v5.62 — A CACHOEIRA DA FLORESTA, ao vivo e animada: o corpo da
+   queda é um sprite pré-renderizado (degradê + veios de água, feito
+   uma vez); por quadro só correm os filetes brancos que descem, a
+   espuma que pulsa no pé da queda e as ondinhas no lago. (sx, sy) =
+   o topo da queda na tela (mundo 700, 4352). A entidade entra na
+   ordenação por Y com a base na margem do lago (y 4552): quem anda
+   ATRÁS da queda (a faixa da gruta) é desenhado ANTES dela — é a
+   cortina de água que esconde a entrada da caverna */
+var WF_SPR = null;
+(function buildWaterfallSprite() {
+  var cv = document.createElement("canvas"); cv.width = 116; cv.height = 204;
+  var c = cv.getContext("2d");
+  var gr = c.createLinearGradient(0, 0, 0, 204);
+  gr.addColorStop(0, "#cfeafb"); gr.addColorStop(0.35, "#8fc3e8"); gr.addColorStop(0.8, "#6aa8d8"); gr.addColorStop(1, "#dcefff");
+  c.fillStyle = gr; c.fillRect(6, 0, 104, 204);
+  var wr = mulberry32(777001);
+  for (var i = 0; i < 46; i++) {
+    c.fillStyle = wr() > 0.45 ? "rgba(255,255,255,.35)" : "rgba(40,90,140,.28)";
+    c.fillRect(8 + wr() * 98, wr() * 30, 2.6 + wr() * 3.4, 60 + wr() * 140);
+  }
+  c.fillStyle = "rgba(24,50,80,.35)"; c.fillRect(0, 0, 7, 204); c.fillRect(109, 0, 7, 204);
+  WF_SPR = cv;
+})();
+function drawWaterfall(c, sx, sy, t) {
+  c.drawImage(WF_SPR, sx - 58, sy, 116, 204);
+  /* v5.63 — A QUEDA CAINDO DE VERDADE (pedido do Rafael): filetes
+     brancos descendo sem parar por toda a altura da queda, em
+     velocidades e larguras variadas — a água se VÊ caindo */
+  for (var i = 0; i < 9; i++) {
+    var fx = sx - 46 + i * 11.5 + Math.sin(t * 2.1 + i * 1.9) * 2.2;
+    var fsp = 300 + (i % 3) * 90;
+    var fy = sy + ((t * fsp + i * 61) % 196);
+    c.globalAlpha = 0.62 * (1 - ((t * fsp + i * 61) % 196) / 300);
+    c.fillStyle = i % 3 === 2 ? "rgba(210,238,255,.85)" : "rgba(255,255,255,.6)";
+    c.fillRect(fx, fy, i % 3 === 2 ? 2.4 : 3.6, 24 + (i % 3) * 7);
+  }
+  c.globalAlpha = 1;
+  /* a ESPUMINHA onde a água bate no lago: uma mancha de espuma que
+     respira bem no pé da queda, bolhas que nascem, crescem e somem
+     se mexendo na superfície, respingos que pulam e os anéis que se
+     abrem na água — tudo leve, só círculos e arcos por quadro */
+  c.fillStyle = "rgba(255,255,255,.34)";
+  c.beginPath(); c.ellipse(sx, sy + 199, 47 + Math.sin(t * 2.2) * 5, 9.5 + Math.sin(t * 2.2) * 1.7, 0, 0, 7); c.fill();
+  c.fillStyle = "rgba(255,255,255,.22)";
+  c.beginPath(); c.ellipse(sx, sy + 202, 58 + Math.sin(t * 1.7 + 1) * 6, 12 + Math.sin(t * 1.7 + 1) * 2, 0, 0, 7); c.fill();
+  for (i = 0; i < 14; i++) {
+    var ph = i * 2.399; /* ângulo dourado: espalha as bolhas sem repetir padrão */
+    var bx = sx + Math.sin(ph * 3.1) * (12 + (i % 4) * 11) + Math.sin(t * 2 + ph) * 2.4;
+    var by = sy + 197 + Math.cos(ph * 2.3) * 5.5 + Math.sin(t * 1.6 + ph * 1.7) * 1.6;
+    var br = 1.8 + ((i * 7) % 4) * 0.9 + Math.sin(t * 3 + ph) * 0.8;
+    c.globalAlpha = 0.45 + 0.35 * Math.sin(t * 2.4 + ph * 2);
+    c.fillStyle = "#ffffff";
+    c.beginPath(); c.arc(bx, by, Math.max(0.8, br), 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  c.fillStyle = "rgba(255,255,255,.8)";
+  for (i = 0; i < 6; i++) {
+    var dp = (t * 1.5 + i * 0.37) % 1;
+    c.globalAlpha = 0.75 * (1 - dp * 0.55);
+    c.fillRect(sx - 32 + (i * 53) % 64, sy + 198 - Math.sin(dp * Math.PI) * (9 + (i % 3) * 5), 3, 3);
+  }
+  c.globalAlpha = 1;
+  c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 2;
+  for (i = 0; i < 3; i++) {
+    var rp = (t * 0.5 + i * 0.33) % 1;
+    c.globalAlpha = 0.5 * (1 - rp);
+    c.beginPath(); c.ellipse(sx, sy + 200, 12 + rp * 36, (12 + rp * 36) * 0.34, 0, 0, 7); c.stroke();
+  }
+  c.globalAlpha = 1;
+  /* névoa fina subindo do pé da queda */
+  c.fillStyle = "rgba(235,246,255,.16)";
+  c.beginPath(); c.ellipse(sx, sy + 188 - Math.sin(t * 0.8) * 4, 52, 13, 0, 0, 7); c.fill();
+}
+/* v5.63 — O NADO no lago da cachoeira: quem está dentro da água do
+   FLAKE ganha o anel de água sobre as pernas (o corpo "afunda" até
+   a cintura), ondinhas que se abrem ao redor e espuminha no rastro
+   de quem se mexe. Leve: só elipses e arcos, no estilo do jogo */
+function drawSwimFx(c, x, y, t, moving) {
+  c.fillStyle = "rgba(63,143,210,.78)";
+  c.beginPath(); c.ellipse(x, y + 6, 19, 6.4, 0, 0, 7); c.fill();
+  c.fillStyle = "rgba(140,200,245,.85)";
+  c.beginPath(); c.ellipse(x, y + 4.2, 15, 4.2, 0, 0, 7); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.65)"; c.lineWidth = 1.8;
+  c.beginPath(); c.ellipse(x, y + 6, 19, 6.4, 0, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 1.6;
+  for (var i = 0; i < 2; i++) {
+    var rp = (t * 0.55 + i * 0.5) % 1;
+    c.globalAlpha = 0.45 * (1 - rp);
+    c.beginPath(); c.ellipse(x, y + 6, 10 + rp * 17, (10 + rp * 17) * 0.34, 0, 0, 7); c.stroke();
+  }
+  c.globalAlpha = 1;
+  if (moving) {
+    c.fillStyle = "rgba(255,255,255,.7)";
+    for (i = 0; i < 4; i++) {
+      var bx = x - 14 + ((i * 29 + Math.floor(t * 6) * 11) % 28);
+      c.fillRect(bx, y + 8 + ((i * 13 + Math.floor(t * 6) * 5) % 4), 3.4, 2.2);
+    }
+  }
+}
+/* v5.62 — AS FOLHAS DO PORTÃO PRINCIPAL DA VILA, ao vivo: duas
+   folhas de madeira de 74px nas dobradiças (806 e 954, y 2458) que
+   giram com gateVila.t — 0 = fechadas atravessando o vão, 1 =
+   abertas pra dentro da vila, no mesmo desenho de tábuas das folhas
+   antigas pintadas no chão */
+function drawGateLeaves(c, hy) {
+  var ang = gateVila.t * 1.25;
+  gateLeaf(c, 806 - cam.x, hy, 1, -ang);
+  gateLeaf(c, 954 - cam.x, hy, -1, ang);
+}
+function gateLeaf(c, hx, hy, dir, rot) {
+  c.save();
+  c.translate(hx, hy); c.rotate(rot); c.scale(dir, 1);
+  c.fillStyle = "rgba(24,36,12,.25)"; c.fillRect(1, 9, 74, 7);
+  c.fillStyle = "#6e4520"; c.fillRect(0, -13, 74, 26);
+  c.fillStyle = "#8a5a2e"; c.fillRect(2, -11, 70, 6); c.fillRect(2, -3, 70, 6); c.fillRect(2, 5, 70, 6);
+  c.fillStyle = "rgba(255,220,160,.16)"; c.fillRect(2, -11, 70, 2); c.fillRect(2, -3, 70, 2); c.fillRect(2, 5, 70, 2);
+  c.fillStyle = "#5d421f"; c.fillRect(57, -13, 6, 26); c.fillRect(5, -13, 5, 26);
+  c.strokeStyle = "#3d2812"; c.lineWidth = 2; c.strokeRect(0, -13, 74, 26);
+  c.fillStyle = "#2e2a26"; c.fillRect(-2, -9, 4, 6); c.fillRect(-2, 3, 4, 6);
+  c.restore();
 }
 
 function drawLabel(c, x, y, name, role, showQuest) {
@@ -6050,6 +7601,42 @@ function findNearest() {
       if (d < bd) { bd = d; best = { kind: k, ref: p, d: d }; }
     }
   });
+  /* v5.61: as portarias dos biomas, na encruzilhada — perto dos
+     soldados de um portão, o botão de ação vira FALAR (Floresta:
+     conversa da portaria) ou VER (bioma bloqueado: cartão ilustrado) */
+  for (var gi = 0; gi < BIOME_GATES.length; gi++) {
+    var gt = BIOME_GATES[gi];
+    var dg = dist(player.x, player.y, gt.x, gt.y - 6);
+    if (dg < 104 && dg < bd) { bd = dg; best = { kind: gt.bloqueado ? "bioma" : "soldado", ref: gt, d: dg }; }
+  }
+  /* v5.62 — O PORTÃO PRINCIPAL DA VILA: perto dele, a opção é ABRIR
+     ou FECHAR (conforme o estado). Durante a ANIMAÇÃO (t !== alvo)
+     a opção NÃO aparece pra ninguém — a trava é visual e real.
+     Perto do portão, ele ganha da placa do lugar (VER) com uma
+     folga de distância: a placa vira a segunda opção (altNearest) */
+  var dPortaoVila = dist(player.x, player.y, 880, 2458);
+  if (dPortaoVila < 88 && gateVila.t === gateVila.alvo && (!best || dPortaoVila < bd + 30)) {
+    if (best && best.kind === "place") altNearest = best;
+    bd = dPortaoVila; best = { kind: "portao", ref: null, d: dPortaoVila };
+  }
+  /* v5.63 — PRAÇA DA ENCRUZILHADA: os bancos da praça entram como
+     "sentar" (o mesmo sistema dos bancos do Salão) e a MESA DE DAMA
+     como "dama" (abrir o tabuleiro: jogando, se eu estiver sentado
+     num dos bancos dela; assistindo, se eu só cheguei perto) */
+  for (var pbi = 0; pbi < PRACA_BANCOS.length; pbi++) {
+    var pbk = PRACA_BANCOS[pbi];
+    var dpb = dist(player.x, player.y, pbk.x + pbk.w / 2, pbk.y + pbk.h / 2);
+    if (dpb < 56 && dpb < bd) { bd = dpb; best = { kind: "sentar", ref: pbk, d: dpb }; }
+  }
+  var dDama = dist(player.x, player.y, PRACA_MESA.cx, PRACA_MESA.cy);
+  if (dDama < 84 && dDama < bd) { bd = dDama; best = { kind: "dama", ref: null, d: dDama }; }
+  /* v5.63 — A CORDA DO MACIÇO DA CACHOEIRA: na base (estrada da
+     cachoeira), SUBIR pro platô do laguinho; lá em cima, junto do
+     beiral, DESCER de volta. Sem a corda, a encosta não se escala */
+  var dCordaBase = dist(player.x, player.y, 852, 4452);
+  var dCordaTopo = dist(player.x, player.y, 852, 4314);
+  if (dCordaBase < 64 && dCordaBase < bd) { bd = dCordaBase; best = { kind: "corda", ref: "subir", d: dCordaBase }; }
+  else if (dCordaTopo < 64 && dCordaTopo < bd) { bd = dCordaTopo; best = { kind: "corda", ref: "descer", d: dCordaTopo }; }
   var db = dist(player.x, player.y, boat.x, boat.y);
   if (db < 62 && db < bd) best = { kind: "boat", ref: null, d: db };
   /* v4.0 — PESCA NO PÍER: sobre o deque (ou junto da ponta), PESCAR é
@@ -6071,6 +7658,10 @@ function findNearest() {
      morador colado na porta, o ENTRAR sumia e não dava pra entrar. */
   if (best && best.kind === "npc" && bestEnter) altNearest = bestEnter;
   else if (best && best.kind === "enter" && bestNpc) altNearest = bestNpc;
+  /* v5.63: sentado num banco da MESA DE DAMA, o botão de ação é
+     sempre o TABULEIRO (levantar é pelo empurrão no joystick ou
+     pelo botão Levantar dentro da tela da dama) */
+  if (player.sit && player.sitBench && player.sitBench.dama) best = { kind: "dama", ref: null, d: 0 };
   return best;
 }
 
@@ -6255,6 +7846,23 @@ var INTERIORS = {
        libera a tocha pra sempre (selo DA MINA); aberto, fica vazio */
     I("bau", 664, 138, 56, 42, { label: "Baú antigo", acao: "bau", btn: "ABRIR", prompt: "Abrir o <b>baú antigo</b>" }),
     I("plaque", 420, 108, 54, 36, { s: 0, label: "Aviso da galeria", info: plaqueInfo("Mina de Ferro", "Leonardo · Minerador", ["Galeria principal da mina: trilhos, escoras de madeira e o veio de ferro que alimenta a forja.", "Lá no fundo, onde a luz não chega, o Leonardo jura que tem barulho onde não devia ter..."]) })
+  ] },
+  /* v5.62 — A CAVERNA ATRÁS DA CACHOEIRA: interior ESCURO de pedra
+     (dark, como a mina), com formações de rocha (os montes "ore" do
+     jogo), lamparinas raras deixadas por quem passou antes — a luz
+     mínima de quem explora sem tocha — e uma pedra antiga com a
+     história do lugar. As paredes são o próprio limite do interior
+     (a colisão de borda de todo interior) e os rochedos colidem como
+     móveis: caverna simples e explorável, sem sistema novo nenhum */
+  caverna: { title: "Caverna da Cachoeira", floor: "#37332e", wall: "#211e1a", dark: true, spawn: { x: 420, y: 496 }, items: [
+    I("ore", 104, 150, 96, 58, { label: "Rocha da caverna" }),
+    I("ore", 612, 146, 104, 60, { label: "Rocha da caverna" }),
+    I("ore", 636, 336, 88, 54, { label: "Rocha da caverna" }),
+    I("ore", 100, 356, 80, 50, { label: "Rocha da caverna" }),
+    I("ore", 300, 214, 74, 46, { label: "Rocha da caverna" }),
+    I("lamp", 238, 300, 18, 26, { s: 0 }),
+    I("lamp", 560, 250, 18, 26, { s: 0 }),
+    I("plaque", 393, 52, 54, 36, { s: 0, label: "Pedra antiga", info: plaqueInfo("Caverna da Cachoeira", "Atrás da queda d'água", ["O barulho da cachoeira some aqui dentro — sobra só o gotejar das pedras e o escuro antigo da Floresta.", "Poucos moradores de Emberule sabem que este lugar existe. Por enquanto, a caverna guarda só silêncio, pedra e o segredo de quem a encontrou."]) })
   ] },
   hospital: { title: "Casa de Cura", floor: "#77603c", wall: "#4a3a22", spawn: { x: 420, y: 496 }, items: [
     I("bed", 84, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }), I("bed", 170, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }), I("bed", 256, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }),
@@ -6501,17 +8109,20 @@ function enterInterior(place) {
   var sp = def.spawn || { x: INT_DOOR.x, y: INT_H - 64 };
   player.x = sp.x; player.y = sp.y; player.dir = "up";
   moveTarget = null;
-  showToast("Você entrou: " + place.name + " — ande lá dentro e volte à porta pra sair.", 4200);
+  showToast(place.id === "caverna"
+    ? "Você entrou: " + place.name + " — a abertura de pedra, lá embaixo, te leva de volta pra trás da cachoeira."
+    : "Você entrou: " + place.name + " — ande lá dentro e volte à porta pra sair.", 4200);
   talkSound();
 }
 function exitInterior() {
+  var saiuDaCaverna = !!(curPlace && curPlace.id === "caverna"); /* v5.63: a mensagem de saída da caverna fala da abertura, não de porta */
   interiorOpen = false; curInt = null;
   syncExtMusic(); /* voltou pra área externa: retoma o tema "Clareira Serena" de onde parou */
   player.sit = null; player.sitBench = null; /* v5.10: sair do lugar levanta de qualquer banco */
   player.lie = null; player.lieBed = null; /* v5.19: sair do lugar também levanta de qualquer cama */
   if (returnSpot) { player.x = returnSpot.x; player.y = returnSpot.y; }
   player.dir = "down"; curPlace = null; moveTarget = null;
-  showToast("Você saiu e voltou pra porta.");
+  showToast(saiuDaCaverna ? "Você saiu pela abertura de pedra, de volta pra trás da cachoeira." : "Você saiu e voltou pra porta.");
   talkSound();
 }
 function findInteriorNearest() {
@@ -6718,6 +8329,11 @@ function interact() {
   if (nearest.kind === "intacao") { runIntAcao(nearest.ref); return; }
   if (nearest.kind === "shop") { openShop(nearest.ref.shop); return; }
   if (nearest.kind === "train") { openTraining(); return; }
+  if (nearest.kind === "portao") { alternarPortaoVila(); return; }
+  if (nearest.kind === "dama") { openDama(); return; }
+  if (nearest.kind === "corda") { escalarCorda(nearest.ref); return; }
+  if (nearest.kind === "soldado") { abrirPortaria(); return; }
+  if (nearest.kind === "bioma") { abrirBiomaCard(nearest.ref); return; }
   if (nearest.kind === "enter") { enterInterior(nearest.ref); return; }
   openDialogue(nearest.kind, nearest.ref);
 }
@@ -6795,6 +8411,19 @@ canvas.addEventListener("pointerdown", function (e) {
     return;
   }
   if (dlg) { advanceDialogue(); return; }
+  /* v5.61: tocar no CADEADO ou na PLACA de um bioma bloqueado (estando
+     perto da entrada) abre o cartão ilustrado dele; tocar nos
+     soldados da portaria da Floresta abre a conversa da portaria */
+  for (var bi = 0; bi < BIOME_GATES.length; bi++) {
+    var bg3 = BIOME_GATES[bi];
+    if (!bg3.bloqueado) continue;
+    if ((dist(p.x, p.y, bg3.x, 3336) < 100 || dist(p.x, p.y, bg3.x, 3231) < 112) && dist(player.x, player.y, bg3.x, bg3.y) < 175) { abrirBiomaCard(bg3); return; }
+  }
+  if (dist(p.x, p.y, 300, 3300) < 115 && dist(player.x, player.y, 300, 3300) < 175) { abrirPortaria(); return; }
+  /* v5.62: tocar NAS FOLHAS do portão da vila (estando perto e com a
+     animação assentada) também abre/fecha — o mesmo gesto dos
+     cadeados e placas da encruzilhada */
+  if (dist(p.x, p.y, 880, 2458) < 92 && dist(player.x, player.y, 880, 2458) < 130 && gateVila.t === gateVila.alvo) { alternarPortaoVila(); return; }
   if (dist(p.x, p.y, boat.x, boat.y) < 46 && dist(player.x, player.y, boat.x, boat.y) < 90) { startSailing(); return; }
   /* v3.9.6: tocar no chão da vila NÃO anda mais (andar-por-clique
      removido a pedido do Rafael) — o toque só serve pra interagir
@@ -7808,6 +9437,11 @@ function salaLocalAtual() {
 function salaAddRemoto(j) {
   if (!j || !j.u) return;
   if (identity && j.u === identity.at) return; /* eu mesmo não sou remoto */
+  /* v5.62: a lista de boas-vindas (bemvindo) também carrega o estado
+     do PORTÃO DA VILA de cada morador — quem acabou de entrar adota
+     o estado ATUAL da sala (o maior carimbo pv), não o padrão */
+  if (typeof j.pv === "number" && j.pv > gateVila.v) aplicarPortaoVila(!!j.portao, j.pv);
+  if (typeof j.dv === "number" && j.dv > dama.v) damaAplicar(j.dm, j.dv); /* v5.63: idem pra partida de DAMA — quem entra adota a partida atual da sala */
   sala.remotos[j.u] = {
     u: j.u, nome: j.nome || j.u, cargo: j.cargo || "",
     local: (typeof j.local === "string" && j.local) ? j.local : null, /* v3.9.6: interior atual do remoto (null = exterior) */
@@ -7845,7 +9479,7 @@ function salaEnviarPos(andando) {
     /* o estado SENTADO vai no campo "sit" (nome que o servidor da
        sala repassa) e TAMBÉM no "sentado" — os dois com o mesmo
        valor, em todo pacote de posição, mude ou não mude */
-    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), sit: player.sit ? 1 : 0, sentado: player.sit ? 1 : 0, lie: player.lie ? 1 : 0, deitado: player.lie ? 1 : 0 })); /* v5.19: o estado DEITADO viaja junto, nos campos "lie" e "deitado" — o mesmo padrão sit/sentado */
+    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), sit: player.sit ? 1 : 0, sentado: player.sit ? 1 : 0, lie: player.lie ? 1 : 0, deitado: player.lie ? 1 : 0, portao: gateVila.aberto ? 1 : 0, pv: gateVila.v, dm: damaEncode(), dv: dama.v })); /* v5.19: o estado DEITADO viaja junto, nos campos "lie" e "deitado" — o mesmo padrão sit/sentado · v5.62: o estado do PORTÃO DA VILA viaja junto também (portao + o carimbo pv): é o reforço contínuo da verdade da sala — quem entrou depois converge pro estado atual · v5.63: a partida de DAMA da praça viaja no mesmo pacote (dm = o tabuleiro codificado, dv = o carimbo dela), pela mesma regra do portão */
     sala.ultimoEnvio = performance.now();
   } catch (e) {}
 }
@@ -7892,6 +9526,16 @@ function salaReceberAcao(m) {
   /* v5.38: recorde de TREINO de outro morador — também global,
      entra no ranking daquele minijogo neste aparelho */
   if (m.acao === "treino") { treinoRankMerge(m.u, m.jogo, m.rec); return; }
+  /* v5.62 — O PORTÃO DA VILA: um morador apertou abrir/fechar — o
+     evento é GLOBAL (não depende de o autor estar renderizado aqui)
+     e carrega o carimbo pv: só aplica se for mais novo que o meu
+     (a guarda dentro de aplicarPortaoVila) — convergência da sala
+     inteira pro mesmo estado, sem oscilação */
+  if (m.acao === "portao") { aplicarPortaoVila(!!m.aberto, (typeof m.pv === "number") ? m.pv : undefined); return; }
+  /* v5.63 — A DAMA DA PRAÇA: um lance (ou o começo/fim) da partida
+     chegou — evento GLOBAL como o do portão, com o carimbo dv: só
+     aplica se for mais novo que o meu estado */
+  if (m.acao === "dama") { damaAplicar(m.dm, (typeof m.dv === "number") ? m.dv : undefined); return; }
   var r = sala.remotos[m.u];
   if (!r) return;
   /* v3.9.6: ação de outro local (ele dentro de uma casa e eu fora, ou
@@ -7969,7 +9613,7 @@ function salaConectar() {
        real do interior JUNTO do campo local — nada de anunciar a porta
        por fora (era isso que deixava o morador "correndo na porta") */
     try {
-      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN() }));
+      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), portao: gateVila.aberto ? 1 : 0, pv: gateVila.v, dm: damaEncode(), dv: dama.v })); /* v5.62: o estado do portão da vila entra no anúncio — o roster que os outros recebem de mim já carrega a verdade atual dele · v5.63: a partida de dama entra no anúncio pela mesma regra (dm/dv) */
     } catch (e) {}
     sala.ultimoPing = performance.now();
     sala.ultimoEnvio = performance.now();
@@ -8024,6 +9668,12 @@ function salaConectar() {
         /* v4.5: o contador do Dourado viaja junto da posição — o selo
            peixinho ×N da plaquinha do remoto acompanha sem esperar reconexão */
         if (typeof m.dourado === "number") r.dourado = Math.max(0, Math.floor(m.dourado));
+        /* v5.62: o estado do PORTÃO DA VILA também acompanha a posição
+           (com o carimbo pv): reforço contínuo — se eu perdi o evento
+           da troca, a próxima posição de qualquer morador me põe no
+           estado atual; carimbo velho é ignorado pela guarda */
+        if (typeof m.pv === "number" && m.pv > gateVila.v) aplicarPortaoVila(!!m.portao, m.pv);
+        if (typeof m.dv === "number" && m.dv > dama.v) damaAplicar(m.dm, m.dv); /* v5.63: a DAMA acompanha a posição, igual ao portão */
         if ("sit" in m) r.sentado = !!m.sit; else if ("sentado" in m) r.sentado = !!m.sentado; /* v5.10: pose sentada do remoto acompanha a posição — campo "sit" (o que o servidor repassa), "sentado" aceito por segurança */
         if ("lie" in m) r.deitado = !!m.lie; else if ("deitado" in m) r.deitado = !!m.deitado; /* v5.19: pose DEITADA do remoto acompanha a posição — campo "lie" (o que o servidor repassa), "deitado" aceito por segurança */
       } else if (m.u && (!identity || m.u !== identity.at)) {
@@ -8113,6 +9763,8 @@ function salaMesclarRoster(jogadores) {
       if ("barco" in j) ex.barco = !!j.barco; /* v4.2: o roster também sincroniza o barco */
       if (typeof j.bdir === "number") ex.barcoDir = j.bdir < 0 ? -1 : 1;
       if (typeof j.dourado === "number") ex.dourado = Math.max(0, Math.floor(j.dourado)); /* v4.5: o roster também sincroniza o troféu do Dourado */
+      if (typeof j.pv === "number" && j.pv > gateVila.v) aplicarPortaoVila(!!j.portao, j.pv); /* v5.62: o roster também sincroniza o PORTÃO DA VILA — quem entra depois recebe o estado atual, não o padrão */
+      if (typeof j.dv === "number" && j.dv > dama.v) damaAplicar(j.dm, j.dv); /* v5.63: o roster também sincroniza a DAMA, pela mesma regra */
       if ("sit" in j) ex.sentado = !!j.sit; else if ("sentado" in j) ex.sentado = !!j.sentado; /* v5.10: o roster também sincroniza a pose sentada — campo "sit", com "sentado" de reserva */
       if ("lie" in j) ex.deitado = !!j.lie; else if ("deitado" in j) ex.deitado = !!j.deitado; /* v5.19: o roster também sincroniza a pose DEITADA — campo "lie", com "deitado" de reserva */
       if (j.aparencia) ex.aparencia = j.aparencia;
@@ -8445,6 +10097,437 @@ document.getElementById("aboutClose").addEventListener("click", function () {
 });
 
 /* ============================================================
+   v5.61 — PORTARIA DOS BIOMAS E CARTÕES DA ENCRUZILHADA
+   · cartaoAberto: enquanto um cartão (portaria/bioma) está na tela,
+     o joystick não move o viajante (mesma regra do diálogo).
+   · A portaria da FLORESTA dispara sozinha na primeira aproximação
+     do portão e confere o save DE VERDADE: swordUnlocked() (espada
+     conquistada — forja/missão) e shieldUnlocked() (escudo do lago).
+     Ninguém nasce armado: sem os dois, o vão do portão segue
+     colidindo (ver collide) e os soldados explicam o que falta,
+     com os ícones da própria mochila (WEAPON_INFO).
+   · Nos biomas BLOQUEADOS, apertar na entrada (botão VER perto dos
+     soldados, ou tocar no cadeado/placa) abre o CARTÃO ILUSTRADO
+     do bioma: imagem produzida em cima, aviso embaixo, fecha com
+     um toque.
+   ============================================================ */
+var cartaoAberto = false;
+var portariaOk = false;     /* a conversa de APTO já aconteceu nesta sessão */
+var portariaPerto = false;  /* trava do disparo automático: só redispara depois de afastar */
+var portariaBalao = null;   /* balãozinho de fala sobre o soldado enquanto a portaria conversa */
+
+function florestaLiberada() { return portariaOk && swordUnlocked() && shieldUnlocked(); }
+
+/* ================================================================
+   v5.62 — O PORTÃO PRINCIPAL DA VILA (abrir/fechar manual, com a
+   robustez do online pedida pelo Rafael):
+   · NADA de abrir por proximidade: só pelo botão/toque de interação.
+   · A VERDADE do estado é o fluxo da SALA (o relay emberule-sala):
+     quem aperta anuncia {acao:"portao", aberto, pv} e TODOS aplicam;
+     o estado também viaja em toda posição (pos/roster/entrar), então
+     quem entra depois recebe o estado ATUAL, não o padrão.
+   · O carimbo pv é um relógio de Lamport (max(agora, pv+1)): todo
+     mundo converge pro MAIOR pv — apertos simultâneos de várias
+     pessoas não oscilam nem brigam; o último carimbo vence igual
+     em todos os aparelhos.
+   · TRAVA DA ANIMAÇÃO: enquanto t !== alvo, apertar não faz nada
+     (e a opção nem aparece — ver findNearest).
+   · IDEMPOTENTE: abrir com o portão aberto/abrindo e fechar com
+     ele fechado/fechando não muda nada.
+   ================================================================ */
+function aplicarPortaoVila(aberto, pv) {
+  if (typeof pv === "number") { if (pv <= gateVila.v) return; gateVila.v = pv; }
+  gateVila.aberto = !!aberto;
+  gateVila.alvo = aberto ? 1 : 0; /* a animação corre da fração atual até o alvo — sem pulo */
+}
+function alternarPortaoVila() {
+  if (gateVila.t !== gateVila.alvo) return; /* animação tocando: aperto ignorado */
+  var novo = !gateVila.aberto;
+  var pv = Math.max(Date.now(), gateVila.v + 1);
+  aplicarPortaoVila(novo, pv);
+  salaEnviarAcao({ t: "acao", acao: "portao", aberto: novo ? 1 : 0, pv: pv });
+}
+
+/* ================================================================
+   v5.63 — A MESA DE DAMA DA PRAÇA DA ENCRUZILHADA (pedido do
+   Rafael): partida DE VERDADE entre dois moradores — quem senta
+   no banco SUL da mesa joga de CLARAS, quem senta no banco NORTE
+   joga de ESCURAS (o banco é o lado: o sistema de assento é o do
+   jogo, com ocupação sincronizada). Regras da dama brasileira,
+   leves e completas: captura OBRIGATÓRIA com LEI DA MAIORIA (tem
+   que capturar o maior número de peças), a pedra captura pra
+   frente e pra trás, a dama VOA pelas diagonais, a cadeia de
+   capturas continua com a mesma peça (e, no meio da cadeia, a
+   pedra que pisa na casa de coroação NÃO coroa — só coroa quem
+   TERMINA o lance lá), e vence quem deixar o outro sem peças ou
+   sem lance (40 meios-lances só de damas andando = empate).
+   Nota de leveza: a peça capturada sai do tabuleiro na hora do
+   salto (a remoção diferida do torneio oficial muda só casos
+   raros de cadeia de dama — aqui vale a regra da maioria das
+   damas digitais).
+   SINCRONIZAÇÃO = a regra dos portões: cada lance viaja como
+   {t:"acao", acao:"dama", dm, dv} e o estado (dm, 39 caracteres)
+   + o carimbo (dv) vão carimbados em TODO pacote de posição e no
+   roster — quem entra no meio da partida, jogando ou de
+   ESPECTADOR (perto da mesa, botão VER), converge pro estado
+   ATUAL. Espectador é só leitura: sem sentar num banco da mesa,
+   o tabuleiro não aceita toque.
+   ================================================================ */
+var dama = { v: 0, st: "espera", turno: "C", lock: -1, win: "", mc: 0, board: null, par: "" };
+var damaOpen = false, damaSel = -1, damaVazioDesde = 0, damaTickT = 0;
+function damaInicial() {
+  var b = new Array(64).fill(0), r, c;
+  for (r = 0; r < 3; r++) for (c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 3;
+  for (r = 5; r < 8; r++) for (c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 1;
+  return b;
+}
+dama.board = damaInicial();
+function damaLadoDe(p) { return p === 1 || p === 2 ? "C" : (p === 3 || p === 4 ? "E" : null); }
+function damaEhRei(p) { return p === 2 || p === 4; }
+function damaSqDeIdx(i) { var r = (i / 4) | 0, k = i % 4; return r * 8 + (r % 2 === 0 ? k * 2 + 1 : k * 2); }
+function damaPad36(n) { var s = n.toString(36); return s.length < 2 ? "0" + s : s; }
+function damaEncode() {
+  var s = "", i;
+  for (i = 0; i < 32; i++) s += String(dama.board[damaSqDeIdx(i)]);
+  s += dama.turno + (dama.st === "jogando" ? "j" : dama.st === "fim" ? "f" : "e");
+  s += dama.win || "-";
+  s += damaPad36(dama.lock + 1) + damaPad36(Math.min(1295, dama.mc));
+  return s;
+}
+function damaDecode(s) {
+  if (!s || s.length !== 39) return null;
+  var b = new Array(64).fill(0), i, v;
+  for (i = 0; i < 32; i++) { v = parseInt(s[i], 10); if (!(v >= 0 && v <= 4)) return null; b[damaSqDeIdx(i)] = v; }
+  if (s[32] !== "C" && s[32] !== "E") return null;
+  if (s[34] !== "-" && s[34] !== "C" && s[34] !== "E" && s[34] !== "D") return null;
+  return {
+    board: b, turno: s[32],
+    st: s[33] === "j" ? "jogando" : s[33] === "f" ? "fim" : "espera",
+    win: s[34] === "-" ? "" : s[34],
+    lock: parseInt(s.slice(35, 37), 36) - 1,
+    mc: parseInt(s.slice(37, 39), 36)
+  };
+}
+function damaAplicar(dm, dv) {
+  if (typeof dv !== "number" || dv <= dama.v) return;
+  var d = damaDecode(dm); if (!d) return;
+  dama.v = dv; dama.board = d.board; dama.turno = d.turno; dama.st = d.st; dama.win = d.win; dama.lock = d.lock; dama.mc = d.mc;
+  damaSel = -1;
+  if (damaOpen) drawDama();
+}
+function damaBroadcast() {
+  dama.v = Math.max(Date.now(), dama.v + 1);
+  salaEnviarAcao({ t: "acao", acao: "dama", dm: damaEncode(), dv: dama.v });
+  if (damaOpen) drawDama();
+}
+/* --- as regras: saltos, cadeias e lances legais --- */
+var DAMA_DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+function damaDentro(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+function damaSaltos(board, sq) {
+  var p = board[sq]; if (!p) return [];
+  var lado = damaLadoDe(p), r = (sq / 8) | 0, c = sq % 8, out = [];
+  DAMA_DIRS.forEach(function (d) {
+    if (!damaEhRei(p)) {
+      var r1 = r + d[0], c1 = c + d[1], r2 = r + d[0] * 2, c2 = c + d[1] * 2;
+      if (damaDentro(r2, c2) && board[r1 * 8 + c1] && damaLadoDe(board[r1 * 8 + c1]) !== lado && !board[r2 * 8 + c2])
+        out.push({ to: r2 * 8 + c2, cap: r1 * 8 + c1 });
+    } else {
+      var rr = r + d[0], cc = c + d[1], inimigo = -1;
+      while (damaDentro(rr, cc)) {
+        var v = board[rr * 8 + cc];
+        if (!v) { if (inimigo >= 0) out.push({ to: rr * 8 + cc, cap: inimigo }); }
+        else if (damaLadoDe(v) === lado) break;
+        else { if (inimigo >= 0) break; inimigo = rr * 8 + cc; }
+        rr += d[0]; cc += d[1];
+      }
+    }
+  });
+  return out;
+}
+function damaCadeiaMax(board, sq) {
+  var saltos = damaSaltos(board, sq), melhor = 0;
+  for (var i = 0; i < saltos.length; i++) {
+    var b2 = board.slice();
+    b2[saltos[i].to] = b2[sq]; b2[sq] = 0; b2[saltos[i].cap] = 0;
+    var n = 1 + damaCadeiaMax(b2, saltos[i].to);
+    if (n > melhor) melhor = n;
+  }
+  return melhor;
+}
+/* os primeiros saltos/movimentos que a LEI permite agora: com
+   captura na mesa, só valem os que começam uma cadeia MÁXIMA */
+function damaSaltosMaximos(board, sq, maximo) {
+  return damaSaltos(board, sq).filter(function (s) {
+    var b2 = board.slice();
+    b2[s.to] = b2[sq]; b2[sq] = 0; b2[s.cap] = 0;
+    return 1 + damaCadeiaMax(b2, s.to) === maximo;
+  });
+}
+function damaLances() {
+  var lado = dama.turno, por = {}, sq, p;
+  if (dama.lock >= 0) {
+    var cmL = damaCadeiaMax(dama.board, dama.lock);
+    if (cmL > 0) por[dama.lock] = damaSaltosMaximos(dama.board, dama.lock, cmL);
+    return { captura: true, por: por };
+  }
+  var max = 0, cms = {};
+  for (sq = 0; sq < 64; sq++) {
+    p = dama.board[sq]; if (!p || damaLadoDe(p) !== lado) continue;
+    var cm = damaCadeiaMax(dama.board, sq);
+    cms[sq] = cm;
+    if (cm > max) max = cm;
+  }
+  if (max > 0) {
+    for (sq = 0; sq < 64; sq++) if (cms[sq] === max) por[sq] = damaSaltosMaximos(dama.board, sq, max);
+    return { captura: true, por: por };
+  }
+  for (sq = 0; sq < 64; sq++) {
+    p = dama.board[sq]; if (!p || damaLadoDe(p) !== lado) continue;
+    var r = (sq / 8) | 0, c = sq % 8, mv = [];
+    if (!damaEhRei(p)) {
+      var f = lado === "C" ? -1 : 1;
+      [[f, -1], [f, 1]].forEach(function (d) { var rr = r + d[0], cc = c + d[1]; if (damaDentro(rr, cc) && !dama.board[rr * 8 + cc]) mv.push({ to: rr * 8 + cc, cap: -1 }); });
+    } else {
+      DAMA_DIRS.forEach(function (d) { var rr = r + d[0], cc = c + d[1]; while (damaDentro(rr, cc) && !dama.board[rr * 8 + cc]) { mv.push({ to: rr * 8 + cc, cap: -1 }); rr += d[0]; cc += d[1]; } });
+    }
+    if (mv.length) por[sq] = mv;
+  }
+  return { captura: false, por: por };
+}
+function damaAplicarSalto(from, hop) {
+  var p = dama.board[from];
+  dama.board[hop.to] = p; dama.board[from] = 0;
+  var capturou = hop.cap >= 0;
+  if (capturou) dama.board[hop.cap] = 0;
+  if (capturou && damaSaltos(dama.board, hop.to).length) {
+    dama.lock = hop.to; /* a cadeia continua com a mesma peça */
+  } else {
+    dama.lock = -1;
+    var r = (hop.to / 8) | 0;
+    if (p === 1 && r === 0) dama.board[hop.to] = 2; /* coroa só quem TERMINA o lance na última fileira */
+    if (p === 3 && r === 7) dama.board[hop.to] = 4;
+    dama.mc = (capturou || p === 1 || p === 3) ? 0 : dama.mc + 1;
+    dama.turno = dama.turno === "C" ? "E" : "C";
+    var temPeca = false, sq2;
+    for (sq2 = 0; sq2 < 64; sq2++) if (dama.board[sq2] && damaLadoDe(dama.board[sq2]) === dama.turno) { temPeca = true; break; }
+    var temLance = false;
+    if (temPeca) { var L = damaLances(); for (var k in L.por) { temLance = true; break; } }
+    if (!temPeca || !temLance) { dama.st = "fim"; dama.win = dama.turno === "C" ? "E" : "C"; }
+    else if (dama.mc >= 40) { dama.st = "fim"; dama.win = "D"; }
+  }
+  damaSel = -1;
+  damaBroadcast();
+}
+/* --- os bancos da mesa: quem está sentado onde --- */
+function damaBanco(lado) { for (var i = 0; i < PRACA_BANCOS.length; i++) if (PRACA_BANCOS[i].dama === lado) return PRACA_BANCOS[i]; return null; }
+function damaMeuLado() { return (player.sit && player.sitBench && player.sitBench.dama) ? player.sitBench.dama : null; }
+function damaOcupante(lado) {
+  var b = damaBanco(lado); if (!b) return null;
+  if (player.sit && player.sitBench === b) return "eu";
+  if (typeof sala !== "undefined" && sala && sala.remotos) {
+    var ax = b.x + b.w / 2, ay = b.y + b.h / 2 + 4;
+    for (var u in sala.remotos) {
+      var r = sala.remotos[u];
+      if (!r || !r.sentado || r.local) continue;
+      if (Math.abs(r.tx - ax) < 16 && Math.abs(r.ty - ay) < 16) return r.nome || u;
+      if (Math.abs(r.x - ax) < 16 && Math.abs(r.y - ay) < 16) return r.nome || u;
+    }
+  }
+  return null;
+}
+function damaNome(lado) {
+  var o = damaOcupante(lado);
+  if (!o) return "banco vazio";
+  return o === "eu" ? "Você" : o;
+}
+/* o coração do encontro: começa quando os dois bancos ocupam,
+   encerra por desistência se um levanta no meio, e recomeça
+   quando um par novo senta — sempre pelas mãos de quem está na
+   mesa (o cliente das Claras comanda o começo/recomeço) */
+function damaTick() {
+  var ocC = damaOcupante("C"), ocE = damaOcupante("E");
+  var par = (ocC || "-") + "|" + (ocE || "-");
+  if (dama.st === "jogando") {
+    if (ocC && ocE) {
+      damaVazioDesde = 0;
+      if (!dama.par) dama.par = par;
+      else if (dama.par !== par && damaMeuLado() === "C") damaComecar(); /* par trocou com a partida velha no ar: recomeça */
+    } else {
+      if (!damaVazioDesde) damaVazioDesde = performance.now();
+      else if (performance.now() - damaVazioDesde > 2500) {
+        var resto = ocC ? "C" : (ocE ? "E" : null);
+        if (resto && damaMeuLado() === resto) { dama.st = "fim"; dama.win = resto; dama.par = ""; damaBroadcast(); }
+        else if (!resto && dist(player.x, player.y, PRACA_MESA.cx, PRACA_MESA.cy) < 320) { dama.st = "espera"; dama.win = ""; dama.lock = -1; dama.turno = "C"; dama.board = damaInicial(); dama.par = ""; damaBroadcast(); }
+        damaVazioDesde = 0;
+      }
+    }
+  } else if (ocC && ocE && damaMeuLado() === "C") {
+    damaComecar();
+  }
+  if (damaOpen) drawDama();
+}
+function damaComecar() {
+  dama.board = damaInicial(); dama.turno = "C"; dama.lock = -1; dama.win = ""; dama.mc = 0; dama.st = "jogando";
+  dama.par = (damaOcupante("C") || "-") + "|" + (damaOcupante("E") || "-");
+  damaBroadcast();
+  pluck(660, 0.1, 0.12, "triangle"); setTimeout(function () { pluck(880, 0.12, 0.12, "triangle"); }, 110);
+}
+/* --- a tela do tabuleiro (jogador e espectador) --- */
+function openDama() {
+  damaOpen = true; damaSel = -1;
+  document.getElementById("damaOverlay").classList.remove("hidden");
+  initAudio(); talkSound();
+  drawDama();
+}
+function closeDama() {
+  damaOpen = false;
+  document.getElementById("damaOverlay").classList.add("hidden");
+}
+function drawDama() {
+  var cv = document.getElementById("damaCanvas"); if (!cv) return;
+  var c = cv.getContext("2d"), S = 480, cell = S / 8;
+  var meu = damaMeuLado(), flip = meu === "E";
+  function DX(r, col) { return flip ? 7 - col : col; }
+  function DY(r) { return flip ? 7 - r : r; }
+  c.fillStyle = "#5d4020"; c.fillRect(0, 0, S, S);
+  var L = (dama.st === "jogando" && meu && dama.turno === meu) ? damaLances() : null;
+  var r, col, sq;
+  for (r = 0; r < 8; r++) for (col = 0; col < 8; col++) {
+    c.fillStyle = (r + col) % 2 === 0 ? "#ecd3a0" : "#96613a";
+    c.fillRect(DX(r, col) * cell, DY(r) * cell, cell, cell);
+  }
+  /* destinos da peça escolhida */
+  if (L && damaSel >= 0 && L.por[damaSel]) {
+    L.por[damaSel].forEach(function (h) {
+      var hr = (h.to / 8) | 0, hc = h.to % 8;
+      c.fillStyle = h.cap >= 0 ? "rgba(200,50,30,.55)" : "rgba(40,120,50,.5)";
+      c.beginPath(); c.arc(DX(hr, hc) * cell + cell / 2, DY(hr) * cell + cell / 2, cell * 0.17, 0, 7); c.fill();
+    });
+  }
+  /* as peças */
+  for (sq = 0; sq < 64; sq++) {
+    var p = dama.board[sq]; if (!p) continue;
+    r = (sq / 8) | 0; col = sq % 8;
+    var px = DX(r, col) * cell + cell / 2, py = DY(r) * cell + cell / 2;
+    var jogavel = L && L.por[sq];
+    if (jogavel) { c.fillStyle = "rgba(245,197,66,.5)"; c.beginPath(); c.arc(px, py, cell * 0.46, 0, 7); c.fill(); }
+    if (sq === damaSel) { c.strokeStyle = "#f5c542"; c.lineWidth = 4; c.beginPath(); c.arc(px, py, cell * 0.44, 0, 7); c.stroke(); }
+    var grd = c.createRadialGradient(px - 8, py - 10, 4, px, py, cell * 0.42);
+    if (p === 1 || p === 2) { grd.addColorStop(0, "#fffaf0"); grd.addColorStop(1, "#d9c8a4"); }
+    else { grd.addColorStop(0, "#6b543c"); grd.addColorStop(1, "#2a1d12"); }
+    c.fillStyle = grd;
+    c.beginPath(); c.arc(px, py, cell * 0.40, 0, 7); c.fill();
+    c.strokeStyle = (p === 1 || p === 2) ? "#a68d5c" : "#0d0805"; c.lineWidth = 2.4;
+    c.beginPath(); c.arc(px, py, cell * 0.40, 0, 7); c.stroke();
+    c.strokeStyle = (p === 1 || p === 2) ? "rgba(166,141,92,.7)" : "rgba(220,190,140,.35)"; c.lineWidth = 1.6;
+    c.beginPath(); c.arc(px, py, cell * 0.29, 0, 7); c.stroke();
+    if (damaEhRei(p)) { /* a coroinha da dama */
+      c.fillStyle = "#e0aa4e";
+      c.beginPath();
+      c.moveTo(px - 10, py + 5); c.lineTo(px - 10, py - 6); c.lineTo(px - 4, py - 1); c.lineTo(px, py - 8); c.lineTo(px + 4, py - 1); c.lineTo(px + 10, py - 6); c.lineTo(px + 10, py + 5);
+      c.closePath(); c.fill();
+      c.fillRect(px - 10, py + 5, 20, 3);
+    }
+  }
+  /* textos da tela */
+  var st = document.getElementById("damaStatus"), info = document.getElementById("damaInfo");
+  var nomeC = damaNome("C"), nomeE = damaNome("E");
+  if (dama.st === "espera") st.textContent = "Aguardando dois jogadores";
+  else if (dama.st === "fim") st.textContent = dama.win === "D" ? "Partida empatada" : "Vitória das " + (dama.win === "C" ? "Claras" : "Escuras") + "!";
+  else if (!meu) st.textContent = "Partida ao vivo — vez das " + (dama.turno === "C" ? "Claras" : "Escuras");
+  else st.textContent = dama.turno === meu ? "Sua vez, " + (meu === "C" ? "Claras" : "Escuras") + "!" : "Vez das " + (dama.turno === "C" ? "Claras" : "Escuras") + "…";
+  var capC = 0, capE = 0;
+  dama.board.forEach(function (v) { if (v === 3 || v === 4) capC++; if (v === 1 || v === 2) capE++; });
+  info.textContent = "Claras: " + nomeC + " · Escuras: " + nomeE +
+    (dama.st === "jogando" ? " · capturas: " + capC + " × " + capE : "") +
+    (!meu && dama.st !== "fim" ? " · você está assistindo" : "") +
+    (dama.st === "jogando" && meu && dama.turno === meu && L && L.captura ? " · captura obrigatória!" : "") +
+    (dama.lock >= 0 && dama.st === "jogando" ? " · a cadeia continua!" : "");
+  document.getElementById("damaNovaBtn").style.display = (dama.st === "fim" && meu) ? "" : "none";
+  document.getElementById("damaLevantarBtn").style.display = player.sit ? "" : "none";
+}
+function damaToque(e) {
+  var meu = damaMeuLado();
+  if (!meu || dama.st !== "jogando" || dama.turno !== meu) return;
+  var cv = document.getElementById("damaCanvas"), rect = cv.getBoundingClientRect();
+  var col = Math.floor((e.clientX - rect.left) / rect.width * 8), r = Math.floor((e.clientY - rect.top) / rect.height * 8);
+  if (meu === "E") { r = 7 - r; col = 7 - col; }
+  if (r < 0 || r > 7 || col < 0 || col > 7) return;
+  var sq = r * 8 + col, L = damaLances();
+  if (damaSel >= 0 && L.por[damaSel]) {
+    for (var i = 0; i < L.por[damaSel].length; i++) {
+      if (L.por[damaSel][i].to === sq) { pluck(520, 0.06, 0.1, "triangle"); damaAplicarSalto(damaSel, L.por[damaSel][i]); return; }
+    }
+  }
+  if (dama.board[sq] && damaLadoDe(dama.board[sq]) === meu && L.por[sq]) { damaSel = sq; pluck(700, 0.05, 0.08, "triangle"); }
+  else damaSel = -1;
+  drawDama();
+}
+document.getElementById("damaClose").addEventListener("click", closeDama);
+document.getElementById("damaCanvas").addEventListener("pointerdown", damaToque);
+document.getElementById("damaNovaBtn").addEventListener("click", function () { if (damaMeuLado() && dama.st === "fim" && damaOcupante("C") && damaOcupante("E")) damaComecar(); });
+document.getElementById("damaLevantarBtn").addEventListener("click", function () { closeDama(); levantarDoBanco(); });
+
+/* v5.63 — ESCALAR A CORDA DO MACIÇO (a interação da subida pro
+   platô do laguinho): subir aparece no beiral do platô, descer de
+   volta na estrada da cachoeira — o paredão em volta segue
+   intransponível, é a corda que faz a ligação, nos dois sentidos */
+function escalarCorda(modo) {
+  initAudio();
+  if (modo === "subir") { player.x = 852; player.y = 4314; player.dir = "up"; }
+  else { player.x = 852; player.y = 4452; player.dir = "down"; }
+  player.moving = false;
+  pluck(196, 0.09, 0.12, "triangle");
+  setTimeout(function () { pluck(147, 0.1, 0.12, "triangle"); }, 95);
+  salaEnviarPos(false);
+}
+
+function fecharCartoes() {
+  cartaoAberto = false;
+  document.getElementById("biomaCard").classList.remove("show");
+  document.getElementById("portariaCard").classList.remove("show");
+}
+function abrirBiomaCard(gate) {
+  if (!gate || !gate.bloqueado) return;
+  fecharCartoes();
+  var img = document.getElementById("biomaCardImg");
+  img.src = gate.img;
+  img.alt = "Ilustração da passagem bloqueada do bioma " + gate.nome;
+  document.getElementById("biomaCardTitle").textContent = gate.nome + " — bioma bloqueado";
+  document.getElementById("biomaCardText").innerHTML = "Bioma bloqueado. Este caminho se abre quando a história do reino avançar na página <b>@reinoemberule</b>.";
+  document.getElementById("biomaCard").classList.add("show");
+  cartaoAberto = true;
+  portariaBalao = { x: gate.x - 44, y: gate.y - 6, texto: "Alto lá! Este caminho está fechado.", ate: performance.now() + 6000 };
+  talkSound();
+}
+function abrirPortaria() {
+  fecharCartoes();
+  var temEspada = swordUnlocked(), temEscudo = shieldUnlocked();
+  var apto = temEspada && temEscudo;
+  if (apto) portariaOk = true;
+  document.getElementById("portariaFala").innerHTML = apto
+    ? "“Alto lá! Deixa eu conferir seu equipamento… Espada conquistada e o escudo do lago: <b>conferido</b>. Você está <b>APTO</b> a passar, viajante. A Floresta te espera — boa jornada, e cuidado com os espíritos!”"
+    : "“Alto lá, viajante! A Floresta é terra de espíritos e feras — ninguém passa sem o equipamento necessário: a <b>espada</b> e o <b>escudo</b>. Conquiste os dois e volte aqui, que a gente confere e libera sua passagem.”";
+  function chip(id, tem, onde) {
+    var w = WEAPON_INFO[id];
+    return "<div class=\"pc-item" + (tem ? " tem" : " falta") + "\">"
+      + "<span class=\"pc-ico\">" + w.svg + "</span>"
+      + "<span class=\"pc-nome\">" + w.nome + "<small>" + onde + "</small></span>"
+      + "<span class=\"pc-status\">" + (tem ? "✓ VOCÊ TEM" : "✗ FALTA") + "</span></div>";
+  }
+  document.getElementById("portariaItens").innerHTML =
+    chip("sword", temEspada, "à venda na forja da vila, por 500 moedas") +
+    chip("shield", temEscudo, "no fundo do lago — a missão da Kim, na taverna");
+  document.getElementById("portariaBtn").textContent = apto ? "PASSAR" : "ENTENDI";
+  document.getElementById("portariaCard").classList.add("show");
+  cartaoAberto = true;
+  portariaBalao = { x: 256, y: 3308, texto: apto ? "Conferido! Pode passar." : "Alto lá, viajante!", ate: performance.now() + 6000 };
+  talkSound();
+}
+document.getElementById("biomaCard").addEventListener("click", function () { fecharCartoes(); });
+document.getElementById("portariaCard").addEventListener("click", function () { fecharCartoes(); });
+
+/* ============================================================
    FÍSICA E ATUALIZAÇÃO
    ============================================================ */
 function collide(px, py) {
@@ -8468,12 +10551,61 @@ function collide(px, py) {
       var lex = (px - LAKE.cx) / (LAKE.rx + 10), ley = (py - LAKE.cy) / (LAKE.ry + 10);
       if (lex * lex + ley * ley < 1) return true;
     }
+    /* v5.63 — ÁGUA DO LAGO DA CACHOEIRA (na Floresta): NÃO bloqueia
+       mais — é o LAGO NADÁVEL do Rafael: entra-se pela margem, nada
+       dentro do contorno irregular (pointFLake) e sai-se pela
+       margem; a faixa de terra ao norte segue levando à gruta atrás
+       da queda. (Os OUTROS corpos d'água seguem bloqueados como
+       sempre: o lago da vila, acima, e o riacho, logo abaixo.)
+       Quem bloqueia aqui agora é a ENCOSTA DO MORRO: dentro da
+       elipse da encosta, só vale estar no topo ou sobre a trilha de
+       subida — atravessar a encosta íngreme pelos lados, não */
+    if (hillSlopeAt(px, py) && !hillTopAt(px, py) && hillRampAt(px, py) < 0) return true;
+    /* v5.63 — A ÁGUA DO LAGUINHO DO TOPO DO MACIÇO: no platô anda-se
+       na margem, mas a água da nascente não se pisa (o contorno é o
+       POND_MID, o polígono irregular do laguinho + 5px) */
+    if (pointInPoly(px, py, POND_MID)) return true;
+    /* v5.62 — PORTÃO PRINCIPAL DA VILA: fechado (ou ainda abrindo/
+       fechando, t < 0,8), o vão x 806–954 em y 2436–2480 COLIDE nas
+       folhas — dos dois lados. Quem já está DENTRO do vão quando o
+       portão fecha não fica preso: a trava só vale pra quem está
+       FORA do retângulo das folhas (ele anda pra fora livre) */
+    if (gateVila.t < 0.8) {
+      var ggx = clamp(px, 806, 954), ggy = clamp(py, 2436, 2480);
+      var gddx = px - ggx, gddy = py - ggy;
+      if (gddx * gddx + gddy * gddy < player.r * player.r) {
+        var cgx = clamp(player.x, 806, 954), cgy = clamp(player.y, 2436, 2480);
+        var ccdx = player.x - cgx, ccdy = player.y - cgy;
+        if (ccdx * ccdx + ccdy * ccdy >= player.r * player.r) return true;
+      }
+    }
+  }
+  if (!interiorOpen) {
+    /* v5.61 — RIACHO DA ENCRUZILHADA: a água (y 2678–2758) bloqueia
+       como o lago, testada pela SOLA do personagem; o vão da PONTE
+       (x 814–946, a madeira desenhada) é o único ponto de travessia */
+    var soleCZ = py + 15;
+    if (soleCZ > 2676 && soleCZ < 2760 && !(px > 814 && px < 946)) return true;
+    /* v5.61 — PORTARIA DA FLORESTA: o vão do portão (x 238–362,
+       y 3300–3346) colide como parede enquanto o viajante não estiver
+       APTO — a aptidão vem da conversa com os soldados + espada e
+       escudo CONQUISTADOS de verdade (ver florestaLiberada).
+       v5.62 — a checagem é SÓ NA ENTRADA: a trava só existe pra quem
+       está do lado de FORA (py < 3330, chegando pelo norte). Quem
+       está DENTRO da Floresta sai livre pelo portão, sem checagem
+       nenhuma — por isso o teste de distância abaixo só roda com o
+       alvo ainda no lado de fora do vão */
+    if (!florestaLiberada() && py < 3330) {
+      var fgx = clamp(px, 238, 362), fgy = clamp(py, 3300, 3346);
+      var fdx = px - fgx, fdy = py - fgy;
+      if (fdx * fdx + fdy * fdy < player.r * player.r) return true;
+    }
   }
   var list = (interiorOpen && curInt) ? curInt.items : SOLIDS;
   for (var i = 0; i < list.length; i++) {
     var s = list[i];
     if (s.s === 0) continue; /* tapetes, trilhos, estandartes e placas não colidem */
-    if (interiorOpen && player.sitBench && s === player.sitBench) continue; /* v5.10: o banco em que sentei (ou do qual acabei de levantar) não me trava — graça pra sentar e sair andando */
+    if (player.sitBench && s === player.sitBench) continue; /* v5.10: o banco em que sentei (ou do qual acabei de levantar) não me trava — graça pra sentar e sair andando · v5.63: a graça vale também ao ar livre (os bancos da praça moram nos SOLIDS do mundo, com a mesma identidade de objeto) */
     if (interiorOpen && player.lieBed && s === player.lieBed) continue; /* v5.19: a cama em que deitei (ou da qual acabei de levantar) não me trava — a mesma graça, pra deitar sobre ela e sair andando */
     var nx = clamp(px, s.x, s.x + s.w), ny = clamp(py, s.y, s.y + s.h);
     var dx = px - nx, dy = py - ny;
@@ -8532,7 +10664,7 @@ function update(dt, now) {
     cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, H - viewH));
     if (viewW >= W) cam.x = (W - viewW) / 2;
     if (viewH >= H) cam.y = (H - viewH) / 2;
-  } else if (!dlg && started && !fishingOpen) {
+  } else if (!dlg && started && !fishingOpen && !cartaoAberto && !damaOpen) { /* v5.63: com o tabuleiro de dama aberto, o joystick não anda (igual à pesca) */
     /* v3.9.6: andar é SÓ pelo joystick (pedido do Rafael: "tira essa
        parte de clicar no mapa que ele vai andando, e deixa somente o
        joystick") — o andar-por-toque foi removido das entradas e
@@ -8550,23 +10682,74 @@ function update(dt, now) {
   if (player.sitBench && !player.sit && dist(player.x, player.y, player.sitBench.x + player.sitBench.w / 2, player.sitBench.y + player.sitBench.h / 2) > 38) player.sitBench = null;
   /* v5.19: a graça de colisão da cama desocupada dura até afastar dela */
   if (player.lieBed && !player.lie && dist(player.x, player.y, player.lieBed.x + player.lieBed.w / 2, player.lieBed.y + player.lieBed.h / 2) > 78) player.lieBed = null;
+  /* v5.63 — NADO: dentro da água do lago da cachoeira o viajante
+     está NADANDO (a velocidade, logo abaixo, e o desenho, em draw,
+     leem player.swim); fora dele — e em qualquer outro corpo
+     d'água — segue a pé, como sempre */
+  player.swim = !interiorOpen && !sailing && pointFLake(player.x, player.y);
   var len = Math.sqrt(vx * vx + vy * vy);
   if (!sailing) player.moving = len > 0.01;
   if (player.moving) {
     vx /= (len || 1); vy /= (len || 1);
-    var sp = 178 * dt * (player.shieldUp ? 0.45 : 1); /* escudo levantado: passo de defesa, mais lento */
+    var sp = 178 * dt * (player.shieldUp ? 0.45 : 1) * (player.swim ? 0.55 : 1); /* escudo levantado: passo de defesa, mais lento · nadando: pouco mais da metade do passo */
     moveEntity(player, vx * sp, vy * sp);
     player.walk += dt * 11;
     if (Math.abs(vy) >= Math.abs(vx)) player.dir = vy < 0 ? "up" : "down";
     else player.dir = vx < 0 ? "left" : "right";
     player.stepT += dt;
-    if (player.stepT > 0.27) { player.stepT = 0; stepSound(); }
+    if (player.stepT > 0.27) { player.stepT = 0; if (player.swim) splashSound(); else stepSound(); } /* v5.63: dentro da água, o passo é splash; em terra, o passo de sempre */
   }
   var BW2 = interiorOpen ? INT_W : W, BH2 = interiorOpen ? INT_H : H;
   cam.x = clamp(player.x - viewW / 2, 0, Math.max(0, BW2 - viewW));
   cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, BH2 - viewH));
   if (viewW >= BW2) cam.x = (BW2 - viewW) / 2;
   if (viewH >= BH2) cam.y = (BH2 - viewH) / 2;
+
+  /* v5.62 — ANIMAÇÃO DO PORTÃO DA VILA: a fração t anda em direção
+     ao alvo (0 = fechado, 1 = aberto) em ~0,9s; enquanto t !== alvo
+     a animação está tocando e a opção de apertar some (trava) */
+  if (gateVila.t !== gateVila.alvo) {
+    var gPasso = dt / 0.9;
+    gateVila.t = gateVila.alvo > gateVila.t ? Math.min(gateVila.alvo, gateVila.t + gPasso) : Math.max(gateVila.alvo, gateVila.t - gPasso);
+  }
+
+  /* v5.61 — PORTARIA DA FLORESTA: a conversa com os soldados dispara
+     SOZINHA na primeira aproximação do portão (e de novo só depois
+     de afastar bem e voltar, enquanto não estiver apto).
+     v5.62 — SÓ NA ENTRADA: a conversa dispara vindo de FORA (lado
+     norte, y < 3296). Na SAÍDA não há conversa nem cartão: cruzando
+     o portão de dentro pra fora, o soldado da frente só solta o
+     balãozinho de despedida sobre a cabeça — sem parar o viajante */
+  if (!interiorOpen && started && !dlg && !cartaoAberto && !sailing) {
+    var dGateCZ = dist(player.x, player.y, 300, 3300);
+    if (dGateCZ < 110) { if (!portariaPerto) { portariaPerto = true; if (player.y < 3296) abrirPortaria(); } }
+    else if (dGateCZ > 175) portariaPerto = false;
+    var dentroFloresta = player.y > 3352 && player.x > 30 && player.x < 1290;
+    if (portariaDentro && !dentroFloresta && player.x > 190 && player.x < 410) {
+      portariaBalao = { x: 256, y: 3308, texto: "E aí, como foi sua jornada?", ate: performance.now() + 4500 };
+    }
+    portariaDentro = dentroFloresta;
+  }
+
+  /* v5.63 — o coração da DAMA da praça, em batida lenta: confere os
+     bancos da mesa (começo, desistência, par novo) sem pesar no jogo */
+  if (started && performance.now() - damaTickT > 350) { damaTickT = performance.now(); damaTick(); }
+
+  /* v5.62 — A GRUTA ATRÁS DA CACHOEIRA: andando pela faixa atrás da
+     queda d'água e entrando no fundo da gruta (x 652–748, além da
+     linha do paredão), o viajante some pra dentro da CAVERNA (o
+     interior secreto). O gatilho dispara uma vez por visita e só
+     rearma quando ele sai da boca da cachoeira — sair da caverna
+     devolve o viajante pra gruta, sem reentrar sozinho */
+  if (!interiorOpen && started && !dlg && !cartaoAberto && !sailing) {
+    /* v5.63: o gatilho desceu pra y 4392–4452 — ele dispara com o
+       viajante AINDA ATRÁS da cortina d'água (o corpo some atrás da
+       queda antes de entrar na caverna; antes o gatilho ficava acima
+       do topo da queda e ele aparecia DE PÉ sobre a água do lábio) */
+    var naGruta = player.x > 662 && player.x < 738 && player.y < 4452 && player.y > 4392;
+    if (naGruta) { if (cavernaArmada) { cavernaArmada = false; enterInterior(CAVERNA_PLACE); } }
+    else if (player.y > 4470) cavernaArmada = true;
+  }
 
   /* --- moradores --- */
   var npcNight = isKingdomNight();
@@ -8643,6 +10826,11 @@ function update(dt, now) {
     else if (nearest.kind === "fish") { label = "Pescar no <b>lago de Emberule</b>"; btnLabel = "PESCAR"; }
     else if (nearest.kind === "shop") { label = (nearest.ref.shop === "feira" ? "Vender peixe na " : "Comprar na ") + "<b>" + nearest.ref.name + "</b>"; btnLabel = nearest.ref.shop === "feira" ? "VENDER" : "COMPRAR"; }
     else if (nearest.kind === "train") { label = "Treinar no <b>Campo de Treino</b> — 4 minijogos com o Geelison"; btnLabel = "TREINAR"; }
+    else if (nearest.kind === "portao") { label = gateVila.aberto ? "Fechar <b>portão</b>" : "Abrir <b>portão</b>"; btnLabel = gateVila.aberto ? "FECHAR" : "ABRIR"; }
+    else if (nearest.kind === "dama") { var euNaMesa = !!(player.sit && player.sitBench && player.sitBench.dama); label = euNaMesa ? "Abrir o <b>tabuleiro de dama</b>" : "Ver a <b>mesa de dama</b> da praça"; btnLabel = euNaMesa ? "JOGAR" : "VER"; }
+    else if (nearest.kind === "corda") { label = nearest.ref === "subir" ? "Escalar a <b>corda</b> pro topo do paredão" : "Descer pela <b>corda</b> do paredão"; btnLabel = nearest.ref === "subir" ? "SUBIR" : "DESCER"; }
+    else if (nearest.kind === "soldado") { label = "Falar com os <b>soldados da portaria</b>"; btnLabel = "FALAR"; }
+    else if (nearest.kind === "bioma") { label = "Portaria da <b>" + nearest.ref.nome + "</b> — caminho bloqueado"; btnLabel = "VER"; }
     else if (nearest.kind === "intacao") { label = nearest.ref.prompt || ("Usar <b>" + (nearest.ref.label || "") + "</b>"); btnLabel = nearest.ref.btn || "USAR"; }
     else if (nearest.kind === "boatout") { label = "Desembarcar no <b>píer</b>"; btnLabel = "SAIR"; }
     else { label = "Ver <b>" + nearest.ref.name + "</b>"; btnLabel = "VER"; }
@@ -8700,7 +10888,10 @@ function update(dt, now) {
     ambT += dt;
     if (ambT > 0.25) {
       ambT = 0;
-      var wd = dist(player.x, player.y, LAKE.cx, LAKE.cy);
+      /* v5.62: o ruído de água também acorda perto da CACHOEIRA da
+         Floresta — vale a MENOR distância entre o lago da vila e a
+         queda d'água (o mesmo nó de ruído, sem custo novo) */
+      var wd = Math.min(dist(player.x, player.y, LAKE.cx, LAKE.cy), dist(player.x, player.y, 700, 4490)); /* v5.63: o segundo ponto é a cachoeira (o FLAKE virou polígono, sem ry) */
       waterGain.gain.setTargetAtTime(soundOn ? clamp(1 - wd / 320, 0, 1) * 0.055 : 0, AC.currentTime, 0.4);
     }
     if (started && soundOn && Math.random() < dt / 15) {
@@ -8770,6 +10961,7 @@ function arrowHit(x, y) {
   /* v3.3: a flecha também para na superfície da água do lago novo —
      menos sobre o deque do píer, onde ela voa por cima das tábuas */
   if (pointWater(x, y) && !(y > PIER_GAP_Y0 && y < PIER_GAP_Y1 && x < PIER_TIP_X)) return true;
+  if (pointFLake(x, y)) return true; /* v5.62: e na água do lago da cachoeira, na Floresta */
   return x < 44 || x > W - 44 || y < 44 || y > H - 44;
 }
 function drawArrows(c, ox, oy) {
@@ -9230,12 +11422,64 @@ function drawInteriorWorld(now) {
   ctx.fillText(curInt.title.toUpperCase(), ox + INT_W / 2, oy + 44);
   /* porta de saída (embaixo, no centro) */
   var dx2 = ox + INT_DOOR.x, dy2 = oy + INT_DOOR.y;
+  if (curPlace && curPlace.id === "caverna") {
+    /* v5.63 — A SAÍDA DA CAVERNA NÃO É PORTA (refino do Rafael): é
+       uma ABERTURA NATURAL DE PEDRA na parede — rocha bruta de
+       contorno irregular, com a LUZ do dia entrando por ela e a
+       NÉVOA/ESPUMA da cachoeira vazando pra dentro, ANIMADA (a
+       queda d'água fica logo ali, do outro lado da pedra — é o
+       efeito de estar atrás da cachoeira de verdade). A passagem
+       funciona exatamente igual (INT_DOOR, como sempre): só o
+       visual muda — nada de porta, portal ou coisa construída */
+    /* o facho de luz que entra pela abertura e se espalha no chão */
+    var lg = ctx.createLinearGradient(dx2, dy2 - 66, dx2, dy2 + 14);
+    lg.addColorStop(0, "rgba(210,235,255,.34)"); lg.addColorStop(1, "rgba(210,235,255,0)");
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(dx2 - 26, dy2 - 62); ctx.lineTo(dx2 + 26, dy2 - 62);
+    ctx.lineTo(dx2 + 58, dy2 + 12); ctx.lineTo(dx2 - 58, dy2 + 12);
+    ctx.closePath(); ctx.fill();
+    /* a abertura: um buraco irregular na pedra */
+    ctx.fillStyle = "#0c0f12";
+    ctx.beginPath();
+    ctx.moveTo(dx2 - 30, dy2 + 6); ctx.lineTo(dx2 - 34, dy2 - 22); ctx.lineTo(dx2 - 24, dy2 - 46);
+    ctx.lineTo(dx2 - 8, dy2 - 60); ctx.lineTo(dx2 + 12, dy2 - 64); ctx.lineTo(dx2 + 28, dy2 - 48);
+    ctx.lineTo(dx2 + 34, dy2 - 20); ctx.lineTo(dx2 + 30, dy2 + 6); ctx.closePath(); ctx.fill();
+    /* o brilho do dia lá fora, no fundo da abertura */
+    var og = ctx.createRadialGradient(dx2, dy2 - 34, 4, dx2, dy2 - 34, 42);
+    og.addColorStop(0, "rgba(225,244,255,.95)"); og.addColorStop(0.55, "rgba(160,205,240,.55)"); og.addColorStop(1, "rgba(160,205,240,0)");
+    ctx.fillStyle = og;
+    ctx.beginPath(); ctx.ellipse(dx2, dy2 - 32, 24, 28, 0, 0, 7); ctx.fill();
+    /* dentes de rocha bruta ao redor da abertura */
+    ctx.fillStyle = "#4a453d";
+    [[-34, -22, -20, -30, -38, -6], [28, -48, 16, -40, 36, -34], [-8, -60, 2, -50, -18, -52], [30, 6, 14, -2, 34, -12], [-30, 6, -16, -2, -36, -14]].forEach(function (tt) {
+      ctx.beginPath(); ctx.moveTo(dx2 + tt[0], dy2 + tt[1]); ctx.lineTo(dx2 + tt[2], dy2 + tt[3]); ctx.lineTo(dx2 + tt[4], dy2 + tt[5]); ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = "#5d574d";
+    [[-26, -50], [20, -56], [-36, -16], [32, -24]].forEach(function (pp) { ctx.fillRect(dx2 + pp[0], dy2 + pp[1], 7, 5); });
+    /* a névoa da cachoeira vazando pra dentro: baforadas brancas
+       que nascem na abertura, descem e se desfazem no ar da caverna */
+    for (var mf = 0; mf < 7; mf++) {
+      var mp = (t * 0.22 + mf * 0.147) % 1;
+      var mx = dx2 + Math.sin(mf * 2.4 + t * 0.7) * (6 + mp * 16);
+      var my = dy2 - 52 + mp * 62;
+      ctx.fillStyle = "rgba(235,246,255," + (0.30 * (1 - mp) * (0.4 + 0.6 * mp)).toFixed(3) + ")";
+      ctx.beginPath(); ctx.ellipse(mx, my, 5 + mp * 15, (5 + mp * 15) * 0.62, 0, 0, 7); ctx.fill();
+    }
+    /* espuminha escorrendo pela soleira da abertura */
+    ctx.fillStyle = "rgba(255,255,255,.5)";
+    for (mf = 0; mf < 5; mf++) {
+      var spx = dx2 - 22 + ((mf * 31 + Math.floor(t * 4) * 9) % 44);
+      ctx.fillRect(spx, dy2 + 4 + ((mf * 13 + Math.floor(t * 4) * 5) % 5), 3.6, 2.4);
+    }
+  } else {
   ctx.fillStyle = "rgba(255,190,80,.20)"; ctx.beginPath(); ctx.ellipse(dx2, dy2 + 8, 44, 16, 0, 0, 7); ctx.fill();
   ctx.fillStyle = "#2e1d0c"; ctx.fillRect(dx2 - 27, dy2 - 34, 54, 42);
   ctx.fillStyle = "#3a2413"; ctx.fillRect(dx2 - 22, dy2 - 30, 44, 38);
   ctx.strokeStyle = "#e0aa4e"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(dx2 + 13, dy2 - 12, 3.4, 0, 7); ctx.stroke();
   ctx.font = "700 11px Cinzel, serif"; ctx.fillStyle = "#f5d78a";
   ctx.fillText("SAÍDA", dx2, dy2 - 44);
+  }
   /* v5.19 — PORTA DE FAROESTE DA TAVERNA (pedido do Rafael): na
      entrada da taverna, a porta comum vira a meia porta DUPLA de
      vaivém dos saloons — duas folhas de ripas de madeira penduradas
@@ -9418,7 +11662,9 @@ function drawInteriorWorld(now) {
         : "";
     drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, nearest.ref.label || "", iaSub, false);
   } else if (nearest && nearest.kind === "exit") {
-    drawLabel(ctx, dx2, dy2 - 58, "Porta de saída", "Voltar pra vila", false);
+    /* v5.63: na caverna, o rótulo da saída fala da ABERTURA de pedra (não é porta) */
+    if (curPlace && curPlace.id === "caverna") drawLabel(ctx, dx2, dy2 - 58, "Abertura da caverna", "Sair por trás da cachoeira", false);
+    else drawLabel(ctx, dx2, dy2 - 58, "Porta de saída", "Voltar pra vila", false);
   }
   /* v2.9: plaquinha do morador logado também dentro dos interiores */
   if (identity) { drawMoradorLabel(ctx, player.x + ox, player.y + oy - 40, identity.at, pescaDouradoN()); } /* v5.2: plaquinha enxuta, só o @ + peixinho do troféu integrado */
@@ -9711,9 +11957,41 @@ function draw(now) {
       if (!rm0.local && rm0.x > cam.x - 70 && rm0.x < vx1 + 70 && rm0.y > cam.y - 90 && rm0.y < vy1 + 70) ents.push({ y: rm0.y, remoto: rm0 });
     }
   }
+  /* v5.61: os soldados das portarias dos biomas entram na mesma
+     ordenação por Y das entidades (parados no posto, virados pro
+     viajante quando ele está por perto) */
+  BIOME_SOLDIERS.forEach(function (sd) {
+    if (sd.x > cam.x - 70 && sd.x < vx1 + 70 && sd.y > cam.y - 90 && sd.y < vy1 + 70) ents.push({ y: sd.y, soldado: sd });
+  });
   TREES.forEach(function (tr, ti) {
     if (tr[0] > cam.x - 90 && tr[0] < vx1 + 90 && tr[1] > cam.y - 130 && tr[1] < vy1 + 60) ents.push({ y: tr[1], tree: tr, ti: ti });
   });
+  /* v5.62: a CACHOEIRA entra na ordenação pela base (margem do lago,
+     y 4552) — quem passa atrás da queda é desenhado antes dela e some
+     atrás da cortina de água; as FOLHAS DO PORTÃO DA VILA, pela linha
+     do portão (y 2458); e a ÁRVORE ANCESTRAL, pelo tronco dela */
+  /* v5.63 — ATRÁS DA CACHOEIRA DE VERDADE (pedido do Rafael, com
+     print): cruzando a gruta pra entrar/sair da caverna, o viajante
+     passa POR BAIXO da lâmina d'água — nessa travessia a queda NÃO
+     entra na ordenação por Y: ela é desenhada DEPOIS de todas as
+     entidades (logo abaixo), por cima de quem cruza, e ele some
+     atrás da cortina por um instante */
+  var atrasDaQueda = !interiorOpen && player.x > 618 && player.x < 782 && player.y > 4296 && player.y < 4560;
+  if (!atrasDaQueda && 700 > cam.x - 140 && 700 < vx1 + 140 && 4450 > cam.y - 240 && 4450 < vy1 + 80) ents.push({ y: 4552, cachoeira: true });
+  if (880 > cam.x - 170 && 880 < vx1 + 170 && 2458 > cam.y - 130 && 2458 < vy1 + 130) ents.push({ y: 2458, portaoVila: true });
+  if (420 > cam.x - 220 && 420 < vx1 + 220 && 4880 > cam.y - 320 && 4880 < vy1 + 80) ents.push({ y: 4880, ancestral: true });
+  /* v5.63 — O MOBILIÁRIO DA PRAÇA DA ENCRUZILHADA entra na
+     ordenação por Y: bancos (pela beirinha de cima, pra quem senta
+     desenhar POR CIMA do assento, como nos bancos do Salão),
+     barraquinhas e o pocinho (pela base), a mesa de dama (um pouco
+     acima da base: quem senta do lado norte fica ATRÁS dela e ela
+     cobre as perninhas dele; quem senta do sul fica na frente) e
+     as árvores coloridas (pelo tronco, como as outras árvores) */
+  PRACA_BANCOS.forEach(function (b) { if (b.x > cam.x - 60 && b.x < vx1 + 60 && b.y > cam.y - 70 && b.y < vy1 + 60) ents.push({ y: b.y + 2, banco: b }); });
+  PRACA_BARRACAS.forEach(function (s) { if (s.x > cam.x - 90 && s.x < vx1 + 90 && s.y > cam.y - 90 && s.y < vy1 + 70) ents.push({ y: s.y + s.h, barraca: s }); });
+  if (PRACA_POCO.x > cam.x - 90 && PRACA_POCO.x < vx1 + 90 && PRACA_POCO.y > cam.y - 110 && PRACA_POCO.y < vy1 + 70) ents.push({ y: PRACA_POCO.y + PRACA_POCO.h, poco: true });
+  if (PRACA_MESA.x > cam.x - 90 && PRACA_MESA.x < vx1 + 90 && PRACA_MESA.y > cam.y - 90 && PRACA_MESA.y < vy1 + 70) ents.push({ y: PRACA_MESA.y + 6, mesa: true });
+  PRACA_ARVORES.forEach(function (a) { if (a.x > cam.x - 90 && a.x < vx1 + 90 && a.y > cam.y - 130 && a.y < vy1 + 60) ents.push({ y: a.y, arvoreCor: a }); });
   ents.push({ y: player.y, player: true });
   ents.sort(function (a, b) { return a.y - b.y; });
   ents.forEach(function (e) {
@@ -9724,11 +12002,52 @@ function draw(now) {
         /* embarque: personagem ainda a pé, caminhando pro barco */
         drawPerson(ctx, player.x - cam.x, player.y - cam.y, playerOpts(t, true));
         drawBoatRig(ctx, boat.x - cam.x, boat.y - cam.y, t, false);
+      } else if (player.swim) {
+        /* v5.63: NADANDO no lago da cachoeira — o corpo boia com o
+           balancinho da água e o anel de ondinhas do nado por cima */
+        drawPerson(ctx, player.x - cam.x, player.y - cam.y + Math.sin(t * 2.8) * 1.6, playerOpts(t, true));
+        drawSwimFx(ctx, player.x - cam.x, player.y - cam.y, t, player.moving);
       } else {
-        drawPerson(ctx, player.x - cam.x, player.y - cam.y, playerOpts(t, true));
+        /* v5.63: no MORRO o viajante sobe de verdade — o corpo
+           desenha elevado conforme hillElevAt (0 no chão, 1 no topo),
+           com a sombra plantada no chão onde ele pisa */
+        var pelev = hillElevAt(player.x, player.y);
+        if (pelev > 0) { ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.beginPath(); ctx.ellipse(player.x - cam.x, player.y - cam.y + 14, 13, 4.5, 0, 0, 7); ctx.fill(); }
+        drawPerson(ctx, player.x - cam.x, player.y - cam.y - pelev * 15, playerOpts(t, true));
       }
     } else if (e.tree) {
       drawTree(ctx, e.tree[0] - cam.x, e.tree[1] - cam.y, t, e.ti);
+    } else if (e.banco) {
+      drawBancoPraca(ctx, { x: e.banco.x - cam.x, y: e.banco.y - cam.y, w: e.banco.w, h: e.banco.h, face: e.banco.face });
+    } else if (e.barraca) {
+      drawBarraca(ctx, { x: e.barraca.x - cam.x, y: e.barraca.y - cam.y, w: e.barraca.w, h: e.barraca.h, seed: e.barraca.seed });
+    } else if (e.poco) {
+      drawPoco(ctx, { x: PRACA_POCO.x - cam.x, y: PRACA_POCO.y - cam.y, w: PRACA_POCO.w, h: PRACA_POCO.h, cx: PRACA_POCO.cx - cam.x, cy: PRACA_POCO.cy - cam.y });
+    } else if (e.mesa) {
+      drawMesaDama(ctx, { cx: PRACA_MESA.cx - cam.x, cy: PRACA_MESA.cy - cam.y });
+    } else if (e.arvoreCor) {
+      drawColorTree(ctx, e.arvoreCor.x - cam.x, e.arvoreCor.y - cam.y, t, e.arvoreCor);
+    } else if (e.cachoeira) {
+      drawWaterfall(ctx, 700 - cam.x, 4352 - cam.y, t);
+    } else if (e.portaoVila) {
+      drawGateLeaves(ctx, 2458 - cam.y);
+    } else if (e.ancestral) {
+      drawGiantTree(ctx, 420 - cam.x, 4880 - cam.y, t);
+    } else if (e.soldado) {
+      /* v5.61: soldado da portaria — túnica cinza-aço com vivos
+         dourados, um de espada e outro de escudo em cada portão */
+      var sd2 = e.soldado;
+      var sdx = player.x - sd2.x, sdy = player.y - sd2.y;
+      var sdir = (Math.abs(sdx) > Math.abs(sdy)) ? (sdx < 0 ? "left" : "right") : (sdy < 0 ? "up" : "down");
+      drawPerson(ctx, sd2.x - cam.x, sd2.y - cam.y, {
+        tunic: "#54626e", trim: "#e0aa4e", hair: "#2c1c10", hairStyle: "curto", skin: "#e8b98a",
+        moving: false, walk: 0, idle: t * 2 + sd2.x * 0.05,
+        face: sdir === "left" ? -1 : (sdir === "right" ? 1 : 0), dir: sdir,
+        gear: sd2.arma === "escudo"
+          ? { sword: false, shield: true, bow: false, dual: false, torch: false }
+          : { sword: true, shield: false, bow: false, dual: false, torch: false },
+        shieldUp: false, shieldRaise: 0, atkP: -1
+      });
     } else if (e.remoto) {
       /* v3.7: remoto desenhado com a MESMA drawPerson do jogador/NPCs,
          a partir da aparência que ele mandou no handshake.
@@ -9767,7 +12086,10 @@ function draw(now) {
         ropts.gear = null; ropts.shieldUp = false; ropts.atkP = -1;
         drawBoatRigOpts(ctx, rm.x - cam.x, rm.y - cam.y, t, ropts, (typeof rm.barcoDir === "number" && rm.barcoDir) ? rm.barcoDir : (rm.dir === "left" ? -1 : 1));
       } else {
-        drawPerson(ctx, rm.x - cam.x, rm.y - cam.y, ropts);
+        /* v5.63: o remoto também aparece NADANDO no lago da Floresta
+           e ELEVADO no Morro, igual ao jogador local */
+        drawPerson(ctx, rm.x - cam.x, rm.y - cam.y - hillElevAt(rm.x, rm.y) * 15, ropts);
+        if (pointFLake(rm.x, rm.y)) drawSwimFx(ctx, rm.x - cam.x, rm.y - cam.y, t, rm.movendo);
       }
     } else {
       var n = e.npc;
@@ -9780,6 +12102,9 @@ function draw(now) {
       });
     }
   });
+
+  /* v5.63: a cortina d'água por cima de quem cruza atrás dela */
+  if (atrasDaQueda) drawWaterfall(ctx, 700 - cam.x, 4352 - cam.y, t);
 
   drawArrows(ctx, -cam.x, -cam.y);
 
@@ -9884,6 +12209,12 @@ function draw(now) {
     drawSpeechBubble(ctx, player.x - cam.x, player.y - cam.y - 40, meuBalao.texto);
   }
 
+  /* v5.61: o balãozinho do soldado da portaria enquanto ele fala
+     (a conversa da portaria da Floresta e o aviso dos bloqueados) */
+  if (portariaBalao && performance.now() < portariaBalao.ate) {
+    drawSpeechBubble(ctx, portariaBalao.x - cam.x, portariaBalao.y - cam.y - 40, portariaBalao.texto);
+  }
+
   /* v3.7: plaquinha dos moradores REMOTOS online, no mesmo estilo da
      plaquinha do morador logado (só o @, desde a v5.2). Desenhadas ANTES do
      applyDayNight, então à noite seguem a mesma escuridão do resto. */
@@ -9923,6 +12254,8 @@ function draw(now) {
     drawLabel(ctx, n2.x - cam.x, n2.y - cam.y - 34, n2.name, n2.role + (n2.lv ? " · LV " + n2.lv : ""), !talked[n2.id] || n2.id === "kimberling");
   } else if (nearest && (nearest.kind === "place" || nearest.kind === "enter" || nearest.kind === "shop")) {
     drawLabel(ctx, nearest.ref.x - cam.x, nearest.ref.y - cam.y - 16, nearest.ref.name, nearest.ref.who, false);
+  } else if (nearest && (nearest.kind === "soldado" || nearest.kind === "bioma")) {
+    drawLabel(ctx, nearest.ref.x - cam.x, nearest.ref.y - cam.y - 26, "Portaria da " + nearest.ref.nome, nearest.ref.bloqueado ? "Bioma bloqueado — os soldados guardam a entrada" : "Soldados de Emberule", false);
   } else if (nearest && nearest.kind === "boat") {
     drawLabel(ctx, boat.x - cam.x, boat.y - cam.y - 26, "Barquinho do Píer", "Toque em NAVEGAR para embarcar", false);
   }
@@ -9933,6 +12266,10 @@ function draw(now) {
 /* ---------- minimapa ---------- */
 function drawMinimap() {
   if (interiorOpen && curInt) {
+    /* v5.62: a CAVERNA é segredo ATÉ no minimapa do interior — quem
+       está lá dentro vê só o escuro, sem planta, sem título, sem
+       pontinho: ela não aparece no minimapa de jeito nenhum */
+    if (curPlace && curPlace.id === "caverna") { mm.fillStyle = "#0b0906"; mm.fillRect(0, 0, 296, 208); return; }
     mm.fillStyle = "#171008"; mm.fillRect(0, 0, 296, 208);
     mm.fillStyle = curInt.wall; mm.fillRect(18, 18, 260, 172);
     mm.fillStyle = curInt.floor; mm.fillRect(30, 44, 236, 132);
@@ -9960,6 +12297,57 @@ function drawMinimap() {
    [603, 428, 94, 103], [1068, 428, 94, 103] /* v4.9: as barracas nos lotes do Victor (oeste) e do Leuso (leste) — a praça ficou livre */
   ].forEach(function (b) { mm.fillRect(b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy); });
   HOUSES.forEach(function (h) { mm.fillRect(h.x * sx, h.y * sy, h.w * sx, h.h * sy); });
+  /* v5.61: a ENCRUZILHADA no minimapa — o riacho cortando o sul, a
+     praça e os pisos dos biomas na faixa de baixo.
+     v5.62: a FLORESTA expandida (até y 5080), as faixas compactas dos
+     QUATRO biomas bloqueados, os CAMINHOS (CZ_TRAILS, a mesma lista
+     do chão), o LAGO da cachoeira — e a NÉVOA sobre os bloqueados */
+  mm.fillStyle = "#4c8433"; mm.fillRect(40 * sx, 3320 * sy, 1210 * sx, 2240 * sy); /* v5.63: a Floresta cresceu pra y 5560 */
+  mm.fillStyle = "#8f867a"; mm.fillRect(1330 * sx, 3320 * sy, 425 * sx, 920 * sy);
+  mm.fillStyle = "#463c34"; mm.fillRect(1755 * sx, 3320 * sy, 473 * sx, 920 * sy);
+  mm.fillStyle = "#d9b878"; mm.fillRect(2228 * sx, 3320 * sy, 473 * sx, 920 * sy);
+  mm.fillStyle = "#33402c"; mm.fillRect(2701 * sx, 3320 * sy, 459 * sx, 920 * sy);
+  mm.fillStyle = "#2e4d20"; mm.fillRect(1282 * sx, 4240 * sy, 1918 * sx, 1360 * sy); /* a mata fechada do fundo (v5.63: até y 5600) */
+  mm.fillStyle = "#3f6f8e"; mm.fillRect(0, 2678 * sy, 296, 80 * sy);
+  mm.fillStyle = "#b08d57"; mm.fillRect(560 * sx, 2900 * sy, 640 * sx, 360 * sy);
+  CZ_TRAILS.forEach(function (t) { mm.fillRect(t[0] * sx, t[1] * sy, Math.max(1.4, t[2] * sx), Math.max(1.2, t[3] * sy)); });
+  /* o lago da cachoeira, no contorno IRREGULAR dele, com o anel de
+     areia derivado (v5.63 — a caverna NÃO: segredo) */
+  mm.fillStyle = "#d9c08a"; mm.beginPath();
+  FLAKE_SAND.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+  mm.closePath(); mm.fill();
+  mm.fillStyle = "#3f6f8e"; mm.beginPath();
+  FLAKE.pts.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+  mm.closePath(); mm.fill();
+  /* v5.63: as trilhas pequenininhas da Floresta e o MORRO, no mapinha */
+  mm.strokeStyle = "#b08d57"; mm.lineWidth = 1.3;
+  F_TRAILS.forEach(function (line) {
+    mm.beginPath();
+    line.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+    mm.stroke();
+  });
+  mm.fillStyle = "#679549"; mm.beginPath(); mm.ellipse(HILL.cx * sx, HILL.cy * sy, HILL.rx * sx, HILL.ry * sy, 0, 0, 7); mm.fill();
+  mm.fillStyle = "#7cb457"; mm.beginPath(); mm.ellipse(HILL.tcx * sx, HILL.tcy * sy, HILL.trx * sx, HILL.tryy * sy, 0, 0, 7); mm.fill();
+  /* v5.62 — A NÉVOA DOS BIOMAS BLOQUEADOS (pedido do Rafael): uma
+     camada esfumaçada e esbranquiçada cobrindo INTEIRA a área da
+     Montanha, do Vulcão, do Deserto e do Pântano — nem o piso
+     colorido aparece. Vila, encruzilhada e Floresta seguem visíveis;
+     os pontinhos de moradores/jogador vêm por cima, como sempre */
+  /* v5.63: a névoa lê a FONTE ÚNICA (BIOME_AREAS + biomaBloqueado,
+     de BIOME_GATES) — a mesma que o MAPA GRANDE usa em drawMap:
+     bioma bloqueado fica tampado nos dois mapas, e libera nos
+     dois ao mesmo tempo quando a história liberar */
+  var fogFrnd = mulberry32(31415);
+  BIOME_AREAS.forEach(function (ba) {
+    if (!biomaBloqueado(ba.id)) return;
+    mm.fillStyle = "rgba(233,238,242,.94)"; mm.fillRect(ba.x * sx, ba.y * sy, ba.w * sx, ba.h * sy);
+    for (var fp = 0; fp < 12; fp++) {
+      mm.fillStyle = fp % 2 ? "rgba(255,255,255,.50)" : "rgba(198,210,220,.50)";
+      mm.beginPath();
+      mm.ellipse((ba.x + fogFrnd() * ba.w) * sx, (ba.y + fogFrnd() * ba.h) * sy, (80 + fogFrnd() * 170) * sx, (50 + fogFrnd() * 110) * sy, 0, 0, 7);
+      mm.fill();
+    }
+  });
   mm.fillStyle = "#f5d78a";
   if (!isKingdomNight()) NPCS.forEach(function (n) { /* v3.5: à noite os pontinhos somem — todos dentro de casa */
     mm.beginPath(); mm.arc(n.x * sx, n.y * sy, talked[n.id] ? 2.4 : 3.4, 0, 7); mm.fill();
@@ -10063,6 +12451,29 @@ function drawMap() {
     mctx.drawImage(ground, sx0, sy0, sx1 - sx0, sy1 - sy0,
       w2sX(sx0), w2sY(sy0), (sx1 - sx0) * mv.scale, (sy1 - sy0) * mv.scale);
   }
+  /* v5.63 — A NÉVOA DOS BIOMAS BLOQUEADOS TAMBÉM NO MAPA GRANDE
+     (correção do Rafael: no minimapa a névoa tampava Montanha,
+     Vulcão, Deserto e Pântano, mas aqui o chão aparecia limpo e
+     revelava tudo). É a MESMA cobertura do minimapa, lendo a MESMA
+     fonte de verdade (BIOME_AREAS + biomaBloqueado, de
+     BIOME_GATES): bioma bloqueado fica tampado nos DOIS mapas, e a
+     névoa só sai — dos dois ao mesmo tempo — quando a história
+     liberar o bioma. Os pontinhos e rótulos vêm por cima, como no
+     minimapa. A caverna segue fora dos dois mapas (segredo) */
+  BIOME_AREAS.forEach(function (ba) {
+    if (!biomaBloqueado(ba.id)) return;
+    var fx0 = w2sX(ba.x), fy0 = w2sY(ba.y), fw = ba.w * mv.scale, fh = ba.h * mv.scale;
+    if (fx0 > mapCW || fy0 > mapCH || fx0 + fw < 0 || fy0 + fh < 0) return;
+    mctx.fillStyle = "rgba(233,238,242,.96)";
+    mctx.fillRect(fx0, fy0, fw, fh);
+    var ffrnd = mulberry32(31415);
+    for (var fp2 = 0; fp2 < 26; fp2++) {
+      mctx.fillStyle = fp2 % 2 ? "rgba(255,255,255,.50)" : "rgba(198,210,220,.50)";
+      mctx.beginPath();
+      mctx.ellipse(fx0 + ffrnd() * fw, fy0 + ffrnd() * fh, (60 + ffrnd() * 150) * mv.scale + 6, (40 + ffrnd() * 100) * mv.scale + 4, 0, 0, 7);
+      mctx.fill();
+    }
+  });
   /* @ das casas quando o zoom aproxima */
   if (mv.scale >= 0.42) {
     mctx.font = "600 10.5px Spectral, serif"; mctx.textAlign = "center"; mctx.textBaseline = "top";
