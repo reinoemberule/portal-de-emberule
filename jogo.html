@@ -560,6 +560,52 @@
       .dama-info { font-size: 13.5px; line-height: 1.45; color: #d8c49a; margin: 10px 0 2px; min-height: 19px; }
       .dama-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
       .dama-btns .ghost-btn { width: auto; min-height: 44px; padding: 10px 20px; }
+      /* ---------- v5.65 — CONVITE PRA DAMA: a lista de quem está online,
+         o popup de quem é convidado e o selo de espera de quem convidou ---------- */
+      #conviteLista { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; text-align: left; }
+      .convite-row {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(0,0,0,.3); border: 1px solid rgba(224,170,78,.35);
+        border-radius: 10px; padding: 8px 12px;
+      }
+      .convite-quem { flex: 1; min-width: 0; font-size: 15.5px; color: #f3e6c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .convite-quem b { color: #f5d78a; }
+      .convite-at { color: #cdb287; font-size: 13px; }
+      .convite-indisp { font-size: 12.5px; color: #a98f5f; font-style: italic; flex: none; }
+      .convite-btn { width: auto; min-height: 40px; padding: 8px 16px; font-size: 13px; flex: none; }
+      /* o popup do convidado NÃO é modal: sem véu, sem travar o jogo —
+         ele flutua no centro e o convidado aceita, recusa ou ignora */
+      #convitePopup {
+        display: none; position: fixed; z-index: 14;
+        left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: min(92vw, 380px); padding: 20px 22px 18px; text-align: center;
+        background: linear-gradient(180deg, #2a1d0e, #1d1308);
+        border: 1px solid rgba(224,170,78,.85); border-radius: 14px;
+        box-shadow: 0 24px 70px rgba(0,0,0,.7), inset 0 0 60px rgba(224,170,78,.06);
+      }
+      #convitePopup.show { display: block; animation: conviteIn .18s ease; }
+      @keyframes conviteIn { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+      #convitePopupTexto { font-size: 18px; line-height: 1.45; margin: 0; color: #f3e6c8; }
+      .convite-popup-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+      .convite-popup-btns .big-btn { margin-top: 0; padding: 12px 26px; min-height: 50px; font-size: 16px; }
+      .convite-popup-btns .ghost-btn { width: auto; min-height: 50px; padding: 12px 22px; }
+      /* o selo discreto de quem convidou: "aguardando resposta", com cancelar */
+      #conviteEspera {
+        display: none; position: fixed; z-index: 13;
+        left: 50%; transform: translateX(-50%);
+        bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        align-items: center; gap: 10px; max-width: 92vw;
+        padding: 7px 7px 7px 14px; font-size: 14px;
+      }
+      #conviteEspera.show { display: flex; }
+      #conviteEsperaTexto { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #conviteCancelar {
+        cursor: pointer; flex: none; min-height: 34px; padding: 6px 13px;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .04em;
+        color: #f5d78a; background: rgba(0,0,0,.35);
+        border: 1px solid rgba(224,170,78,.55); border-radius: 8px;
+      }
+      #conviteCancelar:active { transform: scale(.96); }
       .flame-mark { width: 54px; height: 54px; margin: 0 auto 6px; }
       .ver-badge {
         display: inline-block; margin-top: 16px;
@@ -1840,6 +1886,36 @@
       </div>
     </div>
 
+    <!-- v5.65 — CONVITE PRA DAMA: a lista de quem está online na sala -->
+    <div class="overlay hidden" id="conviteOverlay">
+      <div class="scroll-card dama-card">
+        <div class="fish-head">
+          <div class="fish-title">Convidar pra Dama</div>
+          <button class="icon-btn" id="conviteClose" aria-label="Fechar a lista de convites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p id="conviteStatus" class="dama-info"></p>
+        <div id="conviteLista"></div>
+        <p class="dama-info">Quem aceitar vai com você pra mesa da praça: você joga de Claras e o convidado, de Escuras.</p>
+      </div>
+    </div>
+
+    <!-- v5.65 — o popup que sobe na tela de quem foi convidado (não trava o jogo) -->
+    <div id="convitePopup" role="dialog" aria-label="Convite para jogar dama">
+      <p id="convitePopupTexto"></p>
+      <div class="convite-popup-btns">
+        <button class="big-btn" id="conviteAceitar">ACEITAR</button>
+        <button class="ghost-btn" id="conviteRecusar">RECUSAR</button>
+      </div>
+    </div>
+
+    <!-- v5.65 — o selo discreto de quem convidou, enquanto espera a resposta -->
+    <div class="chip" id="conviteEspera">
+      <span id="conviteEsperaTexto"></span>
+      <button id="conviteCancelar">Cancelar</button>
+    </div>
+
     <div class="overlay hidden" id="fishing">
       <div class="fish-card">
         <div class="fish-head">
@@ -2021,6 +2097,8 @@
           <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
           <span>Manequim da casa</span><span>Dentro de qualquer casa, aproxime-se do <b>manequim de madeira</b> e toque em <b>VER</b>: ele guarda a ficha do morador dono da casa — nome, @, cargo e nível aparecem no cartão do morador. Vale pra visitante e pra morador logado, em todas as casas</span>
           <span>Navegar</span><span>No fim do píer, toque em <b>NAVEGAR</b> para embarcar; guie o barco pelo lago e volte ao píer para desembarcar</span>
+          <span>Cachoeira da Floresta</span><span>No fundo da <b>Floresta</b>, o platô do laguinho, no topo da cachoeira, se alcança pela <b>corda</b> da face leste do maciço. Lá em cima, junto da beira da queda, o botão vira <b>PULAR</b>: você se joga da cachoeira num mergulho animado e cai no <b>lago</b> lá embaixo, com splash e já nadando. É o atalho pra descer, e quem estiver por perto no online vê a queda inteira. A corda continua lá pra subir e descer normalmente, e atrás da queda segue escondida a entrada da caverna</span>
+          <span>O dragão da praça</span><span>De tempos em tempos, sem aviso e sem hora marcada, a <b>sombra de um dragão enorme</b> cruza a <b>Praça da Encruzilhada</b>, cada vez vindo de um rumo diferente, com o som grave das asas batendo. É um evento só, ao mesmo tempo pra <b>todo mundo que estiver no reino</b>: quem estiver por perto vê e ouve a mesma passagem, junto. A sombra não machuca ninguém, é só o sinal de que algo grande sobrevoou Emberule</span>
           <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos na sua conta de morador e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora pra encomenda e cada encomenda completa vale <b>+80 XP</b> de pescador. Todo peixe que <b>não</b> entra numa encomenda vai pro seu <b>cesto</b> — e cesto cheio vira <b>moeda</b> na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça (veja a linha Moedas e compras). E o <b>Dourado de Magnus</b> virou <b>troféu</b> — ele <b>não</b> entra no cesto e <b>não</b> se vende: quem fisga ganha o <b>peixinho dourado</b> com o contador de capturas dentro da plaquinha do @, em cima do arroba e centralizado, na vila e no online, pros outros moradores verem; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
           <span>Moedas e compras</span><span>O reino tem <b>uma moeda só: Moedas</b> — o saldo fica no <b>topo esquerdo da tela</b>, logo abaixo dos corações da vida, e salvo no seu @. E moeda só se ganha de <b>um jeito</b>: <b>vendendo peixe</b>. Todo peixe pescado que não entra numa Encomenda da Kim vai pro seu <b>cesto</b>; na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça, você vende o cesto por espécie (Lambari 2 · Tilápia 3 · Carpa 5 · Truta 5 · Bagre 6 · Traíra 10 · Lúcio 14 moedas). O <b>Dourado de Magnus</b> é troféu: não entra no cesto e não se vende. Com as moedas dá pra comprar <b>flechas</b> na <b>Barraca de Bugigangas</b>, na quadra oeste ao norte da praça (siga a trilhinha de pedra): <b>1 flecha por 10 moedas · 10 flechas por 90 · 20 flechas por 170</b> — flecha é contável: cada tiro de arco gasta 1, e sem flecha o arco não atira. E a <b>espada</b> se compra na <b>forja</b>, por <b>500 moedas</b></span>
           <span>Seu progresso</span><span>Logado como morador, <b>todo o seu progresso fica salvo na sua conta</b>: o personagem e a aparência, as moedas, a mochila e os equipamentos conquistados, as mãos equipadas, o nível e o XP de pescador, os recordes, o Livro dos Peixes, os troféus do Dourado e o andamento das missões (o Escudo do Lago e as Encomendas da Kim). Ele <b>acompanha você em qualquer aparelho ou navegador</b> — e no PC também: é só entrar com o seu @ e a sua senha que você continua exatamente de onde parou. Como <b>visitante</b>, sem conta, o progresso fica salvo só neste aparelho</span>
@@ -2366,14 +2444,36 @@ var LAKE = { cx: 1600, cy: 950, rx: 240, ry: 170, ring: 24 };
    sai-se pela margem; a caverna atrás da queda segue acessível
    pela faixa de terra ao norte do lago, como sempre. Não dá pra
    navegar nem pescar nele (é outro lago, longe do píer). */
-var FLAKE = { cx: 700, cy: 4660, ring: 24, pts: [
-  [648, 4548], [700, 4538], [752, 4544], [812, 4572], [856, 4618], [876, 4668],
-  [848, 4706], [864, 4750], [800, 4776], [738, 4766], [690, 4796], [624, 4784],
+/* v5.67 — EMENDA LAGO–CANAL REFEITA DO JEITO CERTO (o Rafael viu
+   a v5.66 e achou horrível: era uma faixa de água DESENHADA POR
+   CIMA do anel de areia). A faixa SAIU — nada é desenhado por cima
+   de nada: a FORMA DA ÁGUA do lago é que mudou. A margem leste do
+   FLAKE agora tem um LOBO (os vértices de índice 5–10, listados em
+   FLAKE.neck) que avança pelo canal do riacho e ABRAÇA a boca dele:
+   o contorno da água desce pela margem norte do canal, cruza o
+   canal numa seção reta logo depois do 2º ponto do STREAM (906,4740)
+   e volta pela margem sul — lago e canal viram UM CORPO DE ÁGUA SÓ
+   no mesmo polígono contínuo, sem remendo e sem camada extra.
+   E a AREIA acompanha a regra: o anel FLAKE_SAND deriva do contorno
+   NOVO, mas nos vértices do lobo o anel é ZERO (o ponto da areia é o
+   próprio ponto da água) — areia de margem só no contorno EXTERNO
+   do corpo fundido, NUNCA na junção. Resultado conferido por teste
+   geométrico ponto a ponto: na junção não há NENHUM ponto seco —
+   tudo água contínua (nadável no lago/lobo, piso molhado no canal).
+   O riacho segue desenhado ANTES do lago, como sempre, e a água
+   dele encosta na água do lobo sem areia no meio */
+var FLAKE = { cx: 700, cy: 4660, ring: 24, neck: [5, 6, 7, 8, 9, 10], pts: [
+  [648, 4548], [700, 4538], [752, 4544], [812, 4572], [856, 4618],
+  [874, 4680], [899, 4699], [924, 4720], [888, 4760], [865, 4737], [842, 4714],
+  [864, 4750], [800, 4776], [738, 4766], [690, 4796], [624, 4784],
   [566, 4740], [538, 4680], [556, 4620], [528, 4584], [574, 4558], [612, 4566]
 ] };
-var FLAKE_SAND = FLAKE.pts.map(function (p) {
+var FLAKE_SAND = FLAKE.pts.map(function (p, i) {
+  /* v5.67: nos vértices do lobo da emenda (FLAKE.neck) o anel é 0 —
+     a areia NÃO entra na junção lago–canal */
+  var ring = FLAKE.neck.indexOf(i) >= 0 ? 0 : FLAKE.ring;
   var dx = p[0] - FLAKE.cx, dy = p[1] - FLAKE.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-  return [Math.round(FLAKE.cx + dx * (1 + FLAKE.ring / d)), Math.round(FLAKE.cy + dy * (1 + FLAKE.ring / d))];
+  return [Math.round(FLAKE.cx + dx * (1 + ring / d)), Math.round(FLAKE.cy + dy * (1 + ring / d))];
 });
 /* v5.63 — A NASCENTE (o laguinho no topo da cachoeira): MESMO
    tamanho e MESMA posição do laguinho que substituiu o buraco
@@ -2405,6 +2505,46 @@ function pointInPoly(x, y, pts) {
   return inside;
 }
 function pointFLake(x, y) { return pointInPoly(x, y, FLAKE.pts); }
+/* v5.64 — O RIACHO DO LAGO DA CACHOEIRA (pedido do Rafael): um
+   riacho que SAI do lago da cachoeira (pela margem leste), serpenteia
+   pelo terreno em CURVAS largas — nada de canal reto — e vai acabar
+   ATRÁS DA CACHOEIRA: a ponta norte do curso encosta no pé da queda
+   e some sob a cortina d'água, na região da gruta (sem virar uma
+   segunda entrada da caverna: o riacho é só visual e caminhável, a
+   colisão da gruta e o acesso por trás da queda seguem intactos).
+   Cada ponto é [x, y, meia-largura] e a LARGURA VARIA ao longo do
+   curso (estreita a 9, alarga a 22) como um riacho natural. É RASO:
+   NÃO colide — dá pra pisar dentro dele (o passo vira splash, como
+   no lago: ver player.wade em update) e atravessar livre. Desenho
+   (buildGround, com leito de areia derivado) e minimapa leem
+   desta lista; a curva suave é Catmull-Rom sobre estes pontos. */
+var STREAM = [
+  [838, 4678, 15], [906, 4740, 20], [952, 4712, 13], [968, 4640, 22], [946, 4568, 12],
+  [992, 4510, 18], [934, 4466, 11], [856, 4456, 17], [778, 4468, 12], [714, 4450, 9]
+];
+/* v5.66 — EMENDA RIACHO–LAGO: a boca do riacho AVANÇOU pra dentro
+   da água do lago (o 1º ponto saiu de 860,4692 pra 838,4678, já
+   dentro do contorno do FLAKE) — assim o teste pointStream cobre
+   TODA a faixa da junção (a antiga boca parava na margem e sobrava
+   uma faixa de areia seca entre as duas águas).
+   v5.67 — A EMENDA MUDOU DE NATUREZA (correção do Rafael: a faixa
+   de água redesenhada POR CIMA da areia na v5.66 ficou horrível e
+   SAIU): agora quem se funde é a GEOMETRIA — o FLAKE ganhou um
+   lobo na margem leste que abraça a boca do canal (ver o bloco do
+   FLAKE, acima), e o anel de areia tem largura ZERO nos vértices
+   do lobo. Nenhuma camada é desenhada por cima de nada: é um
+   corpo de água só, na forma da água */
+function pointStream(x, y) {
+  for (var i = 0; i < STREAM.length - 1; i++) {
+    var ax = STREAM[i][0], ay = STREAM[i][1], bx = STREAM[i + 1][0], by = STREAM[i + 1][1];
+    var dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    var tt = l2 > 0 ? clamp(((x - ax) * dx + (y - ay) * dy) / l2, 0, 1) : 0;
+    var ex = ax + dx * tt - x, ey = ay + dy * tt - y;
+    var hw = STREAM[i][2] + (STREAM[i + 1][2] - STREAM[i][2]) * tt;
+    if (ex * ex + ey * ey <= hw * hw) return true;
+  }
+  return false;
+}
 function polyPath(c, pts) {
   c.beginPath();
   c.moveTo(pts[0][0], pts[0][1]);
@@ -2583,20 +2723,159 @@ SOLIDS.push({ x: 1250, y: 3304, w: 32, h: 2256 });         /* lateral leste da f
    update). O lago da cachoeira fica logo ao sul do maciço.
    v5.63 — O TOPO VIRA LUGAR DE VERDADE (refino do Rafael): o platô
    do maciço (x 492–908, y 4218–4332, em volta do laguinho) agora é
-   CAMINHÁVEL — mas a encosta é íngreme e colide por todos os
-   lados: só se chega lá em cima pela CORDA da face leste (a
-   interação "corda", ver findNearest/escalarCorda), e é por ela
-   que se desce também. Os sólidos abaixo são o ANEL da encosta
-   (crista norte, flancos oeste/leste e a face sul) + o teto de
-   pedra da gruta, que impede descer do platô pra dentro da gruta
+   CAMINHÁVEL — mas a encosta é íngreme e colide por todos os lados.
+   v5.64 — CORREÇÃO DO RAFAEL: a CORDA saiu daqui (ela é do MORRO DO
+   SUL — ver HILL) e a subida ao platô voltou a ser por TRILHA/RAMPA
+   caminhável: a CLIFF_RAMP serpenteia pela face sul-leste e é por
+   ela que se sobe ANDANDO até o platô do laguinho (e se desce de
+   volta, pelo mesmo caminho). Os sólidos abaixo são o ANEL da
+   encosta (crista norte, flancos oeste/leste e a face sul) + o teto
+   de pedra da gruta, que impede descer do platô pra dentro da gruta
    pelo lábio da queda. A água do laguinho colide à parte (o teste
-   do polígono POND_MID, em collide). */
+   do polígono POND_MID, em collide). Na colisão, os sólidos da face
+   sul (CLIFF_FACE) NÃO valem sobre a faixa da rampa (cliffRampAt) —
+   fora dela, a encosta segue intransponível.
+   v5.66 — NOVA CORREÇÃO DO RAFAEL (nesta rodada): a TRILHA/RAMPA
+   SAIU de vez — sem trilha de subida no maciço, a encosta volta a
+   colidir por TODOS os lados (a exceção da CLIFF_FACE sobre a
+   rampa foi REMOVIDA de collide) — e a CORDA VOLTOU ao maciço,
+   como era na v5.63: corda na FACE LESTE (CLIFF_ROPE_BASE/TOP,
+   logo abaixo), com a mesma interação Subir/Descer das cordas e a
+   ANIMAÇÃO DE ESCALADA contínua (sem teleporte — ver
+   escalarCorda/update, que vale pras DUAS cordas do jogo). */
 SOLIDS.push({ x: 460, y: 4200, w: 480, h: 18 });           /* crista norte do maciço */
 SOLIDS.push({ x: 460, y: 4218, w: 32, h: 222 });           /* flanco oeste */
 SOLIDS.push({ x: 908, y: 4218, w: 32, h: 222 });           /* flanco leste */
-SOLIDS.push({ x: 492, y: 4332, w: 160, h: 108 });          /* face sul, oeste da gruta */
-SOLIDS.push({ x: 748, y: 4332, w: 160, h: 108 });          /* face sul, leste da gruta */
+var CLIFF_FACE = [];
+CLIFF_FACE.push({ x: 492, y: 4332, w: 160, h: 108 });      /* face sul, oeste da gruta */
+CLIFF_FACE.push({ x: 748, y: 4332, w: 160, h: 108 });      /* face sul, leste da gruta */
+CLIFF_FACE.forEach(function (s) { SOLIDS.push(s); });
 SOLIDS.push({ x: 652, y: 4296, w: 96, h: 44 });            /* teto de pedra da gruta */
+/* v5.66 — A CORDA DO MACIÇO DA CACHOEIRA (de volta, como na
+   v5.63 — pedido do Rafael nesta rodada): na FACE LESTE do
+   maciço. A base fica na terra a leste do paredão (972,4380 —
+   fora do flanco leste, que termina em x 940, em chão livre da
+   mata) e o topo ancora no beiral leste do platô (896,4300),
+   pertinho do laguinho. A linha da corda cruza o flanco na
+   diagonal — mas só se atravessa ESCALANDO (a animação move o
+   personagem por cima da colisão, ver update): andando, o
+   flanco e a face seguem parede por todos os lados.
+   cliffElevAt: 1 no platô; ao longo da linha da corda (bem
+   colado nela), a fração da subida — é o que faz o corpo subir
+   suave no desenho, no jogador local e nos remotos */
+var CLIFF_ROPE_BASE = [972, 4380];   /* o pé da corda, na terra a leste do maciço */
+var CLIFF_ROPE_TOP = [896, 4300];    /* o beiral leste do platô, onde a corda ancora */
+function ropeFracAt(x, y, base, top, maxD) {
+  var dx = top[0] - base[0], dy = top[1] - base[1], l2 = dx * dx + dy * dy;
+  var tt = l2 > 0 ? clamp(((x - base[0]) * dx + (y - base[1]) * dy) / l2, 0, 1) : 0;
+  var ex = base[0] + dx * tt - x, ey = base[1] + dy * tt - y;
+  return (ex * ex + ey * ey <= maxD * maxD) ? tt : -1;
+}
+function cliffElevAt(x, y) {
+  if (x > 492 && x < 908 && y > 4218 && y < 4332) return 1;   /* o platô do laguinho */
+  var t = ropeFracAt(x, y, CLIFF_ROPE_BASE, CLIFF_ROPE_TOP, 9);
+  return t >= 0 ? t : 0;
+}
+
+/* v5.67 — O PULO DA CACHOEIRA (pedido novo do Rafael): no topo da
+   cachoeira, junto do lábio da queda, a interação PULAR joga o
+   personagem numa QUEDA ANIMADA até o lago lá embaixo — o atalho
+   divertido pra descer (a corda segue existindo pra subir/descer
+   normalmente, e a travessia atrás da queda e a entrada da caverna
+   NÃO mudam: o gatilho da gruta é desligado durante o pulo, porque
+   a trajetória cruza a faixa atrás da cortina em pleno voo).
+   · LIP: o lábio da queda (700,4346) — o ponto de onde ele se joga,
+     logo ao sul do teto da gruta, no vão entre as duas CLIFF_FACE
+   · LAND: o ponto de pouso no lago (700,4592), bem dentro da água
+     do FLAKE (conferido por teste geométrico)
+   · O gatilho (findNearest): estar NO PLATÔ (retângulo do
+     cliffElevAt), na metade sul dele (y > 4286, a metade da queda)
+     e a até 105px do lábio — as faixinhas pisáveis dos dois lados
+     do teto da gruta entram com folga (conferido por varredura
+     geométrica da colisão: pontos pisáveis dos dois lados) */
+var WFALL_LIP = [700, 4346];
+var WFALL_LAND = [700, 4592];
+var WFALL_DUR = 1.3;   /* duração total do pulo (corrida + queda), em segundos */
+/* os respingos do mergulho (do jogador local e dos remotos que
+   pulam): anéis e gotinhas que nascem no ponto do pouso e somem
+   em ~0,7s — desenhados ao vivo em draw, relógio em update */
+var splashFx = [];
+
+/* ============================================================
+   v5.68 — O EVENTO DO DRAGÃO NA PRAÇA DA ENCRUZILHADA (pedido do
+   Rafael): de tempos em tempos, em intervalos BEM IRREGULARES
+   (ninguém prevê a próxima), a SOMBRA DE UM DRAGÃO GRANDE cruza a
+   praça da mesa de dama — silhueta com asas batendo, numa DIREÇÃO
+   DIFERENTE a cada passagem, com o SOM grave das asas pra quem
+   estiver perto. É evento ÚNICO E SINCRONIZADO PELA SALA (correção
+   do Rafael: NADA de evento local por cliente): quem dispara
+   transmite os parâmetros pelo canal de ações da sala (o mesmo do
+   portão e da dama, sem mexer no relay) — direção, centro, instante
+   (t0) e duração — e TODOS os clientes presentes desenham a MESMA
+   sombra, na mesma posição a cada instante (a posição é função
+   determinística do relógio, não chega quadro a quadro). O estado
+   também viaja no campo dg das posições/roster (o mesmo reforço
+   contínuo do portão e da dama): quem ENTRA no meio da passagem
+   adota o evento em andamento e já vê a sombra dali em diante.
+   Quem recebe uma passagem REARMA o próprio relógio pra longe —
+   a sala inteira espaça as passagens, sem dragão emendando no
+   outro. Sem a sala (visitante solo), o relógio local dispara a
+   passagem só neste aparelho — não há ninguém pra sincronizar.
+   A sombra é SÓ sombra e som: nenhuma colisão, nenhum sólido,
+   nenhuma interferência em dama, bancos, poço ou circulação */
+var dragao = { ang: 0, t0: 0, dur: 0, cx: 880, cy: 3080, beat: -1 };
+var dragaoTimer = 150 + Math.random() * 210; /* a primeira passagem chega entre ~2,5 e ~6 min depois de entrar — sem aviso e sem padrão */
+function dragaoAtivo(nowMs) { return dragao.dur > 0 && nowMs - dragao.t0 >= 0 && nowMs - dragao.t0 <= dragao.dur; }
+/* a posição da sombra num instante qualquer: função pura dos
+   parâmetros do evento (centro, ângulo, t0, duração) — por isso
+   TODOS os clientes desenham a sombra exatamente no mesmo lugar */
+function dragaoPos(nowMs) {
+  if (!dragaoAtivo(nowMs)) return null;
+  var el = (nowMs - dragao.t0) / dragao.dur;              /* 0..1 na travessia */
+  var elSec = (nowMs - dragao.t0) / 1000;
+  var dx = Math.cos(dragao.ang), dy = Math.sin(dragao.ang);
+  var distT = -1080 + 2160 * el;                          /* entra por um lado da praça e sai pelo outro */
+  var wob = Math.sin(el * Math.PI * 3) * 26;              /* a serpeada leve do voo, igual em todo cliente */
+  return {
+    x: dragao.cx + dx * distT - dy * wob,
+    y: dragao.cy + dy * distT + dx * wob,
+    ang: dragao.ang,
+    flap: Math.sin(elSec / 0.92 * Math.PI * 2)            /* a fase do bater de asas (período de 0,92s — o som bate junto) */
+  };
+}
+function dragaoDisparar() {
+  dragao.ang = Math.random() * Math.PI * 2;               /* direção nova a cada passagem */
+  dragao.t0 = Date.now();
+  dragao.dur = 8200 + Math.random() * 2600;               /* ~8–11s cruzando o céu da praça */
+  dragao.cx = Math.round(880 + (Math.random() - 0.5) * 170);   /* o centro da travessia passeia pela praça (arredondado JÁ no disparo: quem dispara usa EXATAMENTE os valores que transmite — a sombra nasce idêntica em todos os clientes) */
+  dragao.cy = Math.round(3080 + (Math.random() - 0.5) * 130);
+  dragao.beat = -1;
+  dragaoTimer = 260 + Math.random() * 320;                /* a próxima, só daqui a ~4,3–9,7 min (e quem recebe rearma igual) */
+  salaEnviarAcao({ t: "acao", acao: "dragao", local: null, ang: dragao.ang, t0: dragao.t0, dur: dragao.dur, cx: Math.round(dragao.cx), cy: Math.round(dragao.cy) });
+}
+function dragaoAdotar(o) {
+  if (!o || typeof o.t0 !== "number" || typeof o.ang !== "number" || typeof o.dur !== "number") return;
+  var agora = Date.now();
+  if (agora - o.t0 > o.dur + 1500) return;                /* já acabou (folga pro relógio alheio) */
+  if (dragaoAtivo(agora) && dragao.t0 >= o.t0) return;   /* já estou nesta passagem (ou numa mais nova) */
+  dragao.ang = o.ang; dragao.t0 = o.t0; dragao.dur = o.dur;
+  dragao.cx = (typeof o.cx === "number") ? o.cx : 880;
+  dragao.cy = (typeof o.cy === "number") ? o.cy : 3080;
+  dragao.beat = Math.floor((agora - o.t0) / 920);         /* o som entra no ritmo da passagem, sem repetir batida velha */
+  dragaoTimer = 260 + Math.random() * 320;                /* quem testemunhou não dispara outra em seguida: a sala espaça o evento */
+}
+/* o evento em andamento, compactado pro campo dg das posições e
+   do roster — quem entra no meio da passagem adota daqui */
+function dragaoEncode() {
+  if (!dragaoAtivo(Date.now())) return "";
+  return dragao.ang.toFixed(3) + "," + dragao.t0 + "," + Math.round(dragao.dur) + "," + Math.round(dragao.cx) + "," + Math.round(dragao.cy);
+}
+function dragaoDecode(s) {
+  if (typeof s !== "string" || !s) return;
+  var p = s.split(",");
+  if (p.length < 5) return;
+  dragaoAdotar({ ang: parseFloat(p[0]), t0: parseInt(p[1], 10), dur: parseInt(p[2], 10), cx: parseInt(p[3], 10), cy: parseInt(p[4], 10) });
+}
 
 /* v5.62 — A CAVERNA ATRÁS DA CACHOEIRA como "lugar" do sistema de
    interiores: entrar nela é enterInterior(CAVERNA_PLACE), igualzinho
@@ -2640,7 +2919,7 @@ var F_TRAILS = [
   [[620, 4780], [560, 4820], [505, 4855], [452, 4878]],                /* margem sudoeste do lago → ponta da estrada da Árvore Ancestral */
   [[612, 4212], [480, 4240], [360, 4270], [302, 4292], [240, 4254], [198, 4208]], /* trilha da cachoeira → (atravessa a mata) → Acampamento */
   [[880, 3526], [888, 3560], [900, 3600]],                             /* clareira escondida do norte → emenda na trilha do Mirante */
-  [[452, 4900], [492, 5052], [518, 5176], [544, 5292], [576, 5342]]    /* estrada da Árvore Ancestral → base da rampa do Morro */
+  [[452, 4900], [492, 5052], [518, 5176], [540, 5280], [596, 5372], [690, 5452], [792, 5496], [862, 5518]] /* estrada da Árvore Ancestral → contorna o Morro pelo oeste/sul → base da CORDA do Morro (v5.64) */
 ];
 function trailDist(px, py, line) {
   var m = 1e9;
@@ -2650,37 +2929,66 @@ function trailDist(px, py, line) {
 
 /* v5.63 — O MORRO DA FLORESTA (pedido do Rafael): uma montanhinha
    DENTRO da Floresta, na parte de BAIXO (sul) dela — NÃO é o bioma
-   Montanha (que segue bloqueado e pequeno). Dá pra SUBIR de
-   verdade: a trilha de subida (HILL_RAMP) serpenteia pela face
-   oeste até o topo (o platô HILL.t*), um espaço aberto e bonito,
-   com o miolo livre — reservado pros segredos que o Rafael vai
-   plantar lá depois (por ora, nenhum segredo inventado). A
-   ENCOSTA íngreme colide (ver collide): só se entra no morro pela
-   rampa ou já estando no topo. hillElevAt dá a altura 0..1 de um
-   ponto (0 no chão, 1 no topo, o meio na rampa) pro desenho
-   desenhar o viajante elevado enquanto sobe. */
+   Montanha (que segue bloqueado e pequeno). O topo é um espaço
+   aberto e bonito, com o miolo livre — reservado pros segredos que
+   o Rafael vai plantar lá depois (por ora, nenhum segredo
+   inventado).
+   v5.64 — CORREÇÃO DO RAFAEL (a corda era AQUI, não no maciço):
+   · a subida do Morro virou CORDA na face sul — a interação "corda"
+     (findNearest/escalarCorda) leva da base (HILL_ROPE_BASE, na
+     terra ao pé da face sul) ao topo (HILL_ROPE_TOP, no beiral sul
+     do platô), e desce de volta pela mesma corda;
+   · a RAMPA caminhável SAIU: sem a corda, a encosta colide por
+     todos os lados (ver collide) e não se sobe andando;
+   · o contorno do Morro virou IRREGULAR e natural, como o do
+     maciço: a encosta (HILL_SLOPE_PTS) e o topo (HILL_TOP_PTS) são
+     polígonos orgânicos de silhueta variada — nada de elipse
+     certinha e simétrica. Desenho (buildGround), colisão
+     (hillTopAt/hillSlopeAt) e minimapa leem TODOS destes
+     polígonos. hillElevAt dá a altura (1 no topo) pro desenho. */
 var HILL = { cx: 900, cy: 5310, rx: 310, ry: 185, tcx: 900, tcy: 5290, trx: 195, tryy: 108 };
-var HILL_RAMP = [[576, 5342], [648, 5300], [724, 5338], [806, 5296], [862, 5290]];
-function hillTopAt(x, y) { var ex = (x - HILL.tcx) / HILL.trx, ey = (y - HILL.tcy) / HILL.tryy; return ex * ex + ey * ey <= 1; }
-function hillSlopeAt(x, y) { var ex = (x - HILL.cx) / HILL.rx, ey = (y - HILL.cy) / HILL.ry; return ex * ex + ey * ey <= 1; }
-function hillRampAt(x, y) {
-  var best = 1e9, bestT = -1, acc = 0, total = 0, i, lens = [];
-  for (i = 0; i < HILL_RAMP.length - 1; i++) { var l0 = dist(HILL_RAMP[i][0], HILL_RAMP[i][1], HILL_RAMP[i + 1][0], HILL_RAMP[i + 1][1]); lens.push(l0); total += l0; }
-  for (i = 0; i < HILL_RAMP.length - 1; i++) {
-    var ax = HILL_RAMP[i][0], ay = HILL_RAMP[i][1], bx = HILL_RAMP[i + 1][0], by = HILL_RAMP[i + 1][1];
-    var dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
-    var tt = l2 > 0 ? clamp(((x - ax) * dx + (y - ay) * dy) / l2, 0, 1) : 0;
-    var ex = ax + dx * tt - x, ey = ay + dy * tt - y, d = Math.sqrt(ex * ex + ey * ey);
-    if (d < best) { best = d; bestT = (acc + lens[i] * tt) / total; }
-    acc += lens[i];
-  }
-  return best <= 27 ? bestT : -1;
-}
+var HILL_SLOPE_PTS = [
+  [612, 5268], [648, 5180], [724, 5148], [812, 5132], [884, 5146], [958, 5128], [1046, 5152],
+  [1124, 5196], [1196, 5258], [1214, 5336], [1178, 5412], [1092, 5468], [996, 5496], [906, 5512],
+  [812, 5490], [724, 5462], [652, 5408], [606, 5340]
+];
+var HILL_TOP_PTS = [
+  [716, 5262], [752, 5206], [824, 5188], [900, 5180], [972, 5194], [1040, 5214],
+  [1086, 5258], [1092, 5318], [1052, 5362], [978, 5392], [906, 5402], [838, 5388],
+  [766, 5368], [722, 5322]
+];
+var HILL_ROPE_BASE = [900, 5526];   /* o pé da corda, na terra ao sul do Morro */
+var HILL_ROPE_TOP = [900, 5386];    /* o beiral sul do topo, onde a corda ancora */
+function hillTopAt(x, y) { return pointInPoly(x, y, HILL_TOP_PTS); }
+function hillSlopeAt(x, y) { return pointInPoly(x, y, HILL_SLOPE_PTS); }
 function hillElevAt(x, y) {
   if (hillTopAt(x, y)) return 1;
-  var t = hillRampAt(x, y);
+  /* v5.66: ao longo da linha da corda (bem colado nela), a altura
+     é a fração da subida — o corpo sobe suave durante a ANIMAÇÃO
+     DE ESCALADA, sem pulo de altura ao pisar no topo */
+  var t = ropeFracAt(x, y, HILL_ROPE_BASE, HILL_ROPE_TOP, 12);
   return t >= 0 ? t : 0;
 }
+/* v5.66 — AS DUAS CORDAS DO JOGO (a lista ÚNICA que findNearest,
+   escalarCorda e o desenho leem): a do MACIÇO DA CACHOEIRA (face
+   leste, de volta nesta rodada) e a do MORRO DO SUL. As duas
+   sobem/descem com a MESMA animação de escalada contínua */
+var ROPES = [
+  { id: "macico", nome: "maciço da cachoeira", base: CLIFF_ROPE_BASE, top: CLIFF_ROPE_TOP },
+  { id: "morro", nome: "Morro do Sul", base: HILL_ROPE_BASE, top: HILL_ROPE_TOP }
+];
+function pertoDaCorda(x, y) {
+  /* true quando o ponto está NO MEIO de alguma corda (nem na base
+     nem no topo): é a pose de escalada de quem está subindo/descendo
+     — usada pro jogador local (player.climb) e pros REMOTOS, cuja
+     posição chega pelo relay deslizando pela linha da corda */
+  for (var i = 0; i < ROPES.length; i++) {
+    var t = ropeFracAt(x, y, ROPES[i].base, ROPES[i].top, 10);
+    if (t > 0.06 && t < 0.94) return true;
+  }
+  return false;
+}
+function scaledPoly(pts, cx, cy, f) { return pts.map(function (p) { return [cx + (p[0] - cx) * f, cy + (p[1] - cy) * f]; }); }
 
 /* v5.62 — O PORTÃO PRINCIPAL DA VILA (vão x 806–954 em y 2440):
    estado ÚNICO do portão neste aparelho, sincronizado pela sala.
@@ -2779,14 +3087,13 @@ SOLIDS.push({ x: 2875, y: 3306, w: 124, h: 36 });          /* barreira de tronco
    [120, 2900], [150, 3225], [2900, 2900]].forEach(function (p) { bosque.push(p); });
   /* v5.63 — A FAIXA NOVA DO SUL (y 5040–5540): a Floresta cresceu
      mais um pouco pra baixo e o bosque continua denso aqui também —
-     fora do MORRO (encosta alargada), da rampa dele e das trilhas */
+     fora do MORRO (encosta alargada) e das trilhas */
   var bandAdded = 0, tent2 = 0;
   while (bandAdded < 78 && tent2 < 6000) {
     tent2++;
     var nx2 = 66 + frnd() * 1150, ny2 = 5040 + frnd() * 500;
     var hx2 = (nx2 - HILL.cx) / (HILL.rx + 46), hy2 = (ny2 - HILL.cy) / (HILL.ry + 46);
     if (hx2 * hx2 + hy2 * hy2 < 1) continue;
-    if (hillRampAt(nx2, ny2) >= 0) continue;
     var onTr = false;
     for (var fj = 0; fj < F_TRAILS.length; fj++) if (trailDist(nx2, ny2, F_TRAILS[fj]) < 40) { onTr = true; break; }
     if (onTr) continue;
@@ -2801,8 +3108,15 @@ SOLIDS.push({ x: 2875, y: 3306, w: 124, h: 36 });          /* barreira de tronco
 })();
 /* v5.63 — AS ÁRVORES DO MORRO: três no topo, junto às bordas (o
    miolo do platô fica livre, reservado), e outras na encosta e no
-   pé dele — a mata continua em cima do morro, como o Rafael pediu */
-[[770, 5235], [1040, 5260], [980, 5372], [668, 5218], [1152, 5332], [896, 5472], [636, 5410]].forEach(function (t) {
+   pé dele — a mata continua em cima do morro, como o Rafael pediu
+   v5.66 — CORREÇÃO DO PLAYTESTE (Rafael): SAÍRAM duas árvores —
+   a [636,5410], plantada BEM NO MEIO da trilha que contorna o
+   Morro até a base da corda (distância ~3px do eixo da trilha), e
+   a [896,5472], plantada SOBRE a linha da corda da face sul
+   (~4px do eixo da subida). Desenho e colisão saem juntos (as
+   duas nasciam desta lista): a trilha inteira e a subida da
+   corda ficam LIVRES, sem nenhuma árvore sobre o caminho */
+[[770, 5235], [1040, 5260], [980, 5372], [668, 5218], [1152, 5332]].forEach(function (t) {
   TREES.push(t);
   SOLIDS.push({ x: t[0] - 8, y: t[1] - 6, w: 16, h: 14 });
 });
@@ -2864,7 +3178,9 @@ var VW = 0, VH = 0, viewW = 0, viewH = 0, S = 1, DPR = 1;
 var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT: 0, atkT: 0, atkCd: 0, atkDur: 0.20, shieldUp: false, shieldRaise: 0,
   atkHand: "main", nextHand: "main", /* v3.9.2: mão do golpe atual / da próxima vez (duas espadas alternadas) */
   sit: null, sitBench: null, /* v5.10: banco em que está sentado (Salão) e o banco recém-desocupado (graca de colisão pra levantar e sair andando) */
-  lie: null, lieBed: null }; /* v5.19: cama em que está DEITADO (casas dos moradores) e a cama recém-desocupada (graça de colisão, mesma estratégia do sitBench) */
+  lie: null, lieBed: null, /* v5.19: cama em que está DEITADO (casas dos moradores) e a cama recém-desocupada (graça de colisão, mesma estratégia do sitBench) */
+  climb: null, /* v5.66: ESCALADA em andamento numa das cordas (ROPES) — {rope, modo, de, para, t, dur}; enquanto dura, o joystick não anda e a posição desliza contínua da base ao topo (ou o inverso), sincronizada pelo relay */
+  fall: null, fallArc: 0 }; /* v5.67: PULO DA CACHOEIRA em andamento — {t, dur, de, lip, land}; enquanto dura, o joystick não anda e a posição voa contínua do platô ao lago (fallStep); fallArc = a altura do saltinho no desenho (px acima do ponto do chão) */
 /* v4.7 — VIDA DO PERSONAGEM (adendo 2 do Rafael): 3 corações cheios
    por padrão, no topo esquerdo da tela. É a BASE pras batalhas que
    virão: nesta versão NADA tira vida (nenhuma fonte de dano existe),
@@ -3429,7 +3745,9 @@ function playerOpts(t, withGear) {
     moving: player.moving, walk: player.walk, idle: t * 2,
     face: player.dir === "left" ? -1 : (player.dir === "right" ? 1 : 0), dir: player.dir,
     sit: !!player.sit, /* v5.10: pose sentada (bancos do Grande Salão) */
-    lie: !!player.lie /* v5.19: pose DEITADA (cama das casas dos moradores) */
+    lie: !!player.lie, /* v5.19: pose DEITADA (cama das casas dos moradores) */
+    climb: !!player.climb, /* v5.66: pose AGARRADO NA CORDA, escalando (as duas cordas do jogo) */
+    fall: !!player.fall /* v5.67: pose de MERGULHO, no ar do pulo da cachoeira */
   };
   if (withGear) { o.gear = equip; o.shieldUp = player.shieldUp; o.shieldRaise = player.shieldRaise || 0; o.atkP = atkPOf(); o.atkHand = player.atkHand; }
   return o;
@@ -3855,6 +4173,41 @@ function swordSound() {
   src.start(t); src.stop(t + dur + 0.02);
 }
 function stepSound() { pluck(82 + Math.random() * 14, 0.07, 0.10, "sine"); }
+/* v5.68 — A BATIDA DE ASA DO DRAGÃO (o evento da praça): o ar
+   deslocado por uma asa enorme — ruído branco por um lowpass que
+   desce de ~720Hz pra ~140Hz em meio segundo (o whoosh grave da
+   descida da asa), com um baque senoidal fundo (~66→36Hz) por
+   baixo. Um chamado por batida (o ritmo de 0,92s vem do relógio
+   do evento em update, sincronizado com a sombra); o volume v
+   chega pronto pela distância de quem ouve. Como todo som do
+   jogo: mudo com o som desligado (soundOn) e sem contexto (AC) */
+function dragaoAsaSound(v) {
+  if (!AC || !soundOn) return;
+  var t = AC.currentTime;
+  var dur = 0.58;
+  var len = Math.max(1, Math.floor(AC.sampleRate * dur));
+  var buf = AC.createBuffer(1, len, AC.sampleRate);
+  var data = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - (i / len) * 0.6);
+  var src = AC.createBufferSource(); src.buffer = buf;
+  var filt = AC.createBiquadFilter(); filt.type = "lowpass"; filt.Q.value = 0.8;
+  filt.frequency.setValueAtTime(720, t);
+  filt.frequency.exponentialRampToValueAtTime(140, t + 0.5);
+  var g = AC.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.55 * v, t + 0.09);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(filt); filt.connect(g); g.connect(masterGain);
+  src.start(t); src.stop(t + dur + 0.02);
+  var o = AC.createOscillator(), og = AC.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(66, t);
+  o.frequency.exponentialRampToValueAtTime(36, t + 0.42);
+  og.gain.setValueAtTime(0.5 * v, t);
+  og.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+  o.connect(og); og.connect(masterGain);
+  o.start(t); o.stop(t + 0.5);
+}
 /* v5.63 — PASSO NA ÁGUA (pedido do Rafael): caminhando DENTRO da
    água (o lago da Floresta e as partes rasas dele), cada passo vira
    um SPLASH curto — ruído branco por um bandpass que desce de
@@ -5600,6 +5953,48 @@ function buildGround() {
        (drawWaterfall, animada), por cima disto aqui.
        ================================================================ */
     (function () {
+      /* v5.64 — O RIACHO DO LAGO (pedido do Rafael): sai da margem
+         leste do lago, SERPENTEIA em curvas (a linha suave é
+         Catmull-Rom sobre os pontos do STREAM) com a LARGURA
+         VARIANDO ao longo do curso, e a ponta norte some no pé da
+         cachoeira — desenhado ANTES do lago e do maciço, então a
+         boca nasce debaixo da margem do lago e a ponta fica sob a
+         cortina da queda (desenho ao vivo). Leito de areia úmida
+         derivado da mesma curva, um palmo mais largo que a água */
+      (function () {
+        var smp = [];
+        for (var si = 0; si < STREAM.length - 1; si++) {
+          var p0 = STREAM[Math.max(0, si - 1)], p1 = STREAM[si], p2 = STREAM[si + 1], p3 = STREAM[Math.min(STREAM.length - 1, si + 2)];
+          var nst = Math.max(4, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 13));
+          for (var sj = (si === 0 ? 0 : 1); sj <= nst; sj++) {
+            var tt = sj / nst, t2 = tt * tt, t3 = t2 * tt;
+            smp.push([
+              0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * tt + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+              0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * tt + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+              p1[2] + (p2[2] - p1[2]) * tt
+            ]);
+          }
+        }
+        function streamPass(color, extra, alpha) {
+          g.strokeStyle = color; g.globalAlpha = alpha; g.lineCap = "round"; g.lineJoin = "round";
+          for (var i = 0; i < smp.length - 1; i++) {
+            g.lineWidth = Math.max(3, (smp[i][2] + smp[i + 1][2]) + extra);
+            g.beginPath(); g.moveTo(smp[i][0], smp[i][1]); g.lineTo(smp[i + 1][0], smp[i + 1][1]); g.stroke();
+          }
+          g.globalAlpha = 1;
+        }
+        streamPass("#c9b183", 15, 0.9);        /* o leito de areia úmida */
+        streamPass("#3f8fd2", 0, 1);          /* a água, na largura de cada trecho */
+        streamPass("#8fc3e8", -7, 0.55);      /* o fio claro do meio, onde a água corre */
+        /* brilhinhos de corredeira ao longo do curso */
+        g.fillStyle = "rgba(255,255,255,.5)";
+        for (var bi = 3; bi < smp.length - 2; bi += 5) g.fillRect(smp[bi][0] - 3, smp[bi][1] - 1, 6 + (bi % 3) * 2, 2);
+        /* espuminha onde o riacho some no pé da queda */
+        g.fillStyle = "rgba(235,246,255,.5)";
+        g.beginPath(); g.ellipse(714, 4452, 17, 6, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(724, 4460, 11, 4.4, 0, 0, 7); g.fill();
+        g.lineCap = "butt";
+      })();
       /* o lago: anel de areia + água, no contorno irregular do FLAKE */
       g.fillStyle = "#d9c08a";
       polyPath(g, FLAKE_SAND); g.fill();
@@ -5617,6 +6012,13 @@ function buildGround() {
       polyPath(g, FLAKE.pts); g.clip();
       speckle(g, 500, 4510, 410, 320, ["rgba(255,255,255,.20)", "rgba(20,60,120,.18)"], 80, crnd, 4);
       g.restore();
+      /* v5.67 — A EMENDA RIACHO–LAGO NÃO SE DESENHA MAIS AQUI: a
+         faixa de água que a v5.66 pintava POR CIMA do anel de areia
+         SAIU (o Rafael achou horrível). A fusão agora é GEOMETRIA
+         pura: o polígono do FLAKE tem um lobo que abraça a boca do
+         canal e o FLAKE_SAND tem anel ZERO nesse trecho (ver as
+         constantes FLAKE/FLAKE_SAND) — lago e canal são UM corpo
+         de água só desde a forma, sem remendo desenhado por cima */
       /* v5.63 — O MACIÇO REFEITO (refino do Rafael): NADA de bloco
          quadrado de ângulos retos — a rocha agora tem SILHUETA
          IRREGULAR e natural (crista denteada, flancos que avançam
@@ -5625,7 +6027,9 @@ function buildGround() {
          horizontais ondulados, rachaduras verticais, a sombra
          funda sob o beiral do platô e a base escurecida — cara de
          encosta de montanha de verdade, combinando com os sólidos
-         do anel (a subida é só pela corda, desenhada no fim) */
+         do anel (v5.66: a subida é pela CORDA DA FACE LESTE,
+         desenhada no fim deste bloco — a trilha/rampa da v5.64
+         saiu; a corda do Morro do sul segue lá também) */
       (function () {
         var sil = [[458, 4214], [486, 4196], [528, 4206], [566, 4192], [612, 4204], [652, 4194], [700, 4202], [748, 4190], [796, 4202], [842, 4194], [884, 4206], [918, 4198], [942, 4212], [946, 4260], [936, 4310], [944, 4362], [938, 4408], [946, 4442], [880, 4434], [812, 4444], [748, 4436], [700, 4444], [652, 4436], [596, 4444], [540, 4436], [492, 4442], [456, 4436], [452, 4396], [462, 4348], [454, 4296], [464, 4248]];
         var sgr = g.createLinearGradient(0, 4190, 0, 4444);
@@ -5734,68 +6138,101 @@ function buildGround() {
         /* o lábio da queda: a água transbordando pra queda */
         g.beginPath(); g.ellipse(700, 4356, 52, 6, 0, 0, 7); g.fill();
       })();
-      /* v5.63 — A CORDA DA FACE LESTE: é por ela que se sobe ao
-         platô do laguinho (e que se desce) — a interação mora no
-         findNearest/escalarCorda; aqui é o desenho: a estaca e a
-         corda enrolada no beiral, e a corda pendurada face abaixo
-         até a estrada da cachoeira, com nós a cada palmo */
+      /* v5.66 — A CORDA DA FACE LESTE DO MACIÇO (de volta, como
+         na v5.63 — a trilha/rampa em zigue-zague da v5.64 SAIU:
+         sem trilha desenhada na encosta, que volta a ser pedra
+         por todos os lados): a estaca e a corda enrolada no beiral
+         leste do platô, e a corda descendo a face na diagonal até
+         o pé, na terra a leste do paredão — a MESMA linha
+         CLIFF_ROPE_BASE→TOP da interação e da escalada, com nós
+         a cada palmo, no mesmo traço da corda do Morro */
       (function () {
         g.strokeStyle = "#8a6f42"; g.lineWidth = 4; g.lineCap = "round";
-        g.beginPath(); g.moveTo(846, 4322); g.quadraticCurveTo(858, 4312, 866, 4324); g.stroke();
-        g.fillStyle = "#6e4c26"; g.fillRect(848, 4316, 7, 16);
+        g.beginPath(); g.moveTo(890, 4306); g.quadraticCurveTo(896, 4296, 903, 4307); g.stroke();
+        g.fillStyle = "#6e4c26"; g.fillRect(893, 4300, 7, 16);
         g.strokeStyle = "#b99b62"; g.lineWidth = 3.4;
-        g.beginPath(); g.moveTo(850, 4330); g.quadraticCurveTo(854, 4396, 851, 4458); g.stroke();
-        g.beginPath(); g.moveTo(856, 4330); g.quadraticCurveTo(859, 4396, 857, 4458); g.stroke();
+        g.beginPath(); g.moveTo(899, 4312); g.quadraticCurveTo(938, 4342, 970, 4376); g.stroke();
+        g.beginPath(); g.moveTo(905, 4314); g.quadraticCurveTo(942, 4344, 974, 4378); g.stroke();
         g.strokeStyle = "rgba(90,66,30,.8)"; g.lineWidth = 2;
-        for (var ky = 4352; ky < 4452; ky += 25) { g.beginPath(); g.moveTo(848, ky); g.lineTo(859, ky + 2); g.stroke(); }
+        [[918, 4326], [936, 4342], [952, 4358], [964, 4370]].forEach(function (kn) {
+          g.beginPath(); g.moveTo(kn[0] - 3, kn[1]); g.lineTo(kn[0] + 4, kn[1] + 2); g.stroke();
+        });
         g.lineCap = "butt";
         g.fillStyle = "rgba(20,17,12,.3)";
-        g.beginPath(); g.ellipse(854, 4462, 13, 4, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(973, 4382, 13, 4, 0, 0, 7); g.fill();
       })();
     })();
 
     /* ================================================================
        v5.63 — O MORRO DA FLORESTA (sul da mata): a encosta em degraus
-       de grama e terra, a trilha de subida (a MESMA HILL_RAMP da
-       colisão e da altura) serpenteando pela face oeste, e o topo —
-       um platô de grama clara e macia, com pedras e arbustos nas
-       bordas e o MIOLO LIVRE, pronto pros segredos que o Rafael vai
-       plantar aqui depois. As árvores de cima são ao vivo (TREES).
+       de grama e terra e o topo — um platô de grama clara e macia,
+       com pedras e arbustos nas bordas e o MIOLO LIVRE, pronto pros
+       segredos que o Rafael vai plantar aqui depois. As árvores de
+       cima são ao vivo (TREES).
+       v5.64 — CORREÇÃO DO RAFAEL: o contorno do Morro virou
+       IRREGULAR e natural (os polígonos HILL_SLOPE_PTS/HILL_TOP_PTS,
+       os mesmos da colisão — nada de elipse certinha), a trilha de
+       subida SAIU e quem sobe ao topo é a CORDA da face sul,
+       desenhada neste bloco: estaca e corda enrolada no beiral do
+       topo, corda pendurada face abaixo até o pé do morro.
        ================================================================ */
     (function () {
+      /* a sombra projetada do morro, no mesmo contorno irregular */
       g.fillStyle = "rgba(24,40,10,.35)";
-      g.beginPath(); g.ellipse(HILL.cx + 6, HILL.cy + 10, HILL.rx + 8, HILL.ry + 6, 0, 0, 7); g.fill();
+      polyPath(g, scaledPoly(HILL_SLOPE_PTS, HILL.cx - 6, HILL.cy - 10, 1.03)); g.fill();
+      /* a encosta: grama e terra no polígono orgânico da colisão */
       g.fillStyle = "#5d8140";
-      g.beginPath(); g.ellipse(HILL.cx, HILL.cy, HILL.rx, HILL.ry, 0, 0, 7); g.fill();
+      polyPath(g, HILL_SLOPE_PTS); g.fill();
       g.save();
-      g.beginPath(); g.ellipse(HILL.cx, HILL.cy, HILL.rx, HILL.ry, 0, 0, 7); g.clip();
+      polyPath(g, HILL_SLOPE_PTS); g.clip();
       speckle(g, HILL.cx - HILL.rx, HILL.cy - HILL.ry, HILL.rx * 2, HILL.ry * 2, ["rgba(24,52,14,.3)", "rgba(120,180,90,.3)"], 260, crnd, 4);
+      /* manchas de terra batida e rocha aflorando na encosta íngreme */
+      speckle(g, HILL.cx - HILL.rx, HILL.cy - HILL.ry, HILL.rx * 2, HILL.ry * 2, ["rgba(122,96,58,.35)", "rgba(125,118,107,.4)"], 70, crnd, 6);
       g.restore();
       g.fillStyle = "#679549";
-      g.beginPath(); g.ellipse(HILL.cx, HILL.cy - 8, HILL.rx * 0.82, HILL.ry * 0.8, 0, 0, 7); g.fill();
-      /* degraus da encosta sul: arcos de sombra que dão a altura */
-      g.strokeStyle = "rgba(30,50,16,.35)"; g.lineWidth = 5; g.lineCap = "round";
+      polyPath(g, scaledPoly(HILL_SLOPE_PTS, HILL.cx, HILL.cy - 8, 0.82)); g.fill();
+      /* degraus da encosta: o próprio contorno encolhido, em sombra —
+         anéis orgânicos que acompanham a silhueta e dão a altura */
+      g.strokeStyle = "rgba(30,50,16,.35)"; g.lineWidth = 5; g.lineJoin = "round";
       [0.93, 0.8, 0.67].forEach(function (f) {
-        g.beginPath(); g.ellipse(HILL.cx, HILL.cy - 8, HILL.rx * f, HILL.ry * (f + 0.02), 0, Math.PI * 0.18, Math.PI * 0.82); g.stroke();
+        polyPath(g, scaledPoly(HILL_SLOPE_PTS, HILL.cx, HILL.cy - 8, f)); g.stroke();
       });
-      g.lineCap = "butt";
-      /* a trilha de subida, no mesmo traçado da colisão, com o
-         acabamento de terra batida texturizada do trailPath */
-      trailPath(HILL_RAMP, 46, 7811);
-      /* o topo: grama clara em degradê, o miolo livre e aberto */
+      /* a beirada da encosta, marcada */
+      g.strokeStyle = "rgba(30,50,16,.45)"; g.lineWidth = 2.6;
+      polyPath(g, HILL_SLOPE_PTS); g.stroke();
+      /* o topo: grama clara em degradê, no contorno irregular dele,
+         o miolo livre e aberto */
       var hg = g.createRadialGradient(HILL.tcx, HILL.tcy, 20, HILL.tcx, HILL.tcy, 195);
       hg.addColorStop(0, "#7cb457"); hg.addColorStop(1, "#679549");
       g.fillStyle = hg;
-      g.beginPath(); g.ellipse(HILL.tcx, HILL.tcy, HILL.trx, HILL.tryy, 0, 0, 7); g.fill();
+      polyPath(g, HILL_TOP_PTS); g.fill();
       g.save();
-      g.beginPath(); g.ellipse(HILL.tcx, HILL.tcy, HILL.trx, HILL.tryy, 0, 0, 7); g.clip();
+      polyPath(g, HILL_TOP_PTS); g.clip();
       speckle(g, HILL.tcx - HILL.trx, HILL.tcy - HILL.tryy, HILL.trx * 2, HILL.tryy * 2, ["rgba(255,255,220,.25)", "rgba(60,110,40,.3)"], 130, crnd, 4);
       g.restore();
       g.strokeStyle = "rgba(30,50,16,.4)"; g.lineWidth = 3;
-      g.beginPath(); g.ellipse(HILL.tcx, HILL.tcy, HILL.trx, HILL.tryy, 0, 0, 7); g.stroke();
+      polyPath(g, HILL_TOP_PTS); g.stroke();
       /* pedrinhas e arbustos nas bordas do topo (decoração, sem colisão) */
       rockAt(g, 742, 5310, 12, crnd); rockAt(g, 1066, 5330, 14, crnd); rockAt(g, 900, 5212, 10, crnd);
       bushAt(g, 1088, 5246, 13, crnd); bushAt(g, 716, 5352, 12, crnd);
+      /* v5.64 — A CORDA DA FACE SUL: é por ela que se sobe ao topo
+         do Morro (e que se desce) — a interação mora no
+         findNearest/escalarCorda; aqui é o desenho: a estaca e a
+         corda enrolada no beiral sul do topo, e a corda pendurada
+         face abaixo até o pé do morro, com nós a cada palmo */
+      (function () {
+        g.strokeStyle = "#8a6f42"; g.lineWidth = 4; g.lineCap = "round";
+        g.beginPath(); g.moveTo(894, 5392); g.quadraticCurveTo(900, 5382, 907, 5393); g.stroke();
+        g.fillStyle = "#6e4c26"; g.fillRect(897, 5386, 7, 16);
+        g.strokeStyle = "#b99b62"; g.lineWidth = 3.4;
+        g.beginPath(); g.moveTo(898, 5400); g.quadraticCurveTo(902, 5462, 899, 5522); g.stroke();
+        g.beginPath(); g.moveTo(904, 5400); g.quadraticCurveTo(907, 5462, 905, 5522); g.stroke();
+        g.strokeStyle = "rgba(90,66,30,.8)"; g.lineWidth = 2;
+        for (var ky = 5422; ky < 5518; ky += 24) { g.beginPath(); g.moveTo(896, ky); g.lineTo(907, ky + 2); g.stroke(); }
+        g.lineCap = "butt";
+        g.fillStyle = "rgba(20,17,12,.3)";
+        g.beginPath(); g.ellipse(901, 5528, 13, 4, 0, 0, 7); g.fill();
+      })();
     })();
 
     /* ================================================================
@@ -6257,6 +6694,86 @@ function drawPerson(c, x, y, o) {
     c.font = "900 " + (8 + zPh2 * 3).toFixed(1) + "px Cinzel, serif";
     c.fillText("z", x + 15 + zPh2 * 6, y - 42 - zPh2 * 11);
     c.textBaseline = "alphabetic";
+    return;
+  }
+  /* v5.66 — POSE DE ESCALADA (as cordas do maciço e do Morro):
+     agarrado na corda, de COSTAS pra câmera (virado pra encosta),
+     o corpo COLADO na linha da corda: os dois braços erguidos
+     segurando a corda acima da cabeça (as mãos alternam a pegada
+     com o ciclo do walk), o tronco reto junto da corda e as pernas
+     dobradas empurrando a encosta, alternando o apoio. A corda em
+     si é a do desenho do chão (buildGround), que passa por baixo
+     do corpo — as mãos nascem sobre ela. Vale pro jogador local
+     (o.climb do playerOpts) e pros remotos (pertoDaCorda) */
+  if (o.climb) {
+    var cph = Math.sin(o.walk || 0); /* ciclo da escalada: mãos e pés alternam */
+    var cy2 = yy + Math.abs(Math.sin(o.walk || 0)) * 1.2;
+    /* pernas dobradas, pés apoiados na encosta, alternando */
+    c.fillStyle = o.pants || "#4a3620";
+    c.fillRect(x - 9, cy2 + 6 + Math.max(0, cph) * 2.4, 6.4, 8);
+    c.fillRect(x + 2.6, cy2 + 6 + Math.max(0, -cph) * 2.4, 6.4, 8);
+    c.fillStyle = o.shoes || "#2c1d0e";
+    c.fillRect(x - 10, cy2 + 13 + Math.max(0, cph) * 2.4, 8, 3.6);
+    c.fillRect(x + 1.6, cy2 + 13 + Math.max(0, -cph) * 2.4, 8, 3.6);
+    /* tronco colado na corda */
+    c.fillStyle = o.tunic; rr(c, x - 8.4, cy2 - 11, 16.8, 19, 4); c.fill();
+    c.fillStyle = shade(o.tunic, 0.75); c.fillRect(x - 8.4, cy2 + 4.6, 16.8, 3.4);
+    c.fillStyle = o.trim || "#e0aa4e"; c.fillRect(x - 1.1, cy2 - 11, 2.2, 19);
+    /* braços erguidos segurando a corda: ombro → mão acima da cabeça,
+       a mão da vez mais alta (pegada alternada) */
+    c.lineCap = "round";
+    c.strokeStyle = shade(o.tunic, 0.8); c.lineWidth = 5.2;
+    c.beginPath(); c.moveTo(x - 7.4, cy2 - 8); c.lineTo(x - 2.6, cy2 - 20 - Math.max(0, -cph) * 3); c.stroke();
+    c.beginPath(); c.moveTo(x + 7.4, cy2 - 8); c.lineTo(x + 2.6, cy2 - 20 - Math.max(0, cph) * 3); c.stroke();
+    c.strokeStyle = o.skin; c.lineWidth = 3.8;
+    c.beginPath(); c.moveTo(x - 2.6, cy2 - 20 - Math.max(0, -cph) * 3); c.lineTo(x - 0.8, cy2 - 25 - Math.max(0, -cph) * 3.4); c.stroke();
+    c.beginPath(); c.moveTo(x + 2.6, cy2 - 20 - Math.max(0, cph) * 3); c.lineTo(x + 0.8, cy2 - 25 - Math.max(0, cph) * 3.4); c.stroke();
+    c.lineCap = "butt";
+    c.fillStyle = o.skin;
+    c.beginPath(); c.arc(x - 0.8, cy2 - 25.6 - Math.max(0, -cph) * 3.4, 2.6, 0, 7); c.fill();
+    c.beginPath(); c.arc(x + 0.8, cy2 - 25.6 - Math.max(0, cph) * 3.4, 2.6, 0, 7); c.fill();
+    /* cabeça de costas, logo abaixo das mãos */
+    var chy = cy2 - 14.6;
+    c.fillStyle = o.skin; c.beginPath(); c.arc(x, chy, 8.4, 0, 7); c.fill();
+    drawHairStyle(c, x, chy, "up", sgn, o);
+    return;
+  }
+  /* v5.67 — POSE DE MERGULHO (o pulo da cachoeira): no ar, de
+     FRENTE pra câmera e pro lago lá embaixo — os dois braços
+     erguidos e JUNTOS acima da cabeça (as mãos se encontram na
+     ponta, prontas pra furar a água), o tronco reto e as pernas
+     juntas e esticadas, com os pezinhos em ponta e um tremidinho
+     de velocidade no ciclo do walk. Vale pro jogador local
+     (o.fall do playerOpts) e pros remotos (fallT da sala) */
+  if (o.fall) {
+    var fph = Math.sin(o.walk || 0) * 1.1; /* tremidinha do voo */
+    var fy2 = yy + Math.abs(Math.sin(o.walk || 0)) * 0.8;
+    /* pernas juntas e esticadas, pés em ponta */
+    c.fillStyle = o.pants || "#4a3620";
+    c.fillRect(x - 6.4 + fph * 0.3, fy2 + 7, 5.8, 10.5);
+    c.fillRect(x + 0.6 - fph * 0.3, fy2 + 7, 5.8, 10.5);
+    c.fillStyle = o.shoes || "#2c1d0e";
+    c.fillRect(x - 6.2 + fph * 0.3, fy2 + 17, 5.2, 4.6);
+    c.fillRect(x + 0.8 - fph * 0.3, fy2 + 17, 5.2, 4.6);
+    /* tronco reto, levemente inclinado pro mergulho */
+    c.fillStyle = o.tunic; rr(c, x - 8.4, fy2 - 10, 16.8, 18.4, 4); c.fill();
+    c.fillStyle = shade(o.tunic, 0.75); c.fillRect(x - 8.4, fy2 + 5, 16.8, 3.4);
+    c.fillStyle = o.trim || "#e0aa4e"; c.fillRect(x - 1.1, fy2 - 10, 2.2, 18.4);
+    /* braços erguidos convergindo: ombro → mãos juntas acima da cabeça */
+    c.lineCap = "round";
+    c.strokeStyle = shade(o.tunic, 0.8); c.lineWidth = 5.2;
+    c.beginPath(); c.moveTo(x - 7.4, fy2 - 7); c.lineTo(x - 1.6, fy2 - 21); c.stroke();
+    c.beginPath(); c.moveTo(x + 7.4, fy2 - 7); c.lineTo(x + 1.6, fy2 - 21); c.stroke();
+    c.strokeStyle = o.skin; c.lineWidth = 3.8;
+    c.beginPath(); c.moveTo(x - 1.6, fy2 - 21); c.lineTo(x - 0.4, fy2 - 26.5); c.stroke();
+    c.beginPath(); c.moveTo(x + 1.6, fy2 - 21); c.lineTo(x + 0.4, fy2 - 26.5); c.stroke();
+    c.lineCap = "butt";
+    c.fillStyle = o.skin;
+    c.beginPath(); c.arc(x, fy2 - 27.2, 2.7, 0, 7); c.fill();
+    /* cabeça de frente, logo abaixo das mãos, cabelo soprando pra cima */
+    var fhy = fy2 - 13.8;
+    c.fillStyle = o.skin; c.beginPath(); c.arc(x, fhy, 8.4, 0, 7); c.fill();
+    drawHairStyle(c, x, fhy, "down", sgn, o);
     return;
   }
   /* v5.8 — DEFESA PRA CIMA no ESTILO APROVADO pelo Rafael (conceito
@@ -7314,6 +7831,51 @@ var WF_SPR = null;
   c.fillStyle = "rgba(24,50,80,.35)"; c.fillRect(0, 0, 7, 204); c.fillRect(109, 0, 7, 204);
   WF_SPR = cv;
 })();
+/* v5.68 — A SOMBRA DO DRAGÃO (o evento da praça da encruzilhada):
+   uma silhueta GRANDE de dragão desenhada no chão, no rumo da
+   travessia — corpo longo com pescoço e cabeça, o leque da cauda
+   e as duas asas de morcego com recortes, cuja envergadura ABRE e
+   FECHA com a fase da batida (flap): é a oscilação que sugere o
+   bater de asas sem sair do chão. Duas passadas de tinta (uma
+   maior e mais clara, outra o núcleo mais escuro) dão a borda
+   macia de sombra de verdade. Só desenho: nada colide */
+function dragaoSilhueta(c, flap) {
+  var tipY = 168 - flap * 34;          /* a envergadura oscila com a batida: 134–202px por asa */
+  var tipX = -64 + flap * 18;          /* e a ponta da asa varre pra frente e pra trás */
+  c.beginPath();
+  /* asa do lado −y: sai do ombro, ponta, e volta com os recortes da membrana */
+  c.moveTo(38, -8);
+  c.quadraticCurveTo(tipX + 66, -tipY * 0.55, tipX, -tipY);
+  c.quadraticCurveTo(tipX - 26, -tipY * 0.68, -2, -54);
+  c.quadraticCurveTo(-14, -36, -30, -13);
+  /* o flanco até a cauda, o leque da cauda e o flanco de volta */
+  c.lineTo(-124, -4);
+  c.lineTo(-168, -21); c.lineTo(-155, 0); c.lineTo(-168, 21); c.lineTo(-124, 4);
+  c.lineTo(-30, 13);
+  /* asa do lado +y, espelhada */
+  c.quadraticCurveTo(-14, 36, -2, 54);
+  c.quadraticCurveTo(tipX - 26, tipY * 0.68, tipX, tipY);
+  c.quadraticCurveTo(tipX + 66, tipY * 0.55, 38, 8);
+  /* o pescoço comprido e a cabeça, na frente (+x é o rumo do voo) */
+  c.quadraticCurveTo(96, 10, 138, 4);
+  c.lineTo(160, 0); c.lineTo(138, -4);
+  c.quadraticCurveTo(96, -10, 38, -8);
+  c.closePath();
+  c.fill();
+}
+function drawDragaoSombra(c, x, y, ang, flap) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(ang);
+  var sc = 1 + flap * 0.035;           /* a sombra inteira "respira" um pouquinho com a batida */
+  c.scale(sc, sc);
+  c.fillStyle = "rgba(10,10,22,.15)";
+  c.save(); c.scale(1.07, 1.07); dragaoSilhueta(c, flap); c.restore();
+  c.fillStyle = "rgba(10,10,22,.27)";
+  dragaoSilhueta(c, flap);
+  c.restore();
+}
+
 function drawWaterfall(c, sx, sy, t) {
   c.drawImage(WF_SPR, sx - 58, sy, 116, 204);
   /* v5.63 — A QUEDA CAINDO DE VERDADE (pedido do Rafael): filetes
@@ -7630,13 +8192,34 @@ function findNearest() {
   }
   var dDama = dist(player.x, player.y, PRACA_MESA.cx, PRACA_MESA.cy);
   if (dDama < 84 && dDama < bd) { bd = dDama; best = { kind: "dama", ref: null, d: dDama }; }
-  /* v5.63 — A CORDA DO MACIÇO DA CACHOEIRA: na base (estrada da
-     cachoeira), SUBIR pro platô do laguinho; lá em cima, junto do
-     beiral, DESCER de volta. Sem a corda, a encosta não se escala */
-  var dCordaBase = dist(player.x, player.y, 852, 4452);
-  var dCordaTopo = dist(player.x, player.y, 852, 4314);
-  if (dCordaBase < 64 && dCordaBase < bd) { bd = dCordaBase; best = { kind: "corda", ref: "subir", d: dCordaBase }; }
-  else if (dCordaTopo < 64 && dCordaTopo < bd) { bd = dCordaTopo; best = { kind: "corda", ref: "descer", d: dCordaTopo }; }
+  /* v5.64 — A CORDA DO MORRO DO SUL DA FLORESTA (correção do
+     Rafael: a corda é AQUI, no morro de baixo): na base, ao pé
+     da face sul, SUBIR pro topo do Morro; lá em cima, junto do
+     beiral sul, DESCER de volta. Sem a corda, a encosta não sobe
+     v5.66 — A MESMA interação vale pras DUAS cordas (ROPES): a
+     do MORRO DO SUL (face sul) e a do MACIÇO DA CACHOEIRA (face
+     leste, de volta nesta rodada): na base de qualquer uma,
+     SUBIR; junto do beiral do topo dela, DESCER. Quem executa é
+     escalarCorda, com a ANIMAÇÃO contínua (nada de teleporte) */
+  if (!player.climb) {
+    for (var rpi = 0; rpi < ROPES.length; rpi++) {
+      var rp = ROPES[rpi];
+      var dRpBase = dist(player.x, player.y, rp.base[0], rp.base[1]);
+      var dRpTopo = dist(player.x, player.y, rp.top[0], rp.top[1]);
+      if (dRpBase < 64 && dRpBase < bd) { bd = dRpBase; best = { kind: "corda", ref: "subir", rope: rp, d: dRpBase }; }
+      else if (dRpTopo < 64 && dRpTopo < bd) { bd = dRpTopo; best = { kind: "corda", ref: "descer", rope: rp, d: dRpTopo }; }
+    }
+  }
+  /* v5.67 — O PULO DA CACHOEIRA: NO PLATÔ do laguinho, na metade
+     sul dele (a metade da queda) e perto do lábio, o botão de ação
+     vira PULAR — o mergulho animado até o lago (pularDaCachoeira).
+     A corda do maciço segue a 200px daqui: sem disputa entre as
+     duas interações */
+  if (!player.climb && !player.fall
+      && player.x > 492 && player.x < 908 && player.y > 4286 && player.y < 4332) {
+    var dPulo = dist(player.x, player.y, WFALL_LIP[0], WFALL_LIP[1]);
+    if (dPulo < 105 && dPulo < bd) { bd = dPulo; best = { kind: "pulo", ref: null, d: dPulo }; }
+  }
   var db = dist(player.x, player.y, boat.x, boat.y);
   if (db < 62 && db < bd) best = { kind: "boat", ref: null, d: db };
   /* v4.0 — PESCA NO PÍER: sobre o deque (ou junto da ponta), PESCAR é
@@ -7662,6 +8245,10 @@ function findNearest() {
      sempre o TABULEIRO (levantar é pelo empurrão no joystick ou
      pelo botão Levantar dentro da tela da dama) */
   if (player.sit && player.sitBench && player.sitBench.dama) best = { kind: "dama", ref: null, d: 0 };
+  /* v5.65 — CONVITE PRA DAMA: junto da mesa, a SEGUNDA opção é sempre
+     CONVIDAR (o segundo botão, ao lado do JOGAR/VER) — abre a lista de
+     quem está online na sala pra chamar pra partida */
+  if (best && best.kind === "dama" && !altNearest) altNearest = { kind: "convidar", ref: null, d: best.d };
   return best;
 }
 
@@ -8317,6 +8904,8 @@ function levantarDaCama() {
 
 function interact() {
   if (dlg) { advanceDialogue(); return; }
+  if (player.climb) return; /* v5.66: escalando, o botão de ação não faz nada — a escalada termina sozinha na outra ponta da corda */
+  if (player.fall) return; /* v5.67: no ar do pulo da cachoeira, idem — o mergulho termina sozinho no lago */
   if (!nearest) return;
   if (nearest.kind === "sentar") { sentarNoBanco(nearest.ref); return; }
   if (nearest.kind === "deitar") { deitarNaCama(nearest.ref); return; }
@@ -8331,7 +8920,8 @@ function interact() {
   if (nearest.kind === "train") { openTraining(); return; }
   if (nearest.kind === "portao") { alternarPortaoVila(); return; }
   if (nearest.kind === "dama") { openDama(); return; }
-  if (nearest.kind === "corda") { escalarCorda(nearest.ref); return; }
+  if (nearest.kind === "corda") { escalarCorda(nearest); return; }
+  if (nearest.kind === "pulo") { pularDaCachoeira(); return; }
   if (nearest.kind === "soldado") { abrirPortaria(); return; }
   if (nearest.kind === "bioma") { abrirBiomaCard(nearest.ref); return; }
   if (nearest.kind === "enter") { enterInterior(nearest.ref); return; }
@@ -8343,6 +8933,7 @@ function interact() {
 function interactAlt() {
   if (dlg || !altNearest) return;
   var a = altNearest;
+  if (a.kind === "convidar") { abrirConviteDama(); return; }
   if (a.kind === "fish") { openFishing(); return; }
   if (a.kind === "boat") { startSailing(); return; }
   if (a.kind === "place") { openDialogue("place", a.ref); return; }
@@ -9442,6 +10033,7 @@ function salaAddRemoto(j) {
      o estado ATUAL da sala (o maior carimbo pv), não o padrão */
   if (typeof j.pv === "number" && j.pv > gateVila.v) aplicarPortaoVila(!!j.portao, j.pv);
   if (typeof j.dv === "number" && j.dv > dama.v) damaAplicar(j.dm, j.dv); /* v5.63: idem pra partida de DAMA — quem entra adota a partida atual da sala */
+  if (typeof j.dg === "string" && j.dg) dragaoDecode(j.dg); /* v5.68: idem pro DRAGÃO DA PRAÇA — quem entra no meio da passagem adota o evento em andamento */
   sala.remotos[j.u] = {
     u: j.u, nome: j.nome || j.u, cargo: j.cargo || "",
     local: (typeof j.local === "string" && j.local) ? j.local : null, /* v3.9.6: interior atual do remoto (null = exterior) */
@@ -9452,6 +10044,7 @@ function salaAddRemoto(j) {
     /* v3.9: estado das AÇÕES do remoto (espadada, escudo, tocha) e o
        balão de fala do chat — tudo só visual, sem dano nem PvP */
     atkT: 0, atkDur: SWORD_DUR, bowT: 0, shieldUp: false, shieldRaise: 0, torchOn: false, /* v3.9.1: bowT = relógio da pose de tiro do remoto */
+    fallT: 0, /* v5.67: relógio do PULO DA CACHOEIRA do remoto — o evento "puloCachoeira" arma WFALL_DUR e a pose de mergulho dura enquanto ele não zera (a posição voa pelo relay, interpolada) */
     atkHand: "main", atkDual: false, /* v3.9.2: mão da vez e se o golpe é de duas espadas (alternância remota) */
     bubble: null, bubbleUntil: 0,
     /* v4.2: ele está NAVEGANDO no barquinho? (barco) e pra que lado vai
@@ -9479,7 +10072,7 @@ function salaEnviarPos(andando) {
     /* o estado SENTADO vai no campo "sit" (nome que o servidor da
        sala repassa) e TAMBÉM no "sentado" — os dois com o mesmo
        valor, em todo pacote de posição, mude ou não mude */
-    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), sit: player.sit ? 1 : 0, sentado: player.sit ? 1 : 0, lie: player.lie ? 1 : 0, deitado: player.lie ? 1 : 0, portao: gateVila.aberto ? 1 : 0, pv: gateVila.v, dm: damaEncode(), dv: dama.v })); /* v5.19: o estado DEITADO viaja junto, nos campos "lie" e "deitado" — o mesmo padrão sit/sentado · v5.62: o estado do PORTÃO DA VILA viaja junto também (portao + o carimbo pv): é o reforço contínuo da verdade da sala — quem entrou depois converge pro estado atual · v5.63: a partida de DAMA da praça viaja no mesmo pacote (dm = o tabuleiro codificado, dv = o carimbo dela), pela mesma regra do portão */
+    sala.ws.send(JSON.stringify({ t: "pos", x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, andando: !!andando, local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), sit: player.sit ? 1 : 0, sentado: player.sit ? 1 : 0, lie: player.lie ? 1 : 0, deitado: player.lie ? 1 : 0, portao: gateVila.aberto ? 1 : 0, pv: gateVila.v, dm: damaEncode(), dv: dama.v, dg: dragaoEncode() })); /* v5.68: o DRAGÃO DA PRAÇA em andamento viaja no campo dg — quem entra no meio da passagem adota o evento e já vê a sombra, pela mesma regra do portão e da dama */ /* v5.19: o estado DEITADO viaja junto, nos campos "lie" e "deitado" — o mesmo padrão sit/sentado · v5.62: o estado do PORTÃO DA VILA viaja junto também (portao + o carimbo pv): é o reforço contínuo da verdade da sala — quem entrou depois converge pro estado atual · v5.63: a partida de DAMA da praça viaja no mesmo pacote (dm = o tabuleiro codificado, dv = o carimbo dela), pela mesma regra do portão */
     sala.ultimoEnvio = performance.now();
   } catch (e) {}
 }
@@ -9536,6 +10129,18 @@ function salaReceberAcao(m) {
      chegou — evento GLOBAL como o do portão, com o carimbo dv: só
      aplica se for mais novo que o meu estado */
   if (m.acao === "dama") { damaAplicar(m.dm, (typeof m.dv === "number") ? m.dv : undefined); return; }
+  /* v5.65 — CONVITE PRA DAMA: convite, resposta e cancelamento são
+     eventos DIRECIONADOS (trazem o campo "para" com o @ do destino)
+     e valem em qualquer local — quem recebe decide pelo endereço,
+     não pela proximidade; o resto da sala ignora */
+  if (m.acao === "damaConvite") { damaConviteReceber(m); return; }
+  if (m.acao === "damaConviteResp") { damaConviteReceberResposta(m); return; }
+  if (m.acao === "damaConviteCancela") { damaConviteReceberCancela(m); return; }
+  /* v5.68 — O DRAGÃO DA PRAÇA: a passagem disparada por um morador
+     é evento GLOBAL da sala, como o portão e a dama — os parâmetros
+     (direção, centro, t0, duração) valem pra todos ao mesmo tempo,
+     esteja o autor renderizado aqui ou não */
+  if (m.acao === "dragao") { dragaoAdotar(m); return; }
   var r = sala.remotos[m.u];
   if (!r) return;
   /* v3.9.6: ação de outro local (ele dentro de uma casa e eu fora, ou
@@ -9575,6 +10180,12 @@ function salaReceberAcao(m) {
        já vai em toda mensagem de posição) */
     r.barco = !!m.ativo;
     if (typeof m.bdir === "number") r.barcoDir = m.bdir < 0 ? -1 : 1;
+  } else if (m.acao === "puloCachoeira") {
+    /* v5.67: o remoto se jogou da cachoeira — a pose de mergulho
+       liga pelo relógio fallT e a posição dele voa contínua pelo
+       relay (interpolada no salaUpdate): quem olha VÊ a queda
+       inteira, do lábio ao splash no lago */
+    r.fallT = WFALL_DUR;
   }
 }
 function salaReagendar() {
@@ -9613,7 +10224,7 @@ function salaConectar() {
        real do interior JUNTO do campo local — nada de anunciar a porta
        por fora (era isso que deixava o morador "correndo na porta") */
     try {
-      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), portao: gateVila.aberto ? 1 : 0, pv: gateVila.v, dm: damaEncode(), dv: dama.v })); /* v5.62: o estado do portão da vila entra no anúncio — o roster que os outros recebem de mim já carrega a verdade atual dele · v5.63: a partida de dama entra no anúncio pela mesma regra (dm/dv) */
+      ws.send(JSON.stringify({ t: "entrar", u: identity.at, p: sessionPass, x: Math.round(player.x), y: Math.round(player.y), aparencia: salaAparencia(), local: salaLocalAtual(), barco: !!sailing, bdir: boat.dir, dourado: pescaDouradoN(), portao: gateVila.aberto ? 1 : 0, pv: gateVila.v, dm: damaEncode(), dv: dama.v, dg: dragaoEncode() })); /* v5.62: o estado do portão da vila entra no anúncio — o roster que os outros recebem de mim já carrega a verdade atual dele · v5.63: a partida de dama entra no anúncio pela mesma regra (dm/dv) · v5.68: o DRAGÃO em andamento entra no anúncio pela mesma regra (dg) */
     } catch (e) {}
     sala.ultimoPing = performance.now();
     sala.ultimoEnvio = performance.now();
@@ -9674,6 +10285,7 @@ function salaConectar() {
            estado atual; carimbo velho é ignorado pela guarda */
         if (typeof m.pv === "number" && m.pv > gateVila.v) aplicarPortaoVila(!!m.portao, m.pv);
         if (typeof m.dv === "number" && m.dv > dama.v) damaAplicar(m.dm, m.dv); /* v5.63: a DAMA acompanha a posição, igual ao portão */
+        if (typeof m.dg === "string" && m.dg) dragaoDecode(m.dg); /* v5.68: o DRAGÃO em andamento acompanha a posição, igual à dama — quem chegou no meio da passagem pega a sombra daqui */
         if ("sit" in m) r.sentado = !!m.sit; else if ("sentado" in m) r.sentado = !!m.sentado; /* v5.10: pose sentada do remoto acompanha a posição — campo "sit" (o que o servidor repassa), "sentado" aceito por segurança */
         if ("lie" in m) r.deitado = !!m.lie; else if ("deitado" in m) r.deitado = !!m.deitado; /* v5.19: pose DEITADA do remoto acompanha a posição — campo "lie" (o que o servidor repassa), "deitado" aceito por segurança */
       } else if (m.u && (!identity || m.u !== identity.at)) {
@@ -9685,6 +10297,7 @@ function salaConectar() {
       }
     } else if (m.t === "saiu") {
       delete sala.remotos[m.u];
+      damaConviteParSaiu(m.u); /* v5.65: quem saiu com convite de dama pendente cancela o convite dos dois lados */
       salaAtualizaChip();
     } else if (m.t === "acao") {
       salaReceberAcao(m); /* v3.9: espadada/flecha/escudo/tocha do remoto, na hora */
@@ -9712,6 +10325,7 @@ function salaConectar() {
     sala.ws = null;
     var estavaAtiva = sala.ativa;
     sala.ativa = false; sala.remotos = {};
+    damaConviteConexaoCaiu(); /* v5.65: a minha queda também encerra qualquer convite de dama pendente */
     if (estavaAtiva && !sala.cheia) {
       sala.avisouQueda = true;
       showToast("A conexão com a vila online caiu — tentando reconectar…", 4200);
@@ -9765,6 +10379,7 @@ function salaMesclarRoster(jogadores) {
       if (typeof j.dourado === "number") ex.dourado = Math.max(0, Math.floor(j.dourado)); /* v4.5: o roster também sincroniza o troféu do Dourado */
       if (typeof j.pv === "number" && j.pv > gateVila.v) aplicarPortaoVila(!!j.portao, j.pv); /* v5.62: o roster também sincroniza o PORTÃO DA VILA — quem entra depois recebe o estado atual, não o padrão */
       if (typeof j.dv === "number" && j.dv > dama.v) damaAplicar(j.dm, j.dv); /* v5.63: o roster também sincroniza a DAMA, pela mesma regra */
+      if (typeof j.dg === "string" && j.dg) dragaoDecode(j.dg); /* v5.68: o roster também sincroniza o DRAGÃO em andamento, pela mesma regra */
       if ("sit" in j) ex.sentado = !!j.sit; else if ("sentado" in j) ex.sentado = !!j.sentado; /* v5.10: o roster também sincroniza a pose sentada — campo "sit", com "sentado" de reserva */
       if ("lie" in j) ex.deitado = !!j.lie; else if ("deitado" in j) ex.deitado = !!j.deitado; /* v5.19: o roster também sincroniza a pose DEITADA — campo "lie", com "deitado" de reserva */
       if (j.aparencia) ex.aparencia = j.aparencia;
@@ -9831,6 +10446,13 @@ function salaUpdate(dt, now) {
     if (r.movendo) r.walk += dt * 11;
     if (r.atkT > 0) r.atkT = Math.max(0, r.atkT - dt); /* v3.9: o golpe do remoto anda no mesmo relógio do local */
     if (r.bowT > 0) r.bowT = Math.max(0, r.bowT - dt); /* v3.9.1: a pose de tiro do remoto anda no mesmo relógio */
+    if (r.fallT > 0) { /* v5.67: o relógio do pulo do remoto — ao zerar, se ele já pousou no lago (ou está colado no ponto de pouso), o splash nasce onde ele caiu */
+      r.fallT = Math.max(0, r.fallT - dt);
+      if (r.fallT <= 0) {
+        if (pointFLake(r.x, r.y)) splashFx.push({ x: r.x, y: r.y, t: 0 });
+        else if (dist(r.x, r.y, WFALL_LAND[0], WFALL_LAND[1]) < 160) splashFx.push({ x: WFALL_LAND[0], y: WFALL_LAND[1], t: 0 });
+      }
+    }
     /* v5.9: o braço que segura o escudo do remoto anima igual ao do
        jogador local (sobe ao defender, desce ao soltar) */
     var shrR = r.shieldRaise || 0, shrRAlvo = r.shieldUp ? 1 : 0;
@@ -10468,18 +11090,416 @@ document.getElementById("damaCanvas").addEventListener("pointerdown", damaToque)
 document.getElementById("damaNovaBtn").addEventListener("click", function () { if (damaMeuLado() && dama.st === "fim" && damaOcupante("C") && damaOcupante("E")) damaComecar(); });
 document.getElementById("damaLevantarBtn").addEventListener("click", function () { closeDama(); levantarDoBanco(); });
 
-/* v5.63 — ESCALAR A CORDA DO MACIÇO (a interação da subida pro
-   platô do laguinho): subir aparece no beiral do platô, descer de
-   volta na estrada da cachoeira — o paredão em volta segue
-   intransponível, é a corda que faz a ligação, nos dois sentidos */
-function escalarCorda(modo) {
+/* ================================================================
+   v5.65 — CONVITE PRA DAMA (pedido do Rafael): junto da mesa da
+   praça, a opção CONVIDAR abre a lista de quem está ONLINE na sala
+   (a presença que o relay emberule-sala já mantém em sala.remotos).
+   Convidar manda um evento DIRECIONADO pelo MESMO canal de ações
+   da sala ({t:"acao", acao:"damaConvite", para:@destino}) — sem
+   conexão nova. Na tela do convidado sobe o popup "‹Nome› está lhe
+   convidando para jogar dama", com ACEITAR e RECUSAR, SEM travar
+   o jogo dele; quem convidou vê o selo discreto de "aguardando
+   resposta". ACEITAR leva os dois pra mesa pelo caminho normal de
+   assento do jogo (sentarNoBanco): anfitrião no banco SUL (Claras)
+   e convidado no banco NORTE (Escuras) — e a partida começa pelo
+   damaTick de sempre. Mesa com partida em andamento no aceite =
+   aviso discreto pros dois e ninguém é sentado à força. Recusa,
+   cancelamento, saída do jogo e o timeout de 30s encerram o
+   convite dos dois lados; cada jogador tem no máximo UM convite
+   pendente (enviado ou recebido) por vez.
+   ================================================================ */
+var DAMA_CONVITE_TIMEOUT = 30000;
+var damaConvite = { saida: null, entrada: null, timerSaida: null, timerEntrada: null, listaTimer: null, listaAberta: false, listaAssinatura: "" };
+function damaConviteMeuAt() { return identity ? identity.at : null; }
+function damaConviteMeuNome() { return identity ? (identity.nome || identity.at) : ""; }
+/* em que banco da mesa (se algum) um remoto está sentado agora —
+   a mesma leitura de âncora que o damaOcupante faz */
+function damaRemotoNoBancoDama(u) {
+  var r = (typeof sala !== "undefined" && sala && sala.remotos) ? sala.remotos[u] : null;
+  if (!r || !r.sentado || r.local) return null;
+  for (var i = 0; i < 2; i++) {
+    var lado = i === 0 ? "C" : "E", b = damaBanco(lado);
+    if (!b) continue;
+    var ax = b.x + b.w / 2, ay = b.y + b.h / 2 + 4;
+    if (Math.abs(r.tx - ax) < 16 && Math.abs(r.ty - ay) < 16) return lado;
+    if (Math.abs(r.x - ax) < 16 && Math.abs(r.y - ay) < 16) return lado;
+  }
+  return null;
+}
+/* "indisponível" na lista = já sentado jogando uma partida em andamento */
+function damaRemotoEmPartida(u) { return dama.st === "jogando" && !!damaRemotoNoBancoDama(u); }
+function damaConviteEsperaMostrar(nome) {
+  document.getElementById("conviteEsperaTexto").textContent = "Aguardando resposta de " + nome + "…";
+  document.getElementById("conviteEspera").classList.add("show");
+}
+function damaConviteEsperaEsconder() { document.getElementById("conviteEspera").classList.remove("show"); }
+function damaConvitePopupMostrar(nome) {
+  document.getElementById("convitePopupTexto").textContent = nome + " está lhe convidando para jogar dama";
+  document.getElementById("convitePopup").classList.add("show");
+  pluck(740, 0.09, 0.12, "triangle");
+  setTimeout(function () { pluck(988, 0.1, 0.12, "triangle"); }, 120);
+}
+function damaConvitePopupEsconder() { document.getElementById("convitePopup").classList.remove("show"); }
+function damaConviteLimparSaida() {
+  if (damaConvite.timerSaida) { clearTimeout(damaConvite.timerSaida); damaConvite.timerSaida = null; }
+  damaConvite.saida = null;
+  damaConviteEsperaEsconder();
+}
+function damaConviteLimparEntrada() {
+  if (damaConvite.timerEntrada) { clearTimeout(damaConvite.timerEntrada); damaConvite.timerEntrada = null; }
+  damaConvite.entrada = null;
+  damaConvitePopupEsconder();
+}
+function damaConviteResponder(resp) {
+  var e = damaConvite.entrada; if (!e) return;
+  salaEnviarAcao({ t: "acao", acao: "damaConviteResp", para: e.de, de: damaConviteMeuAt(), nome: damaConviteMeuNome(), cid: e.cid, resp: resp });
+}
+/* senta o jogador local num banco da mesa PELO CAMINHO NORMAL do
+   jogo (sair do interior/barco/cama e sentarNoBanco, que é o que
+   posiciona o personagem no banco e avisa a sala): devolve false
+   se o banco estiver ocupado por outra pessoa */
+function damaSentarConvite(lado) {
+  var b = damaBanco(lado); if (!b) return false;
+  var oc = damaOcupante(lado);
+  if (oc && oc !== "eu") return false;
+  if (player.sit && player.sitBench === b) return true;
+  if (typeof sailing !== "undefined" && sailing) stopSailing();
+  if (interiorOpen) exitInterior();
+  if (player.lie) levantarDaCama();
+  if (player.sit) levantarDoBanco();
+  sentarNoBanco(b);
+  return !!(player.sit && player.sitBench === b);
+}
+/* --- enviar o convite --- */
+function damaConvidar(u) {
+  if (!identity || !sala.ativa) { showToast("Você não está conectado à sala online.", 3000); return; }
+  if (damaConvite.saida || damaConvite.entrada) { showToast("Você já tem um convite pendente.", 3000); return; }
+  if (dama.st === "jogando" && damaMeuLado()) { showToast("Você já está numa partida de dama.", 3000); return; }
+  var r = sala.remotos[u];
+  if (!r) { showToast("Esse jogador não está mais online.", 3000); damaConviteRenderLista(true); return; }
+  if (damaRemotoEmPartida(u)) { showToast((r.nome || u) + " já está numa partida de dama.", 3000); return; }
+  var cid = Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+  damaConvite.saida = { para: u, nome: r.nome || u, cid: cid };
+  salaEnviarAcao({ t: "acao", acao: "damaConvite", para: u, de: identity.at, nome: identity.nome || identity.at, cid: cid });
+  damaConviteEsperaMostrar(damaConvite.saida.nome);
+  fecharConviteLista();
+  showToast("Convite de dama enviado pra " + damaConvite.saida.nome + ".", 2600);
+  damaConvite.timerSaida = setTimeout(function () {
+    var s = damaConvite.saida; if (!s) return;
+    damaConviteLimparSaida();
+    salaEnviarAcao({ t: "acao", acao: "damaConviteCancela", para: s.para, de: damaConviteMeuAt(), nome: damaConviteMeuNome(), cid: s.cid, motivo: "expirou" });
+    showToast("O convite pra " + s.nome + " expirou sem resposta.", 3400);
+  }, DAMA_CONVITE_TIMEOUT);
+}
+/* --- receber o convite (sou o convidado) --- */
+function damaConviteReceber(m) {
+  var eu = damaConviteMeuAt();
+  if (!eu || m.para !== eu || m.de === eu) return;
+  var nome = m.nome || m.de || "Um jogador";
+  if (damaConvite.entrada || damaConvite.saida) {
+    /* um convite pendente por vez: o novo é recusado na hora, sem empilhar popup */
+    salaEnviarAcao({ t: "acao", acao: "damaConviteResp", para: m.de, de: eu, nome: damaConviteMeuNome(), cid: m.cid, resp: "ocupado" });
+    showToast("Chegou outro convite de dama, mas você já tem um pendente.", 3000);
+    return;
+  }
+  if (dama.st === "jogando" && damaMeuLado()) {
+    salaEnviarAcao({ t: "acao", acao: "damaConviteResp", para: m.de, de: eu, nome: damaConviteMeuNome(), cid: m.cid, resp: "partida" });
+    return;
+  }
+  damaConvite.entrada = { de: m.de, nome: nome, cid: m.cid };
+  damaConvitePopupMostrar(nome);
+  damaConvite.timerEntrada = setTimeout(function () {
+    var e = damaConvite.entrada; if (!e) return;
+    damaConviteResponder("expirou");
+    damaConviteLimparEntrada();
+    showToast("O convite de " + e.nome + " expirou sem resposta.", 3200);
+  }, DAMA_CONVITE_TIMEOUT);
+}
+function damaConviteAceitar() {
+  var e = damaConvite.entrada; if (!e) return;
   initAudio();
-  if (modo === "subir") { player.x = 852; player.y = 4314; player.dir = "up"; }
-  else { player.x = 852; player.y = 4452; player.dir = "down"; }
-  player.moving = false;
+  /* mesa com partida em andamento: ninguém é sentado à força e a
+     partida que está rolando NÃO é interrompida */
+  if (dama.st === "jogando") {
+    damaConviteResponder("ocupada");
+    damaConviteLimparEntrada();
+    showToast("A mesa de dama está ocupada no momento.", 3600);
+    return;
+  }
+  /* o convidado senta no banco NORTE (Escuras); o anfitrião, no SUL */
+  if (!damaSentarConvite("E")) {
+    damaConviteResponder("ocupada");
+    damaConviteLimparEntrada();
+    showToast("A mesa de dama está ocupada no momento.", 3600);
+    return;
+  }
+  var nome = e.nome;
+  damaConviteResponder("aceito");
+  damaConviteLimparEntrada();
+  showToast("Você aceitou o convite de " + nome + " — boa partida!", 3200);
+  openDama();
+}
+function damaConviteRecusar() {
+  if (!damaConvite.entrada) return;
+  initAudio();
+  damaConviteResponder("recusado");
+  damaConviteLimparEntrada();
+}
+/* --- receber a resposta (sou quem convidou) --- */
+function damaConviteReceberResposta(m) {
+  var eu = damaConviteMeuAt();
+  if (!eu || m.para !== eu) return;
+  var s = damaConvite.saida;
+  if (!s || s.para !== m.de) return;
+  if (m.cid && s.cid && m.cid !== s.cid) return;
+  var nome = s.nome;
+  damaConviteLimparSaida();
+  if (m.resp === "aceito") {
+    /* o anfitrião senta no banco SUL (Claras) pelo caminho normal */
+    if (damaSentarConvite("C")) {
+      showToast(nome + " aceitou o convite — boa partida!", 3400);
+      openDama();
+    } else {
+      showToast("A mesa de dama está ocupada no momento.", 3600);
+      salaEnviarAcao({ t: "acao", acao: "damaConviteCancela", para: m.de, de: eu, nome: damaConviteMeuNome(), cid: s.cid, motivo: "ocupada" });
+    }
+  }
+  else if (m.resp === "recusado") showToast(nome + " recusou o convite", 3400);
+  else if (m.resp === "ocupado") showToast(nome + " já está em outro convite no momento.", 3400);
+  else if (m.resp === "partida") showToast(nome + " já está numa partida de dama.", 3400);
+  else if (m.resp === "ocupada") showToast("A mesa de dama está ocupada no momento.", 3600);
+  else if (m.resp === "expirou") showToast("O convite pra " + nome + " expirou sem resposta.", 3400);
+  if (damaConvite.listaAberta) damaConviteRenderLista(true);
+}
+/* --- receber um cancelamento (sou o convidado) --- */
+function damaConviteReceberCancela(m) {
+  var eu = damaConviteMeuAt();
+  if (!eu || m.para !== eu) return;
+  var e = damaConvite.entrada;
+  if (!e || e.de !== m.de) return;
+  if (m.cid && e.cid && m.cid !== e.cid) return;
+  var nome = e.nome;
+  damaConviteLimparEntrada();
+  if (m.motivo === "ocupada") {
+    showToast("A mesa de dama está ocupada no momento.", 3600);
+    /* eu já tinha aceitado e sentado: levanto e fecho o tabuleiro,
+       sem tocar na partida que está em andamento */
+    if (player.sit && player.sitBench && player.sitBench.dama) { closeDama(); levantarDoBanco(); }
+  }
+  else if (m.motivo === "expirou") showToast("O convite de " + nome + " expirou sem resposta.", 3200);
+  else showToast("O convite de " + nome + " foi cancelado.", 3200);
+}
+/* --- o outro lado saiu do jogo / a minha conexão caiu --- */
+function damaConviteParSaiu(u) {
+  if (damaConvite.saida && damaConvite.saida.para === u) {
+    var n1 = damaConvite.saida.nome;
+    damaConviteLimparSaida();
+    showToast(n1 + " saiu do jogo — o convite foi cancelado.", 3400);
+  }
+  if (damaConvite.entrada && damaConvite.entrada.de === u) {
+    var n2 = damaConvite.entrada.nome;
+    damaConviteLimparEntrada();
+    showToast("O convite de " + n2 + " foi cancelado — ele saiu do jogo.", 3400);
+  }
+  if (damaConvite.listaAberta) damaConviteRenderLista(true);
+}
+function damaConviteConexaoCaiu() {
+  if (damaConvite.saida || damaConvite.entrada) showToast("A conexão caiu — o convite de dama foi cancelado.", 3400);
+  damaConviteLimparSaida();
+  damaConviteLimparEntrada();
+}
+/* --- a lista de quem está online --- */
+function abrirConviteDama() {
+  initAudio();
+  if (!identity || !sala.ativa) { showToast("Entre como morador e conecte-se à sala pra convidar quem está online.", 3400); return; }
+  if (damaConvite.saida) { showToast("Aguardando resposta de " + damaConvite.saida.nome + "…", 2800); return; }
+  if (damaConvite.entrada) { showToast("Você tem um convite de dama esperando sua resposta.", 2800); return; }
+  if (dama.st === "jogando" && damaMeuLado()) { showToast("Você já está numa partida de dama.", 2800); return; }
+  damaConvite.listaAberta = true; damaConvite.listaAssinatura = "";
+  document.getElementById("conviteOverlay").classList.remove("hidden");
+  damaConviteRenderLista(true);
+  if (damaConvite.listaTimer) clearInterval(damaConvite.listaTimer);
+  damaConvite.listaTimer = setInterval(function () { damaConviteRenderLista(false); }, 1200);
+  talkSound();
+}
+function fecharConviteLista() {
+  damaConvite.listaAberta = false;
+  document.getElementById("conviteOverlay").classList.add("hidden");
+  if (damaConvite.listaTimer) { clearInterval(damaConvite.listaTimer); damaConvite.listaTimer = null; }
+}
+function damaConviteRenderLista(forcar) {
+  if (!damaConvite.listaAberta) return;
+  var cont = document.getElementById("conviteLista"), st = document.getElementById("conviteStatus");
+  if (!cont || !st) return;
+  var us = Object.keys(sala.remotos || {}).sort();
+  /* assinatura do estado: só redesenha quando algo muda de verdade
+     (quem entrou/saiu, quem entrou em partida, o meu pendente) */
+  var ass = dama.st + "|" + (damaConvite.saida ? damaConvite.saida.para : "") + "|";
+  us.forEach(function (u) { ass += u + (damaRemotoEmPartida(u) ? ":p;" : ":l;"); });
+  if (!forcar && ass === damaConvite.listaAssinatura) return;
+  damaConvite.listaAssinatura = ass;
+  cont.innerHTML = "";
+  if (!us.length) {
+    st.textContent = "Ninguém mais está online na sala agora. Quando alguém entrar, aparece aqui.";
+    return;
+  }
+  st.textContent = "Quem está online na sala agora:";
+  us.forEach(function (u) {
+    var r = sala.remotos[u];
+    var row = document.createElement("div"); row.className = "convite-row";
+    var quem = document.createElement("div"); quem.className = "convite-quem";
+    var b = document.createElement("b"); b.textContent = r.nome || u; quem.appendChild(b);
+    var at = document.createElement("span"); at.className = "convite-at"; at.textContent = " " + u; quem.appendChild(at);
+    row.appendChild(quem);
+    if (damaRemotoEmPartida(u)) {
+      var ind = document.createElement("span"); ind.className = "convite-indisp"; ind.textContent = "Em partida · indisponível";
+      row.appendChild(ind);
+    } else if (damaConvite.saida && damaConvite.saida.para === u) {
+      var ag = document.createElement("span"); ag.className = "convite-indisp"; ag.textContent = "Aguardando resposta…";
+      row.appendChild(ag);
+    } else {
+      var btn = document.createElement("button"); btn.className = "ghost-btn convite-btn"; btn.textContent = "Convidar";
+      btn.addEventListener("click", function () { damaConvidar(u); });
+      row.appendChild(btn);
+    }
+    cont.appendChild(row);
+  });
+}
+document.getElementById("conviteClose").addEventListener("click", fecharConviteLista);
+document.getElementById("conviteAceitar").addEventListener("click", damaConviteAceitar);
+document.getElementById("conviteRecusar").addEventListener("click", damaConviteRecusar);
+document.getElementById("conviteCancelar").addEventListener("click", function () {
+  var s = damaConvite.saida; if (!s) return;
+  salaEnviarAcao({ t: "acao", acao: "damaConviteCancela", para: s.para, de: damaConviteMeuAt(), nome: damaConviteMeuNome(), cid: s.cid, motivo: "cancelado" });
+  damaConviteLimparSaida();
+  showToast("Convite cancelado.", 2400);
+});
+
+/* v5.64 — ESCALAR A CORDA DO MORRO DO SUL (a interação da subida
+   pro topo do Morro): subir aparece no pé da face sul, descer de
+   volta junto do beiral do topo — a encosta em volta segue
+   intransponível, é a corda que faz a ligação, nos dois sentidos
+   v5.66 — ESCALADA ANIMADA DE VERDADE (pedido do Rafael: NADA de
+   teleporte) NAS DUAS CORDAS (ROPES: Morro do Sul e maciço da
+   cachoeira): escalarCorda só ARMA a escalada (player.climb, da
+   base pro topo ou o inverso) e quem move é o update, quadro a
+   quadro, deslizando a posição de forma CONTÍNUA pela linha da
+   corda a ~95px/s (nem instantâneo nem lento: a do Morro leva
+   ~1,5s, a do maciço ~1,2s), com easing suave nas pontas. Durante
+   a escalada: o joystick NÃO anda (o update pula o movimento
+   normal), a pose é a de escalada (drawPerson, o.climb), e a
+   posição sai pelo caminho normal da sala (player.moving ligado
+   → salaUpdate envia a cada ~180ms e os remotos INTERPOLAM entre
+   os pontos: quem olha VÊ a subida acontecendo, sem salto).
+   Chegando na ponta, player.climb limpa e o personagem sai
+   andando normal no platô (topo) ou no chão (base) */
+function escalarCorda(nearest) {
+  initAudio();
+  if (player.climb || !nearest || !nearest.rope) return;
+  var rope = nearest.rope, modo = nearest.ref;
+  var de = modo === "subir" ? rope.base : rope.top;
+  var para = modo === "subir" ? rope.top : rope.base;
+  player.climb = {
+    rope: rope, modo: modo,
+    de: [de[0], de[1]], para: [para[0], para[1]],
+    t: 0, dur: Math.max(0.9, dist(de[0], de[1], para[0], para[1]) / 95)
+  };
+  player.x = de[0]; player.y = de[1];
+  player.dir = "up"; player.moving = true;
   pluck(196, 0.09, 0.12, "triangle");
   setTimeout(function () { pluck(147, 0.1, 0.12, "triangle"); }, 95);
-  salaEnviarPos(false);
+  salaEnviarPos(true);
+}
+/* o passo da escalada, chamado do update a cada quadro: avança o
+   t, interpola a posição na linha da corda (vários pontos
+   intermediários reais entre base e topo — sem salto nenhum) e,
+   ao completar, entrega o personagem andando no extremo */
+function climbStep(dt) {
+  var cl = player.climb;
+  if (!cl) return;
+  cl.t += dt / cl.dur;
+  var tt = clamp(cl.t, 0, 1);
+  var e = tt * tt * (3 - 2 * tt); /* easing suave nas pontas, contínuo e monotônico */
+  player.x = cl.de[0] + (cl.para[0] - cl.de[0]) * e;
+  player.y = cl.de[1] + (cl.para[1] - cl.de[1]) * e;
+  player.walk += dt * 7;
+  player.dir = "up";
+  player.moving = true; /* salaUpdate lê moving e sincroniza a posição durante toda a escalada */
+  if (cl.t >= 1) {
+    player.x = cl.para[0]; player.y = cl.para[1];
+    player.dir = cl.modo === "subir" ? "up" : "down";
+    player.climb = null;
+    player.moving = false;
+    pluck(220, 0.08, 0.1, "triangle");
+    salaEnviarPos(false);
+  }
+}
+
+/* ============================================================
+   v5.67 — PULAR DA CACHOEIRA (pedido do Rafael): do platô do
+   laguinho, o personagem se joga do lábio da queda numa QUEDA
+   ANIMADA de verdade (nada de teleporte): corre até o lábio,
+   salta e despenca ACELERANDO (gravidade) pela frente da queda
+   até o lago, onde pousa com SPLASH e já sai NADANDO. É o atalho
+   pra descer — a corda continua lá pra subir e descer andando.
+   Quem olha no multiplayer VÊ a queda: o evento "puloCachoeira"
+   da sala liga a pose de mergulho no remoto (fallT) e a posição
+   voa contínua pelo caminho normal (moving ligado, salaUpdate a
+   cada ~180ms, remotos interpolando). A travessia atrás da queda
+   e a entrada da caverna NÃO mudam: durante o voo o gatilho da
+   gruta fica desligado (ver update), senão a trajetória — que
+   cruza a faixa atrás da cortina — roubaria o mergulho pra
+   dentro da caverna */
+function pularDaCachoeira() {
+  initAudio();
+  if (player.fall || player.climb) return;
+  player.fall = { t: 0, dur: WFALL_DUR, de: [player.x, player.y] };
+  player.dir = "down";
+  player.moving = true;
+  pluck(392, 0.09, 0.1, "triangle");
+  setTimeout(function () { pluck(523, 0.1, 0.1, "triangle"); }, 120);
+  salaEnviarAcao({ t: "acao", acao: "puloCachoeira" });
+  salaEnviarPos(true);
+}
+/* o passo do pulo, chamado do update a cada quadro: fase 1 (24%
+   do tempo) corre do ponto atual até o lábio da queda, com um
+   saltinho; fase 2 despenca do lábio ao lago com easing de
+   GRAVIDADE (u^1.6: sai devagar do lábio e chega rápido na água),
+   o corpo desenhado um pouco ACIMA do ponto do chão no começo da
+   queda (fallArc: o arco do salto). Ao pousar: splash (som +
+   efeito) e o personagem fica no lago, nadando (player.swim
+   assume no quadro seguinte, pela posição dentro do FLAKE) */
+function fallStep(dt) {
+  var f = player.fall;
+  if (!f) return;
+  f.t += dt / f.dur;
+  var tt = clamp(f.t, 0, 1);
+  if (tt < 0.24) {
+    var a = tt / 0.24, ea = 1 - (1 - a) * (1 - a); /* corrida até o lábio, desacelerando no fim */
+    player.x = f.de[0] + (WFALL_LIP[0] - f.de[0]) * ea;
+    player.y = f.de[1] + (WFALL_LIP[1] - f.de[1]) * ea;
+    player.fallArc = Math.sin(a * Math.PI) * 6;
+    player.walk += dt * 11;
+  } else {
+    var u = (tt - 0.24) / 0.76;
+    var g = Math.pow(u, 1.6); /* a queda acelera, como gravidade de verdade */
+    player.x = WFALL_LIP[0] + (WFALL_LAND[0] - WFALL_LIP[0]) * u;
+    player.y = WFALL_LIP[1] + (WFALL_LAND[1] - WFALL_LIP[1]) * g;
+    player.fallArc = 12 * Math.sin(Math.PI * u) * (1 - u * 0.35);
+    player.walk += dt * 13;
+  }
+  player.dir = "down";
+  player.moving = true; /* salaUpdate lê moving e sincroniza a posição durante todo o voo */
+  if (f.t >= 1) {
+    player.x = WFALL_LAND[0]; player.y = WFALL_LAND[1];
+    player.fall = null;
+    player.fallArc = 0;
+    player.moving = false;
+    splashFx.push({ x: WFALL_LAND[0], y: WFALL_LAND[1], t: 0 });
+    splashSound();
+    setTimeout(function () { splashSound(); }, 130);
+    salaEnviarPos(false);
+  }
 }
 
 function fecharCartoes() {
@@ -10557,10 +11577,14 @@ function collide(px, py) {
        margem; a faixa de terra ao norte segue levando à gruta atrás
        da queda. (Os OUTROS corpos d'água seguem bloqueados como
        sempre: o lago da vila, acima, e o riacho, logo abaixo.)
-       Quem bloqueia aqui agora é a ENCOSTA DO MORRO: dentro da
-       elipse da encosta, só vale estar no topo ou sobre a trilha de
-       subida — atravessar a encosta íngreme pelos lados, não */
-    if (hillSlopeAt(px, py) && !hillTopAt(px, py) && hillRampAt(px, py) < 0) return true;
+       Quem bloqueia aqui agora é a ENCOSTA DO MORRO: dentro do
+       contorno irregular da encosta, só vale estar no TOPO — a
+       rampa SAIU na v5.64 e a subida é pela CORDA da face sul
+       (v5.66: ESCALADA ANIMADA contínua, não teleporte — a
+       animação move o personagem por cima desta colisão, ver
+       update): atravessar a encosta íngreme andando, por
+       qualquer lado, não */
+    if (hillSlopeAt(px, py) && !hillTopAt(px, py)) return true;
     /* v5.63 — A ÁGUA DO LAGUINHO DO TOPO DO MACIÇO: no platô anda-se
        na margem, mas a água da nascente não se pisa (o contorno é o
        POND_MID, o polígono irregular do laguinho + 5px) */
@@ -10605,6 +11629,7 @@ function collide(px, py) {
   for (var i = 0; i < list.length; i++) {
     var s = list[i];
     if (s.s === 0) continue; /* tapetes, trilhos, estandartes e placas não colidem */
+    /* v5.66: a exceção da face sul sobre a antiga rampa do maciço SAIU junto com a rampa — a CLIFF_FACE colide SEMPRE, por todos os lados; a subida ao platô é só pela CORDA da face leste (escalada animada, que não passa por collide) */
     if (player.sitBench && s === player.sitBench) continue; /* v5.10: o banco em que sentei (ou do qual acabei de levantar) não me trava — graça pra sentar e sair andando · v5.63: a graça vale também ao ar livre (os bancos da praça moram nos SOLIDS do mundo, com a mesma identidade de objeto) */
     if (interiorOpen && player.lieBed && s === player.lieBed) continue; /* v5.19: a cama em que deitei (ou da qual acabei de levantar) não me trava — a mesma graça, pra deitar sobre ela e sair andando */
     var nx = clamp(px, s.x, s.x + s.w), ny = clamp(py, s.y, s.y + s.h);
@@ -10633,6 +11658,16 @@ function update(dt, now) {
   var shrAlvo = (player.shieldUp && equip.shield) ? 1 : 0;
   var shrAtual = player.shieldRaise || 0;
   player.shieldRaise = shrAtual + clamp(shrAlvo - shrAtual, -dt / 0.16, dt / 0.16);
+  /* v5.66 — ESCALADA: com player.climb ativo, o passo da animação
+     move o personagem pela corda e o movimento normal (joystick)
+     fica BLOQUEADO até chegar (a guarda !player.climb no branch
+     de andar, logo abaixo) */
+  if (player.climb) climbStep(dt);
+  /* v5.67 — PULO DA CACHOEIRA: com player.fall ativo, o passo da
+     animação voa o personagem do lábio ao lago e o movimento normal
+     (joystick) fica BLOQUEADO até pousar (as guardas !player.fall
+     abaixo, espelhando as da escalada) */
+  if (player.fall) fallStep(dt);
   /* --- jogador --- */
   var vx = 0, vy = 0;
   if (sailing && started) {
@@ -10664,7 +11699,7 @@ function update(dt, now) {
     cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, H - viewH));
     if (viewW >= W) cam.x = (W - viewW) / 2;
     if (viewH >= H) cam.y = (H - viewH) / 2;
-  } else if (!dlg && started && !fishingOpen && !cartaoAberto && !damaOpen) { /* v5.63: com o tabuleiro de dama aberto, o joystick não anda (igual à pesca) */
+  } else if (!dlg && started && !fishingOpen && !cartaoAberto && !damaOpen && !player.climb && !player.fall) { /* v5.63: com o tabuleiro de dama aberto, o joystick não anda (igual à pesca) · v5.66: escalando uma corda, idem — preso à escalada até chegar · v5.67: no ar do pulo da cachoeira, idem — preso ao voo até pousar */
     /* v3.9.6: andar é SÓ pelo joystick (pedido do Rafael: "tira essa
        parte de clicar no mapa que ele vai andando, e deixa somente o
        joystick") — o andar-por-toque foi removido das entradas e
@@ -10686,10 +11721,14 @@ function update(dt, now) {
      está NADANDO (a velocidade, logo abaixo, e o desenho, em draw,
      leem player.swim); fora dele — e em qualquer outro corpo
      d'água — segue a pé, como sempre */
-  player.swim = !interiorOpen && !sailing && pointFLake(player.x, player.y);
+  player.swim = !interiorOpen && !sailing && !player.fall && pointFLake(player.x, player.y); /* v5.67: durante o voo do pulo, NÃO é nado ainda — a pose é a do mergulho até pousar (o fim da queda cruza a borda norte do lago no ar) */
+  /* v5.64 — MOLHAR O PÉ NO RIACHO: o riacho do lago da cachoeira é
+     RASO — não é nado (sem afundar o corpo nem travar o passo), mas
+     o passo dentro dele é splash, igual ao do lago */
+  player.wade = !interiorOpen && !sailing && !player.swim && pointStream(player.x, player.y);
   var len = Math.sqrt(vx * vx + vy * vy);
-  if (!sailing) player.moving = len > 0.01;
-  if (player.moving) {
+  if (!sailing && !player.climb && !player.fall) player.moving = len > 0.01; /* v5.66: escalando, quem manda no moving é o climbStep (ligado durante toda a subida/descida, pra sala sincronizar) · v5.67: no pulo da cachoeira, quem manda é o fallStep, pela mesma regra */
+  if (player.moving && !player.climb && !player.fall) { /* v5.66: escalando, este bloco NÃO roda — posição, direção e walk são do climbStep (com vx=vy=0 ele zeraria o passo e viraria o personagem pra baixo no meio da corda) · v5.67: no voo do pulo, idem — posição, direção e walk são do fallStep */
     vx /= (len || 1); vy /= (len || 1);
     var sp = 178 * dt * (player.shieldUp ? 0.45 : 1) * (player.swim ? 0.55 : 1); /* escudo levantado: passo de defesa, mais lento · nadando: pouco mais da metade do passo */
     moveEntity(player, vx * sp, vy * sp);
@@ -10697,13 +11736,38 @@ function update(dt, now) {
     if (Math.abs(vy) >= Math.abs(vx)) player.dir = vy < 0 ? "up" : "down";
     else player.dir = vx < 0 ? "left" : "right";
     player.stepT += dt;
-    if (player.stepT > 0.27) { player.stepT = 0; if (player.swim) splashSound(); else stepSound(); } /* v5.63: dentro da água, o passo é splash; em terra, o passo de sempre */
+    if (player.stepT > 0.27) { player.stepT = 0; if (player.swim || player.wade) splashSound(); else stepSound(); } /* v5.63: dentro da água, o passo é splash; em terra, o passo de sempre · v5.64: pisando no riacho raso, splash também */
   }
   var BW2 = interiorOpen ? INT_W : W, BH2 = interiorOpen ? INT_H : H;
   cam.x = clamp(player.x - viewW / 2, 0, Math.max(0, BW2 - viewW));
   cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, BH2 - viewH));
   if (viewW >= BW2) cam.x = (BW2 - viewW) / 2;
   if (viewH >= BH2) cam.y = (BH2 - viewH) / 2;
+
+  /* v5.68 — O RELÓGIO DO DRAGÃO DA PRAÇA: sem passagem ativa, o
+     cronômetro local corre; ao zerar, ESTE cliente dispara a
+     passagem e a sala inteira adota (dragaoDisparar transmite os
+     parâmetros; quem recebe rearma o próprio cronômetro pra
+     longe, em dragaoAdotar — as passagens ficam espaçadas e
+     imprevisíveis). Com a passagem no ar, o SOM das asas bate no
+     ritmo dela (0,92s) pra quem estiver ao alcance da sombra —
+     volume pela distância, e mudo com o som desligado */
+  if (started) {
+    var dgAgora = Date.now();
+    if (!dragaoAtivo(dgAgora)) {
+      dragaoTimer -= dt;
+      if (dragaoTimer <= 0) dragaoDisparar();
+    }
+    var dgPosU = dragaoPos(dgAgora);
+    if (dgPosU && !interiorOpen) {
+      var dgBeat = Math.floor((dgAgora - dragao.t0) / 920);
+      if (dgBeat !== dragao.beat) {
+        dragao.beat = dgBeat;
+        var dgOuve = dist(player.x, player.y, dgPosU.x, dgPosU.y);
+        if (dgOuve < 980) dragaoAsaSound(clamp(1 - dgOuve / 980, 0.15, 1));
+      }
+    }
+  }
 
   /* v5.62 — ANIMAÇÃO DO PORTÃO DA VILA: a fração t anda em direção
      ao alvo (0 = fechado, 1 = aberto) em ~0,9s; enquanto t !== alvo
@@ -10741,11 +11805,14 @@ function update(dt, now) {
      interior secreto). O gatilho dispara uma vez por visita e só
      rearma quando ele sai da boca da cachoeira — sair da caverna
      devolve o viajante pra gruta, sem reentrar sozinho */
-  if (!interiorOpen && started && !dlg && !cartaoAberto && !sailing) {
+  if (!interiorOpen && started && !dlg && !cartaoAberto && !sailing && !player.fall) {
     /* v5.63: o gatilho desceu pra y 4392–4452 — ele dispara com o
        viajante AINDA ATRÁS da cortina d'água (o corpo some atrás da
        queda antes de entrar na caverna; antes o gatilho ficava acima
-       do topo da queda e ele aparecia DE PÉ sobre a água do lábio) */
+       do topo da queda e ele aparecia DE PÉ sobre a água do lábio)
+       v5.67: com o pulo da cachoeira no ar (!player.fall), o gatilho
+       NÃO dispara — a trajetória do mergulho cruza esta faixa em
+       pleno voo, PELA FRENTE da queda, e o destino é o lago */
     var naGruta = player.x > 662 && player.x < 738 && player.y < 4452 && player.y > 4392;
     if (naGruta) { if (cavernaArmada) { cavernaArmada = false; enterInterior(CAVERNA_PLACE); } }
     else if (player.y > 4470) cavernaArmada = true;
@@ -10804,7 +11871,7 @@ function update(dt, now) {
   }
 
   /* --- interação próxima --- */
-  nearest = (!dlg && started) ? findNearest() : null;
+  nearest = (!dlg && started && !player.climb && !player.fall) ? findNearest() : null; /* v5.66: durante a escalada, nenhuma interação é oferecida — o personagem está preso à corda até chegar · v5.67: durante o voo do pulo, idem */
   var btn = document.getElementById("interactBtn");
   /* v2.4: o botão de interação só EXISTE na tela quando há algo por perto
      (ou uma conversa aberta) — igual ao botão da porta. Longe de tudo,
@@ -10828,7 +11895,8 @@ function update(dt, now) {
     else if (nearest.kind === "train") { label = "Treinar no <b>Campo de Treino</b> — 4 minijogos com o Geelison"; btnLabel = "TREINAR"; }
     else if (nearest.kind === "portao") { label = gateVila.aberto ? "Fechar <b>portão</b>" : "Abrir <b>portão</b>"; btnLabel = gateVila.aberto ? "FECHAR" : "ABRIR"; }
     else if (nearest.kind === "dama") { var euNaMesa = !!(player.sit && player.sitBench && player.sitBench.dama); label = euNaMesa ? "Abrir o <b>tabuleiro de dama</b>" : "Ver a <b>mesa de dama</b> da praça"; btnLabel = euNaMesa ? "JOGAR" : "VER"; }
-    else if (nearest.kind === "corda") { label = nearest.ref === "subir" ? "Escalar a <b>corda</b> pro topo do paredão" : "Descer pela <b>corda</b> do paredão"; btnLabel = nearest.ref === "subir" ? "SUBIR" : "DESCER"; }
+    else if (nearest.kind === "corda") { var rpNome = nearest.rope ? nearest.rope.nome : "morro"; label = nearest.ref === "subir" ? "Escalar a <b>corda</b> pro topo do " + rpNome : "Descer pela <b>corda</b> do " + rpNome; btnLabel = nearest.ref === "subir" ? "SUBIR" : "DESCER"; }
+    else if (nearest.kind === "pulo") { label = "Pular da <b>cachoeira</b> direto pro lago"; btnLabel = "PULAR"; }
     else if (nearest.kind === "soldado") { label = "Falar com os <b>soldados da portaria</b>"; btnLabel = "FALAR"; }
     else if (nearest.kind === "bioma") { label = "Portaria da <b>" + nearest.ref.nome + "</b> — caminho bloqueado"; btnLabel = "VER"; }
     else if (nearest.kind === "intacao") { label = nearest.ref.prompt || ("Usar <b>" + (nearest.ref.label || "") + "</b>"); btnLabel = nearest.ref.btn || "USAR"; }
@@ -10863,6 +11931,7 @@ function update(dt, now) {
       : altNearest.kind === "intacao" ? (altNearest.ref.btn || "USAR")
       : altNearest.kind === "sentar" ? (player.sit ? "LEVANTAR" : "SENTAR")
       : altNearest.kind === "deitar" ? (player.lie ? "LEVANTAR" : "DEITAR")
+      : altNearest.kind === "convidar" ? "CONVIDAR"
       : altNearest.kind === "exit" ? "SAIR" : "VER";
     altBtn.classList.add("show");
     altBtn.classList.add("pulse");
@@ -10903,6 +11972,13 @@ function update(dt, now) {
     var p = smoke[i];
     p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 9; p.a -= dt * 0.075;
     if (p.a <= 0) smoke.splice(i, 1);
+  }
+
+  /* v5.67: o relógio dos respingos do mergulho (pouso do pulo da
+     cachoeira, meu e dos remotos) — cada splash vive ~0,7s */
+  for (var sfi = splashFx.length - 1; sfi >= 0; sfi--) {
+    splashFx[sfi].t += dt;
+    if (splashFx[sfi].t > 0.7) splashFx.splice(sfi, 1);
   }
 
   /* --- flechas em voo (v2.6): ao bater, a flecha CRAVA no ponto do
@@ -11889,6 +12965,13 @@ function draw(now) {
     }
   }
 
+  /* v5.68 — A SOMBRA DO DRAGÃO sobre a praça: por cima do chão e
+     por baixo de tudo que é entidade (ela é sombra, não corpo) —
+     desenhada da posição determinística do evento, igual em
+     todos os clientes que testemunham a passagem */
+  var dgPos = dragaoPos(now);
+  if (dgPos) drawDragaoSombra(ctx, dgPos.x - cam.x, dgPos.y - cam.y, dgPos.ang, dgPos.flap);
+
   var t = now / 1000;
 
   /* brilhos da fonte */
@@ -11976,8 +13059,15 @@ function draw(now) {
      entra na ordenação por Y: ela é desenhada DEPOIS de todas as
      entidades (logo abaixo), por cima de quem cruza, e ele some
      atrás da cortina por um instante */
-  var atrasDaQueda = !interiorOpen && player.x > 618 && player.x < 782 && player.y > 4296 && player.y < 4560;
-  if (!atrasDaQueda && 700 > cam.x - 140 && 700 < vx1 + 140 && 4450 > cam.y - 240 && 4450 < vy1 + 80) ents.push({ y: 4552, cachoeira: true });
+  var atrasDaQueda = !interiorOpen && !player.fall && player.x > 618 && player.x < 782 && player.y > 4296 && player.y < 4560;
+  /* v5.67: alguém PULANDO da cachoeira (eu ou um remoto) muda a
+     ordem da queda: ela entra na ordenação pelo LÁBIO (y 4340),
+     ANTES de quem está no ar — o mergulho é PELA FRENTE da cortina
+     (quem cruza ATRÁS dela andando segue coberto pela regra do
+     atrasDaQueda, que só desliga durante o MEU voo) */
+  var alguemPulando = !!player.fall;
+  if (!alguemPulando) { for (var rpk in sala.remotos) { if (sala.remotos[rpk].fallT > 0) { alguemPulando = true; break; } } }
+  if (!atrasDaQueda && 700 > cam.x - 140 && 700 < vx1 + 140 && 4450 > cam.y - 240 && 4450 < vy1 + 80) ents.push({ y: alguemPulando ? 4340 : 4552, cachoeira: true });
   if (880 > cam.x - 170 && 880 < vx1 + 170 && 2458 > cam.y - 130 && 2458 < vy1 + 130) ents.push({ y: 2458, portaoVila: true });
   if (420 > cam.x - 220 && 420 < vx1 + 220 && 4880 > cam.y - 320 && 4880 < vy1 + 80) ents.push({ y: 4880, ancestral: true });
   /* v5.63 — O MOBILIÁRIO DA PRAÇA DA ENCRUZILHADA entra na
@@ -12002,6 +13092,13 @@ function draw(now) {
         /* embarque: personagem ainda a pé, caminhando pro barco */
         drawPerson(ctx, player.x - cam.x, player.y - cam.y, playerOpts(t, true));
         drawBoatRig(ctx, boat.x - cam.x, boat.y - cam.y, t, false);
+      } else if (player.fall) {
+        /* v5.67: NO AR do pulo da cachoeira — pose de mergulho, o
+           corpo desenhado acima do ponto do chão pelo arco do salto
+           (fallArc); a sombra fica no ponto do voo, no chão/água */
+        ctx.fillStyle = "rgba(0,0,0,.20)";
+        ctx.beginPath(); ctx.ellipse(player.x - cam.x, player.y - cam.y + 14, 12, 4.2, 0, 0, 7); ctx.fill();
+        drawPerson(ctx, player.x - cam.x, player.y - cam.y - (player.fallArc || 0), playerOpts(t, true));
       } else if (player.swim) {
         /* v5.63: NADANDO no lago da cachoeira — o corpo boia com o
            balancinho da água e o anel de ondinhas do nado por cima */
@@ -12010,10 +13107,21 @@ function draw(now) {
       } else {
         /* v5.63: no MORRO o viajante sobe de verdade — o corpo
            desenha elevado conforme hillElevAt (0 no chão, 1 no topo),
-           com a sombra plantada no chão onde ele pisa */
-        var pelev = hillElevAt(player.x, player.y);
+           com a sombra plantada no chão onde ele pisa.
+           v5.66: a mesma elevação vale na CORDA DO MACIÇO e no platô
+           do laguinho (cliffElevAt) — o corpo sobe a encosta junto
+           com a corda, sem afundar na pedra */
+        var pelev = Math.max(hillElevAt(player.x, player.y), cliffElevAt(player.x, player.y));
         if (pelev > 0) { ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.beginPath(); ctx.ellipse(player.x - cam.x, player.y - cam.y + 14, 13, 4.5, 0, 0, 7); ctx.fill(); }
         drawPerson(ctx, player.x - cam.x, player.y - cam.y - pelev * 15, playerOpts(t, true));
+        /* v5.64: pisando no RIACHO raso, ondinhas curtas nos pés */
+        if (player.wade) {
+          ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.6;
+          var wrp = (t * 0.7) % 1;
+          ctx.globalAlpha = 0.6 * (1 - wrp);
+          ctx.beginPath(); ctx.ellipse(player.x - cam.x, player.y - cam.y + 9, 8 + wrp * 10, (8 + wrp * 10) * 0.36, 0, 0, 7); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
       }
     } else if (e.tree) {
       drawTree(ctx, e.tree[0] - cam.x, e.tree[1] - cam.y, t, e.ti);
@@ -12075,7 +13183,9 @@ function draw(now) {
         pants: ap.calca || "#5a4030", shoes: ap.sapato || "#5a3a22", female: ap.genero === "F",
         moving: rm.movendo, walk: rm.walk, idle: t * 2 + rm.x * 0.013,
         face: rm.dir === "left" ? -1 : (rm.dir === "right" ? 1 : 0), dir: rm.dir,
-        gear: rgear, shieldUp: !!rm.shieldUp, shieldRaise: rm.shieldRaise || 0, atkP: ratkP, atkHand: rm.atkHand
+        gear: rgear, shieldUp: !!rm.shieldUp, shieldRaise: rm.shieldRaise || 0, atkP: ratkP, atkHand: rm.atkHand,
+        climb: pertoDaCorda(rm.x, rm.y), /* v5.66: remoto NO MEIO de uma corda = escalando — a posição dele chega contínua pelo relay (interpolada no salaUpdate) e a pose de escalada aparece pra quem olha */
+        fall: rm.fallT > 0 /* v5.67: remoto NO AR do pulo da cachoeira = pose de mergulho (o relógio fallT vem do evento da sala) */
       };
       if (rm.barco) {
         /* v4.2 — REMOTO NAVEGANDO: desenha o barquinho DEBAIXO dele, na
@@ -12087,8 +13197,9 @@ function draw(now) {
         drawBoatRigOpts(ctx, rm.x - cam.x, rm.y - cam.y, t, ropts, (typeof rm.barcoDir === "number" && rm.barcoDir) ? rm.barcoDir : (rm.dir === "left" ? -1 : 1));
       } else {
         /* v5.63: o remoto também aparece NADANDO no lago da Floresta
-           e ELEVADO no Morro, igual ao jogador local */
-        drawPerson(ctx, rm.x - cam.x, rm.y - cam.y - hillElevAt(rm.x, rm.y) * 15, ropts);
+           e ELEVADO no Morro, igual ao jogador local · v5.66: elevado
+           também na corda/platô do maciço (cliffElevAt) */
+        drawPerson(ctx, rm.x - cam.x, rm.y - cam.y - Math.max(hillElevAt(rm.x, rm.y), cliffElevAt(rm.x, rm.y)) * 15, ropts);
         if (pointFLake(rm.x, rm.y)) drawSwimFx(ctx, rm.x - cam.x, rm.y - cam.y, t, rm.movendo);
       }
     } else {
@@ -12105,6 +13216,30 @@ function draw(now) {
 
   /* v5.63: a cortina d'água por cima de quem cruza atrás dela */
   if (atrasDaQueda) drawWaterfall(ctx, 700 - cam.x, 4352 - cam.y, t);
+
+  /* v5.67 — O SPLASH DO MERGULHO: onde um pulo da cachoeira pousa
+     (o meu ou o de um remoto), anéis que se abrem na água e uma
+     coroa de gotinhas que sobe e cai em ~0,7s */
+  splashFx.forEach(function (sf) {
+    var sx2 = sf.x - cam.x, sy2 = sf.y - cam.y, sfp = sf.t / 0.7;
+    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 2.2;
+    for (var sri = 0; sri < 2; sri++) {
+      var srp = Math.max(0, Math.min(1, sfp * 1.25 - sri * 0.22));
+      ctx.globalAlpha = 0.65 * (1 - srp);
+      ctx.beginPath(); ctx.ellipse(sx2, sy2 + 5, 8 + srp * 30, (8 + srp * 30) * 0.34, 0, 0, 7); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(240,250,255,.9)";
+    for (var sdi = 0; sdi < 9; sdi++) {
+      var sdx = (sdi - 4) * 5.6 + Math.sin(sdi * 2.7) * 2;
+      var sdh = Math.sin(sfp * Math.PI) * (15 + (sdi % 3) * 6);
+      ctx.globalAlpha = 0.9 * (1 - sfp);
+      ctx.fillRect(sx2 + sdx - 1.6, sy2 - 2 - sdh, 3.2, 3.2 + (1 - sfp) * 2);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.beginPath(); ctx.ellipse(sx2, sy2 + 3, 13 + sfp * 9, 4.4 + sfp * 2.4, 0, 0, 7); ctx.fill();
+  });
 
   drawArrows(ctx, -cam.x, -cam.y);
 
@@ -12326,8 +13461,24 @@ function drawMinimap() {
     line.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
     mm.stroke();
   });
-  mm.fillStyle = "#679549"; mm.beginPath(); mm.ellipse(HILL.cx * sx, HILL.cy * sy, HILL.rx * sx, HILL.ry * sy, 0, 0, 7); mm.fill();
-  mm.fillStyle = "#7cb457"; mm.beginPath(); mm.ellipse(HILL.tcx * sx, HILL.tcy * sy, HILL.trx * sx, HILL.tryy * sy, 0, 0, 7); mm.fill();
+  /* v5.64: o MORRO no contorno IRREGULAR dele (os mesmos polígonos
+     do chão e da colisão), e o RIACHO do lago da cachoeira
+     serpenteando até o pé da queda (a caverna segue fora do mapa) */
+  mm.fillStyle = "#679549"; mm.beginPath();
+  HILL_SLOPE_PTS.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+  mm.closePath(); mm.fill();
+  mm.fillStyle = "#7cb457"; mm.beginPath();
+  HILL_TOP_PTS.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+  mm.closePath(); mm.fill();
+  mm.strokeStyle = "#c9b183"; mm.lineWidth = 2.4; mm.lineCap = "round";
+  mm.beginPath();
+  STREAM.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+  mm.stroke();
+  mm.strokeStyle = "#3f6f8e"; mm.lineWidth = 1.5;
+  mm.beginPath();
+  STREAM.forEach(function (p, i) { var X = p[0] * sx, Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
+  mm.stroke();
+  mm.lineCap = "butt";
   /* v5.62 — A NÉVOA DOS BIOMAS BLOQUEADOS (pedido do Rafael): uma
      camada esfumaçada e esbranquiçada cobrindo INTEIRA a área da
      Montanha, do Vulcão, do Deserto e do Pântano — nem o piso
