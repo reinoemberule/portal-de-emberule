@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.81</title>
+    <title>Joguinho de Emberule — Amostra v5.83</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1170,29 +1170,16 @@
         overflow: hidden; cursor: pointer; margin-top: 6px;
       }
       #fishHint.hint-open { display: block; overflow: visible; }
-      /* ---------- v5.60 — BOTÃO DE TELA CHEIA (pedido do Rafael):
-         medalhão no padrão .icon-btn, com as setas pra fora; em tela
-         cheia o ícone vira "reduzir" (body.fs-on, sincronizado pelo
-         fullscreenchange no script). No cabeçalho da pesca, só o
-         PRIMEIRO ícone empurra pra direita — o fechar encosta nele.
-         Sem Fullscreen API (iPhone/Safari): entra o MODO AMPLIADO
-         (body.modo-ampliado, bloco próprio logo abaixo). */
-      .fs-btn .fs-shrink { display: none; }
-      body.fs-on .fs-btn .fs-shrink { display: block; }
-      body.fs-on .fs-btn .fs-expand { display: none; }
+      /* ---------- v5.83 — BOTÕES DE MÚSICA E DE SONS (pedido do
+         Rafael): o botão de TELA CHEIA da v5.60 (e o MODO AMPLIADO
+         do iPhone) SAÍRAM — não funcionavam. No lugar deles, DOIS
+         botões lado a lado, independentes: o da MÚSICA (nota
+         musical; desliga só as músicas do jogo) e o dos SONS
+         (alto-falante; desliga os sons e efeitos — ambiente,
+         cachoeira, passos, ações). Os dois usam o padrão .icon-btn
+         com .on/.off/.muted de sempre. No cabeçalho da pesca, só o
+         PRIMEIRO ícone empurra pra direita — os outros encostam. */
       .fish-head .icon-btn + .icon-btn { margin-left: 0; }
-      /* v5.60 — MODO AMPLIADO (o "tela cheia" possível no iPhone):
-         o Safari do iPhone NÃO oferece fullscreen de elemento pra
-         páginas web (só iPad/desktop/Android têm a API). Nesse caso
-         o botão liga este modo: o jogo ocupa 100% da viewport
-         (100vw × 100dvh), a rolagem da página trava e qualquer
-         elemento ao redor do jogo sai do caminho — o canvas é
-         reajustado pela MESMA resize() do fullscreen real, sem
-         duplicar lógica de layout. NÃO é fullscreen de sistema:
-         é o máximo que o iPhone permite pra uma página. */
-      body.modo-ampliado { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
-      body.modo-ampliado #game { position: fixed; inset: 0; width: 100vw; height: 100dvh; }
-      body.modo-ampliado .fish-card { height: 100dvh; max-height: 100dvh; }
       .fish-result h3, .fish-sec-title {
         font-family: "Cinzel", serif; font-weight: 900; color: #f5d78a;
         font-size: 17px; margin: 2px 0 8px;
@@ -1694,18 +1681,19 @@
       <div class="chip" id="onlineList" aria-label="Pessoas online agora"></div>
       <canvas id="minimap" width="296" height="208"></canvas>
       <div class="hud-btns">
-        <button class="icon-btn" id="soundBtn" aria-label="Ligar ou desligar o som">
+        <!-- v5.83: DOIS botões independentes no lugar do antigo
+             botão de som geral e do de tela cheia (que não
+             funcionava): MÚSICA (nota musical) e SONS (alto-falante) -->
+        <button class="icon-btn" id="musicBtn" aria-label="Ligar ou desligar a música do jogo" title="Música do jogo" aria-pressed="true">
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21" stroke-width="2.4"/></svg>
+        </button>
+        <button class="icon-btn" id="audioBtn" aria-label="Ligar ou desligar os sons e efeitos do jogo" title="Sons e efeitos" aria-pressed="true">
           <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
           <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
         </button>
         <button class="icon-btn" id="helpBtn" aria-label="Ajuda e controles">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.4c-.9.5-1.6 1-1.6 2.1"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg>
-        </button>
-        <!-- v5.60: botão de TELA CHEIA (pedido do Rafael) — setas pra
-             fora; em tela cheia vira "reduzir" (body.fs-on) -->
-        <button class="icon-btn fs-btn" id="fsBtn" aria-label="Abrir o jogo em tela cheia">
-          <svg class="fs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M4 4l5.5 5.5"/><path d="M20 4l-5.5 5.5"/><path d="M4 20l5.5-5.5"/><path d="M20 20l-5.5-5.5"/></svg>
-          <svg class="fs-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/><path d="M9 9L4 4"/><path d="M15 9l5-5"/><path d="M9 15l-5 5"/><path d="M15 15l5 5"/></svg>
         </button>
       </div>
       <!-- v4.9: as escritas/avisos moram AQUI — abaixo do minimapa e dos
@@ -1816,7 +1804,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.81</span></div>
+        <div><span class="ver-badge">v5.83</span></div>
       </div>
     </div>
 
@@ -1932,10 +1920,15 @@
       <div class="fish-card">
         <div class="fish-head">
           <div class="fish-title">Pesca no Lago</div>
-          <!-- v5.60: tela cheia também na pesca (mesmo botão da vila) -->
-          <button class="icon-btn fs-btn" id="fishFsBtn" aria-label="Abrir a pesca em tela cheia">
-            <svg class="fs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M4 4l5.5 5.5"/><path d="M20 4l-5.5 5.5"/><path d="M4 20l5.5-5.5"/><path d="M20 20l-5.5-5.5"/></svg>
-            <svg class="fs-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/><path d="M9 9L4 4"/><path d="M15 9l5-5"/><path d="M9 15l-5 5"/><path d="M15 15l5 5"/></svg>
+          <!-- v5.83: música e sons também na pesca (os mesmos dois
+               botões da vila, no lugar do antigo botão de tela cheia) -->
+          <button class="icon-btn" id="fishMusicBtn" aria-label="Ligar ou desligar a música do jogo" title="Música do jogo" aria-pressed="true">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21" stroke-width="2.4"/></svg>
+          </button>
+          <button class="icon-btn" id="fishAudioBtn" aria-label="Ligar ou desligar os sons e efeitos do jogo" title="Sons e efeitos" aria-pressed="true">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
           </button>
           <button class="icon-btn" id="fishClose" aria-label="Fechar a pesca e voltar pra vila">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
@@ -1975,7 +1968,7 @@
             <button class="fish-boost" id="fishBoostBtn" type="button" aria-label="Recolher a linha — segurar apertado recolhe no dobro da velocidade">2×</button>
           </div>
           <div class="fish-result hidden" id="fishResult"></div>
-          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas. Pra recolher a linha, toque no medalhão da carretilha: com a linha descendo, ele começa a subida; segurando ele apertado, a linha sobe no dobro da velocidade — soltou, volta ao normal. Na Loja também tem a Proteção da Isca (Nv 1 a 5): cada nível segura uma batida por descida sem perder o peixe, e as cargas restantes aparecem no escudinho do topo da tela. E repare na vara: tudo que você compra aparece desenhado de verdade — a linha fica mais grossa e forte, a chumbada cresce acima do anzol, a isca muda de material e cor, a lanterna pendura na ponta da vara do barquinho e o anel da proteção brilha ao redor da isca, perdendo um arco a cada batida que ele segura.</p>
+          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas. Pra recolher a linha, toque no medalhão da carretilha: com a linha descendo, ele começa a subida; segurando ele apertado, a linha sobe no dobro da velocidade — soltou, volta ao normal. Na Loja também tem a Proteção da Isca (Nv 1 a 5): cada nível segura uma batida na SUBIDA sem perder o peixe — ela só trabalha na volta, recolhendo; na descida ela não gasta carga nenhuma e os enroscos seguem a regra de sempre. As cargas restantes aparecem no escudinho do topo da tela. E repare na vara: tudo que você compra aparece desenhado de verdade — a linha fica mais grossa e forte, a chumbada cresce acima do anzol, a isca muda de material e cor, a lanterna pendura na ponta da vara do barquinho e o anel da proteção brilha ao redor da isca, perdendo um arco a cada batida que ele segura.</p>
         </div>
 
         <div class="fish-view hidden" id="fishViewMissao"></div>
@@ -2106,13 +2099,14 @@
           <span>Lugares</span><span>Aproxime-se das portas para ler a placa de cada lugar</span>
           <span>Missão</span><span><b>O Escudo do Lago:</b> quem passa a missão é a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b> — o <b>!</b> dourado sobre a cabeça dela marca quem tem missão. Ela conta que o escudo de um antigo guarda caiu no <b>lago</b> na noite da fundação e nunca foi resgatado. O <b>objetivo</b>, no canto da tela, acompanha o estado da missão: <b>não iniciada</b> (ainda não falou com a Kim), <b>em andamento</b> (escudo no fundo do lago) e <b>concluída</b> (escudo resgatado). Pra cumprir: vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o <b>fundo do lago (30 m)</b> pra resgatar o escudo. Ele é o <b>único escudo do jogo</b>: resgatado, ele aparece na sua <b>mochila</b> com o selo <b>DO LAGO</b>, pronto pra equipar. E equipamento único não se pega duas vezes: se o escudo <b>está no seu inventário</b> e você pescar até o fundo de novo, o anzol passa direto por ele e o jogo avisa em vermelho: <b>“Você já tem este equipamento.”</b> A conta é sempre a do inventário de verdade: se o escudo não estiver na sua mochila, o resgate continua valendo — desça e pegue. E se você resgatar o escudo antes mesmo de falar com a Kim, a missão se cumpre do mesmo jeito — ela reconhece o feito quando você aparecer na taverna</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
+          <span>Música e sons</span><span>No canto da tela, logo abaixo do minimapa, ficam <b>dois botões</b>: o da <b>nota musical</b> liga e desliga só a <b>música</b> do jogo (o tema da vila, a melodia dos interiores e a camada indígena da floresta), e o do <b>alto-falante</b> liga e desliga os <b>sons e efeitos</b> (o ambiente da floresta, a cachoeira, os passos e os sons de ação). Um não mexe no outro, e a sua escolha fica <b>salva neste aparelho</b>. Os mesmos dois botões aparecem também na tela da pesca</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
           <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
           <span>Manequim da casa</span><span>Dentro de qualquer casa, aproxime-se do <b>manequim de madeira</b> e toque em <b>VER</b>: ele guarda a ficha do morador dono da casa — nome, @, cargo e nível aparecem no cartão do morador. Vale pra visitante e pra morador logado, em todas as casas</span>
           <span>Navegar</span><span>No fim do píer, toque em <b>NAVEGAR</b> para embarcar; guie o barco pelo lago e volte ao píer para desembarcar</span>
           <span>Cachoeira da Floresta</span><span>No fundo da <b>Floresta</b>, o platô do laguinho, no topo da cachoeira, se alcança pela <b>corda</b> do maciço — ela desce <b>bem na vertical</b> da ancoragem no beiral leste do platô até o pé da face sul. Lá em cima, bem na <b>emenda</b> entre o laguinho e a cachoeira, um <b>tronco caído</b> atravessa a saída da nascente, de margem a margem: suba nele pela margem sul do laguinho, ande até o <b>meio do tronco</b> e o botão vira <b>PULAR</b> — você se joga de frente, se batendo em queda livre, e cai no <b>lago</b> lá embaixo com um splash daqueles, já nadando. No meio do lago, brilha a <b>Árvore Ancestral</b> em azul-marinho fluorescente, com o tronco descendo reto direto pra dentro da água, sem ilha em volta — dá pra nadar até ela e rodear o tronco dela. É o atalho pra descer, e quem estiver por perto no online vê a queda inteira. A corda continua lá pra subir e descer normalmente, e atrás da queda segue escondida a entrada da caverna. Chegando perto da queda, ouve-se o <b>barulho da água</b> — suave, de fundo. Atrás da queda, a <b>caverna</b> tem o chão todo coberto pela <b>água rasa</b> do córrego: anda-se normal, sem travar nem afundar, só com barulhinho de água nos passos — e no meio dela há uma <b>ilhota de areia seca e elevada</b>, onde o passo volta a ser seco. E a praia do lago ganhou <b>coqueiros</b> na margem — só naquele trecho; o resto da floresta segue com as árvores comuns</span>
           <span>O dragão da praça</span><span>De tempos em tempos, sem aviso e sem hora marcada, a <b>sombra de um dragão enorme</b> cruza a <b>Praça da Encruzilhada</b>, cada vez vindo de um rumo diferente, com o som grave das asas batendo. É um evento só, ao mesmo tempo pra <b>todo mundo que estiver no reino</b>: quem estiver por perto vê e ouve a mesma passagem, junto. A sombra não machuca ninguém, é só o sinal de que algo grande sobrevoou Emberule</span>
-          <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos na sua conta de morador e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora pra encomenda e cada encomenda completa vale <b>+80 XP</b> de pescador. Todo peixe que <b>não</b> entra numa encomenda vai pro seu <b>cesto</b> — e cesto cheio vira <b>moeda</b> na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça (veja a linha Moedas e compras). E o <b>Dourado de Magnus</b> virou <b>troféu</b> — ele <b>não</b> entra no cesto e <b>não</b> se vende: quem fisga ganha o <b>peixinho dourado</b> com o contador de capturas dentro da plaquinha do @, em cima do arroba e centralizado, na vila e no online, pros outros moradores verem; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
+          <span>Pesca</span><span>No píer, toque em <b>PESCAR</b> para abrir o minijogo do lago: o anzol desce sozinho pelos <b>30 metros</b> do lago e você <b>arrasta o dedo</b> pra guiar, desviando de pedras, troncos, algas e lixo. Encostar num peixe <b>fisga</b> ele e começa a subida — dá pra trazer até <b>3 peixes</b> por descida. Enrosco na descida come 3 m de linha e <b>3 enroscos arrebentam a linha</b>; na subida, enrosco derruba o último peixe fisgado. São <b>3 camadas</b> de água (Margem Clara, Águas Verdes e Fundo Escuro), <b>8 espécies</b> pro <b>Livro dos Peixes</b> e, no fundo, o lendário <b>Dourado de Magnus</b>. E o lago é bravo: quanto mais fundo, <b>mais rápido o anzol desce</b> e <b>mais juntos</b> ficam os obstáculos — no Fundo Escuro, troncos <b>cruzam o caminho se movendo</b> e há <b>trechos estreitos</b> com uma passagem só. E tem a missão <b>O Escudo do Lago</b>, que a <b>Kim</b> te passa na taverna: no fundo do lago repousa o escudo de um antigo guarda — quem chega aos 30 m e o resgata fica com ele como equipamento; é o <b>único escudo do jogo</b>. Seus <b>recordes</b> (maior profundidade e maior peixe) ficam salvos na sua conta de morador e entram no <b>ranking dos moradores</b> pelo seu @. E pescar agora rende <b>XP de pescador</b>: cada peixe que sobe vale XP (espécie nova pro Livro vale <b>+30 XP</b> de bônus) e você sobe de <b>Pescador Nv 1 a 6</b>, liberando uma melhoria por nível — <b>Isca Cheirosa</b> (Nv 2: peixes Incomuns e Raros aparecem mais), <b>Anzol Duplo</b> (Nv 3: traz até 4 peixes por descida), <b>Linha Reforçada</b> (Nv 4: o primeiro enrosco de cada descida não conta), <b>Mão Firme</b> (Nv 5: descida mais lenta e controlável) e <b>Isca Dourada</b> (Nv 6: a chance do Dourado aparecer no fundo numa descida limpa sobe de 1 em 5 pra 1 em 2, e os Raros aparecem mais). Na taverna, a <b>Kim</b> (o <b>!</b> dourado sobre a cabeça dela) vive pedindo peixe fresco: são as <b>Encomendas da Kim</b>, na aba Encomendas da pesca — pescar a espécie pedida conta na hora pra encomenda e cada encomenda completa vale <b>+80 XP</b> de pescador. Todo peixe que <b>não</b> entra numa encomenda vai pro seu <b>cesto</b> — e cesto cheio vira <b>moeda</b> na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça (veja a linha Moedas e compras). E o <b>Dourado de Magnus</b> virou <b>troféu</b> — ele <b>não</b> entra no cesto e <b>não</b> se vende: cada captura conta no <b>troféu do Dourado</b>, na aba Pescador da pesca; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>. Atenção: o nível de pescador é <b>só do minijogo</b> — ele <b>não</b> mexe no seu nível nem no Poder do reino, que são os do Instagram</span>
           <span>Moedas e compras</span><span>O reino tem <b>uma moeda só: Moedas</b> — o saldo fica no <b>topo esquerdo da tela</b>, logo abaixo dos corações da vida, e salvo no seu @. E moeda só se ganha de <b>um jeito</b>: <b>vendendo peixe</b>. Todo peixe pescado que não entra numa Encomenda da Kim vai pro seu <b>cesto</b>; na <b>Feira de Alimentos</b>, na quadra leste ao norte da praça, você vende o cesto por espécie (Lambari 2 · Tilápia 3 · Carpa 5 · Truta 5 · Bagre 6 · Traíra 10 · Lúcio 14 moedas). O <b>Dourado de Magnus</b> é troféu: não entra no cesto e não se vende. Com as moedas dá pra comprar <b>flechas</b> na <b>Barraca de Bugigangas</b>, na quadra oeste ao norte da praça (siga a trilhinha de pedra): <b>1 flecha por 10 moedas · 10 flechas por 90 · 20 flechas por 170</b> — flecha é contável: cada tiro de arco gasta 1, e sem flecha o arco não atira. E a <b>espada</b> se compra na <b>forja</b>, por <b>500 moedas</b></span>
           <span>Seu progresso</span><span>Logado como morador, <b>todo o seu progresso fica salvo na sua conta</b>: o personagem e a aparência, as moedas, a mochila e os equipamentos conquistados, as mãos equipadas, o nível e o XP de pescador, os recordes, o Livro dos Peixes, os troféus do Dourado e o andamento das missões (o Escudo do Lago e as Encomendas da Kim). Ele <b>acompanha você em qualquer aparelho ou navegador</b> — e no PC também: é só entrar com o seu @ e a sua senha que você continua exatamente de onde parou. Como <b>visitante</b>, sem conta, o progresso fica salvo só neste aparelho</span>
           <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
@@ -4363,6 +4357,19 @@ function updateClock(nowMs) {
 
 /* ---------- áudio (sintetizado, sem arquivos) ---------- */
 var AC = null, masterGain = null, waterGain = null, ambT = 0, soundOn = true, musicTimer = null, musicStep = 0;
+/* v5.83 — DOIS CANAIS DE ÁUDIO INDEPENDENTES (pedido do Rafael):
+   soundOn segue sendo o canal dos SONS E EFEITOS (ambiente da
+   floresta, cachoeira, passos, sons de ação — tudo que já olhava
+   pra ele), e musicOn é o canal SÓ DA MÚSICA (o tema da vila, a
+   melodia dos interiores e a camada indígena diurna da floresta,
+   que o próprio jogo trata como música). Cada botão liga/desliga
+   o seu canal sem tocar no outro, e as duas preferências ficam
+   salvas NESTE aparelho (localStorage, sem nuvem) */
+var musicOn = true;
+try {
+  if (localStorage.getItem("emberule_music_on") === "0") musicOn = false;
+  if (localStorage.getItem("emberule_sound_on") === "0") soundOn = false;
+} catch (e) {}
 function initAudio() {
   /* a música externa toca através do seu próprio AudioContext
      (extCtx, ver syncExtMusic): no primeiro gesto do usuário — o
@@ -4396,8 +4403,11 @@ function initAudio() {
     startMusic();
   } catch (e) { AC = null; }
 }
-function pluck(freq, dur, vol, type) {
-  if (!AC || !soundOn) return;
+function pluck(freq, dur, vol, type, isMusic) {
+  /* v5.83: o pluck serve aos efeitos E à melodia dos interiores —
+     quem chama como música (isMusic) obedece ao musicOn; os
+     efeitos de sempre seguem obedecendo ao soundOn */
+  if (!AC || (isMusic ? !musicOn : !soundOn)) return;
   var t = AC.currentTime;
   var o = AC.createOscillator(), g = AC.createGain();
   o.type = type || "triangle"; o.frequency.value = freq;
@@ -4630,10 +4640,10 @@ function startMusic() {
   if (musicTimer) return;
   musicTimer = setInterval(function () {
     syncExtMusic();
-    if (!soundOn || !started || dlg || document.hidden) { musicStep++; return; }
+    if (!musicOn || !started || dlg || document.hidden) { musicStep++; return; } /* v5.83: a melodia dos interiores é MÚSICA — obedece ao musicOn, não ao soundOn */
     if (!interiorOpen) { musicStep++; return; } /* área externa: quem toca é o tema em arquivo (syncExtMusic) */
     var f = MELODY[musicStep % MELODY.length]; musicStep++;
-    if (f) { pluck(f, 1.4, 0.055); if (musicStep % 7 === 0) pluck(f / 2, 1.8, 0.035, "sine"); }
+    if (f) { pluck(f, 1.4, 0.055, null, true); if (musicStep % 7 === 0) pluck(f / 2, 1.8, 0.035, "sine", true); }
   }, 330);
 }
 /* Tema da área EXTERNA: "Clareira Serena" (flauta calma, orquestral),
@@ -4641,8 +4651,9 @@ function startMusic() {
    em toda a parte de fora do reino (vila, campo, lago, campo de
    treinamento). Ao entrar em qualquer interior ele apenas PAUSA — a
    música de dentro continua sendo a melodia sintetizada de sempre — e
-   ao sair ele retoma de onde parou. O botão de som liga/desliga os
-   dois juntos. v5.76: na FLORESTA ele não toca — some em fade de ~5s
+   ao sair ele retoma de onde parou. v5.83: quem liga/desliga os
+   dois é o botão de MÚSICA (musicOn) — o botão de sons não cala
+   mais a música. v5.76: na FLORESTA ele não toca — some em fade de ~5s
    ao passar do portão e volta em fade ao sair, porque lá dentro só
    toca o ambiente da mata (ver syncExtMusic e syncForestAmb).
    v5.77: a fronteira da música da vila NÃO é mais o portão da
@@ -4724,7 +4735,7 @@ function inForestAudioZone() {
   return player.y > 3352 && player.x > 30 && player.x < 1290;
 }
 function syncExtMusic() {
-  var base = started && soundOn && !interiorOpen && !document.hidden && !pageGone;
+  var base = started && musicOn && !interiorOpen && !document.hidden && !pageGone; /* v5.83: o tema da vila é MÚSICA — obedece ao musicOn; desligar os efeitos (soundOn) não cala mais a música, e vice-versa */
   var want = base && inVillageAudioZone(); /* v5.77: o tema externo é SÓ da vila — miolo e floresta ficam sem ele */
   if (want) {
     extFadeOutAt = 0;
@@ -4906,11 +4917,13 @@ function syncForestTrack(t, target) {
   }
 }
 function syncForestAmb() {
-  var inF = started && soundOn && !document.hidden && !pageGone && inForestAudioZone();
+  /* v5.83: os ambientes dia/noite são SONS (soundOn); a camada
+     indígena é MÚSICA (musicOn) — cada canal cala/volta sozinho */
+  var baseOk = started && !document.hidden && !pageGone && inForestAudioZone();
   var night = isKingdomNight();
-  syncForestTrack(forestTracks.dia, inF && !night ? FOREST_MAX : 0);
-  syncForestTrack(forestTracks.noite, inF && night ? FOREST_MAX : 0);
-  syncForestTrack(forestTracks.indigena, inF && !night ? INDIGENA_MAX : 0); /* v5.78: a camada indígena é SÓ de dia, junto com os pássaros — de noite, silêncio dela */
+  syncForestTrack(forestTracks.dia, baseOk && soundOn && !night ? FOREST_MAX : 0);
+  syncForestTrack(forestTracks.noite, baseOk && soundOn && night ? FOREST_MAX : 0);
+  syncForestTrack(forestTracks.indigena, baseOk && musicOn && !night ? INDIGENA_MAX : 0); /* v5.78: a camada indígena é SÓ de dia, junto com os pássaros — de noite, silêncio dela */
 }
 /* Ciclo de vida da página (correção do bug relatado pelo Rafael em
    2026-12-26: "saio da página e fica tocando a música"): a música faz
@@ -4926,7 +4939,8 @@ function syncForestAmb() {
    sintetizada dos interiores e o ruído em loop da água: é o mesmo
    mecanismo, então o silêncio vale pra todas as músicas do jogo).
    Ao voltar pra aba, retoma SOMENTE se a música estava ligada: os
-   contextos acordam só com soundOn ligado e o syncExtMusic decide
+   contextos acordam com algum canal ligado (soundOn ou musicOn,
+   v5.83) e o syncExtMusic decide
    pelo estado atual do jogo (iniciado, som ligado, fora de interior,
    aba visível) se o tema externo volta a tocar; com o som desligado
    pelo jogador, nada retoma. O pageshow com persisted cobre o
@@ -4943,7 +4957,7 @@ function pauseAudioForHidden() {
 }
 function resumeAudioForVisible() {
   pageGone = false;
-  if (!soundOn) { syncExtMusic(); return; }
+  if (!soundOn && !musicOn) { syncExtMusic(); return; } /* v5.83: basta UM canal ligado pra valer retomar os contextos */
   if (extCtx && (extCtx.state === "suspended" || extCtx.state === "interrupted")) { try { extCtx.resume(); } catch (e) {} }
   if (AC && (AC.state === "suspended" || AC.state === "interrupted")) { try { AC.resume(); } catch (e) {} }
   syncExtMusic();
@@ -9139,42 +9153,25 @@ function drawPeixinhoDourado(c, cx, cy, w) {
 
 /* v5.3 — PLAQUINHA DO MORADOR (pedido do Rafael): ENXUTA, só com o
    @ do morador — SEM o nome do personagem junto, pra não encher a
-   cabeça do personagem de informação. E o selo do troféu do
-   Dourado de Magnus (de quem já fisgou) vai INTEGRADO na PRÓPRIA
-   plaquinha, em dourado, EM CIMA do @, dentro do MESMO quadrado,
-   tudo CENTRALIZADO (v5.3: antes o selo ficava na frente/ao lado
-   do arroba e o Rafael não gostou). Quem não tem o selo fica com
-   a plaquinha de uma linha só, como antes. Com a placa enxuta, o
-   título "Caçador do Dourado" (5+ capturas) saiu da plaquinha:
-   fica só o selo com o contador. Vale pro próprio jogador e pros
-   remotos, na vila e nos interiores. Âncora igual à da drawLabel:
-   (x, y) = base da placa.
-   v5.17: o selo NÃO é mais a estrela de texto — virou o PEIXINHO
-   DOURADO desenhado (drawPeixinhoDourado) ao lado do contador ×N,
-   no MESMO lugar e com a MESMA regra visual de antes. */
+   cabeça do personagem de informação. Vale pro próprio jogador e
+   pros remotos, na vila e nos interiores. Âncora igual à da
+   drawLabel: (x, y) = base da placa.
+   v5.82 — O PEIXINHO DOURADO SAIU DA PLAQUINHA (pedido do Rafael):
+   nem o peixinho do troféu do Dourado NEM o contador ×N de
+   capturas aparecem mais junto do @ — a plaquinha mostra SÓ o @,
+   mais nada. O Dourado segue existindo como peixe lendário e
+   troféu dentro da pesca (contagem e título de Caçador do Dourado
+   ficam na aba Pescador); o parâmetro n continua aceito por
+   compatibilidade com as chamadas, mas é ignorado no desenho. */
 function drawMoradorLabel(c, x, y, at, n) {
-  var has = !!(n && n >= 1);
-  var cont = has ? "×" + n : "";
-  var PEIXE_W = 17, PEIXE_GAP = 3;
   c.save();
   c.font = "700 12.5px Spectral, serif";
-  var wAt = c.measureText(at || "").width;
-  var wTop = 0;
-  if (has) { c.font = "700 11.5px Cinzel, serif"; wTop = PEIXE_W + PEIXE_GAP + c.measureText(cont).width; }
-  var w = Math.max(wAt, wTop) + 18, h = has ? 36 : 20;
+  var w = c.measureText(at || "").width + 18, h = 20;
   c.fillStyle = "rgba(20,13,6,.85)";
   rr(c, x - w / 2, y - h, w, h, 7); c.fill();
   c.strokeStyle = "rgba(224,170,78,.5)"; c.lineWidth = 1.1;
   rr(c, x - w / 2, y - h, w, h, 7); c.stroke();
   c.textAlign = "center";
-  if (has) {
-    var x0 = x - wTop / 2;
-    drawPeixinhoDourado(c, x0 + PEIXE_W / 2, y - h + 8, PEIXE_W);
-    c.fillStyle = "#ffd977"; c.font = "700 11.5px Cinzel, serif";
-    c.textAlign = "left";
-    c.fillText(cont, x0 + PEIXE_W + PEIXE_GAP, y - h + 14);
-    c.textAlign = "center";
-  }
   c.fillStyle = "#f5d78a"; c.font = "700 12.5px Spectral, serif";
   c.fillText(at || "", x, y - 6);
   c.restore();
@@ -10620,70 +10617,51 @@ defBtnEl.addEventListener("pointerdown", function (e) { e.preventDefault(); init
 });
 document.getElementById("altBtn").addEventListener("click", function () { initAudio(); if (started) interactAlt(); });
 dlgEl.addEventListener("pointerdown", function () { if (started && dlg) advanceDialogue(); });
-document.getElementById("soundBtn").addEventListener("click", function () {
+/* ---------- v5.83 — BOTÕES DE MÚSICA E DE SONS (pedido do
+   Rafael): o botão de TELA CHEIA da v5.60 e o MODO AMPLIADO do
+   iPhone SAÍRAM por completo (não funcionavam), e o antigo botão
+   único de som virou DOIS botões lado a lado, independentes, nos
+   dois lugares onde o expandir morava (HUD da vila e cabeçalho
+   da pesca):
+   • MÚSICA (nota musical): liga/desliga SÓ as músicas — o tema
+     da vila (syncExtMusic), a melodia dos interiores (startMusic)
+     e a camada indígena diurna da floresta (syncForestAmb).
+   • SONS (alto-falante): liga/desliga os sons e efeitos —
+     ambiente da floresta, cachoeira, passos, espada, dragão e os
+     demais efeitos, que já obedeciam ao soundOn.
+   Cada toque inverte só o seu canal, salva a preferência neste
+   aparelho (localStorage) e sincroniza os QUATRO botões (vila +
+   pesca) pro mesmo estado. */
+function audioBtnSync() {
+  [["musicBtn", musicOn], ["fishMusicBtn", musicOn], ["audioBtn", soundOn], ["fishAudioBtn", soundOn]].forEach(function (p) {
+    var b = document.getElementById(p[0]);
+    if (b) { b.classList.toggle("muted", !p[1]); b.setAttribute("aria-pressed", p[1] ? "true" : "false"); }
+  });
+}
+function musicToggle() {
+  initAudio();
+  musicOn = !musicOn;
+  try { localStorage.setItem("emberule_music_on", musicOn ? "1" : "0"); } catch (e) {}
+  audioBtnSync();
+  syncExtMusic();   /* o tema da vila pausa/retoma na hora */
+  syncForestAmb();  /* a camada indígena pausa/retoma na hora */
+}
+function audioToggle() {
   initAudio();
   soundOn = !soundOn;
-  this.classList.toggle("muted", !soundOn);
-  if (AC) masterGain.gain.value = soundOn ? 0.5 : 0;
-  syncExtMusic(); /* o tema externo respeita o mesmo botão de som */
-});
+  try { localStorage.setItem("emberule_sound_on", soundOn ? "1" : "0"); } catch (e) {}
+  audioBtnSync();
+  syncFallSound();  /* a cachoeira cala/volta na hora */
+  syncForestAmb();  /* o ambiente da floresta cala/volta na hora */
+}
+document.getElementById("musicBtn").addEventListener("click", musicToggle);
+document.getElementById("fishMusicBtn").addEventListener("click", musicToggle);
+document.getElementById("audioBtn").addEventListener("click", audioToggle);
+document.getElementById("fishAudioBtn").addEventListener("click", audioToggle);
+audioBtnSync(); /* o estado inicial dos botões reflete a preferência salva neste aparelho */
 document.getElementById("helpBtn").addEventListener("click", function () {
   document.getElementById("help").classList.remove("hidden");
 });
-/* ---------- v5.60 — TELA CHEIA (pedido do Rafael: "Tem como ter um
-   botão pra abrir o jogo em tela cheia?"): o mesmo botão mora no
-   HUD da vila (#fsBtn) e no cabeçalho da pesca (#fishFsBtn).
-   O comportamento depende da plataforma, com honestidade:
-   • Android/desktop/iPad — FULLSCREEN REAL: Fullscreen API no
-     documentElement (com o fallback webkit); apertar de novo —
-     ou sair pelo sistema — sai, e o ícone volta a "expandir"
-     sozinho via fullscreenchange/webkitfullscreenchange.
-   • iPhone/Safari — o Safari do iPhone NÃO permite fullscreen de
-     elemento pra páginas web. Aí o botão liga o MODO AMPLIADO
-     (body.modo-ampliado): o jogo ocupa 100% da viewport
-     (100vw × 100dvh), com a rolagem travada e o canvas reajustado
-     pela MESMA resize() do fullscreen real. Não é fullscreen de
-     sistema — é o efeito máximo que o iPhone oferece a uma página.
-   Apertar de novo sai do modo ativo (fullscreen real ou ampliado,
-   conforme a plataforma); o ícone expandir/reduzir (body.fs-on)
-   reflete o estado nos dois caminhos. */
-function fsIsOn() {
-  return !!(document.fullscreenElement || document.webkitFullscreenElement) || document.body.classList.contains("modo-ampliado");
-}
-function fsSync() {
-  document.body.classList.toggle("fs-on", fsIsOn());
-  resize();
-}
-function fsEntrarAmpliado() {
-  document.body.classList.add("modo-ampliado");
-  window.scrollTo(0, 0);
-  fsSync();
-}
-function fsToggle() {
-  initAudio();
-  if (document.fullscreenElement || document.webkitFullscreenElement) {
-    if (document.exitFullscreen) document.exitFullscreen();
-    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    return;
-  }
-  if (document.body.classList.contains("modo-ampliado")) {
-    document.body.classList.remove("modo-ampliado");
-    fsSync();
-    return;
-  }
-  var el = document.documentElement;
-  var req = el.requestFullscreen || el.webkitRequestFullscreen;
-  if (req) {
-    try {
-      var p = req.call(el);
-      if (p && p.catch) p.catch(function () { fsEntrarAmpliado(); });
-    } catch (err) { fsEntrarAmpliado(); }
-  } else fsEntrarAmpliado();
-}
-document.getElementById("fsBtn").addEventListener("click", fsToggle);
-document.getElementById("fishFsBtn").addEventListener("click", fsToggle);
-document.addEventListener("fullscreenchange", fsSync);
-document.addEventListener("webkitfullscreenchange", fsSync);
 if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { resize(); });
 document.getElementById("helpClose").addEventListener("click", function () {
   document.getElementById("help").classList.add("hidden");
@@ -14194,7 +14172,7 @@ function drawInteriorWorld(now) {
     else drawLabel(ctx, dx2, dy2 - 58, "Porta de saída", "Voltar pra vila", false);
   }
   /* v2.9: plaquinha do morador logado também dentro dos interiores */
-  if (identity) { drawMoradorLabel(ctx, player.x + ox, player.y + oy - 40, identity.at, pescaDouradoN()); } /* v5.2: plaquinha enxuta, só o @ + peixinho do troféu integrado */
+  if (identity) { drawMoradorLabel(ctx, player.x + ox, player.y + oy - 40, identity.at, pescaDouradoN()); } /* v5.82: plaquinha enxuta, SÓ o @ (peixinho e contador do Dourado saíram da plaquinha) */
   /* v3.9: o meu balão de fala também aparece dentro dos interiores */
   if (meuBalao && performance.now() < meuBalao.ate) {
     drawSpeechBubble(ctx, player.x + ox, player.y + oy - 40, meuBalao.texto);
@@ -14205,7 +14183,7 @@ function drawInteriorWorld(now) {
     for (var lrk in sala.remotos) {
       var lrm = sala.remotos[lrk];
       if (lrm.local !== curPlace.id) continue;
-      drawMoradorLabel(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.u, lrm.dourado || 0); /* v5.2: plaquinha enxuta do remoto, só o @ + peixinho do troféu integrado */
+      drawMoradorLabel(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.u, lrm.dourado || 0); /* v5.82: plaquinha enxuta do remoto, SÓ o @ (peixinho e contador do Dourado saíram da plaquinha) */
       if (lrm.bubble && performance.now() < lrm.bubbleUntil) {
         drawSpeechBubble(ctx, lrm.x + ox, lrm.y + oy - 40, lrm.bubble);
       }
@@ -14852,7 +14830,7 @@ function draw(now) {
   /* v2.9: plaquinha do morador LOGADO sobre o próprio bonequinho (vila e
      barco — no barco o jogador está em player.x/player.y, que seguem o
      barco). Visitante não tem identity, logo não tem plaquinha. */
-  if (identity) { drawMoradorLabel(ctx, player.x - cam.x, player.y - cam.y - 40, identity.at, pescaDouradoN()); } /* v5.2: plaquinha enxuta, só o @ + peixinho do troféu integrado */
+  if (identity) { drawMoradorLabel(ctx, player.x - cam.x, player.y - cam.y - 40, identity.at, pescaDouradoN()); } /* v5.82: plaquinha enxuta, SÓ o @ (peixinho e contador do Dourado saíram da plaquinha) */
 
   /* v3.9: o MEU balão de fala, sobre a minha plaquinha, por 7s */
   if (meuBalao && performance.now() < meuBalao.ate) {
@@ -14880,7 +14858,7 @@ function draw(now) {
     for (var rk2 in sala.remotos) {
       var rm2 = sala.remotos[rk2];
       if (!rm2.local && rm2.x > cam.x - 80 && rm2.x < vx1 + 80 && rm2.y > cam.y - 100 && rm2.y < vy1 + 80) {
-        drawMoradorLabel(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.u, rm2.dourado || 0); /* v5.2: plaquinha enxuta do remoto, só o @ + peixinho do troféu integrado */
+        drawMoradorLabel(ctx, rm2.x - cam.x, rm2.y - cam.y - 40, rm2.u, rm2.dourado || 0); /* v5.82: plaquinha enxuta do remoto, SÓ o @ (peixinho e contador do Dourado saíram da plaquinha) */
         /* v3.9: o balão de fala do remoto, sobre a plaquinha dele —
            só pra quem está VENDO ele na tela (fora da tela, a mensagem
            fica só no histórico do chat) */
@@ -15458,13 +15436,15 @@ function fishLanternaNv() { return (pescaSave && typeof pescaSave.lanterna === "
 function fishLuzRaio() { return FISH_LANTERNAS[fishLanternaNv()].raio; }
 /* v5.81 — PROTEÇÃO DA ISCA (pedido do Rafael, 2026-12-27): o fundo
    estava difícil demais. Quinto balcão da Loja, níveis 1 a 5: o
-   nível é quantas BATIDAS (enroscos) a isca suporta por descida
-   SEM perder o peixe — cada batida que derrubaria um peixe (ou
-   comeria/romperia a linha na descida) consome 1 carga em vez
-   disso, e as cargas RENOVAM a cada nova pescaria. Preço fixo do
+   nível é quantas BATIDAS (enroscos) a isca suporta SEM perder o
+   peixe, e as cargas RENOVAM a cada nova pescaria. Preço fixo do
    Rafael: Nv1 = 1.000 moedas e cada melhoria seguinte +1.000
    (Nv2 2.000 · Nv3 3.000 · Nv4 4.000 · Nv5 5.000). Nível 0 = sem
-   proteção, comportamento de sempre. */
+   proteção, comportamento de sempre.
+   v5.82 — CORREÇÃO do Rafael: a proteção só trabalha na SUBIDA
+   (a volta, recolhendo com o peixe). Na DESCIDA ela NÃO gasta
+   carga nenhuma — a descida mantém a lógica de sempre (enrosco
+   come 3 m de linha; 3 enroscos arrebentam a linha). Ver fishSnag. */
 var FISH_PROTECAO = [
   { nome: "Sem Proteção",          preco: 0 },
   { nome: "Proteção da Isca Nv 1", preco: 1000 },
@@ -20074,14 +20054,16 @@ function fishSnag(o) {
     setTimeout(function () { pluck(660, 0.12, 0.08, "square"); }, 90);
     return;
   }
-  /* v5.81 — PROTEÇÃO DA ISCA: com carga sobrando, a batida que
-     PERDERIA algo (na descida: comeria 3 m de linha ou romperia a
-     linha; na subida: derrubaria o último peixe) consome 1 carga
-     e NÃO perde nada — sem contar enrosco, sem comer linha, sem
-     derrubar peixe. Na subida de mãos vazias a batida não perde
-     nada, então NÃO gasta carga. As cargas renovam na próxima
+  /* v5.82 — PROTEÇÃO DA ISCA SÓ NA SUBIDA (correção do Rafael):
+     a proteção protege a VOLTA — ela só consome carga durante a
+     fase "up" (recolhendo, com peixe no anzol), quando a batida
+     derrubaria o último peixe. Na DESCIDA ela NÃO gasta carga
+     nenhuma: a descida mantém a lógica de sempre (enrosco come
+     3 m de linha; 3 enroscos arrebentam a linha), sem mudar nada.
+     Na subida de mãos vazias a batida não perde nada, então
+     também NÃO gasta carga. As cargas renovam na próxima
      descida (fishNewRun). */
-  if ((f.protCargas || 0) > 0 && (f.phase === "down" || f.catch.length > 0)) {
+  if ((f.protCargas || 0) > 0 && f.phase === "up" && f.catch.length > 0) {
     f.protCargas--;
     f.freeze = 0.3; f.invuln = 1.4;
     fishFloat(f.hookX, f.hookY - 22, "A Proteção da Isca segurou! Restam " + f.protCargas + (f.protCargas === 1 ? " carga" : " cargas"), "#7dd3fc");
@@ -20180,8 +20162,8 @@ function renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound
   /* v4.5: o troféu do Dourado tem celebração própria — e a 5ª captura
      anuncia o título de Caçador do Dourado */
   if (res.douNesta > 0) {
-    html += '<div class="fish-banner trofeu">TROFÉU DO DOURADO! Captura nº ' + res.douTotal + ' do Dourado de Magnus — o selo do peixinho dourado ×' + res.douTotal + ' já brilha junto da sua plaquinha.</div>';
-    if (res.douAntes < 5 && res.douTotal >= 5) html += '<div class="fish-banner trofeu">Você é agora um CAÇADOR DO DOURADO! Título raro, de quem já fisgou 5 Dourados de Magnus — o peixinho dourado da sua plaquinha conta a história.</div>';
+    html += '<div class="fish-banner trofeu">TROFÉU DO DOURADO! Captura nº ' + res.douTotal + ' do Dourado de Magnus — a contagem do troféu está na aba Pescador.</div>';
+    if (res.douAntes < 5 && res.douTotal >= 5) html += '<div class="fish-banner trofeu">Você é agora um CAÇADOR DO DOURADO! Título raro, de quem já fisgou 5 Dourados de Magnus.</div>';
   }
   /* v5.55: a Ostra de Pérolas tem celebração própria no resultado —
      ela está no cesto e vale 1.000 moedas na Feira e 1.000 pontos */
@@ -21077,11 +21059,11 @@ function renderFishPescador() {
   html += '<div class="fish-mission-card" style="margin-top:10px">'
     + '<div class="fish-mission-status">TROFÉU DO DOURADO</div>'
     + (dou > 0
-      ? '<p>Dourados de Magnus capturados: <b>peixinho dourado ×' + dou + '</b>. O peixinho dourado aparece dentro da sua plaquinha, em cima do seu @ e centralizado, na vila — e os moradores online veem o seu também.</p>'
+      ? '<p>Dourados de Magnus capturados: <b>' + dou + '</b>. A contagem do troféu fica aqui, na aba Pescador.</p>'
         + (dou >= 5
           ? '<p class="fish-mission-status">TÍTULO CONQUISTADO: CAÇADOR DO DOURADO</p>'
           : '<p>Com <b>5 capturas</b>, você conquista o título de <b>Caçador do Dourado</b>.</p>')
-      : '<p>Você ainda não fisgou o <b>Dourado de Magnus</b>, o lendário que mora no fundo do lago (30 m). Quem fisga ganha o selo do <b>peixinho dourado</b> na plaquinha; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>.</p>')
+      : '<p>Você ainda não fisgou o <b>Dourado de Magnus</b>, o lendário que mora no fundo do lago (30 m). Cada captura conta no troféu aqui da aba Pescador; com <b>5 capturas</b>, vem o título de <b>Caçador do Dourado</b>.</p>')
     + '</div>';
   el.innerHTML = html;
 }
@@ -21204,7 +21186,7 @@ function renderFishLoja() {
   var pr = fishProtecaoNv();
   html += '<div class="fish-mission-card" style="margin-top:10px">'
     + '<div class="fish-mission-status">PROTEÇÃO DA ISCA</div>'
-    + '<div class="shop-sec-note">Cada nível segura <b>1 batida sem perder o peixe</b> por descida — as cargas renovam a cada pescaria.</div><div class="shop-grid">';
+    + '<div class="shop-sec-note">Cada nível segura <b>1 batida sem perder o peixe</b> na SUBIDA (a volta, recolhendo) — na descida ela não gasta carga. As cargas renovam a cada pescaria.</div><div class="shop-grid">';
   FISH_PROTECAO.forEach(function (it, i) {
     html += shopCell(fishIcoProtecao(i), i === 0 ? 'Sem proteção' : 'Nv ' + i, i === 0 ? 'Base' : (i === 1 ? 'segura 1 batida' : 'segura ' + i + ' batidas'),
       i <= pr ? '' : (i === pr + 1 ? it.preco + ' moedas' : ''),
@@ -21268,7 +21250,7 @@ function fishLojaComprar(tipo) {
     if (saldo < FISH_PROTECAO[proxPr].preco) return falta(FISH_PROTECAO[proxPr].preco);
     pescaSave.moedas = saldo - FISH_PROTECAO[proxPr].preco;
     pescaSave.protecao = proxPr;
-    fishLojaMsg = { txt: '<b>Proteção da Isca Nv ' + proxPr + '</b> na vara: o anel-escudo ao redor da isca agora segura <b>' + proxPr + (proxPr === 1 ? ' batida' : ' batidas') + ' sem perder o peixe</b> por descida. Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
+    fishLojaMsg = { txt: '<b>Proteção da Isca Nv ' + proxPr + '</b> na vara: o anel-escudo ao redor da isca agora segura <b>' + proxPr + (proxPr === 1 ? ' batida' : ' batidas') + ' sem perder o peixe</b> na subida (a volta, recolhendo). Saldo: <b>' + pescaSave.moedas + ' Moedas</b>.' };
   } else return;
   pescaStore();
   coinSound();
