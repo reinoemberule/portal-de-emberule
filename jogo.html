@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v6.01</title>
+    <title>Joguinho de Emberule — Amostra v6.02</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -586,6 +586,9 @@
       .pp-nos .pp-equipe { color: #b9ec96; }
       .pp-eles .pp-equipe { color: #ffb59d; }
       .pp-num { font-family: "Cinzel", serif; font-weight: 900; font-size: 27px; line-height: 1.05; color: #ffd968; text-shadow: 0 2px 0 #7a5210, 0 3px 8px rgba(0,0,0,.65); }
+      /* v6.02: o progresso de pontos da rodada (x/4) mora DENTRO do
+         campo de RODADAS, pequeno ao lado do número de rodadas */
+      .pp-prog { font-size: 13px; font-weight: 700; color: #d9bd7f; text-shadow: 0 1px 3px rgba(0,0,0,.6); margin-left: 5px; vertical-align: 4px; white-space: nowrap; }
       .pp-meio { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
       .pp-rotulo { font-family: "Cinzel", serif; font-weight: 700; font-size: 8.5px; letter-spacing: .13em; color: #d9bd7f; text-align: center; line-height: 1.25; }
       .pp-x { font-family: "Cinzel", serif; font-weight: 900; font-size: 17px; color: #e8bb58; text-shadow: 0 2px 5px rgba(0,0,0,.6); }
@@ -616,6 +619,21 @@
       .vez-banner.urgente { background: linear-gradient(180deg, #c0452f, #7c1d10); border-color: #ffc4b0; box-shadow: 0 0 0 3px rgba(192,69,47,.4), 0 0 24px rgba(255,110,70,.65), 0 10px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4); }
       .vez-banner.urgente .vez-bar i { background: #ffe1a3; }
       @media (prefers-reduced-motion: reduce) { .vez-banner { animation: none; } }
+      /* ---------- v6.02 — O AVISO DA VEZ DAS MESAS NOVAS SAIU DE CIMA
+         DO TABULEIRO (correção do Rafael, relato do xadrez: o selo
+         escondia a primeira linha, torre/rainha/bispo): o #jgVez
+         mora ABAIXO do canvas, no espaço das escritas, como aviso
+         COMPACTO — sem banner grande, sem pulsar sobre peça
+         nenhuma; quem avisa que a vez chegou é o BIP ---------- */
+      #jgVez {
+        position: static; transform: none; animation: none;
+        margin: 7px auto 1px; width: fit-content; max-width: 92%;
+        padding: 4px 10px; gap: 7px; font-size: 12px; letter-spacing: .05em;
+        border-width: 1.5px;
+        box-shadow: 0 0 0 2px rgba(55,160,71,.28), 0 4px 10px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+      }
+      #jgVez .vez-tempo { font-size: 12px; padding: 2px 7px; min-width: 27px; }
+      #jgVez .vez-bar { width: 44px; height: 5px; }
       .dama-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
       .dama-btns .ghost-btn { width: auto; min-height: 44px; padding: 10px 20px; }
       /* ---------- v6.00 — O BOTÃO "?" E A TELA DE COMO JOGAR (pedido
@@ -1967,7 +1985,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.01</span></div>
+        <div><span class="ver-badge">v6.02</span></div>
       </div>
     </div>
 
@@ -2166,8 +2184,12 @@
         <div id="jgPlacar" class="placar-painel" style="display:none"></div>
         <div class="canvas-wrap">
           <canvas id="jgCanvas" width="480" height="480" aria-label="Mesa de jogo da taverna"></canvas>
-          <div class="vez-banner" id="jgVez" style="display:none"><span class="vez-txt">SUA VEZ!</span><span class="vez-tempo">30</span><span class="vez-bar"><i></i></span></div>
         </div>
+        <!-- v6.02: o aviso da vez saiu de dentro do canvas-wrap (ele
+             flutuava SOBRE a primeira linha do tabuleiro) e desceu
+             pra cá, abaixo do tabuleiro, compacto — nunca cobre casa
+             nem peça nenhuma -->
+        <div class="vez-banner" id="jgVez" style="display:none"><span class="vez-txt">SUA VEZ!</span><span class="vez-tempo">30</span><span class="vez-bar"><i></i></span></div>
         <p id="jgInfo" class="dama-info"></p>
         <div class="dama-btns" id="jgBtns"></div>
       </div>
@@ -15340,8 +15362,11 @@ function jgVezTick(gid) {
     if ((s.turno + "|" + s.fase) === vezAntes) { s.vezT = Date.now(); s.vezKey = (s.st || "") + "|" + (s.turno || "") + "|" + (s.fase || ""); jgBroadcast(gid); }
   }
 }
-/* o selo SUA VEZ! sobre o tabuleiro: aparece só na MINHA vez, com
-   o bip na chegada, os segundos restantes e a barrinha esvaziando */
+/* o aviso SUA VEZ! ABAIXO do tabuleiro (v6.02: era um selo sobre
+   o tabuleiro e escondia a primeira linha do xadrez — agora é um
+   aviso compacto no espaço das escritas, sob o canvas): aparece
+   só na MINHA vez, com o bip na chegada, os segundos restantes
+   e a barrinha esvaziando */
 function jgVezBanner(gid) {
   var el = document.getElementById("jgVez"); if (!el) return;
   var vz = jgVez[gid];
@@ -15391,16 +15416,18 @@ function jgPlacarHTML(gid) {
     return '<div class="pp-chips">' + ks.map(function (at) { return '<span class="pp-chip">' + escHtml(drdNomeDe(at)) + ' <b>' + (d.placarDono[at] || 0) + '</b></span>'; }).join("") + '</div>';
   }
   if (gid === "domino") {
-    /* v6.01 — O PAINEL DO DOMINÓ EM TRÊS NÍVEIS (regra do Rafael):
-       PARTIDAS (principal) × RODADAS × pontos da rodada atual
-       (contador até 4), sempre Nós × Eles — no 2×2 os lados são
-       as duplas; com 3 jogadores, um chip por jogador */
+    /* v6.02 — O PAINEL DO DOMINÓ EM DOIS CAMPOS (correção do
+       Rafael): PARTIDAS em cima e RODADAS embaixo, sempre
+       Nós × Eles — os pontos da rodada atual (x/4) aparecem
+       DENTRO do campo de RODADAS, como progresso, sem campo
+       próprio. No 2×2 os lados são as duplas; com 3 jogadores,
+       um chip por jogador (mesmos dois campos dentro do chip) */
     var dd = s.dados;
     if (!dd || !dd.pts || !(s.ativos && s.ativos.length)) return "";
     var meuLD = jgMeuLugar("domino");
     if (s.ativos.length === 3) {
       return '<div class="pp-chips">' + s.ativos.map(function (l) {
-        return '<span class="pp-chip">' + escHtml(jgNome("domino", l)) + ' · Partidas <b>' + (dd.par[l] || 0) + '</b> · Rodadas <b>' + (dd.rod[l] || 0) + '</b> · Pontos <b>' + (dd.pts[l] || 0) + '/4</b></span>';
+        return '<span class="pp-chip">' + escHtml(jgNome("domino", l)) + ' · Partidas <b>' + (dd.par[l] || 0) + '</b> · Rodadas <b>' + (dd.rod[l] || 0) + ' <small>(' + (dd.pts[l] || 0) + '/4 pts)</small></b></span>';
       }).join("") + '</div>';
     }
     var ladoA, ladoB, nomeA = "NÓS", nomeB = "ELES";
@@ -15418,9 +15445,13 @@ function jgPlacarHTML(gid) {
         + '<div class="pp-meio"><div class="pp-rotulo">' + rotulo + '</div><div class="pp-x">×</div></div>'
         + '<div class="pp-lado pp-eles"><div class="pp-equipe">' + nomeB + '</div><div class="pp-num">' + vb + '</div></div></div>';
     }
+    /* v6.02: exatamente DOIS campos — PARTIDAS em cima; embaixo,
+       RODADAS com o progresso de pontos da rodada (x/4) dentro
+       do próprio campo, ao lado do número de rodadas */
     return linhaDM("PARTIDAS", dd.par[ladoA] || 0, dd.par[ladoB] || 0)
-      + linhaDM("RODADAS", dd.rod[ladoA] || 0, dd.rod[ladoB] || 0)
-      + linhaDM("PONTOS DA RODADA", (dd.pts[ladoA] || 0) + "/4", (dd.pts[ladoB] || 0) + "/4");
+      + linhaDM("RODADAS",
+        (dd.rod[ladoA] || 0) + '<span class="pp-prog">' + (dd.pts[ladoA] || 0) + '/4 pts</span>',
+        (dd.rod[ladoB] || 0) + '<span class="pp-prog">' + (dd.pts[ladoB] || 0) + '/4 pts</span>');
   }
   if (!s.par) return "";
   var ats = s.par.split("|");
@@ -16539,10 +16570,13 @@ JG_BTNS.xadrez = function () {
    DOMINÓ — clássico de 2 a 4 jogadores: 28 pedras (duplo-6),
    7 pra cada um, o resto é o monte. Joga nas duas pontas; sem
    pedra que sirva, compra do monte; monte vazio, passa a vez.
-   Placar em três níveis (regra final do Rafael, ver
-   dmnFecharRodada): pontos pelo TIPO DA BATIDA (1/2/3), 4 pontos
-   fecham uma RODADA, 4 rodadas fecham uma PARTIDA; jogo fechado
-   vence a menor soma da mão (dupla soma os parceiros).
+   Placar em DOIS campos no painel (v6.02, ver jgPlacarHTML):
+   PARTIDAS e RODADAS — os pontos da rodada (x/4) aparecem como
+   progresso dentro do campo de rodadas. A contagem (regra final
+   do Rafael, ver dmnFecharRodada): pontos pelo TIPO DA BATIDA
+   (1/2/3), 4 pontos fecham uma RODADA, 4 rodadas fecham uma
+   PARTIDA; jogo fechado vence a menor soma da mão (dupla soma
+   os parceiros).
    ================================================================ */
 var DOM_T = [];
 (function () { for (var a = 0; a <= 6; a++) for (var b = a; b <= 6; b++) DOM_T.push([a, b]); })();
@@ -16657,8 +16691,10 @@ function dmnJogar(tid, lado) {
   if (meu) dmnJogarLugar(meu, tid, lado);
 }
 /* ================================================================
-   v6.01 — O PLACAR FINAL DO DOMINÓ (regra do Rafael, em três
-   níveis, tudo Nós × Eles): NADA de somar os pontos das pedras
+   v6.01 — O PLACAR FINAL DO DOMINÓ (regra do Rafael, tudo
+   Nós × Eles; no painel, v6.02, são dois campos: PARTIDAS e
+   RODADAS com os pontos x/4 dentro das rodadas): NADA de somar
+   os pontos das pedras
    que sobram na mão. Quem BATE soma pontos pelo TIPO DA BATIDA:
    carroção dos dois lados = 3 · carroção de um lado = 2 · pedra
    comum encaixando nas duas pontas = 2 · pedra comum numa ponta
@@ -16847,10 +16883,26 @@ JG_AUSENCIA.domino = function (faltam) {
   faltam.forEach(function (l) { delete d.hands[l]; });
 };
 function dmnDesenhaPedra(c, x, y, w, h, a, b, verso) {
-  c.fillStyle = verso ? "#8a7a5c" : "#efe8d2";
+  if (verso) {
+    /* v6.02 — O VERSO É PEDRA DE DOMINÓ DE VERDADE (pedido do
+       Rafael): marfim bem branquinho (nada daquele marrom de
+       carta), com a bordinha interna gravada e o pininho no
+       centro, como o verso clássico da pedra virada pra baixo.
+       Vale pras pedras do adversário e pro monte de compra */
+    c.fillStyle = "#f8f3e0";
+    rr(c, x, y, w, h, 3); c.fill();
+    c.strokeStyle = "rgba(96,78,40,.65)"; c.lineWidth = 1.2; rr(c, x, y, w, h, 3); c.stroke();
+    if (w >= 10 && h >= 10) {
+      c.strokeStyle = "rgba(120,98,52,.38)"; c.lineWidth = 1;
+      rr(c, x + 2.5, y + 2.5, w - 5, h - 5, 2); c.stroke();
+      c.fillStyle = "#b08d2e"; c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.max(1.4, Math.min(w, h) * 0.09), 0, 7); c.fill();
+      c.fillStyle = "rgba(60,45,15,.55)"; c.beginPath(); c.arc(x + w / 2, y + h / 2, Math.max(0.7, Math.min(w, h) * 0.04), 0, 7); c.fill();
+    }
+    return;
+  }
+  c.fillStyle = "#efe8d2";
   rr(c, x, y, w, h, 3); c.fill();
   c.strokeStyle = "rgba(40,30,15,.55)"; c.lineWidth = 1.2; rr(c, x, y, w, h, 3); c.stroke();
-  if (verso) return;
   var horiz = w > h;
   c.strokeStyle = "rgba(40,30,15,.6)";
   c.beginPath();
@@ -16899,47 +16951,52 @@ function dmnLayout(d) {
   if (ae.l === ae.r) out[ai] = { x: CX - VW / 2, y: CY - VH / 2, w: VW, h: VH, a: ae.l, b: ae.r };
   else out[ai] = { x: CX - HW / 2, y: CY - HH / 2, w: HW, h: HH, a: ae.l, b: ae.r };
   function arm(side, vy) {
-    var dir = side, rowY = CY, a = out[ai];
-    var cursor = side > 0 ? a.x + a.w + GAP : a.x - GAP;
-    var mode = 0, turnCount = 0, colX = 0, nextTop = 0;
+    /* v6.02 — A CURVA ANCORADA NA PEDRA REAL (correção do Rafael):
+       a posição de cada pedra nova sai da POSIÇÃO E ORIENTAÇÃO
+       REAIS da última pedra da ponta (o retângulo dela), não de
+       uma grade fixa — a grade antiga botava pedra onde não tinha
+       peça e desalinhava quando a última era carroção ou vertical.
+       Regras: (1) última = CARROÇÃO DE PÉ → a pedra de curva
+       encaixa na PARTE DE BAIXO dele, na mesma coluna; (2) última
+       DEITADA → a curva alinha na METADE FINAL dela (a metade da
+       ponta); (3) descidas seguintes seguem a coluna real da
+       pedra anterior; (4) fechada a descida de duas, a fileira
+       nova nasce encaixada na METADE FINAL da última vertical;
+       (5) CARROÇÃO na curva não deita encostado: fica DE FRENTE
+       (em pé, como toda pedra da descida) */
+    var dir = side, rowCY = CY;
+    var last = out[ai];
+    var phase = 0, vcount = 0;
     var idxs = [];
     if (side > 0) { for (var i = ai + 1; i < cad.length; i++) idxs.push(i); }
     else { for (var j = ai - 1; j >= 0; j--) idxs.push(j); }
     idxs.forEach(function (ci) {
       var e = cad[ci], dbl = e.l === e.r;
       var att = side > 0 ? e.l : e.r, other = side > 0 ? e.r : e.l;
-      if (mode === 0) {
-        if (dbl) {
-          var okD = dir > 0 ? (cursor + VW <= XMAX + GAP) : (cursor - VW >= XMIN - GAP);
-          if (okD) {
-            var dx = dir > 0 ? cursor : cursor - VW;
-            out[ci] = { x: dx, y: rowY - VH / 2, w: VW, h: VH, a: e.l, b: e.r };
-            cursor += dir * (VW + GAP);
-            return;
-          }
-        } else {
-          var ok = dir > 0 ? (cursor + HW <= XMAX + GAP) : (cursor - HW >= XMIN - GAP);
-          if (ok) {
-            var hx = dir > 0 ? cursor : cursor - HW;
-            var flip = dir !== side;
-            out[ci] = { x: hx, y: rowY - HH / 2, w: HW, h: HH, a: flip ? e.r : e.l, b: flip ? e.l : e.r };
-            cursor += dir * (HW + GAP);
-            return;
-          }
+      if (phase === 0) {
+        var w = dbl ? VW : HW, h = dbl ? VH : HH;
+        var x = dir > 0 ? last.x + last.w + GAP : last.x - GAP - w;
+        if (x >= XMIN - GAP && x + w <= XMAX + GAP) {
+          var flip = dir !== side;
+          out[ci] = dbl
+            ? { x: x, y: rowCY - VH / 2, w: VW, h: VH, a: e.l, b: e.r }
+            : { x: x, y: rowCY - HH / 2, w: HW, h: HH, a: flip ? e.r : e.l, b: flip ? e.l : e.r };
+          last = out[ci];
+          return;
         }
-        mode = 1; turnCount = 0;
-        colX = dir > 0 ? XMAX - VW : XMIN;
-        nextTop = vy > 0 ? rowY + HH / 2 + GAP : rowY - HH / 2 - GAP - VH;
+        phase = 1; vcount = 0; /* não coube na fileira: a curva começa DESTA pedra */
       }
-      var vt = nextTop;
-      out[ci] = { x: colX, y: vt, w: VW, h: VH, a: vy > 0 ? att : other, b: vy > 0 ? other : att };
-      turnCount++;
-      nextTop += vy * (VH + GAP);
-      if (turnCount === 2) {
-        dir = -dir;
-        rowY = vy > 0 ? (vt + VH - HH / 2) : (vt + HH / 2);
-        cursor = dir > 0 ? colX + VW + GAP : colX - GAP;
-        mode = 0;
+      /* a pedra da curva: em pé, ancorada na última pedra real */
+      var cx;
+      if (vcount === 0 && last.w === HW) cx = dir > 0 ? last.x + last.w - VW : last.x; /* metade final da deitada */
+      else cx = last.x; /* carroção de pé ou vertical da curva: mesma coluna, encaixe na parte final */
+      var cy = vy > 0 ? last.y + last.h + GAP : last.y - GAP - VH;
+      out[ci] = { x: cx, y: cy, w: VW, h: VH, a: vy > 0 ? att : other, b: vy > 0 ? other : att };
+      last = out[ci];
+      vcount++;
+      if (vcount === 2) {
+        phase = 0; dir = -dir;
+        rowCY = last.y + (vy > 0 ? VH * 0.75 : VH * 0.25); /* a fileira nova encaixa na metade final da última vertical */
       }
     });
   }
@@ -16959,18 +17016,29 @@ JG_DRAW.domino = function () {
     c.fillText("De 2 a 4 jogadores: sentem-se ao redor da mesa.", 240, 328);
     return;
   }
-  /* os adversários no topo: nome, quantas pedras e os pontos */
+  /* v6.02 — OS ADVERSÁRIOS NO TOPO CENTRAL (pedido do Rafael):
+     saíram do canto superior esquerdo (onde ficavam por cima da
+     mesa) pra uma faixa CENTRADA no topo da tela: nome e a
+     contagem por escrito e, embaixo, TODAS as pedras do
+     adversário viradas em fileira, em formato de dominó — dá pra
+     CONTAR uma a uma. A faixa termina acima do monte (canto
+     direito) e do texto das pontas: não sobrepõe nada */
   var outros = s.ativos.filter(function (l) { return l !== meu; });
-  outros.forEach(function (l, i) {
-    var x = 26 + i * 150, y = 18;
-    c.fillStyle = "rgba(0,0,0,.3)"; rr(c, x, y, 140, 54, 8); c.fill();
-    c.fillStyle = s.turno === l ? "#f5d78a" : "#e6d7b4";
-    c.font = "700 13.5px Spectral, serif"; c.textAlign = "left";
-    c.fillText(jgNomeLado("domino", l), x + 9, y + 20); /* v5.99: no 1×1, o outro lado é ELES */
-    c.font = "400 12.5px Spectral, serif"; c.fillStyle = "#cdb287";
-    c.fillText((d.hands[l] || []).length + " pedras · Rod " + ((d.rod || {})[dmnLadoDe(l)] || 0) + " · " + ((d.pts || {})[dmnLadoDe(l)] || 0) + "/4 pts", x + 9, y + 40);
-    for (var k = 0; k < Math.min(7, (d.hands[l] || []).length); k++) dmnDesenhaPedra(c, x + 96 + (k % 3) * 13, y + 6 + Math.floor(k / 3) * 15, 11, 13, 0, 0, true);
-  });
+  if (outros.length) {
+    var faixaW = Math.min(456, outros.length * 220);
+    var bx0 = 240 - faixaW / 2, bwA = faixaW / outros.length;
+    outros.forEach(function (l, iA) {
+      var cxA = bx0 + bwA * iA + bwA / 2;
+      var nA = (d.hands[l] || []).length;
+      c.fillStyle = s.turno === l ? "#f5d78a" : "#e6d7b4";
+      c.font = "700 13px Spectral, serif"; c.textAlign = "center";
+      c.fillText(jgNomeLado("domino", l) + " · " + nA + (nA === 1 ? " pedra" : " pedras"), cxA, 26); /* v5.99: no 1×1, o outro lado é ELES */
+      var twA = 13, thA = 24, tgA = 3;
+      if (nA > 0 && nA * (twA + tgA) - tgA > bwA - 8) { tgA = 2; twA = Math.max(6, Math.floor((bwA - 8 + tgA) / nA) - tgA); thA = Math.round(twA * 1.85); }
+      var linhaWA = nA * (twA + tgA) - tgA;
+      for (var k = 0; k < nA; k++) dmnDesenhaPedra(c, cxA - linhaWA / 2 + k * (twA + tgA), 34, twA, thA, 0, 0, true);
+    });
+  }
   /* v6.01: a cadeia no layout novo — âncora no centro, braços pros
      dois lados, carroções em pé, curvas verticais nas pontas
      (esquerda pra cima, direita pra baixo) — ver dmnLayout */
@@ -16997,10 +17065,14 @@ JG_DRAW.domino = function () {
   var monteN = d.monte.length;
   if (DMN.lastMonte >= 0 && monteN < DMN.lastMonte) DMN.monteAnimT = Date.now();
   DMN.lastMonte = monteN;
-  var monX = 402, monY = 92, monW = 54, monH = 38;
+  /* v6.02: a pilha agora tem PROPORÇÃO DE DOMINÓ (58×29, deitada
+     2×1 — antes era 54×38, cara de carta) e DESCEU um pouco com o
+     rótulo mais alto: a pilha não fica mais em cima da palavra
+     MONTE, que fica legível acima dela */
+  var monX = 402, monY = 98, monW = 58, monH = 29;
   DMN.monteRect = { x: monX - 8, y: monY - 22, w: monW + 16, h: monH + 40 };
   c.fillStyle = "#f5d78a"; c.font = "700 11px Cinzel, serif"; c.textAlign = "center";
-  c.fillText("MONTE", monX + monW / 2, monY - 8);
+  c.fillText("MONTE", monX + monW / 2, monY - 12);
   if (monteN > 0) {
     var camadas = monteN >= 13 ? 6 : monteN >= 10 ? 5 : monteN >= 7 ? 4 : monteN >= 4 ? 3 : monteN >= 2 ? 2 : 1;
     for (var mk = camadas - 1; mk >= 0; mk--) dmnDesenhaPedra(c, monX - mk * 1.7, monY - mk * 1.7, monW, monH, 0, 0, true);
