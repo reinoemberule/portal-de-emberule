@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.96</title>
+    <title>Joguinho de Emberule — Amostra v5.97</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -575,6 +575,17 @@
       .convite-at { color: #cdb287; font-size: 13px; }
       .convite-indisp { font-size: 12.5px; color: #a98f5f; font-style: italic; flex: none; }
       .convite-btn { width: auto; min-height: 40px; padding: 8px 16px; font-size: 13px; flex: none; }
+      /* v5.97 — CONVIDAR PEQUENO DE VERDADE (pedido do Rafael): a
+         regra .ghost-btn vem DEPOIS nesta folha e vencia a
+         .convite-btn no empate de especificidade — o botão nascia
+         com até 300px e cobria o nome de quem ia ser convidado.
+         Com o seletor da linha, o botão fica compacto em TODAS as
+         listas de convite (dama, truco e os jogos da taverna) e o
+         nome do jogador manda na linha */
+      .convite-row .convite-btn {
+        width: auto; min-width: 0; min-height: 34px; padding: 6px 12px;
+        font-size: 12px; letter-spacing: .05em; border-radius: 8px; flex: none;
+      }
       /* o popup do convidado NÃO é modal: sem véu, sem travar o jogo —
          ele flutua no centro e o convidado aceita, recusa ou ignora */
       #convitePopup, #damaDesistirPopup, #trucoConvitePopup, #trucoDesistirPopup, #jgConvitePopup, #jgDesistirPopup {
@@ -1884,7 +1895,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.96</span></div>
+        <div><span class="ver-badge">v5.97</span></div>
       </div>
     </div>
 
@@ -2014,7 +2025,7 @@
           <button class="ghost-btn" id="trucoAceitarBtn" style="display:none">Aceitar</button>
           <button class="ghost-btn" id="trucoRetrucarBtn" style="display:none">Retrucar</button>
           <button class="ghost-btn" id="trucoCorrerBtn" style="display:none">Correr</button>
-          <button class="ghost-btn" id="trucoNovaBtn" style="display:none">Nova partida</button>
+          <button class="ghost-btn" id="trucoIniciarBtn" style="display:none">Iniciar partida</button>
           <button class="ghost-btn" id="trucoLevantarBtn" style="display:none">Levantar da mesa</button>
         </div>
       </div>
@@ -2031,7 +2042,7 @@
         </div>
         <p id="trucoConviteStatus" class="dama-info"></p>
         <div id="trucoConviteLista"></div>
-        <p class="dama-info">Quem aceitar vai com você pra mesa de truco da taverna: frente a frente é 1×1, e com os quatro assentos cheios vira 2×2 — parceiros sentam um de frente pro outro.</p>
+        <p class="dama-info">Quem aceitar vai com você pra mesa de truco da taverna. Com 2 ou 4 sentados, qualquer jogador da mesa toca em INICIAR PARTIDA e o jogo começa pra todos ao mesmo tempo: com 2 é 1×1 (os dois são adversários, em qualquer assento, até de frente); com 4 é 2×2, e os parceiros sentam um de frente pro outro.</p>
       </div>
     </div>
 
@@ -2321,7 +2332,7 @@
           <span>Missão</span><span><b>O Escudo do Lago:</b> quem passa a missão é a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b> — o <b>!</b> dourado sobre a cabeça dela marca quem tem missão. Ela conta que o escudo de um antigo guarda caiu no <b>lago</b> na noite da fundação e nunca foi resgatado. O <b>objetivo</b>, no canto da tela, acompanha o estado da missão: <b>não iniciada</b> (ainda não falou com a Kim), <b>em andamento</b> (escudo no fundo do lago) e <b>concluída</b> (escudo resgatado). Pra cumprir: vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o <b>fundo do lago (30 m)</b> pra resgatar o escudo. Ele é o <b>único escudo do jogo</b>: resgatado, ele aparece na sua <b>mochila</b> com o selo <b>DO LAGO</b>, pronto pra equipar. E equipamento único não se pega duas vezes: se o escudo <b>está no seu inventário</b> e você pescar até o fundo de novo, o anzol passa direto por ele e o jogo avisa em vermelho: <b>“Você já tem este equipamento.”</b> A conta é sempre a do inventário de verdade: se o escudo não estiver na sua mochila, o resgate continua valendo — desça e pegue. E se você resgatar o escudo antes mesmo de falar com a Kim, a missão se cumpre do mesmo jeito — ela reconhece o feito quando você aparecer na taverna</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
           <span>Música e sons</span><span>No canto da tela, logo abaixo do minimapa, ficam <b>dois botões</b>: o da <b>nota musical</b> liga e desliga só a <b>música</b> do jogo (o tema da vila, a melodia dos interiores e a camada indígena da floresta), e o do <b>alto-falante</b> liga e desliga os <b>sons e efeitos</b> (o ambiente da floresta, a cachoeira, o mar, os passos e os sons de ação). Um não mexe no outro, e a sua escolha fica <b>salva neste aparelho</b>. Os mesmos dois botões aparecem também na tela da pesca</span>
-          <span>Truco na taverna</span><span>A <b>Taverna do Ember Dourado</b> cresceu e ganhou uma <b>mesa de truco</b> de verdade no centro do salão: sente-se num dos <b>4 assentos</b> e a partida começa quando houver <b>um jogador de cada dupla</b> (1×1) ou os <b>quatro assentos cheios</b> (2×2) — <b>Norte+Sul</b> formam uma dupla e <b>Oeste+Leste</b> a outra, parceiros sempre <b>frente a frente</b>. É <b>truco paulista</b>: a <b>vira</b> manda a <b>manilha</b> (Pinta, Espadilha, Coração e Zap, da mais fraca pra mais forte), a mão é em <b>melhor de 3 vazas</b> e a partida vai até <b>12 pontos</b>. Na sua vez, dá pra <b>pedir truco</b> antes de jogar a carta: o valor sobe <b>1 → 3 → 6 → 9 → 12</b>, e a outra dupla pode <b>aceitar</b> (vale o valor novo), <b>correr</b> (quem pediu leva a mão pelo valor antigo) ou <b>retrucar</b> (sobe de novo). Perto da mesa, o botão <b>CONVIDAR</b> chama quem está online na sala pra jogar com você; sem sentar, o botão <b>VER</b> abre a mesa como <b>espectador</b>. A mesa tem <b>placar próprio</b>, com os @ dos jogadores: ele acumula nas revanchas do mesmo grupo e <b>zera quando o grupo se desfaz</b>. E levantar no meio da partida pede confirmação — <b>quem levanta, perde a partida</b>. E a taverna tem TODOS os jogos funcionando, no mesmo modelo do truco: a mesa de <b>xadrez</b> (regras completas — roque, en passant, promoção e xeque-mate), a de <b>dominó</b> (2 a 4 jogadores, compra do monte, rodada até bater ou travar e partida a 100 pontos), a de <b>dados do mentiroso</b> (blefe com copos e dados escondidos: o 1 é coringa, quem desafiar e errar perde um dado, e o último com dados vence), a de <b>gamão</b> (comer a peça sozinha, voltar pela barra e tirar as peças no fim), a mesinha de <b>queda de braço</b> (contagem de 3, 2, 1 e tocar sem parar no EMPURRAR, com o medidor de força ao vivo) e o <b>alvo de dardos</b> (1 a 4 jogadores, sem precisar completar a mesa — dá pra jogar <b>sozinho</b>, inclusive como <b>visitante</b>, sem login: quem está arremessando joga em <b>primeira pessoa</b>, com a mira passeando sobre o alvo, e quem está na taverna vê o personagem arremessar ao vivo, com o dardo cravado no alvo). Em todas as mesas: sente-se num assento pra jogar, o botão <b>CONVIDAR</b> chama quem está online na sala, sem sentar o <b>VER</b> abre a mesa como espectador, cada mesa tem o <b>placar</b> dela com os @ dos jogadores (acumula nas revanchas do mesmo grupo e zera quando o grupo se desfaz) e levantar no meio da partida pede confirmação — quem levanta, perde a partida</span>
+          <span>Truco na taverna</span><span>A <b>Taverna do Ember Dourado</b> cresceu e ganhou uma <b>mesa de truco</b> de verdade no centro do salão: sente-se num dos <b>4 assentos</b>: a tela da mesa mostra <b>quem já sentou</b> (o lobby da mesa) e, com <b>2 ou 4 sentados</b>, qualquer jogador da mesa toca em <b>INICIAR PARTIDA</b> e o jogo começa <b>pra todos ao mesmo tempo</b> — com 2 é <b>1×1</b> e os dois são <b>adversários em qualquer assento</b>, até sentados de frente; com 4 é <b>2×2</b>, e aí <b>Norte+Sul</b> formam uma dupla e <b>Oeste+Leste</b> a outra, parceiros sempre <b>frente a frente</b>. É <b>truco paulista</b>: a <b>vira</b> manda a <b>manilha</b> (Pinta, Espadilha, Coração e Zap, da mais fraca pra mais forte), a mão é em <b>melhor de 3 vazas</b> e a partida vai até <b>12 pontos</b>. Na sua vez, dá pra <b>pedir truco</b> antes de jogar a carta: o valor sobe <b>1 → 3 → 6 → 9 → 12</b>, e a outra dupla pode <b>aceitar</b> (vale o valor novo), <b>correr</b> (quem pediu leva a mão pelo valor antigo) ou <b>retrucar</b> (sobe de novo). Perto da mesa, o botão <b>CONVIDAR</b> chama quem está online na sala pra jogar com você; sem sentar, o botão <b>VER</b> abre a mesa como <b>espectador</b>. A mesa tem <b>placar próprio</b>, com os @ dos jogadores: ele acumula nas revanchas do mesmo grupo e <b>zera quando o grupo se desfaz</b>. E levantar no meio da partida pede confirmação — <b>quem levanta, perde a partida</b>. E a taverna tem TODOS os jogos funcionando, no mesmo modelo do truco: a mesa de <b>xadrez</b> (regras completas — roque, en passant, promoção e xeque-mate), a de <b>dominó</b> (2 a 4 jogadores, compra do monte, rodada até bater ou travar e partida a 100 pontos), a de <b>dados do mentiroso</b> (blefe com copos e dados escondidos: o 1 é coringa, quem desafiar e errar perde um dado, e o último com dados vence), a de <b>gamão</b> (comer a peça sozinha, voltar pela barra e tirar as peças no fim), a mesinha de <b>queda de braço</b> (contagem de 3, 2, 1 e tocar sem parar no EMPURRAR, com o medidor de força ao vivo) e o <b>alvo de dardos</b> (1 a 4 jogadores, sem precisar completar a mesa — dá pra jogar <b>sozinho</b>, inclusive como <b>visitante</b>, sem login: quem está arremessando joga em <b>primeira pessoa</b>, com a mira passeando sobre o alvo, e quem está na taverna vê o personagem arremessar ao vivo, com o dardo cravado no alvo). Em todas as mesas: sente-se num assento pra jogar, a tela mostra <b>quem entrou na mesa</b> e, com a mesa completa, o botão <b>INICIAR PARTIDA</b> começa o jogo <b>pra todos ao mesmo tempo</b> (a tela abre sozinha pra quem está jogando; enquanto um joga, os outros assistem ao vivo, com o <b>nome de quem é a vez</b> na tela), o botão <b>CONVIDAR</b> chama quem está online na sala, sem sentar o <b>VER</b> abre a mesa como espectador, cada mesa tem o <b>placar</b> dela com os @ dos jogadores (acumula nas revanchas do mesmo grupo e zera quando o grupo se desfaz) e levantar no meio da partida pede confirmação — quem levanta, perde a partida</span>
           <span>A banda da taverna</span><span>No <b>palquinho</b> encostado na parede leste da taverna, uma <b>banda de 4 músicos</b> (alaúde, flauta, tamborim e harpa) toca sem parar — e a música dela é <b>compartilhada</b>: todo mundo que está na taverna ouve <b>a mesma faixa, ao mesmo tempo</b>, inclusive quem entra no meio da música. São <b>9 músicas</b> na rotação: cantos gregorianos, canções de trovador e instrumentais. Quando ninguém pede nada, a banda segue a <b>rotação aleatória</b> dela. Chegando perto do palco, o botão <b>MÚSICA</b> abre o menu de <b>capas</b> das músicas: por <b>20 moedas</b>, você escolhe uma e ela começa a tocar <b>na hora, pra taverna inteira</b> — o valor sai do seu saldo de moedas na hora, e sem saldo a banda avisa e não cobra nada. O <b>volume</b> da banda também se pede no mesmo menu, nos botões <b>MAIS ALTO</b> e <b>MAIS BAIXO</b>: é <b>grátis</b> e muda <b>na hora pra todo mundo</b> que está na taverna</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
           <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
@@ -3982,6 +3993,20 @@ var arrows = [];      /* flechas de verdade, voando pelo mundo (e cravando no im
 var remoteArrows = []; /* v3.9: flechas dos outros moradores — voam da origem ao ponto final que a sala mandou e cravam por 3s, igual às minhas */
 function atkPOf() { return player.atkT > 0 ? clamp((player.atkDur - player.atkT) / player.atkDur, 0, 1) : -1; }
 var cam = { x: 0, y: 0 };
+/* v5.97 — CÂMERA NA GRADE DE PIXEL DO APARELHO (correção dos
+   RISCOS DE EMENDA que o Rafael viu no Android): o chão do mundo
+   é desenhado em quadradões (chunks de 440×310) colados um no
+   outro; com a câmera em posição fracionária, a borda de cada
+   quadradão caía no MEIO de um pixel do aparelho, a filtragem
+   misturava a borda com o fundo transparente e a junta virava
+   uma linha escura visível — pior andando, porque a fração muda
+   a cada quadro e a linha "anda" junto. Alinhando a câmera à
+   grade de pixels físicos (passos de 1/(DPR×S)), toda junta de
+   quadradão cai exatamente num pixel inteiro e a emenda some */
+function camSnap() {
+  var e = DPR * S;
+  if (e > 0) { cam.x = Math.round(cam.x * e) / e; cam.y = Math.round(cam.y * e) / e; }
+}
 
 /* ============================================================
    v3.0 — LOGIN DE MORADOR + CUSTOMIZAÇÃO DO PERSONAGEM
@@ -12084,7 +12109,7 @@ function salaReceberAcao(m) {
   /* v5.84 — A BANDA DA TAVERNA: a troca de faixa (rotação ou escolha
      paga de alguém) é evento GLOBAL — todos os presentes adotam a
      faixa e o instante de início, e ouvem juntos */
-  if (m.acao === "banda") { bandaAplicar(m.faixa, m.inicio); if (typeof m.volV === "number") bandaAplicarVolumeValor(m.vol, m.volV); return; }
+  if (m.acao === "banda") { bandaAplicar(m.faixa, m.inicio, (typeof m.v === "number") ? m.v : undefined); if (typeof m.volV === "number") bandaAplicarVolumeValor(m.vol, m.volV); return; }
   /* v5.88 — O VOLUME DA BANDA: pedido de MAIS ALTO / MAIS BAIXO de
      qualquer presente — evento global, grátis, aplica na hora */
   if (m.acao === "bandaVol") { bandaAplicarVolumeValor(m.vol, m.v); return; }
@@ -13551,7 +13576,7 @@ var BANDA_FAIXAS = [
   { nome: "Órgão Solene", arte: "orgao", v: 0, arq: "banda-inst-orgao.mp3", dur: 91.2 },
   { nome: "Banda Completa", arte: "completa", v: 0, arq: "banda-inst-completa.mp3", dur: 90.8 }
 ];
-var banda = { faixa: 0, inicio: 0, ultimoPasso: -1, vol: 0, volV: 0 };
+var banda = { faixa: 0, inicio: 0, ultimoPasso: -1, vol: 0, volV: 0, v: 0 };
 /* v5.88 — O VOLUME DA BANDA: níveis com TETO MODERADO (nem no
    máximo passa de 0.55) — qualquer presente pede MAIS ALTO ou MAIS
    BAIXO no menu, sem custo, e o nível viaja no estado sincronizado
@@ -13562,10 +13587,25 @@ var banda = { faixa: 0, inicio: 0, ultimoPasso: -1, vol: 0, volV: 0 };
    O lado de AUMENTAR e o teto (0.55) seguem exatamente como estavam */
 var BANDA_VOL_NIVEIS = [0.03, 0.07, 0.14, 0.28, 0.42, 0.55];
 var bandaOpen = false;
-function bandaEncode() { return banda.faixa + ":" + banda.inicio + ":" + banda.vol + ":" + banda.volV; }
-function bandaAplicar(f, ini) {
-  if (typeof ini !== "number" || ini <= banda.inicio) return;
+function bandaEncode() { return banda.faixa + ":" + banda.inicio + ":" + banda.vol + ":" + banda.volV + ":" + banda.v; }
+/* v5.97 — A BANDA COM CARIMBO LÓGICO (correção do Rafael: cada
+   aparelho escutava uma música e a troca PAGA não mudava pro
+   outro). O estado da banda agora tem versão lógica (banda.v),
+   como o volume já tinha: adota quem tem a versão MAIOR, sem
+   depender do relógio de parede de cada celular (era a comparação
+   de timestamps que fazia um aparelho RECUSAR a faixa nova do
+   outro). No empate de versão — dois aparelhos começando a banda
+   ao mesmo tempo — vale o início mais tarde, desempate que todos
+   calculam igual. Sem versão na mensagem (estado antigo), volta
+   a comparação de início de sempre */
+function bandaAplicar(f, ini, bv) {
   if (typeof f !== "number" || f < 0 || f >= BANDA_FAIXAS.length) f = 0;
+  if (typeof ini !== "number" || isNaN(ini)) return;
+  if (typeof bv === "number" && !isNaN(bv)) {
+    if (bv < banda.v) return;
+    if (bv === banda.v && ini <= banda.inicio) return;
+    banda.v = bv;
+  } else if (ini <= banda.inicio) return;
   banda.faixa = f; banda.inicio = ini; banda.ultimoPasso = -1;
   if (bandaOpen) renderBandaLista();
 }
@@ -13573,7 +13613,7 @@ function bandaAplicarEncode(s) {
   if (!s || typeof s !== "string") return;
   var p = s.split(":");
   if (p.length < 2) return;
-  bandaAplicar(parseInt(p[0], 10), parseInt(p[1], 10));
+  bandaAplicar(parseInt(p[0], 10), parseInt(p[1], 10), p.length >= 5 ? parseInt(p[4], 10) : undefined);
   if (p.length >= 4) bandaAplicarVolumeValor(parseInt(p[2], 10), parseInt(p[3], 10));
 }
 /* o volume tem carimbo próprio (volV): um pedido de volume NÃO
@@ -13652,7 +13692,8 @@ function bandaIniciarLocal() {
   banda.faixa = Math.floor(Math.random() * BANDA_FAIXAS.length);
   banda.inicio = Date.now();
   banda.ultimoPasso = -1;
-  salaEnviarAcao({ t: "acao", acao: "banda", faixa: banda.faixa, inicio: banda.inicio, vol: banda.vol, volV: banda.volV });
+  banda.v++;
+  salaEnviarAcao({ t: "acao", acao: "banda", faixa: banda.faixa, inicio: banda.inicio, v: banda.v, vol: banda.vol, volV: banda.volV });
 }
 /* mantém a rotação viva: chamado no compasso da música enquanto
    estou na taverna — avança as faixas vencidas pelo relógio, sem
@@ -13660,14 +13701,24 @@ function bandaIniciarLocal() {
 function bandaManter() {
   if (!banda.inicio) { bandaIniciarLocal(); return; }
   var fx = BANDA_FAIXAS[banda.faixa] || BANDA_FAIXAS[0];
-  var dur = fx.dur * 1000, agora = Date.now(), guarda = 0;
+  var dur = fx.dur * 1000, agora = Date.now(), guarda = 0, avancou = false;
   while (agora - banda.inicio >= dur && guarda++ < 600) {
     var proxInicio = banda.inicio + dur;
     banda.faixa = bandaProximaFaixa(banda.faixa, proxInicio);
     banda.inicio = proxInicio;
     banda.ultimoPasso = -1;
+    avancou = true;
     fx = BANDA_FAIXAS[banda.faixa] || BANDA_FAIXAS[0];
     dur = fx.dur * 1000;
+  }
+  /* v5.97: a ROTAÇÃO agora SAI PELO RELAY — antes cada aparelho
+     virava a faixa sozinho, em silêncio, e dois presentes acabavam
+     em músicas diferentes pra sempre. A próxima faixa segue
+     determinística (bandaProximaFaixa), então dois aparelhos que
+     virarem juntos anunciam a MESMA faixa com o MESMO início */
+  if (avancou) {
+    banda.v++;
+    salaEnviarAcao({ t: "acao", acao: "banda", faixa: banda.faixa, inicio: banda.inicio, v: banda.v, vol: banda.vol, volV: banda.volV });
   }
 }
 /* o passo sonoro da banda: a nota certa da faixa, no ponto exato
@@ -13805,7 +13856,8 @@ function bandaEscolher(idx) {
   pescaStore();
   coinSound();
   banda.faixa = idx; banda.inicio = Date.now(); banda.ultimoPasso = -1;
-  salaEnviarAcao({ t: "acao", acao: "banda", faixa: idx, inicio: banda.inicio, por: (identity && identity.at) || "", vol: banda.vol, volV: banda.volV });
+  banda.v++; /* v5.97: a troca paga sobe a versão lógica — TODOS adotam na hora, qualquer que seja o relógio de cada celular */
+  salaEnviarAcao({ t: "acao", acao: "banda", faixa: idx, inicio: banda.inicio, v: banda.v, por: (identity && identity.at) || "", vol: banda.vol, volV: banda.volV });
   fecharBandaLista();
   showToast("A banda já está tocando " + BANDA_FAIXAS[idx].nome + " pra taverna inteira!", 3600);
 }
@@ -13841,9 +13893,18 @@ var TRUCO_NAIPE_COR = ["#c22f2f", "#23232a", "#c22f2f", "#23232a"];
 var TRUCO_MANILHA = ["Pinta", "Espadilha", "Coração", "Zap"]; /* por naipe: ouros, espadas, copas, paus */
 var TRUCO_VALORES = [1, 3, 6, 9, 12];
 var TRUCO_PEDIR_NOME = ["TRUCO!", "SEIS!", "NOVE!", "DOZE!"]; /* o nome do pedido que sobe do valor atual */
-var truco = { v: 0, st: "espera", fase: "-", pontosA: 0, pontosB: 0, valorIdx: 0, pendIdx: 0, pendente: "", ultimoTruco: "", turno: "", mao: "", pe: "", liderVaza: "", mascara: 0, vira: -1, vazas: [], mesa: {}, maos: { N: [], L: [], S: [], O: [] }, maoVenc: "", win: "", placarA: 0, placarB: 0, desist: false, parPlacar: "" };
+var truco = { v: 0, st: "espera", fase: "-", pontosA: 0, pontosB: 0, valorIdx: 0, pendIdx: 0, pendente: "", turnoAntes: "", ultimoTruco: "", turno: "", mao: "", pe: "", liderVaza: "", mascara: 0, vira: -1, vazas: [], mesa: {}, maos: { N: [], L: [], S: [], O: [] }, maoVenc: "", win: "", placarA: 0, placarB: 0, desist: false, parPlacar: "", dono: "", times: null };
 var trucoOpen = false, trucoTickT = 0, trucoVazioDesde = 0, trucoPlacarDesde = 0, trucoFaseDesde = 0, trucoMaoSel = -1, trucoHandRects = [];
-function trucoTimeDe(lugar) { return (lugar === "N" || lugar === "S") ? "A" : "B"; }
+/* v5.97 — AS DUPLAS DA PARTIDA ATUAL: no 2×2 valem os pares de
+   sempre (N+S × O+L); no 1×1, os DOIS sentados são ADVERSÁRIOS
+   qualquer que seja o assento (sentar de frente NÃO vira dupla —
+   era esse o erro que o Rafael relatou: dois de frente nunca
+   conseguiam jogar). O mapa nasce no trucoComecar e viaja no
+   estado, pra todas as telas concordarem sobre quem é de quem */
+function trucoTimeDe(lugar) {
+  if (truco.times && truco.times[lugar]) return truco.times[lugar];
+  return (lugar === "N" || lugar === "S") ? "A" : "B";
+}
 function trucoViraRank() { return truco.vira >= 0 ? (truco.vira % 10) : -1; }
 function trucoCartaValor(id) {
   var rank = id % 10, naipe = (id / 10) | 0, vr = trucoViraRank();
@@ -13879,6 +13940,16 @@ function trucoEncode() {
   s += truco.maoVenc || "-";
   s += truco.pe || "-";
   s += truco.liderVaza || "-";
+  /* v5.97: a cauda nova — o DONO da partida (quem apertou INICIAR
+     e distribui as mãos seguintes) e o mapa de duplas dela */
+  s += truco.dono || "-";
+  for (i = 0; i < 4; i++) s += trucoTimeDe(TRUCO_ORDEM[i]);
+  /* v5.97: e de quem era a vez quando o PRIMEIRO pedido de truco
+     da vaza interrompeu o jogo — é pra ele que a vez volta quando
+     aceitam (quem RETRUCOU já tinha jogado a carta dele na vaza;
+     devolver a vez pra ele fazia o jogador jogar DUAS cartas na
+     mesma vaza, a primeira sumia da mesa e a mão travava) */
+  s += truco.turnoAntes || "-";
   return s;
 }
 function trucoDecode(s) {
@@ -13895,7 +13966,10 @@ function trucoDecode(s) {
     mascara: parseInt(s[12], 36) || 0, vira: cartaEm(13),
     vazas: [], mesa: {}, maos: { N: [], L: [], S: [], O: [] },
     placarA: parseInt(s.slice(50, 52), 36) || 0, placarB: parseInt(s.slice(52, 54), 36) || 0,
-    desist: s[54] === "d", win: timeEm(55), maoVenc: timeEm(56), pe: lugarEm(57), liderVaza: lugarEm(58)
+    desist: s[54] === "d", win: timeEm(55), maoVenc: timeEm(56), pe: lugarEm(57), liderVaza: lugarEm(58),
+    dono: s.length >= 64 ? lugarEm(59) : "",
+    times: s.length >= 64 ? { N: timeEm(60) || "A", L: timeEm(61) || "B", S: timeEm(62) || "A", O: timeEm(63) || "B" } : null,
+    turnoAntes: s.length >= 65 ? lugarEm(64) : ""
   };
   for (var i = 0; i < 3; i++) { var vz = s[15 + i]; if (vz === "A" || vz === "B" || vz === "D") d.vazas.push(vz); }
   for (i = 0; i < 4; i++) { var lg = TRUCO_ORDEM[i], cd = cartaEm(18 + i * 2); if (cd >= 0) d.mesa[lg] = cd; }
@@ -13905,15 +13979,20 @@ function trucoDecode(s) {
 function trucoAplicar(dados, tv) {
   if (typeof tv !== "number" || tv <= truco.v) return;
   var d = trucoDecode(dados); if (!d) return;
-  var faseAntes = truco.fase;
+  var faseAntes = truco.fase, stAntes = truco.st;
   truco.v = tv;
   truco.st = d.st; truco.fase = d.fase; truco.pontosA = d.pontosA; truco.pontosB = d.pontosB;
   truco.valorIdx = d.valorIdx; truco.pendIdx = d.pendIdx; truco.pendente = d.pendente; truco.ultimoTruco = d.ultimoTruco;
   truco.turno = d.turno; truco.mao = d.mao; truco.pe = d.pe; truco.liderVaza = d.liderVaza; truco.mascara = d.mascara;
   truco.vira = d.vira; truco.vazas = d.vazas; truco.mesa = d.mesa; truco.maos = d.maos;
   truco.maoVenc = d.maoVenc; truco.win = d.win; truco.placarA = d.placarA; truco.placarB = d.placarB; truco.desist = d.desist;
+  truco.dono = d.dono || ""; truco.times = d.times || null; truco.turnoAntes = d.turnoAntes || "";
   if ((truco.fase === "v" || truco.fase === "m") && truco.fase !== faseAntes) trucoFaseDesde = Date.now();
   trucoMaoSel = -1;
+  /* v5.97: a partida começou (alguém apertou INICIAR) — a mesa
+     ABRE SOZINHA pra quem está sentado e ainda não abriu, pra
+     partida começar PRA TODOS ao mesmo tempo */
+  if (stAntes !== "jogando" && truco.st === "jogando" && trucoMeuLugar() && !trucoOpen) { openTruco(); return; }
   if (trucoOpen) drawTruco();
 }
 function trucoBroadcast() {
@@ -13968,12 +14047,16 @@ function trucoProximo(lugar, lista) {
   for (var k = 1; k <= 4; k++) { var c = TRUCO_ORDEM[(i + k) % 4]; if (lista.indexOf(c) >= 0) return c; }
   return lugar;
 }
-/* formação válida: 1×1 (um de cada dupla) ou 2×2 (os quatro) */
-function trucoConfigValida() {
-  var a = (trucoOcupante("N") ? 1 : 0) + (trucoOcupante("S") ? 1 : 0);
-  var b = (trucoOcupante("O") ? 1 : 0) + (trucoOcupante("L") ? 1 : 0);
-  return (a === 1 && b === 1) || (a === 2 && b === 2);
+/* v5.97 — MESA PRONTA (o modelo novo do Rafael): a partida pode
+   começar com DOIS sentados (1×1 — os dois são adversários, em
+   qualquer assento, até de frente um pro outro) ou com os QUATRO
+   (2×2 — parceiros frente a frente). Com 1 ou 3 não começa. */
+function trucoMesaPronta() {
+  var n = 0;
+  TRUCO_ORDEM.forEach(function (l) { if (trucoOcupante(l)) n++; });
+  return n === 2 || n === 4;
 }
+function trucoConfigValida() { return trucoMesaPronta(); }
 /* a chave do grupo sentado (os @s, em ordem estável): é a dona do
    placar da mesa — mudou o grupo, o placar recomeça (ver trucoTick) */
 function trucoChaveGrupo() {
@@ -13989,16 +14072,31 @@ function trucoSouOComandante() {
   for (var i = 0; i < 4; i++) if (trucoOcupante(pref[i])) return trucoMeuLugar() === pref[i];
   return false;
 }
+/* quem distribui as mãos seguintes desta partida: o assento de
+   quem apertou INICIAR (gravado no estado); sem dono gravado
+   (estado antigo), volta a preferência de assentos de sempre */
+function trucoEuSouODono() {
+  if (truco.dono) return trucoMeuLugar() === truco.dono;
+  return trucoSouOComandante();
+}
 /* --- o fluxo da partida --- */
 function trucoComecar() {
   truco.mascara = 0;
   TRUCO_ORDEM.forEach(function (l) { if (trucoOcupante(l)) truco.mascara |= (1 << TRUCO_ORDEM.indexOf(l)); });
+  /* v5.97: as duplas nascem da formação — 4 sentados: os pares de
+     sempre; 2 sentados: 1×1, o primeiro assento da ordem é a
+     "dupla A" e o segundo a "dupla B", ADVERSÁRIOS portanto */
+  var ocup = TRUCO_ORDEM.filter(function (l) { return !!trucoOcupante(l); });
+  truco.times = { N: "A", L: "B", S: "A", O: "B" };
+  if (ocup.length === 2) { truco.times[ocup[0]] = "A"; truco.times[ocup[1]] = "B"; }
+  truco.dono = trucoMeuLugar() || ocup[0] || "";
   truco.pontosA = 0; truco.pontosB = 0; truco.st = "jogando"; truco.desist = false; truco.win = "";
   var chave = trucoChaveGrupo(); if (chave) truco.parPlacar = chave; /* o grupo que começa é o dono do placar — que NÃO zera aqui: a revanche acumula */
   var ativos = trucoAtivos();
   truco.pe = ativos[ativos.length - 1];
   truco.mao = ativos[0];
   trucoNovaMao(true);
+  if (!trucoOpen) openTruco(); /* quem inicia também entra na tela da partida */
   pluck(660, 0.1, 0.12, "triangle"); setTimeout(function () { pluck(880, 0.12, 0.12, "triangle"); }, 110);
 }
 function trucoNovaMao(primeira) {
@@ -14011,7 +14109,7 @@ function trucoNovaMao(primeira) {
   truco.maos = { N: [], L: [], S: [], O: [] };
   for (var r = 0; r < 3; r++) for (var a = 0; a < ativos.length; a++) truco.maos[ativos[a]].push(deck.pop());
   truco.mesa = {}; truco.vazas = []; truco.valorIdx = 0; truco.pendIdx = 0;
-  truco.pendente = ""; truco.ultimoTruco = ""; truco.maoVenc = "";
+  truco.pendente = ""; truco.turnoAntes = ""; truco.ultimoTruco = ""; truco.maoVenc = "";
   truco.turno = truco.mao; truco.liderVaza = truco.mao; truco.fase = "c";
   trucoBroadcast();
 }
@@ -14099,6 +14197,7 @@ function trucoPedir() {
   if (!trucoPossoPedir()) return;
   var meu = trucoMeuLugar();
   truco.pendente = meu; truco.pendIdx = truco.valorIdx + 1; truco.fase = "p";
+  truco.turnoAntes = meu; /* v5.97: a vez interrompida é a de quem pediu primeiro — é pra ele que ela volta no aceite */
   trucoBroadcast();
   pluck(740, 0.12, 0.14, "square"); setTimeout(function () { pluck(988, 0.14, 0.14, "square"); }, 120);
 }
@@ -14108,7 +14207,13 @@ function trucoResponder(resp) {
   if (resp === "aceitar") {
     truco.valorIdx = truco.pendIdx;
     truco.ultimoTruco = trucoTimeDe(truco.pendente);
-    truco.turno = truco.pendente; /* quem pediu joga a carta dele agora, valendo o novo valor */
+    /* v5.97: a vez volta pra quem foi INTERROMPIDO pelo primeiro
+       pedido (turnoAntes) — NÃO pra quem fez o último pedido:
+       quem retrucou já tinha jogado a carta dele nesta vaza, e
+       devolver a vez pra ele o fazia jogar duas cartas na mesma
+       vaza (a primeira sumia da mesa e a mão travava no fim) */
+    truco.turno = truco.turnoAntes || truco.pendente;
+    truco.turnoAntes = "";
     truco.pendente = ""; truco.fase = "c";
     trucoBroadcast();
     pluck(880, 0.1, 0.12, "triangle");
@@ -14142,7 +14247,7 @@ function trucoTick() {
     if (!faltam) {
       trucoVazioDesde = 0;
       if (truco.fase === "v" && Date.now() - trucoFaseDesde > 1500 && trucoMeuLugar() === trucoAvancadorDaVaza()) trucoFecharVaza();
-      else if (truco.fase === "m" && Date.now() - trucoFaseDesde > 2100 && trucoMeuLugar() && trucoSouOComandante()) trucoNovaMao(false);
+      else if (truco.fase === "m" && Date.now() - trucoFaseDesde > 2100 && trucoMeuLugar() && trucoEuSouODono()) trucoNovaMao(false);
     } else {
       if (!trucoVazioDesde) trucoVazioDesde = performance.now();
       else if (performance.now() - trucoVazioDesde > 2500) {
@@ -14157,15 +14262,17 @@ function trucoTick() {
             trucoBroadcast();
           }
         } else if (!temA && !temB && interiorOpen && curPlace && curPlace.id === "taverna" && dist(player.x, player.y, TRUCO_MESA.cx, TRUCO_MESA.cy) < 340) {
-          truco.st = "espera"; truco.win = ""; truco.fase = "-"; truco.mesa = {}; truco.vira = -1; truco.placarA = 0; truco.placarB = 0; truco.parPlacar = "";
+          truco.st = "espera"; truco.win = ""; truco.fase = "-"; truco.mesa = {}; truco.vira = -1; truco.placarA = 0; truco.placarB = 0; truco.parPlacar = ""; truco.dono = ""; truco.times = null;
           trucoBroadcast();
         }
         trucoVazioDesde = 0;
       }
     }
-  } else if (trucoConfigValida() && trucoSouOComandante() && !(truco.st === "fim" && truco.desist)) {
-    trucoComecar(); /* um fim POR DESISTÊNCIA não recomeça sozinho — a próxima partida nasce do grupo novo (ou do botão Nova partida) */
   }
+  /* v5.97: NADA de começo automático — a partida nasce do botão
+     INICIAR PARTIDA na tela da mesa (com 2 ou 4 sentados), apertado
+     por qualquer jogador sentado: é ele quem dá as cartas, e a
+     mesa abre sozinha na tela de todos os sentados */
   if (trucoOpen) drawTruco();
 }
 /* --- o desenho das cartas (vale pra tela da mesa e pras miniaturas no tampo da taverna) --- */
@@ -14202,11 +14309,14 @@ function closeTruco() {
   document.getElementById("trucoOverlay").classList.add("hidden");
 }
 function trucoDuplaNomes(time) {
-  var lugares = time === "A" ? ["N", "S"] : ["O", "L"];
+  /* v5.97: os assentos de cada dupla saem do mapa da partida —
+     no 1×1 cada "dupla" é um jogador só, em qualquer assento */
+  var lugares = TRUCO_ORDEM.filter(function (l) { return trucoTimeDe(l) === time && (truco.mascara & (1 << TRUCO_ORDEM.indexOf(l))); });
+  if (!lugares.length) lugares = TRUCO_ORDEM.filter(function (l) { return trucoTimeDe(l) === time && trucoOcupante(l); });
   return lugares.map(function (l) { return trucoNome(l); }).join(" e ");
 }
 function trucoDuplaAts(time) {
-  var lugares = time === "A" ? ["N", "S"] : ["O", "L"];
+  var lugares = TRUCO_ORDEM.filter(function (l) { return trucoTimeDe(l) === time; });
   var ats = [];
   lugares.forEach(function (l) { var at = trucoAt(l); if (at) ats.push(at); });
   return ats.join(" + ");
@@ -14275,7 +14385,7 @@ function drawTruco() {
     if (nomeCurto.length > 18) nomeCurto = nomeCurto.slice(0, 17) + "…";
     c.fillText(nomeCurto, p.x, p.y + 24);
     c.font = "600 10px Spectral, serif"; c.fillStyle = trucoTimeDe(lugar) === "A" ? "#7ec8f7" : "#f79d7e";
-    c.fillText(lugar === meu ? "VOCÊ · DUPLA " + (trucoTimeDe(lugar) === "A" ? "N/S" : "O/L") : "DUPLA " + (trucoTimeDe(lugar) === "A" ? "N/S" : "O/L"), p.x, p.y + 38);
+    c.fillText(lugar === meu ? "VOCÊ · DUPLA " + trucoTimeDe(lugar) : "DUPLA " + trucoTimeDe(lugar), p.x, p.y + 38);
     c.textBaseline = "alphabetic";
   });
   /* a minha mão, embaixo: cartas grandes e tocáveis */
@@ -14299,15 +14409,22 @@ function drawTruco() {
   /* textos da tela */
   var st = document.getElementById("trucoStatus"), info = document.getElementById("trucoInfo");
   var resp = trucoResponderLugar();
-  if (truco.st === "espera") st.textContent = "Aguardando jogadores — 1×1 ou 2×2";
-  else if (truco.st === "fim") st.textContent = "Vitória da dupla " + (truco.win === "A" ? "N/S" : "O/L") + (truco.desist ? " por desistência" : "") + "!";
+  if (truco.st === "espera") {
+    /* v5.97: o LOBBY da mesa — quem já sentou, e o que falta pra
+       poder apertar o INICIAR PARTIDA */
+    var nomesLobby = TRUCO_ORDEM.filter(function (l) { return !!trucoOcupante(l); }).map(function (l) { return trucoNome(l); });
+    if (!nomesLobby.length) st.textContent = "Aguardando jogadores — 1×1 ou 2×2";
+    else if (trucoMesaPronta()) st.textContent = "Na mesa: " + nomesLobby.join(" · ") + (meu ? " — toque em INICIAR PARTIDA!" : " — um dos jogadores inicia a partida.");
+    else st.textContent = "Na mesa: " + nomesLobby.join(" · ") + " — o truco começa com 2 ou 4 sentados.";
+  }
+  else if (truco.st === "fim") st.textContent = "Vitória da dupla " + truco.win + " (" + trucoDuplaNomes(truco.win) + ")" + (truco.desist ? " por desistência" : "") + "!";
   else if (truco.fase === "p") st.textContent = truco.pendente === meu ? "Você pediu " + TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + " — aguardando a resposta…" : (resp === meu ? "Pediram " + TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + " pra você: aceitar, correr ou retrucar?" : TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + " de " + trucoNome(truco.pendente) + " — " + trucoNome(resp) + " decide…");
   else if (truco.fase === "v") st.textContent = "Vaza completa…";
-  else if (truco.fase === "m") st.textContent = truco.maoVenc ? "A dupla " + (truco.maoVenc === "A" ? "N/S" : "O/L") + " levou a mão! +" + TRUCO_VALORES[truco.valorIdx] + " pontos" : "Mão empatada — ninguém pontua";
+  else if (truco.fase === "m") st.textContent = truco.maoVenc ? "A dupla " + truco.maoVenc + " (" + trucoDuplaNomes(truco.maoVenc) + ") levou a mão! +" + TRUCO_VALORES[truco.valorIdx] + " pontos" : "Mão empatada — ninguém pontua";
   else if (!meu) st.textContent = "Partida ao vivo — vez de " + trucoNome(truco.turno);
   else st.textContent = truco.turno === meu ? "Sua vez — toque numa carta pra jogar" : "Vez de " + trucoNome(truco.turno) + "…";
   var viraTxt = truco.vira >= 0 ? " · Vira: " + trucoCartaNome(truco.vira) + " · Manilha: " + TRUCO_RANKS[(trucoViraRank() + 1) % 10] : "";
-  info.textContent = "Dupla N/S (" + trucoDuplaNomes("A") + "): " + truco.pontosA + " pts · Dupla O/L (" + trucoDuplaNomes("B") + "): " + truco.pontosB + " pts" +
+  info.textContent = "Dupla A (" + trucoDuplaNomes("A") + "): " + truco.pontosA + " pts · Dupla B (" + trucoDuplaNomes("B") + "): " + truco.pontosB + " pts" +
     (truco.st === "jogando" ? " · valendo " + TRUCO_VALORES[truco.valorIdx] + viraTxt : "") +
     (!meu && truco.st !== "fim" ? " · você está assistindo" : "");
   var pl = document.getElementById("trucoPlacar");
@@ -14326,7 +14443,13 @@ function drawTruco() {
   retBtn.style.display = (souResp && truco.pendIdx < 4) ? "" : "none";
   if (souResp && truco.pendIdx < 4) retBtn.textContent = "Retrucar: " + TRUCO_PEDIR_NOME[truco.pendIdx] + " (vale " + TRUCO_VALORES[truco.pendIdx + 1] + ")";
   document.getElementById("trucoCorrerBtn").style.display = souResp ? "" : "none";
-  document.getElementById("trucoNovaBtn").style.display = (truco.st === "fim" && meu && trucoConfigValida()) ? "" : "none";
+  /* v5.97: o INICIAR PARTIDA do lobby (vale também como Nova
+     partida no fim) — aparece pra quem está sentado com a mesa
+     pronta: 2 ou 4 sentados */
+  var iniBtn = document.getElementById("trucoIniciarBtn");
+  var podeIniciar = !!meu && truco.st !== "jogando" && trucoMesaPronta();
+  iniBtn.style.display = podeIniciar ? "" : "none";
+  if (podeIniciar) iniBtn.textContent = truco.st === "fim" ? "Nova partida" : "Iniciar partida";
   document.getElementById("trucoLevantarBtn").style.display = meu ? "" : "none";
 }
 function trucoToque(e) {
@@ -14345,7 +14468,7 @@ document.getElementById("trucoPedirBtn").addEventListener("click", function () {
 document.getElementById("trucoAceitarBtn").addEventListener("click", function () { trucoResponder("aceitar"); });
 document.getElementById("trucoCorrerBtn").addEventListener("click", function () { trucoResponder("correr"); });
 document.getElementById("trucoRetrucarBtn").addEventListener("click", function () { trucoResponder("retrucar"); });
-document.getElementById("trucoNovaBtn").addEventListener("click", function () { if (trucoMeuLugar() && truco.st === "fim" && trucoConfigValida()) trucoComecar(); });
+document.getElementById("trucoIniciarBtn").addEventListener("click", function () { if (trucoMeuLugar() && truco.st !== "jogando" && trucoMesaPronta()) trucoComecar(); });
 document.getElementById("trucoLevantarBtn").addEventListener("click", function () {
   if (trucoLevantarGuardado(function () { closeTruco(); levantarDoBanco(); })) return;
   closeTruco(); levantarDoBanco();
@@ -14743,9 +14866,10 @@ JG_IDS.forEach(function (g) {
   JG_TIPOS[g + "ConviteCancela"] = 1; JG_TIPOS[g + "Sync"] = 1;
 });
 JG_TIPOS["dardosLanca"] = 1; JG_TIPOS["dardosEntrar"] = 1; JG_TIPOS["dardosSair"] = 1;
+JG_TIPOS["quedaEmpurra"] = 1; /* v5.97: o empurrão da queda de braço viaja como EVENTO pro dono da partida */
 
 function jgEstadoNovo() {
-  return { v: 0, st: "espera", win: "", desist: false, par: "", placar: {}, ativos: [], turno: "", fase: "", faseT: 0, dados: null };
+  return { v: 0, st: "espera", win: "", desist: false, par: "", placar: {}, ativos: [], turno: "", fase: "", faseT: 0, dados: null, dono: "" };
 }
 var JG = {};
 JG_IDS.forEach(function (g) { JG[g] = jgEstadoNovo(); });
@@ -14812,6 +14936,29 @@ function jgSouComandante(gid) {
   for (var i = 0; i < ss.length; i++) if (jgOcupante(gid, ss[i])) return jgMeuLugar(gid) === ss[i];
   return false;
 }
+/* v5.97 — A AUTORIDADE DA PARTIDA: quem apertou INICIAR no lobby
+   (o assento gravado em s.dono, igual ao dono do truco) é quem
+   comanda as viradas de fase e o coração da mesa; sem dono
+   gravado, vale o comandante de assento de sempre. TODOS os
+   aparelhos leem o MESMO dono do estado — acabou a divergência
+   de "quem comanda" que travava as mesas */
+function jgEuAutoridade(gid) {
+  var s = JG[gid];
+  if (s.dono) return jgMeuLugar(gid) === s.dono;
+  return jgSouComandante(gid);
+}
+/* v5.97 — O INICIAR DO LOBBY (o modelo do Rafael pras mesas da
+   taverna): com a mesa completa, qualquer jogador SENTADO aperta
+   INICIAR PARTIDA e a partida começa pra todos ao mesmo tempo —
+   quem aperta vira o dono dela. Sem aperto, sem partida: nada de
+   começo automático */
+function jgIniciar(gid) {
+  var s = JG[gid];
+  if (!jgMeuLugar(gid) || s.st === "jogando" || !jgFormacaoOk(gid)) return;
+  s.dono = jgMeuLugar(gid);
+  JG_COMECAR[gid]();
+  if (!jgOpen || jgAtual !== gid) jgAbrir(gid); /* quem inicia também entra na tela da partida */
+}
 function jgProximoAssento(gid, lista, atual) {
   var ordem = JGAMES[gid].seats, i = ordem.indexOf(atual);
   for (var k = 1; k <= ordem.length; k++) { var c = ordem[(i + k) % ordem.length]; if (lista.indexOf(c) >= 0) return c; }
@@ -14831,7 +14978,7 @@ function jgBroadcast(gid) {
   var s = JG[gid];
   s.v = Math.max(Date.now(), s.v + 1);
   try {
-    salaEnviarAcao({ t: "acao", acao: gid, dados: JSON.stringify({ st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: s.dados }), tv: s.v });
+    salaEnviarAcao({ t: "acao", acao: gid, dados: JSON.stringify({ st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: s.dados, dono: s.dono || "" }), tv: s.v });
   } catch (e) {}
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
@@ -14841,9 +14988,18 @@ function jgAplicar(gid, dados, tv) {
   var d = null;
   try { d = JSON.parse(dados); } catch (e) { return; }
   if (!d) return;
+  var stAntes = s.st;
   s.v = tv; s.st = d.st; s.win = d.win; s.desist = !!d.desist; s.par = d.par || "";
   s.placar = d.placar || {}; s.ativos = d.ativos || []; s.turno = d.turno || "";
-  s.fase = d.fase || ""; s.faseT = d.faseT || 0; s.dados = d.dados;
+  s.fase = d.fase || ""; s.faseT = d.faseT || 0; s.dados = d.dados; s.dono = d.dono || "";
+  /* v5.97: a partida começou (alguém apertou INICIAR no lobby) — a
+     tela ABRE SOZINHA pra quem está na partida e ainda não abriu:
+     era a falta disso que fazia o tabuleiro aparecer pra um
+     jogador e pro outro não (gamão, mentiroso, dominó, xadrez) */
+  if (stAntes !== "jogando" && s.st === "jogando" && !jgOpen) {
+    if (gid === "dardos") { if (typeof drdSouJogador === "function" && drdSouJogador()) { jgAbrir("dardos"); return; } }
+    else if (jgMeuLugar(gid)) { jgAbrir(gid); return; }
+  }
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
 function jgSouDonoDardos() {
@@ -14851,6 +15007,7 @@ function jgSouDonoDardos() {
   return !!(d && d.jogadores && d.jogadores.length && d.jogadores[0] === drdMeuAt());
 }
 function jgReceberAcao(m) {
+  if (m.acao === "quedaEmpurra") { qdbEmpurraReceber(m); return; }
   if (m.acao === "dardosLanca") { jgDardosLancaReceber(m); return; }
   if (m.acao === "dardosEntrar") { jgDardosEntrarReceber(m); return; }
   if (m.acao === "dardosSair") { jgDardosSairReceber(m); return; }
@@ -14920,14 +15077,13 @@ function jgTickJogo(gid) {
       if (!jgVazioDesde[gid]) jgVazioDesde[gid] = performance.now();
       else if (performance.now() - jgVazioDesde[gid] > 2500) { jgVazioDesde[gid] = 0; jgResolverAusencia(gid, faltam); }
     }
-    if (jgSouComandante(gid) && (!jgBeatT[gid] || performance.now() - jgBeatT[gid] > 6000)) {
+    if (jgEuAutoridade(gid) && (!jgBeatT[gid] || performance.now() - jgBeatT[gid] > 6000)) {
       jgBeatT[gid] = performance.now(); jgBroadcast(gid);
     }
-  } else {
-    if (s.st === "fim" && !jgFimDesde[gid]) jgFimDesde[gid] = performance.now();
-    var podeRecomecar = s.st === "espera" || (s.st === "fim" && !s.desist && jgFimDesde[gid] && performance.now() - jgFimDesde[gid] > 4500);
-    if (podeRecomecar && jgFormacaoOk(gid) && jgSouComandante(gid)) JG_COMECAR[gid]();
   }
+  /* v5.97: sem começo automático e sem revanche automática — a
+     próxima partida nasce do INICIAR PARTIDA do lobby (jgIniciar),
+     com a mesa completa */
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
 function jgTick() {
@@ -14964,6 +15120,18 @@ function jgDesenhar() {
   if (JG_DRAW[gid]) JG_DRAW[gid]();
   var st = document.getElementById("jgStatus");
   st.textContent = JG_STATUS[gid] ? JG_STATUS[gid]() : "";
+  /* v5.97: o LOBBY da mesa — enquanto a partida não começa, o
+     status mostra QUEM já está sentado e o que falta, em vez da
+     frase genérica de cada jogo */
+  if (s.st === "espera" && !JGAMES[gid].dardos) {
+    var sentJG = JGAMES[gid].seats.filter(function (l) { return !!jgOcupante(gid, l); });
+    if (sentJG.length) {
+      var nomesJG = sentJG.map(function (l) { return jgNome(gid, l); }).join(" · ");
+      st.textContent = "Na mesa: " + nomesJG + (jgFormacaoOk(gid)
+        ? " — quem está sentado toca em INICIAR PARTIDA e começa pra todos."
+        : " — aguardando completar a mesa (" + JGAMES[gid].min + " a " + JGAMES[gid].seats.length + " jogadores).");
+    }
+  }
   var pl = document.getElementById("jgPlacar");
   var pt = gid === "dardos" ? jgDardosPlacarTexto() : jgPlacarTexto(gid);
   if (pt) { pl.style.display = ""; pl.textContent = "Placar da mesa — " + pt; } else pl.style.display = "none";
@@ -15003,7 +15171,10 @@ function jgBtnNova(gid) {
 function jgBtnsBase(gid) {
   var s = JG[gid], out = [];
   if (JGAMES[gid].dardos) return out;
-  if (s.st === "fim" && jgMeuLugar(gid)) out.push(jgBtnNova(gid));
+  /* v5.97: o INICIAR PARTIDA do lobby — mesa completa e eu sentado:
+     começa a partida pra todos ao mesmo tempo (no fim, o mesmo
+     botão vira a Nova partida da revanche) */
+  if (s.st !== "jogando" && jgMeuLugar(gid) && jgFormacaoOk(gid)) out.push({ t: s.st === "fim" ? "Nova partida" : "Iniciar partida", fn: function () { jgIniciar(gid); } });
   if (jgMeuLugar(gid)) out.push(jgBtnLevantar(gid));
   return out;
 }
@@ -15398,6 +15569,16 @@ var JG_COMECAR = {}, JG_DRAW = {}, JG_STATUS = {}, JG_INFO = {}, JG_BTNS = {}, J
    joga de Claras e o Norte, de Escuras — como na dama da praça.
    ================================================================ */
 var XZ_GLIFO = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
+/* v5.97 — AS BRANCAS DE VERDADE (correção do Rafael: no lado das
+   brancas, os peões desenhavam PRETOS). O desenho usava os glifos
+   CHEIOS (o conjunto "preto") pra todo mundo e confiava na cor do
+   preenchimento — mas o peão cheio ♟ é emoji colorido em muito
+   celular e ignora a cor, nascendo preto nos dois exércitos. As
+   claras agora usam o conjunto VAZADO (♔♕♖♗♘♙) e os dois lados
+   ganham o seletor de apresentação de TEXTO (U+FE0E), que proíbe
+   a troca por emoji: branca desenha branca e preta desenha preta
+   nas duas telas, virando o tabuleiro ou não */
+var XZ_GLIFO_CLARO = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙" };
 var XZ = { sel: -1, legais: [], promo: null };
 function xzCor(p) { return !p ? null : (p === p.toUpperCase() ? "C" : "E"); }
 function xzSeatDe(cor) { return cor === "C" ? "S" : "N"; }
@@ -15587,7 +15768,7 @@ JG_DRAW.xadrez = function () {
         c.font = "42px serif"; c.textAlign = "center"; c.textBaseline = "middle";
         c.fillStyle = clara ? "#faf3df" : "#1d1410";
         c.strokeStyle = clara ? "#4a3208" : "#d8c49a"; c.lineWidth = 1.6;
-        var gl = XZ_GLIFO[p.toUpperCase()];
+        var gl = (clara ? XZ_GLIFO_CLARO : XZ_GLIFO)[p.toUpperCase()] + "\uFE0E";
         c.strokeText(gl, x + cel / 2, y + cel / 2 + 2);
         c.fillText(gl, x + cel / 2, y + cel / 2 + 2);
       }
@@ -15781,7 +15962,7 @@ function dmnPassar() {
 }
 JG_TICK_GAME.domino = function () {
   var s = JG.domino;
-  if (s.fase === "fimRodada" && Date.now() - s.faseT > 3000 && jgSouComandante("domino")) {
+  if (s.fase === "fimRodada" && Date.now() - s.faseT > 3000 && jgEuAutoridade("domino")) {
     var starter = (s.dados && s.dados.ultimoVenc && s.ativos.indexOf(s.dados.ultimoVenc) >= 0) ? s.dados.ultimoVenc : s.turno;
     dmnNovaRodada(s, starter);
     jgBroadcast("domino");
@@ -15991,7 +16172,7 @@ function mentDesafiar() {
 }
 JG_TICK_GAME.mentiroso = function () {
   var s = JG.mentiroso, d = s.dados;
-  if (s.fase === "revela" && Date.now() - s.faseT > 3400 && jgSouComandante("mentiroso")) {
+  if (s.fase === "revela" && Date.now() - s.faseT > 3400 && jgEuAutoridade("mentiroso")) {
     var perdedor = d.revela.perdedor;
     d.vidas[perdedor] = Math.max(0, (d.vidas[perdedor] || 0) - 1);
     var vivos = s.ativos.filter(function (l) { return d.vidas[l] > 0; });
@@ -16418,22 +16599,44 @@ JG_COMECAR.queda = function () {
 JG_TICK_GAME.queda = function () {
   var s = JG.queda, d = s.dados;
   if (!d) return;
-  if (s.fase === "conta" && Date.now() - s.faseT > 2600 && jgSouComandante("queda")) {
+  if (s.fase === "conta" && Date.now() - s.faseT > 2600 && jgEuAutoridade("queda")) {
     s.fase = "vai"; s.faseT = Date.now();
     jgBroadcast("queda");
     pluck(880, 0.14, 0.14, "triangle");
-  } else if (s.fase === "vai" && jgSouComandante("queda")) {
+  } else if (s.fase === "vai" && jgEuAutoridade("queda")) {
     var nova = Math.round(d.forca * 0.9);
     if (nova !== d.forca) { d.forca = nova; jgBroadcast("queda"); }
   }
 };
+/* v5.97 — O EMPURRÃO COM DONO (correção da sincronia de mão
+   única que o Rafael relatou: um empurrava e o outro nem via).
+   Antes, os DOIS aparelhos mexiam na força e disputavam o estado
+   pelo carimbo — o medidor só andava direito num sentido. Agora
+   quem manda na força é SÓ o dono da partida (quem apertou
+   INICIAR): o empurrão do outro jogador viaja como EVENTO
+   (quedaEmpurra) e o dono aplica e distribui o medidor novo —
+   os dois lados empurram e os dois lados VEEM o braço andar */
 function qdbEmpurrar() {
   var s = JG.queda, d = s.dados, meu = jgMeuLugar("queda");
   if (!d || s.st !== "jogando" || s.fase !== "vai" || !meu) return;
-  d.forca += meu === "L" ? 7 : -7;
+  pluck(240 + Math.random() * 60, 0.05, 0.1, "square");
+  if (jgEuAutoridade("queda")) { qdbAplicarEmpurrao(meu); return; }
+  salaEnviarAcao({ t: "acao", acao: "quedaEmpurra", de: jgMeuAt(), lugar: meu });
+}
+function qdbEmpurraReceber(m) {
+  if (!m || (m.lugar !== "O" && m.lugar !== "L")) return;
+  if (!jgEuAutoridade("queda")) return;
+  var s = JG.queda;
+  if (s.st !== "jogando" || s.fase !== "vai") return;
+  if (s.ativos.indexOf(m.lugar) < 0) return;
+  qdbAplicarEmpurrao(m.lugar);
+}
+function qdbAplicarEmpurrao(lugar) {
+  var s = JG.queda, d = s.dados;
+  if (!d || s.st !== "jogando" || s.fase !== "vai") return;
+  d.forca += lugar === "L" ? 7 : -7;
   if (d.forca > 100) d.forca = 100;
   if (d.forca < -100) d.forca = -100;
-  pluck(240 + Math.random() * 60, 0.05, 0.1, "square");
   if (Math.abs(d.forca) >= 100) {
     var venc = d.forca > 0 ? "L" : "O";
     s.st = "fim"; s.win = venc; s.fase = "";
@@ -16526,7 +16729,7 @@ JG_BTNS.queda = function () {
    centro e 50 bem no meio.
    ================================================================ */
 var DRD_ORDEM = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
-var DRD = { miraT0: 0 };
+var DRD = { miraT0: 0, entrarPendente: 0 };
 function drdLobbyNovo() {
   return { jogadores: [], nomes: {}, pontos: {}, vez: 0, dardo: 1, rodada: 1, lances: [], placarDono: {}, pausa: false };
 }
@@ -16586,12 +16789,25 @@ function jgDardosEntrar() {
   if (s.st === "jogando") { showToast("Tem uma partida de dardos rolando — espera ela acabar pra entrar.", 3400); return; }
   if (d.jogadores.indexOf(meuAt) >= 0) return;
   if (d.jogadores.length >= 4) { showToast("A partida de dardos já está com 4 jogadores.", 3200); return; }
-  if (!d.jogadores.length || jgSouDonoDardos()) {
+  if (drdLocalSolo() || jgSouDonoDardos()) {
     d.jogadores.push(meuAt);
     d.nomes[meuAt] = drdMeuNome();
     if (d.pontos[meuAt] == null) d.pontos[meuAt] = 0;
     jgBroadcast("dardos");
     showToast("Você entrou na partida de dardos!", 2400);
+  } else if (!d.jogadores.length) {
+    /* v5.97 — ONLINE COM O SAGUÃO LOCAL VAZIO: pode já existir um
+       dono com a partida aberta na sala e o meu aparelho ainda não
+       recebeu o estado dele. Virar dono aqui criava um SEGUNDO
+       saguão fantasma (era o que quebrava o multiplayer de 2 a 4:
+       dois "donos", duas listas, ninguém jogava junto). Agora eu
+       PERGUNTO primeiro (Sync + pedido de entrada): se um dono
+       responder, entro no saguão dele; se ninguém responder em
+       ~1,2s, aí sim eu abro o saguão (ver jgTickDardos) */
+    DRD.entrarPendente = performance.now();
+    salaEnviarAcao({ t: "acao", acao: "dardosSync", de: meuAt });
+    salaEnviarAcao({ t: "acao", acao: "dardosEntrar", de: meuAt, nome: drdMeuNome() });
+    showToast("Procurando a partida de dardos da sala…", 2400);
   } else {
     salaEnviarAcao({ t: "acao", acao: "dardosEntrar", de: meuAt, nome: drdMeuNome() });
     showToast("Pedindo um lugar na partida de dardos…", 2400);
@@ -16754,6 +16970,24 @@ function jgDardosPresente(at) {
 function jgTickDardos() {
   var s = JG.dardos, d = s.dados;
   if (!d) return;
+  /* v5.97: a entrada PENDENTE do saguão online — se um dono
+     respondeu, o saguão dele já chegou e a pendência acaba; se
+     ninguém respondeu em ~1,2s, não há partida aberta na sala e
+     EU abro o saguão como dono */
+  if (DRD.entrarPendente) {
+    if (d.jogadores.length || s.st === "jogando") DRD.entrarPendente = 0;
+    else if (performance.now() - DRD.entrarPendente > 1200) {
+      DRD.entrarPendente = 0;
+      var meuAtP = drdMeuAt();
+      if (d.jogadores.indexOf(meuAtP) < 0) {
+        d.jogadores.push(meuAtP);
+        d.nomes[meuAtP] = drdMeuNome();
+        if (d.pontos[meuAtP] == null) d.pontos[meuAtP] = 0;
+        jgBroadcast("dardos");
+        showToast("Você entrou na partida de dardos!", 2400);
+      }
+    }
+  }
   /* o "dono efetivo" é o primeiro jogador PRESENTE da lista: se o
      dono original cair, o próximo presente assume a limpeza e a
      partida não fica órfã */
@@ -16766,7 +17000,12 @@ function jgTickDardos() {
       if (!jgDardosAus[at]) jgDardosAus[at] = agora;
       else if (agora - jgDardosAus[at] > 3500) { delete jgDardosAus[at]; jgDardosRemover(at); mudou = true; }
     });
-    if (s.st === "jogando" && (!jgBeatT.dardos || agora - jgBeatT.dardos > 6000)) { jgBeatT.dardos = agora; if (!mudou) jgBroadcast("dardos"); }
+    /* v5.97: durante a partida, o coração do dono NÃO redistribui
+       o estado — quem está arremessando é a fonte da verdade da
+       vez dele, e o rebroadcast do dono podia DESFAZER o dardo
+       recém-cravado na tela de quem arremessou. O coração segue
+       valendo no saguão (espera/fim), pra quem chega convergir */
+    if (s.st !== "jogando" && (!jgBeatT.dardos || agora - jgBeatT.dardos > 6000)) { jgBeatT.dardos = agora; if (!mudou) jgBroadcast("dardos"); }
   }
   if (jgOpen && jgAtual === "dardos") jgDesenhar();
 }
@@ -17330,6 +17569,7 @@ function update(dt, now) {
     cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, H - viewH));
     if (viewW >= WW) cam.x = X_MIN + (WW - viewW) / 2;
     if (viewH >= H) cam.y = (H - viewH) / 2;
+    camSnap(); /* v5.97: sem emenda visível entre os quadradões do chão */
   } else if (!dlg && started && !fishingOpen && !cartaoAberto && !damaOpen && !trucoOpen && !(typeof jgOpen !== "undefined" && jgOpen) && !player.climb && !player.fall) { /* v5.63: com o tabuleiro de dama aberto, o joystick não anda (igual à pesca) · v5.66: escalando uma corda, idem — preso à escalada até chegar · v5.67: no ar do pulo da cachoeira, idem — preso ao voo até pousar · v5.84: com a mesa de truco aberta, idem */
     /* v3.9.6: andar é SÓ pelo joystick (pedido do Rafael: "tira essa
        parte de clicar no mapa que ele vai andando, e deixa somente o
@@ -17394,6 +17634,7 @@ function update(dt, now) {
   cam.y = clamp(player.y - viewH / 2, 0, Math.max(0, BH2 - viewH));
   if (viewW >= BW2) cam.x = BX2 + (BW2 - viewW) / 2;
   if (viewH >= BH2) cam.y = (BH2 - viewH) / 2;
+  camSnap(); /* v5.97: idem — a câmera só anda em pixels inteiros do aparelho */
 
   /* v5.68 — O RELÓGIO DO DRAGÃO DA PRAÇA: sem passagem ativa, o
      cronômetro local corre; ao zerar, ESTE cliente dispara a
@@ -18967,11 +19208,27 @@ function draw(now) {
   ctx.clearRect(0, 0, viewW, viewH);
   if (interiorOpen && curInt) { drawInteriorWorld(now); applyDayNight(now, true); return; }
   /* v2.2: só os blocos do mapa ao redor do personagem entram na tela */
+  /* v5.97 — SEM EMENDA ENTRE OS QUADRADÕES (o Rafael via os riscos
+     das juntas andando pelo cenário, principalmente no Android):
+     (1) o fundo da vista é a cor-base da grama do chão — qualquer
+     fio de junta mostraria grama, nunca uma linha escura; (2) cada
+     quadradão é desenhado com as bordas ARREDONDADAS pros pixels
+     inteiros do aparelho, e a largura vai ATÉ a borda arredondada
+     do vizinho MAIS 1 pixel de aparelho: a borda direita de um
+     quadradão cai EXATAMENTE sobre a borda esquerda do próximo
+     (o mesmo número pros dois), com 1 pixel de sobreposição — a
+     junta nunca fica descoberta nem cai no meio de um pixel, em
+     escala nenhuma, com a câmera parada ou andando */
+  ctx.fillStyle = "#5cab3d"; ctx.fillRect(0, 0, viewW, viewH);
   var vx1 = cam.x + viewW, vy1 = cam.y + viewH;
+  var escTela = DPR * S;
   for (var ci = 0; ci < chunks.length; ci++) {
     var ch2 = chunks[ci];
     if (ch2.x < vx1 && ch2.x + ch2.w > cam.x && ch2.y < vy1 && ch2.y + ch2.h > cam.y) {
-      ctx.drawImage(ch2.cv, ch2.x - cam.x, ch2.y - cam.y);
+      var dxD = Math.round((ch2.x - cam.x) * escTela), dyD = Math.round((ch2.y - cam.y) * escTela);
+      var dwD = Math.round((ch2.x + ch2.w - cam.x) * escTela) - dxD + 1;
+      var dhD = Math.round((ch2.y + ch2.h - cam.y) * escTela) - dyD + 1;
+      ctx.drawImage(ch2.cv, dxD / escTela, dyD / escTela, dwD / escTela, dhD / escTela);
     }
   }
 
