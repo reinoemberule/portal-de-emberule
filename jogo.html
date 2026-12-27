@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.97</title>
+    <title>Joguinho de Emberule — Amostra v5.98</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1895,7 +1895,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.97</span></div>
+        <div><span class="ver-badge">v5.98</span></div>
       </div>
     </div>
 
@@ -12095,7 +12095,14 @@ function salaReceberAcao(m) {
   /* v5.84 — O TRUCO DA TAVERNA: cada jogada (ou começo/fim de
      partida) viaja como {t:"acao", acao:"truco", dados, tv} — evento
      GLOBAL como o da dama, com o carimbo tv */
-  if (m.acao === "truco") { trucoAplicar(m.dados, (typeof m.tv === "number") ? m.tv : undefined); return; }
+  if (m.acao === "truco") {
+    /* v5.98: o pedido de sincronia do truco viaja no próprio canal
+       (dados "sync"): quem tem a partida (o dono dela ou qualquer
+       sentado) responde redistribuindo o estado atual na hora —
+       quem abriu a mesa no meio entra na partida de verdade */
+    if (m.dados === "sync") { if (truco.v > 0 && (trucoEuSouODono() || trucoMeuLugar())) trucoBroadcast(); return; }
+    trucoAplicar(m.dados, (typeof m.tv === "number") ? m.tv : undefined); return;
+  }
   /* v5.84 — CONVITE PRO TRUCO: os mesmos três eventos direcionados
      da dama, pros tipos trucoConvite/trucoConviteResp/trucoConviteCancela */
   if (m.acao === "trucoConvite") { trucoConviteReceber(m); return; }
@@ -13894,7 +13901,7 @@ var TRUCO_MANILHA = ["Pinta", "Espadilha", "Coração", "Zap"]; /* por naipe: ou
 var TRUCO_VALORES = [1, 3, 6, 9, 12];
 var TRUCO_PEDIR_NOME = ["TRUCO!", "SEIS!", "NOVE!", "DOZE!"]; /* o nome do pedido que sobe do valor atual */
 var truco = { v: 0, st: "espera", fase: "-", pontosA: 0, pontosB: 0, valorIdx: 0, pendIdx: 0, pendente: "", turnoAntes: "", ultimoTruco: "", turno: "", mao: "", pe: "", liderVaza: "", mascara: 0, vira: -1, vazas: [], mesa: {}, maos: { N: [], L: [], S: [], O: [] }, maoVenc: "", win: "", placarA: 0, placarB: 0, desist: false, parPlacar: "", dono: "", times: null };
-var trucoOpen = false, trucoTickT = 0, trucoVazioDesde = 0, trucoPlacarDesde = 0, trucoFaseDesde = 0, trucoMaoSel = -1, trucoHandRects = [];
+var trucoOpen = false, trucoTickT = 0, trucoVazioDesde = 0, trucoPlacarDesde = 0, trucoFaseDesde = 0, trucoMaoSel = -1, trucoHandRects = [], trucoBeatT = 0;
 /* v5.97 — AS DUPLAS DA PARTIDA ATUAL: no 2×2 valem os pares de
    sempre (N+S × O+L); no 1×1, os DOIS sentados são ADVERSÁRIOS
    qualquer que seja o assento (sentar de frente NÃO vira dupla —
@@ -13977,6 +13984,13 @@ function trucoDecode(s) {
   return d;
 }
 function trucoAplicar(dados, tv) {
+  /* v5.98: sem carimbo no campo tv (o relay não o repassa), a
+     versão vem EMBUTIDA no fim do dados ("...@<versão>") — é ela
+     que manda; sem versão nenhuma, o estado é descartado */
+  if (typeof tv !== "number" && typeof dados === "string") {
+    var mtv = /@(\d+)$/.exec(dados);
+    if (mtv) { tv = parseInt(mtv[1], 10); dados = dados.slice(0, mtv.index); }
+  }
   if (typeof tv !== "number" || tv <= truco.v) return;
   var d = trucoDecode(dados); if (!d) return;
   var faseAntes = truco.fase, stAntes = truco.st;
@@ -13998,7 +14012,13 @@ function trucoAplicar(dados, tv) {
 function trucoBroadcast() {
   truco.v = Math.max(Date.now(), truco.v + 1);
   if (truco.fase === "v" || truco.fase === "m") trucoFaseDesde = Date.now();
-  salaEnviarAcao({ t: "acao", acao: "truco", dados: trucoEncode(), tv: truco.v });
+  /* v5.98 — A VERSÃO VAI EMBUTIDA NO DADOS ("...@<versão>"): o
+     relay da sala NÃO repassa o campo tv das ações dos jogos (só
+     entrega o dados), e sem a versão o outro aparelho descartava
+     o estado inteiro — o INICIAR não começava pra ele e a vez
+     travava. Embutida no dados, a versão atravessa o relay como
+     ele é, e o início/a vez voltam a valer em todos os aparelhos */
+  salaEnviarAcao({ t: "acao", acao: "truco", dados: trucoEncode() + "@" + truco.v, tv: truco.v });
   if (trucoOpen) drawTruco();
 }
 /* --- os assentos da mesa: quem está sentado onde --- */
@@ -14268,6 +14288,12 @@ function trucoTick() {
         trucoVazioDesde = 0;
       }
     }
+    /* v5.98 — CORAÇÃO DO DONO: a cada ~6s o dono redistribui o
+       estado atual da partida. Se UM evento se perdeu no caminho
+       (o relay limita as ações a 1 a cada 120ms por jogador e
+       descarta o excesso em silêncio), a mesa inteira converge de
+       novo sozinha em vez de travar pra sempre na vez de alguém */
+    if (trucoMeuLugar() && trucoEuSouODono() && Date.now() - trucoBeatT > 6000) { trucoBeatT = Date.now(); trucoBroadcast(); }
   }
   /* v5.97: NADA de começo automático — a partida nasce do botão
      INICIAR PARTIDA na tela da mesa (com 2 ou 4 sentados), apertado
@@ -14302,6 +14328,11 @@ function openTruco() {
   trucoOpen = true; trucoMaoSel = -1;
   document.getElementById("trucoOverlay").classList.remove("hidden");
   initAudio(); talkSound();
+  /* v5.98: ao abrir a mesa, peço o estado atual dela — se uma
+     partida já está rolando (começou antes de eu abrir, ou eu
+     perdi o evento do início), o dono redistribui e eu entro
+     nela na hora, em vez de ficar num lobby fantasma */
+  if (identity && typeof sala !== "undefined" && sala && sala.ativa) salaEnviarAcao({ t: "acao", acao: "truco", dados: "sync" });
   drawTruco();
 }
 function closeTruco() {
@@ -14867,6 +14898,44 @@ JG_IDS.forEach(function (g) {
 });
 JG_TIPOS["dardosLanca"] = 1; JG_TIPOS["dardosEntrar"] = 1; JG_TIPOS["dardosSair"] = 1;
 JG_TIPOS["quedaEmpurra"] = 1; /* v5.97: o empurrão da queda de braço viaja como EVENTO pro dono da partida */
+/* ================================================================
+   v5.98 — A CORREÇÃO DA RAIZ (relatos do Rafael na v5.97: truco,
+   dominó, dados do mentiroso, xadrez e queda de braço — o INICIAR
+   não começava no outro aparelho, a vez travava e o convite da
+   queda nem chegava). O relay da sala (emberule-sala) NÃO repassa
+   o campo `tv` das ações dos jogos: ele entrega só o `dados`.
+   Sem o carimbo, o aparelho que recebia DESCARTAVA o estado
+   inteiro (a guarda de trucoAplicar/jgAplicar exige versão
+   numérica) — cada jogador ficava preso num jogo local
+   diferente: o início nunca chegava e a vez nunca andava. E a
+   queda de braço tinha um desencontro a mais: o cliente chamava
+   as ações dela de "queda…", mas o relay só aceita "braco…" —
+   convite, empurrão e sincronia eram descartados na porta.
+   O conserto, todo no cliente e valendo pro relay como ele é:
+   · a VERSÃO viaja EMBUTIDA no `dados` (o campo que o relay
+     repassa): no truco, como sufixo "@<versão>"; nos jogos JG,
+     como o campo "v" do JSON. Quem recebe lê a versão de dentro
+     do dados e o estado volta a valer em todos os aparelhos —
+     o início abre sozinho pra todos os sentados e a vez anda;
+   · a QUEDA DE BRAÇO usa no fio o nome que o relay aceita,
+     "braco" (JG_WIRE), pro estado e pros convites;
+   · os eventos auxiliares que o relay não conhece (<jogo>Sync,
+     dardosEntrar/Sair/Lanca, quedaEmpurra) viraram EVENTOS COM
+     TIPO dentro da ação base do jogo (que o relay aceita), no
+     campo dados: {tipo:"sync"|"empurra"|"entrar"|"sair"} — e o
+     arremesso de dardos nem precisa de evento: ele já viaja nos
+     lances do estado, e quem recebe o estado novo mostra o dardo
+     na parede e o braço do arremessador a partir dele.
+   ================================================================ */
+var JG_WIRE = { queda: "braco" };   /* gid → nome da ação no fio (o que o relay aceita) */
+function jgWire(gid) { return JG_WIRE[gid] || gid; }
+Object.keys(JG_WIRE).forEach(function (g) {
+  var w = JG_WIRE[g];
+  JG_TIPOS[w] = 1; JG_TIPOS[w + "Convite"] = 1; JG_TIPOS[w + "ConviteResp"] = 1; JG_TIPOS[w + "ConviteCancela"] = 1;
+});
+function jgEnviarEvento(gid, obj) {
+  try { salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify(obj) }); } catch (e) {}
+}
 
 function jgEstadoNovo() {
   return { v: 0, st: "espera", win: "", desist: false, par: "", placar: {}, ativos: [], turno: "", fase: "", faseT: 0, dados: null, dono: "" };
@@ -14978,17 +15047,35 @@ function jgBroadcast(gid) {
   var s = JG[gid];
   s.v = Math.max(Date.now(), s.v + 1);
   try {
-    salaEnviarAcao({ t: "acao", acao: gid, dados: JSON.stringify({ st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: s.dados, dono: s.dono || "" }), tv: s.v });
+    /* v5.98: a ação sai pelo nome do FIO (jgWire — a queda de
+       braço vira "braco", o nome que o relay aceita) e a VERSÃO
+       vai EMBUTIDA no JSON (campo "v"), porque o relay não
+       repassa o campo tv: é a versão de dentro do dados que faz
+       o estado valer no outro aparelho */
+    salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify({ v: s.v, st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: s.dados, dono: s.dono || "" }), tv: s.v });
   } catch (e) {}
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
 function jgAplicar(gid, dados, tv) {
   var s = JG[gid];
-  if (typeof tv !== "number" || tv <= s.v) return;
   var d = null;
   try { d = JSON.parse(dados); } catch (e) { return; }
   if (!d) return;
+  /* v5.98: a versão manda — a do campo tv quando ela existe, e a
+     EMBUTIDA no JSON (campo "v") no fluxo real do relay, que não
+     repassa o tv: era a falta dela que fazia o outro aparelho
+     descartar o início da partida e travar na vez seguinte */
+  if (typeof tv !== "number" && typeof d.v === "number") tv = d.v;
+  if (typeof tv !== "number" || tv <= s.v) return;
   var stAntes = s.st;
+  /* v5.98 — DARDOS: o arremesso novo já vem nos lances do estado;
+     guardo a assinatura dos lances ANTES de trocar o estado, pra
+     mostrar o dardo na parede e o braço de quem arremessou */
+  var drdLanceAntes = null;
+  if (gid === "dardos") {
+    var dAnt = s.dados;
+    drdLanceAntes = (dAnt && dAnt.lances && dAnt.lances.length) ? JSON.stringify(dAnt.lances[dAnt.lances.length - 1]) + "|" + dAnt.lances.length + "|" + dAnt.rodada + "|" + dAnt.vez : "";
+  }
   s.v = tv; s.st = d.st; s.win = d.win; s.desist = !!d.desist; s.par = d.par || "";
   s.placar = d.placar || {}; s.ativos = d.ativos || []; s.turno = d.turno || "";
   s.fase = d.fase || ""; s.faseT = d.faseT || 0; s.dados = d.dados; s.dono = d.dono || "";
@@ -14999,6 +15086,17 @@ function jgAplicar(gid, dados, tv) {
   if (stAntes !== "jogando" && s.st === "jogando" && !jgOpen) {
     if (gid === "dardos") { if (typeof drdSouJogador === "function" && drdSouJogador()) { jgAbrir("dardos"); return; } }
     else if (jgMeuLugar(gid)) { jgAbrir(gid); return; }
+  }
+  /* v5.98 — DARDOS: chegou um lance novo de OUTRO jogador neste
+     estado — o dardo crava no alvo da parede e o braço dele se
+     mexe, como no evento solto antigo (que o relay não repassava) */
+  if (gid === "dardos" && drdLanceAntes !== null) {
+    var dNov = s.dados;
+    if (dNov && dNov.lances && dNov.lances.length) {
+      var ultL = dNov.lances[dNov.lances.length - 1];
+      var sigNov = JSON.stringify(ultL) + "|" + dNov.lances.length + "|" + dNov.rodada + "|" + dNov.vez;
+      if (sigNov !== drdLanceAntes && ultL.at && ultL.at !== drdMeuAt()) jgDardosLancaReceber({ de: ultL.at, x: ultL.x, y: ultL.y });
+    }
   }
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
@@ -15012,16 +15110,38 @@ function jgReceberAcao(m) {
   if (m.acao === "dardosEntrar") { jgDardosEntrarReceber(m); return; }
   if (m.acao === "dardosSair") { jgDardosSairReceber(m); return; }
   for (var i = 0; i < JG_IDS.length; i++) {
-    var gid = JG_IDS[i];
-    if (m.acao === gid) { jgAplicar(gid, m.dados, (typeof m.tv === "number") ? m.tv : undefined); return; }
-    if (m.acao === gid + "Convite") { jgConviteReceber(gid, m); return; }
-    if (m.acao === gid + "ConviteResp") { jgConviteReceberResposta(gid, m); return; }
-    if (m.acao === gid + "ConviteCancela") { jgConviteReceberCancela(gid, m); return; }
+    var gid = JG_IDS[i], wire = jgWire(gid);
+    if (m.acao === wire || m.acao === gid) {
+      /* v5.98: a ação base carrega OU o estado do jogo (JSON com
+         "st") OU um EVENTO com tipo (sync/empurra/entrar/sair) —
+         os nomes soltos antigos (<jogo>Sync, dardosEntrar…) não
+         passavam pelo relay. A queda de braço chega como "braco"
+         e cai no gid "queda" pelo mapa do fio */
+      var ev = null;
+      try { ev = JSON.parse(m.dados || ""); } catch (e) { ev = null; }
+      if (ev && ev.tipo) { jgEventoReceber(gid, ev); return; }
+      jgAplicar(gid, m.dados, (typeof m.tv === "number") ? m.tv : undefined); return;
+    }
+    if (m.acao === wire + "Convite" || m.acao === gid + "Convite") { jgConviteReceber(gid, m); return; }
+    if (m.acao === wire + "ConviteResp" || m.acao === gid + "ConviteResp") { jgConviteReceberResposta(gid, m); return; }
+    if (m.acao === wire + "ConviteCancela" || m.acao === gid + "ConviteCancela") { jgConviteReceberCancela(gid, m); return; }
     if (m.acao === gid + "Sync") {
       if (JG[gid].v > 0 && (jgSouComandante(gid) || jgMeuLugar(gid) || (gid === "dardos" && jgSouDonoDardos()))) jgBroadcast(gid);
       return;
     }
   }
+}
+/* v5.98 — os eventos com tipo que viajam dentro da ação base do
+   jogo (o relay só aceita a ação base e os convites dela) */
+function jgEventoReceber(gid, ev) {
+  if (ev.tipo === "sync") {
+    if (JG[gid].v > 0 && (jgSouComandante(gid) || jgMeuLugar(gid) || (gid === "dardos" && jgSouDonoDardos()))) jgBroadcast(gid);
+    return;
+  }
+  if (gid === "queda" && ev.tipo === "empurra") { qdbEmpurraReceber({ lugar: ev.lugar, de: ev.de }); return; }
+  if (gid === "dardos" && ev.tipo === "entrar") { jgDardosEntrarReceber({ de: ev.de, nome: ev.nome }); return; }
+  if (gid === "dardos" && ev.tipo === "sair") { jgDardosSairReceber({ de: ev.de }); return; }
+  if (gid === "dardos" && ev.tipo === "lanca") { jgDardosLancaReceber({ de: ev.de, x: ev.x, y: ev.y }); return; }
 }
 
 /* ---------- o coração genérico das mesas (batida de 350ms) ---------- */
@@ -15102,7 +15222,7 @@ function jgAbrir(gid) {
   document.getElementById("jgTitle").textContent = JGAMES[gid].nome + " da Taverna";
   document.getElementById("jgOverlay").classList.remove("hidden");
   initAudio(); talkSound();
-  if (identity && sala.ativa) salaEnviarAcao({ t: "acao", acao: gid + "Sync", de: identity.at });
+  if (identity && sala.ativa) jgEnviarEvento(gid, { tipo: "sync", de: identity.at }); /* v5.98: o pedido de sincronia vai como evento com tipo na ação base — o nome <jogo>Sync não passava pelo relay */
   if (jgAnimTimer) { clearInterval(jgAnimTimer); jgAnimTimer = null; }
   if (gid === "dardos" || gid === "queda") {
     jgAnimTimer = setInterval(function () { if (jgOpen && jgAtual === gid) jgDesenhar(); }, 60);
@@ -15295,7 +15415,7 @@ function jgConviteLimparEntrada() {
 }
 function jgConviteResponder(resp) {
   var e = jgConvite.entrada; if (!e) return;
-  salaEnviarAcao({ t: "acao", acao: e.gid + "ConviteResp", para: e.de, de: jgMeuAt(), nome: jgMeuNome(), cid: e.cid, resp: resp });
+  salaEnviarAcao({ t: "acao", acao: jgWire(e.gid) + "ConviteResp", para: e.de, de: jgMeuAt(), nome: jgMeuNome(), cid: e.cid, resp: resp });
 }
 function jgSentarConvite(gid, lugar) {
   var b = jgBanco(gid, lugar); if (!b) return false;
@@ -15333,14 +15453,14 @@ function jgConvidar(gid, u) {
   if (jgRemotoEmPartida(gid, u)) { showToast((r.nome || u) + " já está numa partida de " + JGAMES[gid].nome.toLowerCase() + ".", 3000); return; }
   var cid = Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
   jgConvite.saida = { gid: gid, para: u, nome: r.nome || u, cid: cid };
-  salaEnviarAcao({ t: "acao", acao: gid + "Convite", para: u, de: identity.at, nome: identity.nome || identity.at, cid: cid });
+  salaEnviarAcao({ t: "acao", acao: jgWire(gid) + "Convite", para: u, de: identity.at, nome: identity.nome || identity.at, cid: cid });
   jgConviteEsperaMostrar(jgConvite.saida.nome);
   jgFecharConviteLista();
   showToast("Convite de " + JGAMES[gid].nome.toLowerCase() + " enviado pra " + jgConvite.saida.nome + ".", 2600);
   jgConvite.timerSaida = setTimeout(function () {
     var s = jgConvite.saida; if (!s) return;
     jgConviteLimparSaida();
-    salaEnviarAcao({ t: "acao", acao: s.gid + "ConviteCancela", para: s.para, de: jgMeuAt(), nome: jgMeuNome(), cid: s.cid, motivo: "expirou" });
+    salaEnviarAcao({ t: "acao", acao: jgWire(s.gid) + "ConviteCancela", para: s.para, de: jgMeuAt(), nome: jgMeuNome(), cid: s.cid, motivo: "expirou" });
     showToast("O convite pra " + s.nome + " expirou sem resposta.", 3400);
   }, JG_CONVITE_TIMEOUT);
 }
@@ -15349,12 +15469,12 @@ function jgConviteReceber(gid, m) {
   if (!eu || m.para !== eu || m.de === eu) return;
   var nome = m.nome || m.de || "Um jogador";
   if (jgConvite.entrada || jgConvite.saida) {
-    salaEnviarAcao({ t: "acao", acao: gid + "ConviteResp", para: m.de, de: eu, nome: jgMeuNome(), cid: m.cid, resp: "ocupado" });
+    salaEnviarAcao({ t: "acao", acao: jgWire(gid) + "ConviteResp", para: m.de, de: eu, nome: jgMeuNome(), cid: m.cid, resp: "ocupado" });
     showToast("Chegou outro convite, mas você já tem um pendente.", 3000);
     return;
   }
   if (JG[gid].st === "jogando" && jgMeuLugar(gid)) {
-    salaEnviarAcao({ t: "acao", acao: gid + "ConviteResp", para: m.de, de: eu, nome: jgMeuNome(), cid: m.cid, resp: "partida" });
+    salaEnviarAcao({ t: "acao", acao: jgWire(gid) + "ConviteResp", para: m.de, de: eu, nome: jgMeuNome(), cid: m.cid, resp: "partida" });
     return;
   }
   jgConvite.entrada = { gid: gid, de: m.de, nome: nome, cid: m.cid };
@@ -15445,7 +15565,7 @@ function jgConviteReceberResposta(gid, m) {
         jgAbrir(gid);
       } else {
         showToast("A mesa de " + JGAMES[gid].nome.toLowerCase() + " está cheia no momento.", 3600);
-        salaEnviarAcao({ t: "acao", acao: gid + "ConviteCancela", para: m.de, de: eu, nome: jgMeuNome(), cid: s.cid, motivo: "ocupada" });
+        salaEnviarAcao({ t: "acao", acao: jgWire(gid) + "ConviteCancela", para: m.de, de: eu, nome: jgMeuNome(), cid: s.cid, motivo: "ocupada" });
       }
     }
   }
@@ -15554,7 +15674,7 @@ document.getElementById("jgConviteAceitar").addEventListener("click", jgConviteA
 document.getElementById("jgConviteRecusar").addEventListener("click", jgConviteRecusar);
 document.getElementById("jgConviteCancelar").addEventListener("click", function () {
   var s = jgConvite.saida; if (!s) return;
-  salaEnviarAcao({ t: "acao", acao: s.gid + "ConviteCancela", para: s.para, de: jgMeuAt(), nome: jgMeuNome(), cid: s.cid, motivo: "cancelado" });
+  salaEnviarAcao({ t: "acao", acao: jgWire(s.gid) + "ConviteCancela", para: s.para, de: jgMeuAt(), nome: jgMeuNome(), cid: s.cid, motivo: "cancelado" });
   jgConviteLimparSaida();
   showToast("Convite cancelado.", 2400);
 });
@@ -15577,8 +15697,16 @@ var XZ_GLIFO = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
    claras agora usam o conjunto VAZADO (♔♕♖♗♘♙) e os dois lados
    ganham o seletor de apresentação de TEXTO (U+FE0E), que proíbe
    a troca por emoji: branca desenha branca e preta desenha preta
-   nas duas telas, virando o tabuleiro ou não */
-var XZ_GLIFO_CLARO = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙" };
+   nas duas telas, virando o tabuleiro ou não
+   v5.98 — BRANCAS SÓLIDAS (novo pedido do Rafael: no celular dele
+   o conjunto vazado renderiza só o CONTORNO, peça oca). O conjunto
+   vazado (♔♕♖♗♘♙) foi APOSENTADO de vez — a declaração dele saiu
+   do código: os dois exércitos usam o conjunto PREENCHIDO
+   (XZ_GLIFO) e a cor vem da pintura — as brancas são a forma
+   SÓLIDA pintada de branco-creme com o contorno escuro grosso por
+   fora (strokeText), igual às pretas são a forma sólida em preto
+   com contorno claro. O U+FE0E segue valendo, pra nenhum celular
+   trocar o glifo por emoji */
 var XZ = { sel: -1, legais: [], promo: null };
 function xzCor(p) { return !p ? null : (p === p.toUpperCase() ? "C" : "E"); }
 function xzSeatDe(cor) { return cor === "C" ? "S" : "N"; }
@@ -15766,9 +15894,14 @@ JG_DRAW.xadrez = function () {
       if (p) {
         var clara = xzCor(p) === "C";
         c.font = "42px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        /* v5.98 — BRANCAS SÓLIDAS: os dois lados usam o conjunto
+           PREENCHIDO; as brancas preenchem de branco-creme com
+           contorno escuro GROSSO (a peça nasce cheia e branca em
+           qualquer celular, nada de só o contorno vazado), e as
+           pretas preenchem de preto com contorno claro */
+        var gl = XZ_GLIFO[p.toUpperCase()] + "\uFE0E";
         c.fillStyle = clara ? "#faf3df" : "#1d1410";
-        c.strokeStyle = clara ? "#4a3208" : "#d8c49a"; c.lineWidth = 1.6;
-        var gl = (clara ? XZ_GLIFO_CLARO : XZ_GLIFO)[p.toUpperCase()] + "\uFE0E";
+        c.strokeStyle = clara ? "#3a2706" : "#e6d3a3"; c.lineWidth = clara ? 3.6 : 2.2; c.lineJoin = "round";
         c.strokeText(gl, x + cel / 2, y + cel / 2 + 2);
         c.fillText(gl, x + cel / 2, y + cel / 2 + 2);
       }
@@ -16621,7 +16754,7 @@ function qdbEmpurrar() {
   if (!d || s.st !== "jogando" || s.fase !== "vai" || !meu) return;
   pluck(240 + Math.random() * 60, 0.05, 0.1, "square");
   if (jgEuAutoridade("queda")) { qdbAplicarEmpurrao(meu); return; }
-  salaEnviarAcao({ t: "acao", acao: "quedaEmpurra", de: jgMeuAt(), lugar: meu });
+  jgEnviarEvento("queda", { tipo: "empurra", de: jgMeuAt(), lugar: meu }); /* v5.98: o empurrão viaja como evento com tipo na ação "braco" — o nome quedaEmpurra não passava pelo relay */
 }
 function qdbEmpurraReceber(m) {
   if (!m || (m.lugar !== "O" && m.lugar !== "L")) return;
@@ -16805,18 +16938,27 @@ function jgDardosEntrar() {
        responder, entro no saguão dele; se ninguém responder em
        ~1,2s, aí sim eu abro o saguão (ver jgTickDardos) */
     DRD.entrarPendente = performance.now();
-    salaEnviarAcao({ t: "acao", acao: "dardosSync", de: meuAt });
-    salaEnviarAcao({ t: "acao", acao: "dardosEntrar", de: meuAt, nome: drdMeuNome() });
+    /* v5.98: UM evento só (entrar, na ação base "dardos"): ele é
+       também a pergunta pelo saguão — o dono responde me pondo na
+       lista ou redistribuindo o estado atual. Os nomes antigos
+       (dardosSync/dardosEntrar) não passavam pelo relay, e dois
+       envios seguidos ainda caíam no anti-flood dele (120ms) */
+    jgEnviarEvento("dardos", { tipo: "entrar", de: meuAt, nome: drdMeuNome() });
     showToast("Procurando a partida de dardos da sala…", 2400);
   } else {
-    salaEnviarAcao({ t: "acao", acao: "dardosEntrar", de: meuAt, nome: drdMeuNome() });
+    jgEnviarEvento("dardos", { tipo: "entrar", de: meuAt, nome: drdMeuNome() });
     showToast("Pedindo um lugar na partida de dardos…", 2400);
   }
   jgDesenhar();
 }
 function jgDardosEntrarReceber(m) {
   var s = JG.dardos;
-  if (s.st !== "espera" || !jgSouDonoDardos()) return;
+  if (!jgSouDonoDardos()) return;
+  /* v5.98: com a partida rolando, o dono responde ao pedido de
+     entrada redistribuindo o estado atual — quem pediu descobre
+     que já tem partida (e assiste), em vez de abrir um saguão
+     fantasma por cima dela */
+  if (s.st !== "espera") { jgBroadcast("dardos"); return; }
   var d = drdGarante();
   if (!m.de || d.jogadores.indexOf(m.de) >= 0 || d.jogadores.length >= 4) return;
   d.jogadores.push(m.de);
@@ -16831,7 +16973,7 @@ function jgDardosSair(forcar) {
      visitante é sempre dono da partida dele); online, quem não é
      dono avisa o dono pelo relay, como antes */
   if (jgSouDonoDardos() || drdLocalSolo()) { jgDardosRemover(drdMeuAt()); if (forcar) showToast("Você saiu da partida de dardos.", 2600); return; }
-  salaEnviarAcao({ t: "acao", acao: "dardosSair", de: drdMeuAt() });
+  jgEnviarEvento("dardos", { tipo: "sair", de: drdMeuAt() }); /* v5.98: evento com tipo na ação base — o nome dardosSair não passava pelo relay */
   if (forcar) showToast("Você saiu da partida de dardos.", 2600);
 }
 function jgDardosSairReceber(m) {
@@ -16936,7 +17078,11 @@ function jgDardosArremessar() {
   var res = drdPontosDe(x, y);
   d.pontos[meuAt] = (d.pontos[meuAt] || 0) + res.p;
   d.lances.push({ at: meuAt, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000, p: res.p, rotulo: res.rotulo });
-  salaEnviarAcao({ t: "acao", acao: "dardosLanca", de: meuAt, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 });
+  /* v5.98: sem evento solto de arremesso — o lance viaja nos
+     lances do estado (jgBroadcast logo abaixo) e quem recebe
+     mostra o dardo na parede a partir dele (ver jgAplicar). O
+     evento antigo (dardosLanca) não passava pelo relay e ainda
+     disputava a janela anti-flood com o broadcast do estado */
   dardosMundo = { x: x, y: y, ate: performance.now() + (d.dardo === 3 ? 3200 : 2600) }; /* v5.95: no 3º dardo, o dardo da parede fica os 3s do respiro */
   pluck(180, 0.08, 0.13, "square");
   if (d.dardo < 3) { d.dardo++; DRD.miraT0 = performance.now(); jgBroadcast("dardos"); }
