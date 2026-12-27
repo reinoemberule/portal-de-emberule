@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.55</title>
+    <title>Joguinho de Emberule — Amostra v5.60</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -291,6 +291,92 @@
       .pack-item .pi-meta { font-size: 12.5px; color: #cdb287; }
       .pack-item .pi-qtd { margin-left: auto; font-weight: 700; font-size: 16px; color: #ffe9ad; flex: none; }
       .pack-hint { font-size: 12.5px; color: #a98f5f; text-align: center; margin-top: 8px; line-height: 1.4; }
+      /* ---------- v5.57 — INVENTÁRIO VISUAL EM CAIXINHAS (pedido do
+         Rafael: MAIS IMAGENS, MENOS ESCRITA): cada item mora num SLOT
+         (caixinha) com o ÍCONE grande no meio, o nome curto embaixo e
+         a QUANTIDADE num selo no canto superior direito da caixa.
+         Vale pros recursos (madeira, flechas, moedas), pros peixes
+         do cesto (um slot por espécie) e pro equipamento de pesca
+         (linha, isca, peso e lanterna, com o nível no selo) */
+      .pack-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+        gap: 8px; margin-bottom: 4px;
+      }
+      .pack-cell {
+        position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 3px; min-height: 86px; padding: 10px 4px 7px; text-align: center;
+        background: linear-gradient(180deg, rgba(84, 58, 20, .55), rgba(0, 0, 0, .38));
+        border: 1.5px solid rgba(224, 170, 78, .45); border-radius: 11px;
+        box-shadow: inset 0 1px 0 rgba(255, 233, 173, .18);
+      }
+      .pack-cell .pc-ico { display: grid; place-items: center; color: #f5d78a; line-height: 0; }
+      .pack-cell .pc-ico svg { width: 34px; height: 34px; }
+      .pack-cell .pc-name { font-size: 11px; font-weight: 700; color: #f3e6c8; line-height: 1.15; }
+      .pack-cell .pc-sub { font-size: 10px; color: #cdb287; line-height: 1.15; }
+      .pack-cell .pc-qtd {
+        position: absolute; top: -6px; right: -4px; min-width: 24px; padding: 1px 6px;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 12.5px; color: #171008;
+        background: linear-gradient(180deg, #ffe9ad, #d99b35);
+        border: 1px solid #8a5f14; border-radius: 999px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, .45);
+      }
+      .pack-cell.zero { opacity: .55; }
+      /* ---------- v5.57 — LOJA DA PESCA POR IMAGENS: cada nível de
+         cada balcão é um cartão com o DESENHO do nível (o desenho
+         evolui conforme o nível sobe), nome curto e preço; o nível
+         atual ganha o selo A SUA/O SEU e o próximo, o destaque de
+         compra. Texto corrido saiu — só o essencial */
+      .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; }
+      .shop-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .shop-cell {
+        position: relative; display: flex; flex-direction: column; align-items: center;
+        gap: 2px; padding: 10px 5px 8px; text-align: center;
+        background: rgba(0, 0, 0, .3); border: 1.5px solid rgba(224, 170, 78, .3);
+        border-radius: 11px; opacity: .58;
+      }
+      .shop-cell svg { width: 54px; height: 54px; }
+      .shop-cell .sc-name { font-size: 12px; font-weight: 700; color: #f3e6c8; line-height: 1.2; }
+      .shop-cell .sc-sub { font-size: 10.5px; color: #cdb287; line-height: 1.25; }
+      .shop-cell .sc-price { font-family: "Cinzel", serif; font-weight: 900; font-size: 12.5px; color: #ffe9ad; }
+      .shop-cell.owned { opacity: 1; border-color: rgba(245, 197, 66, .8); background: rgba(245, 197, 66, .1); }
+      .shop-cell.next { opacity: 1; border-color: #6ee7c7; background: rgba(23, 82, 99, .45); box-shadow: 0 0 0 1px rgba(110, 231, 199, .35), 0 4px 14px rgba(0, 0, 0, .35); }
+      .shop-cell .sc-tag {
+        position: absolute; top: -7px; right: -4px; padding: 1px 7px;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 10px; letter-spacing: .04em; color: #171008;
+        background: linear-gradient(180deg, #ffe9ad, #d99b35); border: 1px solid #8a5f14; border-radius: 999px;
+      }
+      .shop-cell.next .sc-tag { background: linear-gradient(180deg, #a7f3d0, #34d399); border-color: #065f46; }
+      .shop-sec-note { font-size: 12px; color: #cdb287; margin-top: 2px; }
+      /* ---------- v5.57 — BOTÃO PUXAR 2× (segurar pra recolher a
+         linha no DOBRO da velocidade): medalhão redondo no padrão
+         dos botões do jogo — pouca visibilidade em repouso, destaque
+         total enquanto o dedo segura.
+         v5.59 — LADO FIXO E ARTE PRÓPRIA (relato do Rafael jogando:
+         quando a subida começava, o #fishReelBtn sumia da fileira e
+         o 2×, sozinho no flex, caía pra ponta ESQUERDA). O
+         margin-left:auto empurra o botão pra ponta DIREITA em
+         TODOS os estados (parado, descendo, subindo, segurando),
+         tenha ou não vizinho visível. E a arte agora é a
+         CARRETILHA DE MOLINETE (carretel com a linha enrolada e a
+         manivelinha ao lado), asset próprio do 2× —
+         assets/botao-medalhao-carretilha.webp; a arte de pular
+         (botao-medalhao-pular.webp) segue só no botão de pular.
+         Mecânica intacta: segurar = dobro da velocidade. */
+      .fish-boost {
+        flex: none; margin-left: auto; width: 62px; min-height: 48px; cursor: pointer; touch-action: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+        background: transparent url("assets/botao-medalhao-carretilha.webp") center top / 44px 44px no-repeat;
+        border: none; border-radius: 12px; padding: 0 0 1px;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 13px; color: #ffe9ad;
+        text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, .8);
+        opacity: .5; transition: opacity .15s ease, transform .1s ease;
+        -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      }
+      .fish-boost.holding {
+        opacity: 1; transform: scale(1.1);
+        filter: drop-shadow(0 0 9px rgba(245, 197, 66, .85));
+      }
+      .fish-boost.hidden { display: none !important; }
       /* ---------- v3.4: botões de ação SEMITRANSPARENTES com texto aberto ----------
          Enquanto qualquer texto/painel de leitura está aberto (diálogo,
          ficha do morador, editor/armário, ajuda, mapa, sobre, abertura —
@@ -770,10 +856,28 @@
       .fish-head { display: flex; align-items: center; gap: 10px; }
       .fish-title { font-family: "Cinzel", serif; font-weight: 900; font-size: 19px; color: #f5d78a; letter-spacing: .02em; }
       .fish-head .icon-btn { margin-left: auto; flex: none; }
-      .fish-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      /* v5.57 — BARRA DE GUIAS EM DESTAQUE (pedido do Rafael): a área
+         do menu de guias da pesca é FIXA (flex:none no cartão, ver
+         #fishing .fish-tabs abaixo) e ganha uma FAIXA DE COR PRÓPRIA
+         (verde-azulado do lago, bem diferente do marrom/dourado do
+         resto do cartão) pra enxergar o menu de primeira. As 7 guias
+         QUEBRAM pra linha de baixo (flex-wrap) — NUNCA rolam pro
+         lado, em nenhuma altura de tela */
+      .fish-tabs {
+        display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px;
+        background: linear-gradient(180deg, #175263, #0d3542);
+        border: 1px solid rgba(110, 231, 199, .55); border-radius: 12px;
+        padding: 5px;
+        box-shadow: inset 0 1px 0 rgba(190, 242, 225, .25), 0 2px 10px rgba(0, 0, 0, .35);
+      }
+      /* v5.59 — GUIAS COMPACTAS (relato do Rafael: com flex 1 1 28%
+         as 7 guias ocupavam TRÊS linhas e espremiam o lago). Agora
+         flex 1 1 22%: 4 na primeira linha, 3 na segunda — no máximo
+         DUAS linhas, todas visíveis de uma vez, sem rolagem lateral,
+         e a altura devolvida vai inteira pro lago */
       .fish-tab {
-        flex: 1 1 28%; cursor: pointer; min-height: 38px; padding: 6px 2px;
-        font-family: "Cinzel", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .03em;
+        flex: 1 1 22%; cursor: pointer; min-height: 30px; padding: 4px 2px;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 11.5px; letter-spacing: .03em;
         color: #cdb287; background: rgba(0,0,0,.35);
         border: 1px solid rgba(224,170,78,.4); border-radius: 9px;
       }
@@ -878,15 +982,18 @@
       #fishViewPlay .fish-result { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
       #fishViewPlay .fish-hint { flex: none; }
       /* v4.8: telas de celular (≤880px de altura, o que cobre os
-         aparelhos de 740 a 880px) — abas numa linha só (rolagem
-         horizontal da própria fileira de abas) e a dica longa
-         resumida a 2 linhas; tocando nela, o texto completo abre
-         (o lago encolhe, os botões NÃO saem da tela). */
+         aparelhos de 740 a 880px) — a dica longa resumida a 2 linhas;
+         tocando nela, o texto completo abre (o lago encolhe, os
+         botões NÃO saem da tela). v5.57: as abas, que aqui rolavam
+         na horizontal, agora QUEBRAM pra linha de baixo — ver a
+         regra da barra de guias logo abaixo. */
       @media (max-height: 880px) {
         #fishing .fish-card { padding-top: 8px; }
-        #fishing .fish-tabs { flex-wrap: nowrap; overflow-x: auto; margin-top: 6px; scrollbar-width: none; }
-        #fishing .fish-tabs::-webkit-scrollbar { display: none; }
-        #fishing .fish-tab { flex: 0 0 auto; min-height: 32px; padding: 4px 11px; font-size: 11.5px; }
+        /* v5.57: as guias NÃO rolam mais pro lado em tela baixa —
+           quebram pra linha de baixo dentro da faixa de destaque,
+           todas visíveis de uma vez (regra do Rafael) */
+        #fishing .fish-tabs { flex-wrap: wrap; overflow-x: visible; margin-top: 6px; padding: 5px; gap: 5px; }
+        #fishing .fish-tab { flex: 1 1 22%; min-height: 28px; padding: 4px 2px; font-size: 11.5px; }
         #fishing .fish-view { margin-top: 6px; }
         #fishHint {
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
@@ -894,6 +1001,89 @@
         }
         #fishHint.hint-open { display: block; overflow: visible; }
       }
+      /* ---------- v5.60 — PESCA GRANDE DE NOVO (pedido do Rafael: a
+         tela da pesca encolheu com os blocos fixos). Só APRESENTAÇÃO:
+         o miolo (canvas 720×1040, coordenadas, física, espécies,
+         preços, saves, abas) NÃO muda — quem devolve ~120px de
+         altura pro lago é a compactação dos blocos fixos:
+         (a) as 7 guias voltam a UMA linha só (~34px): flex-wrap
+         desligado SÓ na barra principal (filha direta do cartão),
+         cada guia com largura PROPORCIONAL ao tamanho do nome
+         (flex-grow 6/7/4/6/10/8/5) — as 7 visíveis de uma vez, sem
+         rolagem lateral e sem cortar o "Encomendas";
+         (b) o HUD (58px) e a linha do nível (20px) viram UMA barra
+         só de altura FIXA de 38px (22 + 16): os 4 números numa
+         fileira de colunas proporcionais e o nível logo abaixo,
+         com fundo/borda compartilhados — altura travada, sem o
+         tremor que empurrava o lago (correções v4.3/v4.5);
+         (c) as ações ficam compactas e a dica nasce RECOLHIDA
+         (1 linha) em qualquer altura de tela — tocar nela abre o
+         texto completo, como já era. Conta em 390×758: blocos
+         fixos ~221px → sobram ~537px pro lago (≥529) e ele volta
+         a ocupar os ~366px de largura útil do cartão. */
+      #fishing .fish-card > .fish-tabs {
+        flex-wrap: nowrap; margin-top: 6px; padding: 4px; gap: 3px;
+      }
+      #fishing .fish-card > .fish-tabs .fish-tab {
+        flex: 1 1 0; min-width: 0; min-height: 26px; padding: 3px 1px;
+        font-size: 10.5px; letter-spacing: 0; white-space: nowrap; overflow: hidden;
+      }
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(1) { flex-grow: 6; }  /* Pescar */
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(2) { flex-grow: 7; }  /* Ranking */
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(3) { flex-grow: 4; }  /* Loja */
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(4) { flex-grow: 6; }  /* Missão */
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(5) { flex-grow: 10; } /* Encomendas */
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(6) { flex-grow: 8; }  /* Pescador */
+      #fishing .fish-card > .fish-tabs .fish-tab:nth-child(7) { flex-grow: 5; }  /* Livro */
+      #fishViewPlay .fish-hud {
+        display: grid; grid-template-columns: 1.3fr .72fr 1fr .82fr;
+        gap: 0 6px; align-items: center; align-content: center;
+        height: 22px; min-height: 22px; margin-bottom: 0; padding: 0 8px;
+        font-size: 10.5px; line-height: 22px;
+        background: rgba(0,0,0,.28); border: 1px solid rgba(224,170,78,.35); border-bottom: none;
+        border-radius: 9px 9px 0 0;
+      }
+      #fishViewPlay .fish-hud b { font-size: 11.5px; }
+      #fishViewPlay .fish-lvl-line {
+        height: 16px; min-height: 16px; line-height: 16px; margin: 0 0 6px; padding: 0 8px;
+        font-size: 10.5px;
+        background: rgba(0,0,0,.28); border: 1px solid rgba(224,170,78,.35); border-top: none;
+        border-radius: 0 0 9px 9px;
+      }
+      #fishViewPlay .fish-lvl-line b { font-size: 11px; }
+      #fishViewPlay .fish-actions { margin-top: 6px; gap: 6px; }
+      #fishViewPlay .fish-actions .big-btn {
+        min-height: 42px; padding: 8px 14px; font-size: 16px; margin-top: 0;
+      }
+      #fishViewPlay .fish-actions .fish-boost { min-height: 46px; }
+      #fishHint {
+        display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
+        overflow: hidden; cursor: pointer; margin-top: 6px;
+      }
+      #fishHint.hint-open { display: block; overflow: visible; }
+      /* ---------- v5.60 — BOTÃO DE TELA CHEIA (pedido do Rafael):
+         medalhão no padrão .icon-btn, com as setas pra fora; em tela
+         cheia o ícone vira "reduzir" (body.fs-on, sincronizado pelo
+         fullscreenchange no script). No cabeçalho da pesca, só o
+         PRIMEIRO ícone empurra pra direita — o fechar encosta nele.
+         Sem Fullscreen API (iPhone/Safari): entra o MODO AMPLIADO
+         (body.modo-ampliado, bloco próprio logo abaixo). */
+      .fs-btn .fs-shrink { display: none; }
+      body.fs-on .fs-btn .fs-shrink { display: block; }
+      body.fs-on .fs-btn .fs-expand { display: none; }
+      .fish-head .icon-btn + .icon-btn { margin-left: 0; }
+      /* v5.60 — MODO AMPLIADO (o "tela cheia" possível no iPhone):
+         o Safari do iPhone NÃO oferece fullscreen de elemento pra
+         páginas web (só iPad/desktop/Android têm a API). Nesse caso
+         o botão liga este modo: o jogo ocupa 100% da viewport
+         (100vw × 100dvh), a rolagem da página trava e qualquer
+         elemento ao redor do jogo sai do caminho — o canvas é
+         reajustado pela MESMA resize() do fullscreen real, sem
+         duplicar lógica de layout. NÃO é fullscreen de sistema:
+         é o máximo que o iPhone permite pra uma página. */
+      body.modo-ampliado { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+      body.modo-ampliado #game { position: fixed; inset: 0; width: 100vw; height: 100dvh; }
+      body.modo-ampliado .fish-card { height: 100dvh; max-height: 100dvh; }
       .fish-result h3, .fish-sec-title {
         font-family: "Cinzel", serif; font-weight: 900; color: #f5d78a;
         font-size: 17px; margin: 2px 0 8px;
@@ -1402,6 +1592,12 @@
         <button class="icon-btn" id="helpBtn" aria-label="Ajuda e controles">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.4c-.9.5-1.6 1-1.6 2.1"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg>
         </button>
+        <!-- v5.60: botão de TELA CHEIA (pedido do Rafael) — setas pra
+             fora; em tela cheia vira "reduzir" (body.fs-on) -->
+        <button class="icon-btn fs-btn" id="fsBtn" aria-label="Abrir o jogo em tela cheia">
+          <svg class="fs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M4 4l5.5 5.5"/><path d="M20 4l-5.5 5.5"/><path d="M4 20l5.5-5.5"/><path d="M20 20l-5.5-5.5"/></svg>
+          <svg class="fs-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/><path d="M9 9L4 4"/><path d="M15 9l5-5"/><path d="M9 15l-5 5"/><path d="M15 15l5 5"/></svg>
+        </button>
       </div>
       <!-- v4.9: as escritas/avisos moram AQUI — abaixo do minimapa e dos
            ícones de som/ajuda, na coluna do topo direito (antes o
@@ -1488,7 +1684,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.55</span></div>
+        <div><span class="ver-badge">v5.60</span></div>
       </div>
     </div>
 
@@ -1546,6 +1742,11 @@
       <div class="fish-card">
         <div class="fish-head">
           <div class="fish-title">Pesca no Lago</div>
+          <!-- v5.60: tela cheia também na pesca (mesmo botão da vila) -->
+          <button class="icon-btn fs-btn" id="fishFsBtn" aria-label="Abrir a pesca em tela cheia">
+            <svg class="fs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M4 4l5.5 5.5"/><path d="M20 4l-5.5 5.5"/><path d="M4 20l5.5-5.5"/><path d="M20 20l-5.5-5.5"/></svg>
+            <svg class="fs-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/><path d="M9 9L4 4"/><path d="M15 9l5-5"/><path d="M9 15l-5 5"/><path d="M15 15l5 5"/></svg>
+          </button>
           <button class="icon-btn" id="fishClose" aria-label="Fechar a pesca e voltar pra vila">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -1574,10 +1775,16 @@
           </div>
           <div class="fish-actions">
             <button class="big-btn" id="fishLaunchBtn" type="button">Lançar o anzol</button>
-            <button class="ghost-btn hidden" id="fishReelBtn" type="button">Recolher a linha</button>
+            <!-- v5.60: botão ÚNICO da carretilha (pedido do Rafael) —
+                 o antigo "Recolher a linha" separado SAIU. Este
+                 medalhão fica SEMPRE na ponta direita, em todos os
+                 estados: apertar com a linha descendo começa a
+                 recolher; SEGURAR recolhe no DOBRO da velocidade;
+                 soltou, volta à velocidade normal -->
+            <button class="fish-boost" id="fishBoostBtn" type="button" aria-label="Recolher a linha — segurar apertado recolhe no dobro da velocidade">2×</button>
           </div>
           <div class="fish-result hidden" id="fishResult"></div>
-          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas.</p>
+          <p class="fish-hint" id="fishHint" title="Toque pra ver a dica completa">Arraste o dedo sobre a água pra guiar o anzol. Na descida, desvie de pedras, troncos, algas e lixo — e de peixes que você não quer fisgar ainda. Quanto mais fundo, mais rápido o anzol desce e mais juntos ficam os obstáculos; no Fundo Escuro, troncos cruzam o caminho se movendo e há trechos estreitos com uma passagem só. Encostar num peixe fisga ele e começa a subida: no caminho dá pra fisgar até 3 (4 com o Anzol Duplo, do Pescador Nv 3). Enrosco na descida come 3 m de linha; 3 enroscos arrebentam a linha. Na subida, enrosco derruba o último peixe. Cada peixe que sobe vale XP de pescador — veja a aba Pescador e as Encomendas da Kim. Na aba Loja dá pra comprar linha pra descer além dos 30 m (o lago vai até 200 m), iscas melhores e equipamento de peso pros peixes pesados do abismo. Conforme você desce, o fundo escurece de verdade, e bem fundo quase não se enxerga nada longe do anzol; na Loja dá pra comprar a lanterna da isca e subir o nível dela pra clarear cada vez mais o caminho ao redor do anzol. No abismo moram peixes novos: água-viva, enguia, peixe-espada, lula e os lendários que vendem caro, como o tamboril. E dizem que, bem de vez em quando, uma ostra aberta com pérolas aparece brilhando no escuro do fundo — quem fisga leva um tesouro de 1.000 moedas. Pra recolher a linha, toque no medalhão da carretilha: com a linha descendo, ele começa a subida; segurando ele apertado, a linha sobe no dobro da velocidade — soltou, volta ao normal.</p>
         </div>
 
         <div class="fish-view hidden" id="fishViewMissao"></div>
@@ -1616,6 +1823,10 @@
         <div id="packWeapons"></div>
         <div class="pack-sec">Itens</div>
         <div id="packItems"></div>
+        <!-- v5.57: o equipamento de pesca também mora na mochila, em
+             caixinhas com o desenho do nível atual de cada peça -->
+        <div class="pack-sec">Equipamento de pesca</div>
+        <div id="packFishGear"></div>
         <p class="pack-hint">Toque numa arma pra equipar na mão que você escolher. Toque num espaço da mão pra guardar o que estiver nele.</p>
       </div>
     </div>
@@ -6113,12 +6324,24 @@ var INTERIORS = {
     I("plaque", 180, 52, 54, 36, { s: 0, label: "Quadro da taverna", info: plaqueInfo("Taverna do Ember Dourado", "Kimberling · Taverneira LV 3", ["Mesas cheias no fim do dia: comida quente, história boa e hidromel gelado.", "Quem conta a melhor história da noite não paga a caneca — tradição da casa, escrita no quadro."]) })
   ] },
   estalagem: { title: "Estalagem Boa Noite", floor: "#77603c", wall: "#4a3a22", spawn: { x: 420, y: 496 }, items: [
-    I("bed", 90, 130, 58, 104, { c: "#2f6b6b", label: "Cama de hóspede" }), I("bed", 180, 130, 58, 104, { c: "#2f6b6b", label: "Cama de hóspede" }), I("bed", 560, 130, 58, 104, { c: "#a33327", label: "Cama de hóspede" }),
+    /* v5.58 (pacote do hotel): as camas da estalagem ganham a flag
+       deitar — era a falta dela que fazia o DEITAR não funcionar
+       aqui (a mecânica inteira é movida pela flag, igual às camas
+       das casas: deitar sobre a cama, levantar ao lado oeste, cama
+       ocupada não aceita outro). E o hotel ganha o ARMÁRIO de
+       trocar de roupa (flag vestir, a mesma das casas), encostado
+       na parede norte no trecho livre a leste da terceira cama —
+       longe das camas pra interação dele (VESTIR) vencer a do
+       deitar na hora de oferecer, e sem bloquear a porta (spawn
+       420,496), a passagem nem móvel nenhum: quem está hospedado
+       troca de roupa ali mesmo. */
+    I("bed", 90, 130, 58, 104, { c: "#2f6b6b", label: "Cama de hóspede", deitar: 1 }), I("bed", 180, 130, 58, 104, { c: "#2f6b6b", label: "Cama de hóspede", deitar: 1 }), I("bed", 560, 130, 58, 104, { c: "#a33327", label: "Cama de hóspede", deitar: 1 }),
+    I("wardrobe", 640, 108, 66, 56, { label: "Armário da estalagem", vestir: 1 }),
     I("fireplace", 320, 116, 74, 58, { label: "Lareira" }),
     I("table", 300, 300, 120, 52, { label: "Mesa da estalagem" }),
     I("chest", 520, 330, 52, 36, { label: "Baú do viajante" }),
     I("rug", 250, 230, 220, 110, { s: 0 }),
-    I("plaque", 460, 100, 54, 36, { s: 0, label: "Quadro da estalagem", info: plaqueInfo("Estalagem Boa Noite", "Daniele · Estalajadeira", ["Cama limpa, sopa quente e telhado firme — que a Daniele mesma confere junto com o Rafael.", "Metade de quem dorme aqui acaba ficando em Emberule pra sempre."]) })
+    I("plaque", 460, 52, 54, 36, { s: 0, label: "Quadro da estalagem", info: plaqueInfo("Estalagem Boa Noite", "Daniele · Estalajadeira", ["Cama limpa, sopa quente e telhado firme — que a Daniele mesma confere junto com o Rafael.", "Metade de quem dorme aqui acaba ficando em Emberule pra sempre."]) })
   ] },
   carpintaria: { title: "Carpintaria", floor: "#77603c", wall: "#4a3520", spawn: { x: 420, y: 496 }, items: [
     I("bench", 100, 130, 170, 50, { label: "Bancada de trabalho" }),
@@ -6691,6 +6914,77 @@ function weaponStatusTxt(id) {
   if (r) return "<b>mão direita</b>";
   return "guardada";
 }
+/* ============================================================
+   v5.57 — DESENHOS DOS EQUIPAMENTOS DE PESCA (SVG por nível): a
+   Loja e a mochila usam OS MESMOS desenhos. Cada nível tem o seu
+   e o desenho EVOLUI com o nível: a linha ganha voltas no carretel
+   e desce mais fundo, a isca muda de material e brilho, o peso
+   vira couro, ferro e armadura, e a lanterna ganha luz de verdade.
+   ============================================================ */
+function fishIcoLinha(compras) {
+  /* carretel de madeira: as voltas de linha crescem com as compras
+     (0 a 17) e o anzol desce cada vez mais fundo */
+  var voltas = 2 + Math.round(compras / 17 * 5);
+  var fundo = 30 + Math.round(compras / 17 * 12);
+  var s = '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round">'
+    + '<rect x="13" y="5" width="22" height="4.6" rx="2" fill="#8a5a2b"/>'
+    + '<rect x="13" y="24" width="22" height="4.6" rx="2" fill="#8a5a2b"/>';
+  for (var i = 0; i < voltas; i++) {
+    var y = 12 + i * (12 / Math.max(1, voltas - 1 || 1));
+    s += '<line x1="15.5" y1="' + y.toFixed(1) + '" x2="32.5" y2="' + y.toFixed(1) + '" stroke="#e8e2d0" stroke-width="1.7"/>';
+  }
+  s += '<line x1="24" y1="28.6" x2="24" y2="' + fundo + '" stroke="#e8e2d0" stroke-width="1.4"/>'
+    + '<path d="M24 ' + fundo + ' q0 4 -3.4 4 a3.6 3.6 0 0 1 -3.4 -3.6" stroke="#cfd6dd" stroke-width="1.8"/>'
+    + '<circle cx="38.5" cy="16.5" r="2.6" fill="#d99b35"/></svg>';
+  return s;
+}
+function fishIcoIsca(nv) {
+  var cores = ["#9aa3ab", "#d8b25c", "#e8eef4", "#f5c542"];
+  var iscas = ["#7a6a55", "#7ec850", "#5eead4", "#ffd94d"];
+  var s = '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round">'
+    + '<path d="M25 5v19a8 8 0 1 1 -8 -8" stroke="' + cores[nv] + '" stroke-width="2.6"/>'
+    + '<path d="M17.5 12.5 14 16l4.6.6" stroke="' + cores[nv] + '" stroke-width="2"/>'
+    + '<ellipse cx="27.5" cy="27" rx="4.6" ry="6.4" fill="' + iscas[nv] + '" transform="rotate(18 27.5 27)"/>';
+  if (nv >= 1) s += '<circle cx="36" cy="14" r="1.7" fill="#7ec850" opacity=".85"/><circle cx="39.5" cy="19" r="1.3" fill="#7ec850" opacity=".7"/><circle cx="34" cy="9.5" r="1.2" fill="#7ec850" opacity=".6"/>';
+  if (nv >= 2) s += '<path d="M38 6l1.1 2.9L42 10l-2.9 1.1L38 14l-1.1 -2.9L34 10l2.9 -1.1z" fill="#e8eef4"/><path d="M10 30l.8 2.1 2.1.8 -2.1.8L10 35.8l-.8 -2.1 -2.1 -.8 2.1 -.8z" fill="#bfe9ff"/>';
+  if (nv >= 3) s += '<path d="M19 2.5 21.5 5 24 2.8 26.5 5 29 2.5 28.4 7H19.6z" fill="#f5c542" stroke="#b8860b" stroke-width=".8"/><circle cx="24" cy="40" r="7.5" fill="#f5c542" opacity=".14"/>';
+  return s + '</svg>';
+}
+function fishIcoPeso(nv) {
+  var fills = ["none", "#8a5a2b", "#7d8894", "#2e2a33"];
+  var s = '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round">'
+    + '<path d="M17 6h14l3 7 4 3v24a3 3 0 0 1 -3 3H13a3 3 0 0 1 -3 -3V16l4 -3z" fill="' + fills[nv] + '" stroke="' + (nv === 0 ? "#c9a86a" : nv === 3 ? "#f5c542" : "#4a3418") + '" stroke-width="2"/>';
+  if (nv === 0) s += '<path d="M13 20c7 4 15 4 22 0M13 30c7 4 15 4 22 0" stroke="#c9a86a" stroke-width="2.2"/>';
+  if (nv === 1) s += '<path d="M13 22h22M13 32h22" stroke="#5d3c17" stroke-width="2.4"/><circle cx="24" cy="27" r="2.6" fill="#d99b35"/>';
+  if (nv === 2) s += '<path d="M17 14v28M24 13v30M31 14v28M11 24h26M11 33h26" stroke="#525d68" stroke-width="1.5"/>';
+  if (nv === 3) s += '<path d="M17 6h14l3 7 4 3v24a3 3 0 0 1 -3 3H13a3 3 0 0 1 -3 -3V16l4 -3z" fill="none" stroke="#f5c542" stroke-width="1.2" opacity=".65"/><path d="M24 19l4.5 6L24 33l-4.5 -8z" fill="#5eead4"/><circle cx="24" cy="25.5" r="1.8" fill="#0d3542"/>';
+  return s + '</svg>';
+}
+function fishIcoLanterna(nv) {
+  var raios = [0, 4, 8, 8, 12][nv];
+  var comp = [0, 4, 6, 8, 11][nv];
+  var s = '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round">';
+  if (nv >= 3) s += '<circle cx="24" cy="27" r="' + (nv === 4 ? 19 : 15.5) + '" fill="#ffd94d" opacity="' + (nv === 4 ? ".16" : ".1") + '"/>';
+  for (var i = 0; i < raios; i++) {
+    var a = (Math.PI * 2 * i) / raios - Math.PI / 2;
+    var x1 = 24 + Math.cos(a) * 13, y1 = 27 + Math.sin(a) * 13;
+    var x2 = 24 + Math.cos(a) * (13 + comp), y2 = 27 + Math.sin(a) * (13 + comp);
+    s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#ffd94d" stroke-width="1.8" opacity="' + (0.45 + nv * 0.13).toFixed(2) + '"/>';
+  }
+  s += '<path d="M20 12h8M24 12V9" stroke="#8a8f96" stroke-width="2.2"/>'
+    + '<rect x="16.5" y="14" width="15" height="24" rx="4" fill="' + (nv === 0 ? "#3c4148" : "#5d4a22") + '" stroke="' + (nv >= 3 ? "#f5c542" : "#9aa3ab") + '" stroke-width="1.8"/>'
+    + '<ellipse cx="24" cy="27" rx="4.4" ry="6.6" fill="' + (nv === 0 ? "#565d66" : "#ffd94d") + '" opacity="' + (nv === 0 ? ".55" : ".95") + '"/>'
+    + '<path d="M19 38h10" stroke="#9aa3ab" stroke-width="2.2"/>';
+  if (nv === 4) s += '<path d="M7 7l.9 2.3L10.2 10l-2.3.9L7 13.2l-.9 -2.3L3.8 10l2.3 -.7z" fill="#ffe9ad"/><path d="M41 33l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#ffe9ad"/>';
+  return s + '</svg>';
+}
+/* v5.57: o slot da MADEIRA (toras empilhadas) e o peixe genérico
+   do cesto (silhueta na cor da espécie) */
+var WOOD_SVG = '<svg viewBox="0 0 24 24"><circle cx="7.6" cy="16.4" r="4" fill="#8a5a2b"/><circle cx="7.6" cy="16.4" r="2.5" fill="#d9b078"/><circle cx="7.6" cy="16.4" r="1" fill="#8a5a2b"/><circle cx="16.4" cy="16.4" r="4" fill="#8a5a2b"/><circle cx="16.4" cy="16.4" r="2.5" fill="#d9b078"/><circle cx="16.4" cy="16.4" r="1" fill="#8a5a2b"/><circle cx="12" cy="9.2" r="4" fill="#9c6a33"/><circle cx="12" cy="9.2" r="2.5" fill="#e3bc82"/><circle cx="12" cy="9.2" r="1" fill="#9c6a33"/></svg>';
+function fishIcoPeixe(sp) {
+  var cor = (sp && sp.cor) || "#7fa8c9", cor2 = (sp && sp.cor2) || "#4d7396";
+  return '<svg viewBox="0 0 24 24"><path d="M2 12c2.8-3.9 6.6-6 10.5-6 3.2 0 6 1.7 8 4l1.6-2.3c.3-.4.9-.2.9.3v8c0 .5-.6.7-.9.3L20.5 14c-2 2.3-4.8 4-8 4C8.6 18 4.8 15.9 2 12z" fill="' + cor + '"/><path d="M12.5 6c1.9 0 3.7.6 5.2 1.7C16.4 9.4 14.6 10.4 12.5 10.6 10 10.8 7.4 10 5 8.6 7.3 7 9.8 6 12.5 6z" fill="' + cor2 + '" opacity=".55"/><circle cx="7.4" cy="10.8" r="1.15" fill="#10222e"/></svg>';
+}
 function renderBackpack() {
   /* os slots em volta do personagem: mãos com o que está equipado;
      armadura (capacete, peitoral, pernas) sempre vazia por enquanto —
@@ -6745,13 +7039,43 @@ function renderBackpack() {
       talkSound();
     });
   });
-  /* ITENS: os recursos contáveis do jogo (flechas, moedas e o cesto) */
+  /* ITENS em CAIXINHAS (v5.57): cada recurso é um SLOT com ícone e
+     a quantidade no selo do canto — MADEIRA (novo, nasce zerado:
+     preparação pro sistema de casas, sem coleta por enquanto),
+     flechas, moedas, o cesto e UM SLOT POR ESPÉCIE de peixe que
+     estiver no cesto */
+  function packCell(ico, nome, qtd, sub, zero) {
+    return '<div class="pack-cell' + (zero ? ' zero' : '') + '"><span class="pc-qtd">' + qtd + '</span>'
+      + '<span class="pc-ico">' + ico + '</span><span class="pc-name">' + nome + '</span>'
+      + (sub ? '<span class="pc-sub">' + sub + '</span>' : '') + '</div>';
+  }
+  var itens = '<div class="pack-grid">';
+  var madN = (pescaSave && pescaSave.madeira) || 0;
+  itens += packCell(WOOD_SVG, "Madeira", "×" + madN, "", madN <= 0);
+  itens += packCell(ARROW_SVG, "Flechas", "×" + ((pescaSave && pescaSave.flechas) || 0), "", !((pescaSave && pescaSave.flechas) || 0));
+  itens += packCell(COIN_SVG, "Moedas", "×" + ((pescaSave && pescaSave.moedas) || 0), "", false);
   var cestoN = 0;
   if (pescaSave && pescaSave.cesto) for (var k in pescaSave.cesto) cestoN += pescaSave.cesto[k] || 0;
-  document.getElementById("packItems").innerHTML =
-    "<div class=\"pack-item\"><span class=\"pi-ico\">" + ARROW_SVG + "</span><span><span class=\"pi-name\">Flechas</span><br><span class=\"pi-meta\">cada tiro de arco gasta 1</span></span><span class=\"pi-qtd\">×" + ((pescaSave && pescaSave.flechas) || 0) + "</span></div>"
-    + "<div class=\"pack-item\"><span class=\"pi-ico\">" + COIN_SVG + "</span><span><span class=\"pi-name\">Moedas</span><br><span class=\"pi-meta\">a moeda do reino</span></span><span class=\"pi-qtd\">×" + ((pescaSave && pescaSave.moedas) || 0) + "</span></div>"
-    + "<div class=\"pack-item\"><span class=\"pi-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z\"/><path d=\"M8 10l3.2-6.4M16 10l-1.6-3.2\"/></svg></span><span><span class=\"pi-name\">Peixes no cesto</span><br><span class=\"pi-meta\">pra vender na Feira de Alimentos</span></span><span class=\"pi-qtd\">×" + cestoN + "</span></div>";
+  itens += packCell('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M8 10l3.2-6.4M16 10l-1.6-3.2"/></svg>', "Cesto", "×" + cestoN, "pra Feira", cestoN <= 0);
+  if (pescaSave && pescaSave.cesto) {
+    FISH_SPECIES.forEach(function (sp) {
+      var q = pescaSave.cesto[sp.id] || 0;
+      if (q > 0) itens += packCell(fishIcoPeixe(sp), sp.name.split(" ")[0], "×" + q, sp.name, false);
+    });
+  }
+  itens += '</div>';
+  document.getElementById("packItems").innerHTML = itens;
+  /* EQUIPAMENTO DE PESCA em caixinhas (v5.57): o desenho do NÍVEL
+     ATUAL de cada peça (os mesmos desenhos da Loja) e o nível no
+     selo do canto */
+  var gear = '<div class="pack-grid">';
+  var comprasL = Math.round((fishLinhaMax() - LINHA_BASE_M) / LINHA_PASSO_M);
+  gear += packCell(fishIcoLinha(comprasL), "Linha", fishLinhaMax() + " m", "", false);
+  gear += packCell(fishIcoIsca(fishIscaNv()), "Isca", "Nv " + fishIscaNv(), FISH_ISCAS[fishIscaNv()].nome.replace("Isca ", ""), false);
+  gear += packCell(fishIcoPeso(fishPesoNv()), "Peso", "Nv " + fishPesoNv(), fishFmtKg(fishCapacidade()), false);
+  gear += packCell(fishIcoLanterna(fishLanternaNv()), "Lanterna", "Nv " + fishLanternaNv(), FISH_LANTERNAS[fishLanternaNv()].nome.replace("Lanterna ", "").replace("Sem Lanterna", "—"), false);
+  gear += '</div>';
+  document.getElementById("packFishGear").innerHTML = gear;
 }
 function setBackpack(open) {
   backpackOpen = open;
@@ -6952,6 +7276,61 @@ document.getElementById("soundBtn").addEventListener("click", function () {
 document.getElementById("helpBtn").addEventListener("click", function () {
   document.getElementById("help").classList.remove("hidden");
 });
+/* ---------- v5.60 — TELA CHEIA (pedido do Rafael: "Tem como ter um
+   botão pra abrir o jogo em tela cheia?"): o mesmo botão mora no
+   HUD da vila (#fsBtn) e no cabeçalho da pesca (#fishFsBtn).
+   O comportamento depende da plataforma, com honestidade:
+   • Android/desktop/iPad — FULLSCREEN REAL: Fullscreen API no
+     documentElement (com o fallback webkit); apertar de novo —
+     ou sair pelo sistema — sai, e o ícone volta a "expandir"
+     sozinho via fullscreenchange/webkitfullscreenchange.
+   • iPhone/Safari — o Safari do iPhone NÃO permite fullscreen de
+     elemento pra páginas web. Aí o botão liga o MODO AMPLIADO
+     (body.modo-ampliado): o jogo ocupa 100% da viewport
+     (100vw × 100dvh), com a rolagem travada e o canvas reajustado
+     pela MESMA resize() do fullscreen real. Não é fullscreen de
+     sistema — é o efeito máximo que o iPhone oferece a uma página.
+   Apertar de novo sai do modo ativo (fullscreen real ou ampliado,
+   conforme a plataforma); o ícone expandir/reduzir (body.fs-on)
+   reflete o estado nos dois caminhos. */
+function fsIsOn() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement) || document.body.classList.contains("modo-ampliado");
+}
+function fsSync() {
+  document.body.classList.toggle("fs-on", fsIsOn());
+  resize();
+}
+function fsEntrarAmpliado() {
+  document.body.classList.add("modo-ampliado");
+  window.scrollTo(0, 0);
+  fsSync();
+}
+function fsToggle() {
+  initAudio();
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    return;
+  }
+  if (document.body.classList.contains("modo-ampliado")) {
+    document.body.classList.remove("modo-ampliado");
+    fsSync();
+    return;
+  }
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (req) {
+    try {
+      var p = req.call(el);
+      if (p && p.catch) p.catch(function () { fsEntrarAmpliado(); });
+    } catch (err) { fsEntrarAmpliado(); }
+  } else fsEntrarAmpliado();
+}
+document.getElementById("fsBtn").addEventListener("click", fsToggle);
+document.getElementById("fishFsBtn").addEventListener("click", fsToggle);
+document.addEventListener("fullscreenchange", fsSync);
+document.addEventListener("webkitfullscreenchange", fsSync);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { resize(); });
 document.getElementById("helpClose").addEventListener("click", function () {
   document.getElementById("help").classList.add("hidden");
 });
@@ -6962,12 +7341,35 @@ document.getElementById("playBtn").addEventListener("click", function () {
   initAudio();
   identity = null;
   cloudSessionStop(); /* v5.4: visitante não tem conta — nenhum envio de save */
-  applyCustom(DEFAULT_CUSTOM);
-  player.x = 880; player.y = 1086; player.dir = "up";
+  /* v5.58: se o visitante já trocou de roupa no armário do hotel, a
+     aparência salva neste aparelho (chave "visitante", a mesma
+     convenção do caderno de pesca) volta ao entrar; sem save, vale
+     o personagem padrão do reino, como sempre */
+  applyCustom(lsGet("emberule_custom_visitante") || DEFAULT_CUSTOM);
   document.getElementById("intro").classList.add("hidden");
   started = true;
   refreshEquipUI();
   pescaReload(); /* v4.0: visitante tem seu próprio caderno de pesca */
+  /* v5.58 — NASCIMENTO DO VISITANTE (decisão do Rafael, 2026-12-26):
+     o visitante, que não tem casa, NÃO nasce mais no ponto central
+     da vila (880,1086): nasce DENTRO DO HOTEL (a Estalagem Boa
+     Noite, o interior que já existe no jogo), pelo caminho normal
+     de entrada em interior (enterInterior) — posto na porta dela
+     antes de entrar (o returnSpot fica sendo a porta: ao sair,
+     aparece lá) e o enterInterior usa o spawn auditado daquele
+     interior (420,496 — soleira da porta, chão livre, longe das
+     camas, da mesa e da lareira: ninguém nasce embaixo de móvel
+     nem preso em objeto). A cena sincroniza pelo caminho de
+     sempre (salaLocalAtual = "estalagem"). O nascimento do
+     MORADOR logado NÃO muda: segue como já era, na própria casa. */
+  var hotelV = null, iv5;
+  for (iv5 = 0; iv5 < PLACES.length; iv5++) if (PLACES[iv5].id === "estalagem") { hotelV = PLACES[iv5]; break; }
+  if (hotelV) {
+    player.x = hotelV.x; player.y = hotelV.y;
+    enterInterior(hotelV);
+  } else {
+    player.x = 880; player.y = 1086; player.dir = "up";
+  }
   showToast("Bem-vindo a Emberule! Fale com os moradores da vila.", 4200);
   lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
 });
@@ -7101,10 +7503,58 @@ function buildBeardButtons() {
 /* morador recém-logado que ainda não tem personagem salvo */
 var pendingChave = null;
 
-/* nascimento do MORADOR LOGADO: quem tem casa em HOUSES nasce DENTRO da
-   própria casa — o jogador é posto na porta dela antes de entrar, então
-   o returnSpot do enterInterior é a porta da casa dele (ao sair,
-   aparece lá). Quem ainda não tem casa nasce na praça, com aviso. */
+/* ============================================================
+   v5.56 — REGRA DE NASCIMENTO (decisão do Rafael, 2026-12-26):
+   o ponto de nascimento do morador LOGADO vem do SAVE dele (a
+   chave emberule_casa_<chave>, que viaja junto no save local e
+   no blob da nuvem, como as outras chaves do morador), e NÃO
+   mais do registro fixo de casas da vila:
+     · campo AUSENTE, nulo ou vazio = morador SEM casa → nasce
+       DENTRO DO HOTEL (a Estalagem Boa Noite, o interior que já
+       existe), no ponto de entrada dela. Saves antigos, sem o
+       campo, caem aqui sem erro — é o caso de TODOS os saves
+       hoje, então na prática todo morador nasce no hotel.
+     · campo PREENCHIDO = morador COM casa → nasce DENTRO da
+       própria casa (o interior de casa que já existe no jogo,
+       o mesmo pra todas as casas). O valor guarda o id da casa
+       (ex.: "adri" ou "casa-adri"; um objeto { id: ... } também
+       é aceito) — é esse campo que o futuro sistema de lotes
+       vai preencher quando o morador construir a casa dele.
+   O nascimento passa pelo caminho normal de entrada em
+   interior (enterInterior), então a sala online recebe a cena
+   certa (salaLocalAtual) e quem estiver naquele interior vê o
+   morador nascer lá dentro — sem protocolo novo. O modo
+   VISITANTE não passa por aqui: o spawn dele não muda. */
+function saveCasaDoMorador() {
+  if (!identity || !identity.at) return null;
+  var chave = identity.at.replace(/^@+/, "").toLowerCase();
+  var v = lsGet("emberule_casa_" + chave);
+  if (v == null) return null;
+  if (typeof v === "string") return v.trim() ? v.trim() : null;
+  if (typeof v === "object") {
+    var id = v.id || v.casa || v.lote || null;
+    return (typeof id === "string" && id.trim()) ? id.trim() : null;
+  }
+  return null;
+}
+/* resolve o campo casa do save pra casa + lugar de interior que
+   existem no jogo hoje; sem campo (ou casa ainda inexistente no
+   mapa) devolve null = morador sem casa nesta versão */
+function casaDoMorador() {
+  var casaId = saveCasaDoMorador();
+  if (!casaId) return null;
+  var id = casaId.replace(/^casa-/, "");
+  var house = null, place = null, i2;
+  for (i2 = 0; i2 < HOUSES.length; i2++) if (HOUSES[i2].id === id) { house = HOUSES[i2]; break; }
+  if (house) for (i2 = 0; i2 < PLACES.length; i2++) if (PLACES[i2].id === "casa-" + house.id) { place = PLACES[i2]; break; }
+  return (house && place) ? { house: house, place: place } : null;
+}
+
+/* nascimento do MORADOR LOGADO (regra v5.56, acima): com casa no
+   save, nasce DENTRO da própria casa; sem casa, nasce DENTRO DO
+   HOTEL. Nos dois casos o jogador é posto na porta do lugar antes
+   de entrar, então o returnSpot do enterInterior é aquela porta
+   (ao sair, aparece lá). */
 function enterMoradorGame(firstTime) {
   /* a entrada do morador acontece FORA de um toque direto (depois da
      resposta do servidor, ou do botão de criar o personagem), então o
@@ -7118,17 +7568,29 @@ function enterMoradorGame(firstTime) {
   started = true;
   refreshEquipUI();
   lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
-  var house = null, place = null, i2;
-  for (i2 = 0; i2 < HOUSES.length; i2++) if (HOUSES[i2].at === identity.at) { house = HOUSES[i2]; break; }
-  if (house) for (i2 = 0; i2 < PLACES.length; i2++) if (PLACES[i2].id === "casa-" + house.id) { place = PLACES[i2]; break; }
   var ola = firstTime ? "Bem-vindo(a), " : "Bem-vindo(a) de volta, ";
-  if (house && place) {
-    player.x = house.x + house.w / 2; player.y = house.y + house.h + 12;
-    enterInterior(place);
+  var minha = casaDoMorador(); /* v5.56: a casa vem do SAVE (campo casa), não do registro da vila */
+  if (minha) {
+    player.x = minha.house.x + minha.house.w / 2; player.y = minha.house.y + minha.house.h + 12;
+    enterInterior(minha.place);
     showToast(ola + identity.nome + "! Você está na sua casinha.", 4600);
   } else {
-    player.x = 880; player.y = 1086; player.dir = "up";
-    showToast(ola + identity.nome + "! Sua casa ainda será construída na vila.", 4600);
+    /* v5.56: SEM casa no save → nasce DENTRO DO HOTEL (a Estalagem
+       Boa Noite): posto na porta dela antes de entrar (returnSpot =
+       a porta, ao sair aparece lá) e o enterInterior usa o spawn
+       auditado do interior (420,496 — soleira da porta, chão livre,
+       longe das camas, da mesa e da lareira: ninguém nasce embaixo
+       de móvel nem preso em objeto) */
+    var hotel = null, i3;
+    for (i3 = 0; i3 < PLACES.length; i3++) if (PLACES[i3].id === "estalagem") { hotel = PLACES[i3]; break; }
+    if (hotel) {
+      player.x = hotel.x; player.y = hotel.y;
+      enterInterior(hotel);
+      showToast(ola + identity.nome + "! Você está hospedado na Estalagem Boa Noite — sua casa ainda será construída na vila.", 4600);
+    } else {
+      player.x = 880; player.y = 1086; player.dir = "up";
+      showToast(ola + identity.nome + "! Sua casa ainda será construída na vila.", 4600);
+    }
   }
   /* v3.7: morador logado entrou no mundo → conecta na sala online.
      O VISITANTE nunca passa por esta função, logo nunca conecta. */
@@ -7911,14 +8373,29 @@ function drawSpeechBubble(c, sx, labelY, texto) {
    vestuário). Ao confirmar, a troca vale NA HORA no personagem dele e
    SALVA no personagem do @ (mesma persistência local da criação).
    Pode trocar quantas vezes quiser, sempre pelo armário da casa dele.
-   Visitante não tem casa nem personagem salvo: sem acesso. */
+   Visitante não tem casa nem personagem salvo: sem acesso.
+   v5.58 (pacote do hotel): a ESTALAGEM ganhou o próprio armário —
+   quem está hospedado (morador sem casa ou visitante) usa ESTE
+   MESMO editor lá dentro; o visitante salva na chave "visitante"
+   deste aparelho e a aparência volta quando ele entra de novo. */
 var wardrobeMode = false;
 function openWardrobeEditor() {
-  if (!identity) return; /* só morador logado, e o armário só ganha a flag vestir na casa DELE */
+  /* v5.58: além do armário da PRÓPRIA casa do morador logado (regra
+     de sempre, flag vestir só lá), o ARMÁRIO DA ESTALAGEM também
+     abre este editor: é o armário de quem está hospedado no hotel
+     (morador sem casa ou visitante) — a flag vestir dele é fixa e o
+     editor abre pra quem estiver no interior do hotel. Nas casas
+     nada muda: sem login e fora do hotel, o editor não abre. */
+  var noHotel = !!(typeof curPlace !== "undefined" && curPlace && curPlace.id === "estalagem");
+  if (!identity && !noHotel) return;
   wardrobeMode = true;
   document.getElementById("createEra").textContent = "Vestuário · seu armário";
   document.getElementById("createTitle").textContent = "Trocar de roupa";
-  document.getElementById("createHello").textContent = "Olá, " + identity.nome + "! Ajuste o seu personagem no armário da sua casa: ao salvar, a troca vale na hora e fica guardada no seu @.";
+  document.getElementById("createHello").textContent = identity
+    ? (noHotel
+      ? "Olá, " + identity.nome + "! Ajuste o seu personagem no armário da Estalagem Boa Noite: ao salvar, a troca vale na hora e fica guardada no seu @."
+      : "Olá, " + identity.nome + "! Ajuste o seu personagem no armário da sua casa: ao salvar, a troca vale na hora e fica guardada no seu @.")
+    : "Olá, viajante! Ajuste o seu personagem no armário da Estalagem Boa Noite: ao salvar, a troca vale na hora e fica guardada neste aparelho.";
   document.getElementById("createConfirmBtn").textContent = "Salvar e voltar";
   refreshCustomUI(); drawPreview();
   document.getElementById("createChar").classList.remove("hidden");
@@ -7936,9 +8413,11 @@ document.getElementById("createConfirmBtn").addEventListener("click", function (
   initAudio();
   if (wardrobeMode) {
     /* confirma a TROCA DE ROUPA: aplica na hora (o custom já é o visual
-       vivo do jogador) e salva no personagem associado ao @ do morador */
-    var chaveW = identity ? identity.at.replace(/^@+/, "") : null;
-    if (chaveW) lsSet("emberule_custom_" + chaveW, custom);
+       vivo do jogador) e salva no personagem associado ao @ do morador.
+       v5.58: o VISITANTE (que só alcança o armário do hotel) salva na
+       chave "visitante" — a mesma convenção do caderno de pesca dele */
+    var chaveW = identity ? identity.at.replace(/^@+/, "") : "visitante";
+    lsSet("emberule_custom_" + chaveW, custom);
     closeWardrobeEditor();
     showToast("Roupa trocada! Seu personagem foi atualizado e salvo.", 3600);
     talkSound();
@@ -10045,6 +10524,10 @@ function pescaLoad() {
        preservado — é a migração da v4.7, no mesmo padrão da v4.1 */
     moedas: (typeof d.moedas === "number" && d.moedas > 0) ? Math.floor(d.moedas) : 0,
     flechas: (typeof d.flechas === "number" && d.flechas > 0) ? Math.floor(d.flechas) : 0,
+    /* v5.57 — MADEIRA: o recurso do futuro sistema de casas já tem
+       o campo e o slot no inventário; nasce ZERADO em todo save
+       (antigo ou novo) — a coleta de madeira ainda NÃO existe */
+    madeira: (typeof d.madeira === "number" && d.madeira > 0) ? Math.floor(d.madeira) : 0,
     cesto: cestoLimpo,
     espada: espadasQtd >= 1,
     espadas: espadasQtd,
@@ -14206,7 +14689,7 @@ function fishResetToReady() {
   document.getElementById("fishResult").classList.add("hidden");
   var lb = document.getElementById("fishLaunchBtn");
   lb.classList.remove("hidden"); lb.textContent = "Lançar o anzol";
-  document.getElementById("fishReelBtn").classList.add("hidden");
+  fishBoostOff(); /* v5.60: a carretilha fica visível em TODOS os estados — não some nem muda de lado */
   fishSyncMissionChip();
   fishHud();
 }
@@ -14216,15 +14699,41 @@ function fishLaunch() {
   fish = fishNewRun("down");
   document.getElementById("fishResult").classList.add("hidden");
   document.getElementById("fishLaunchBtn").classList.add("hidden");
-  document.getElementById("fishReelBtn").classList.remove("hidden");
+  /* v5.60: sem botão de recolher separado — a carretilha (sempre
+     visível, na ponta direita) assume a recolhida, ver fishBoostOn */
   pluck(240, 0.16, 0.09, "sine");
   setTimeout(function () { pluck(520, 0.1, 0.05, "sine"); }, 90);
 }
 document.getElementById("fishLaunchBtn").addEventListener("click", fishLaunch);
-document.getElementById("fishReelBtn").addEventListener("click", function () {
+/* v5.60 — BOTÃO ÚNICO DA CARRETILHA (pedido do Rafael): o medalhão
+   da carretilha é TAMBÉM o botão de recolher — o "Recolher a linha"
+   separado foi REMOVIDO (ele sumia na subida e fazia o 2× mudar de
+   lado). Um botão só, fixo na ponta direita, em todos os estados:
+   • linha DESCENDO + apertar → a linha começa a SUBIR (fishStartUp),
+     na velocidade normal;
+   • SEGURAR apertado → recolhe no DOBRO da velocidade (o 2× da
+     v5.57, intacto: só multiplica a velocidade da SUBIDA em
+     fishUpdate — profundidade, captura e o resto não mudam);
+   • SOLTAR → volta à velocidade normal de subida. */
+var fishBoost = false;
+var fishBoostBtn = document.getElementById("fishBoostBtn");
+function fishBoostOn(e) {
+  if (e) e.preventDefault();
   initAudio();
   if (fish && fish.phase === "down") { fishStartUp(); showToast("Recolhendo a linha…"); }
-});
+  fishBoost = true;
+  fishBoostBtn.classList.add("holding");
+  try { fishBoostBtn.setPointerCapture(e.pointerId); } catch (err) {}
+}
+function fishBoostOff() {
+  fishBoost = false;
+  fishBoostBtn.classList.remove("holding");
+}
+fishBoostBtn.addEventListener("pointerdown", fishBoostOn);
+fishBoostBtn.addEventListener("pointerup", fishBoostOff);
+fishBoostBtn.addEventListener("pointercancel", fishBoostOff);
+fishBoostBtn.addEventListener("lostpointercapture", fishBoostOff);
+fishBoostBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 /* v4.8: em telas baixas a dica da pesca aparece resumida (2 linhas);
    tocar nela abre o texto completo e tocar de novo recolhe */
 document.getElementById("fishHint").addEventListener("click", function () { this.classList.toggle("hint-open"); });
@@ -14278,7 +14787,8 @@ function fishFloat(x, y, txt, cor) {
 function fishStartUp() {
   if (!fish || fish.phase !== "down") return;
   fish.phase = "up";
-  document.getElementById("fishReelBtn").classList.add("hidden");
+  /* v5.60: nada some da fileira de ações — a carretilha segue na
+     ponta direita durante a subida (segurar = 2×, soltar = normal) */
 }
 function fishRollCm(sp) { return Math.round((sp.min + Math.random() * (sp.max - sp.min)) * 2) / 2; }
 function fishCatchSound() {
@@ -14343,7 +14853,9 @@ function fishUpdate(dt) {
         if (f.hookY >= lineY && f.lineMax < FISH_LAKE_M) { f.hookY = lineY; fishStartUp(); fishFloat(f.hookX, f.hookY - 18, "A linha acabou — subindo!", "#ffe9ad"); }
         else if (f.hookY >= floorY) f.hookY = floorY; /* pousou no fundo do abismo (200 m) */
       } else {
-        f.hookY -= (84 + Math.max(0, f.depth - 30) * 1.6) * dt; /* v5.53: a subida acelera no trecho profundo (no trecho conhecido é os 84 de sempre) */
+        var upSpd = 84 + Math.max(0, f.depth - 30) * 1.6; /* v5.53: a subida acelera no trecho profundo (no trecho conhecido é os 84 de sempre) */
+        if (fishBoost) upSpd *= 2; /* v5.57: segurando o Puxar 2×, a recolhida anda no DOBRO da velocidade normal */
+        f.hookY -= upSpd * dt;
         if (f.hookY <= 2) { f.hookY = 2; fishFinish("superficie"); }
       }
     }
@@ -14527,7 +15039,7 @@ function fishFinish(reason) {
   if (pescaSave.dourado > douAntes) salaEnviarTrofeu(); /* v4.5: o selo dos remotos atualiza na hora */
   pescaRefreshShieldTag();
   fishSyncMissionChip();
-  document.getElementById("fishReelBtn").classList.add("hidden");
+  fishBoostOff(); /* v5.60: fim da descida — a carretilha continua visível pra próxima */
   var lb = document.getElementById("fishLaunchBtn");
   lb.classList.remove("hidden"); lb.textContent = "Pescar de novo";
   renderFishResult(reason, got, newSpecies, recDepth, recFish, depthRound, {
@@ -15379,53 +15891,74 @@ function renderFishLoja() {
   var html = '<div class="fish-sec-title">Loja da Pesca</div>'
     + '<div class="shop-saldo">' + COIN_SVG + '<span>' + saldo + ' Moedas</span></div>';
   if (fishLojaMsg) html += '<div class="fish-banner">' + fishLojaMsg.txt + '</div>';
-  /* LINHA */
+  /* v5.57 — LOJA POR IMAGENS: cada nível de cada balcão virou um
+     cartão com o DESENHO do nível (fishIco*), nome curto e preço.
+     Preços, efeitos e regras são EXATAMENTE os de sempre — só a
+     apresentação mudou (os botões de compra e o fishLojaComprar
+     são os mesmos, com os mesmos ids) */
+  function shopCell(ico, nome, sub, precoTxt, cls, tag) {
+    return '<div class="shop-cell ' + cls + '">' + (tag ? '<span class="sc-tag">' + tag + '</span>' : '')
+      + ico + '<div class="sc-name">' + nome + '</div>'
+      + (sub ? '<div class="sc-sub">' + sub + '</div>' : '')
+      + (precoTxt ? '<div class="sc-price">' + precoTxt + '</div>' : '') + '</div>';
+  }
+  /* LINHA: o carretel atual × o próximo (são 17 compras até 200 m) */
   var linha = fishLinhaMax();
   var compras = Math.round((linha - LINHA_BASE_M) / LINHA_PASSO_M);
   html += '<div class="fish-mission-card" style="margin-top:10px">'
     + '<div class="fish-mission-status">LINHA DE PROFUNDIDADE</div>'
-    + '<p>Sua linha alcança <b>' + linha + ' m</b>. Cada compra desce <b>+10 m</b> — e a próxima custa mais que a anterior. Abaixo dos 30 m mora o abismo: o lago inteiro tem <b>200 m</b>.</p>';
-  if (linha >= LINHA_TETO_M) html += '<p class="fish-mission-status">LINHA MÁXIMA — você alcança o fundo do abismo.</p>';
-  else html += '<div class="fish-actions"><button class="big-btn" id="lojaLinhaBtn" type="button">Comprar +10 m de linha · ' + fishLinhaPreco(compras) + ' moedas</button></div>';
-  html += '</div>';
-  /* ISCAS */
+    + '<div class="shop-sec-note">Cada compra desce <b>+10 m</b> — o lago tem 200 m.</div>'
+    + '<div class="shop-duo">'
+    + shopCell(fishIcoLinha(compras), linha + ' m', 'a sua linha', '', 'owned', 'A SUA');
+  if (linha >= LINHA_TETO_M) {
+    html += shopCell(fishIcoLinha(compras), 'Fundo do abismo', 'linha máxima', '', 'owned', 'MÁX');
+    html += '</div></div>';
+  } else {
+    html += shopCell(fishIcoLinha(compras + 1), (linha + LINHA_PASSO_M) + ' m', '+10 m de linha', fishLinhaPreco(compras) + ' moedas', 'next', 'PRÓXIMA')
+      + '</div>'
+      + '<div class="fish-actions"><button class="big-btn" id="lojaLinhaBtn" type="button">Comprar +10 m · ' + fishLinhaPreco(compras) + ' moedas</button></div></div>';
+  }
+  /* ISCAS: um cartão por nível, o desenho muda a cada nível */
   var isc = fishIscaNv();
   html += '<div class="fish-mission-card" style="margin-top:10px">'
     + '<div class="fish-mission-status">ISCAS</div>'
-    + '<p>Isca melhor segura <b>mais peixes por subida</b>, chama os <b>raros e valiosos</b> e libera as feras do abismo.</p>';
+    + '<div class="shop-sec-note">Segura mais peixes e chama os raros.</div><div class="shop-grid">';
   FISH_ISCAS.forEach(function (it, i) {
-    html += '<div class="fish-perk' + (i === isc ? ' on' : '') + '"><div class="fp-nv">' + (i === 0 ? 'Base' : 'Nv ' + i) + '</div>'
-      + '<div><div class="fp-name">' + it.nome + (i === isc ? ' · A SUA' : '') + '</div>'
-      + '<div class="fp-desc">' + it.desc + (it.preco > 0 ? ' · ' + it.preco + ' moedas' : '') + '</div></div></div>';
+    html += shopCell(fishIcoIsca(i), it.nome.replace("Isca ", ""), i === 0 ? 'Base' : 'Nv ' + i,
+      i <= isc ? '' : (i === isc + 1 ? it.preco + ' moedas' : ''),
+      i === isc ? 'owned' : (i === isc + 1 ? 'next' : ''), i === isc ? 'A SUA' : '');
   });
-  if (isc + 1 < FISH_ISCAS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaIscaBtn" type="button">Comprar ' + FISH_ISCAS[isc + 1].nome + ' · ' + FISH_ISCAS[isc + 1].preco + ' moedas</button></div>';
-  else html += '<p class="fish-mission-status">ISCA MÁXIMA — o lago inteiro sente o cheiro.</p>';
   html += '</div>';
-  /* PESO */
+  if (isc + 1 < FISH_ISCAS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaIscaBtn" type="button">Comprar ' + FISH_ISCAS[isc + 1].nome + ' · ' + FISH_ISCAS[isc + 1].preco + ' moedas</button></div>';
+  else html += '<p class="fish-mission-status">ISCA MÁXIMA</p>';
+  html += '</div>';
+  /* PESO: um cartão por nível */
   var pn = fishPesoNv();
   html += '<div class="fish-mission-card" style="margin-top:10px">'
     + '<div class="fish-mission-status">EQUIPAMENTO DE PESO</div>'
-    + '<p>Peixe mais pesado que a capacidade do equipamento <b>escapa</b> na fisgada. O seu aguenta <b>' + fishFmtKg(fishCapacidade()) + '</b> — o Polvo do Abismo pesa 16 a 34 kg; o Tubarão Ancestral, 95 a 160 kg.</p>';
+    + '<div class="shop-sec-note">Peixe mais pesado que o equipamento <b>escapa</b>.</div><div class="shop-grid">';
   FISH_PESO_NIVEIS.forEach(function (it, i) {
-    html += '<div class="fish-perk' + (i === pn ? ' on' : '') + '"><div class="fp-nv">' + (i === 0 ? 'Base' : 'Nv ' + i) + '</div>'
-      + '<div><div class="fp-name">' + it.nome + (i === pn ? ' · O SEU' : '') + '</div>'
-      + '<div class="fp-desc">Aguenta peixes de até ' + it.capacidade + ' kg' + (it.preco > 0 ? ' · ' + it.preco + ' moedas' : '') + '</div></div></div>';
+    html += shopCell(fishIcoPeso(i), it.nome, 'até ' + it.capacidade + ' kg',
+      i <= pn ? '' : (i === pn + 1 ? it.preco + ' moedas' : ''),
+      i === pn ? 'owned' : (i === pn + 1 ? 'next' : ''), i === pn ? 'O SEU' : '');
   });
-  if (pn + 1 < FISH_PESO_NIVEIS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaPesoBtn" type="button">Comprar ' + FISH_PESO_NIVEIS[pn + 1].nome + ' · ' + FISH_PESO_NIVEIS[pn + 1].preco + ' moedas</button></div>';
-  else html += '<p class="fish-mission-status">EQUIPAMENTO MÁXIMO — nem o Tubarão Ancestral escapa.</p>';
   html += '</div>';
-  /* LANTERNA (v5.54: quarto balcão) */
+  if (pn + 1 < FISH_PESO_NIVEIS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaPesoBtn" type="button">Comprar ' + FISH_PESO_NIVEIS[pn + 1].nome + ' · ' + FISH_PESO_NIVEIS[pn + 1].preco + ' moedas</button></div>';
+  else html += '<p class="fish-mission-status">EQUIPAMENTO MÁXIMO</p>';
+  html += '</div>';
+  /* LANTERNA: um cartão por nível, a luz cresce no desenho */
   var ln = fishLanternaNv();
   html += '<div class="fish-mission-card" style="margin-top:10px">'
     + '<div class="fish-mission-status">LANTERNA DA ISCA</div>'
-    + '<p>O fundo do lago <b>escurece de verdade</b> conforme você desce — bem fundo, quase nada se enxerga longe do anzol. A lanterna presa à isca clareia o caminho: <b>cada nível aumenta a luz</b> ao redor do anzol. Sem lanterna, só o brilho da isca; no nível máximo, a área ao redor fica bem clara.</p>';
+    + '<div class="shop-sec-note">O fundo escurece — a lanterna clareia o anzol.</div><div class="shop-grid">';
   FISH_LANTERNAS.forEach(function (it, i) {
-    html += '<div class="fish-perk' + (i === ln ? ' on' : '') + '"><div class="fp-nv">' + (i === 0 ? 'Base' : 'Nv ' + i) + '</div>'
-      + '<div><div class="fp-name">' + it.nome + (i === ln ? ' · A SUA' : '') + '</div>'
-      + '<div class="fp-desc">Luz ao redor do anzol: ' + it.raio + ' px' + (it.fator < 1 ? ' · e a escuridão ao redor cai' : '') + (it.preco > 0 ? ' · ' + it.preco + ' moedas' : '') + '</div></div></div>';
+    html += shopCell(fishIcoLanterna(i), it.nome.replace("Lanterna ", "").replace("Sem Lanterna", "Sem lanterna"), 'luz ' + it.raio + ' px',
+      i <= ln ? '' : (i === ln + 1 ? it.preco + ' moedas' : ''),
+      i === ln ? 'owned' : (i === ln + 1 ? 'next' : ''), i === ln ? 'A SUA' : '');
   });
+  html += '</div>';
   if (ln + 1 < FISH_LANTERNAS.length) html += '<div class="fish-actions"><button class="big-btn" id="lojaLanternaBtn" type="button">Comprar ' + FISH_LANTERNAS[ln + 1].nome + ' · ' + FISH_LANTERNAS[ln + 1].preco + ' moedas</button></div>';
-  else html += '<p class="fish-mission-status">LANTERNA MÁXIMA — o Farol de Magnus acende o abismo.</p>';
+  else html += '<p class="fish-mission-status">LANTERNA MÁXIMA</p>';
   html += '</div>';
   el.innerHTML = html;
   var bL = document.getElementById("lojaLinhaBtn");
