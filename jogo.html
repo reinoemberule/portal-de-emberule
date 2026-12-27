@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v5.98</title>
+    <title>Joguinho de Emberule — Amostra v5.99</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -560,6 +560,62 @@
       .dama-info { font-size: 13.5px; line-height: 1.45; color: #d8c49a; margin: 10px 0 2px; min-height: 19px; }
       /* v5.72 — a linha discreta do PLACAR da dupla na tela da mesa */
       .dama-placar { font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .03em; color: #e8d5a8; margin: 0 0 8px; }
+      /* ---------- v5.99 — PAINEL DE PLACAR DE PRODUÇÃO + AVISO DE VEZ
+         (pedido do Rafael): o placar das mesas vira um PAINEL com
+         moldura de madeira e ouro, profundidade, brilho e números
+         grandes de jogo — nas MARGENS da tela (acima do canvas, sem
+         tirar um pixel da área de jogo). E a vez de jogar ganha um
+         selo VERDE pulsante FLUTUANDO sobre a borda de cima do
+         tabuleiro (também sem encolher o jogo), com a contagem de
+         tempo da jogada e a barrinha que esvazia ---------- */
+      .placar-painel {
+        margin: 0 auto 10px; max-width: 400px; padding: 9px 12px 10px;
+        background: linear-gradient(180deg, #6d4e21, #43300f 55%, #2e2008);
+        border: 1px solid #e8bb58; border-radius: 13px;
+        box-shadow: inset 0 1px 0 rgba(255,242,205,.55), inset 0 -10px 22px rgba(0,0,0,.5), inset 0 0 0 3px rgba(30,19,4,.55), 0 12px 26px rgba(0,0,0,.55);
+        color: #f3e6c8;
+      }
+      .pp-linha { display: flex; align-items: stretch; gap: 8px; }
+      .pp-linha + .pp-linha { margin-top: 7px; }
+      .pp-lado {
+        flex: 1 1 0; min-width: 0; padding: 5px 4px 6px; border-radius: 9px; text-align: center;
+        background: radial-gradient(120% 150% at 50% 0%, #3d2a10 0%, #201304 78%);
+        box-shadow: inset 0 2px 7px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,226,160,.22);
+      }
+      .pp-equipe { font-family: "Cinzel", serif; font-weight: 900; font-size: 12.5px; letter-spacing: .14em; color: #e8d5a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pp-nos .pp-equipe { color: #b9ec96; }
+      .pp-eles .pp-equipe { color: #ffb59d; }
+      .pp-num { font-family: "Cinzel", serif; font-weight: 900; font-size: 27px; line-height: 1.05; color: #ffd968; text-shadow: 0 2px 0 #7a5210, 0 3px 8px rgba(0,0,0,.65); }
+      .pp-meio { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+      .pp-rotulo { font-family: "Cinzel", serif; font-weight: 700; font-size: 8.5px; letter-spacing: .13em; color: #d9bd7f; text-align: center; line-height: 1.25; }
+      .pp-x { font-family: "Cinzel", serif; font-weight: 900; font-size: 17px; color: #e8bb58; text-shadow: 0 2px 5px rgba(0,0,0,.6); }
+      .pp-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+      .pp-chip {
+        display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 12px; border-radius: 999px;
+        background: radial-gradient(120% 150% at 50% 0%, #3d2a10 0%, #201304 78%);
+        box-shadow: inset 0 2px 7px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,226,160,.22);
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .03em; color: #e8d5a8;
+        max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .pp-chip b { font-size: 17px; color: #ffd968; text-shadow: 0 2px 0 #7a5210; }
+      .canvas-wrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; }
+      .vez-banner {
+        position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
+        display: flex; align-items: center; gap: 9px; white-space: nowrap; line-height: 1;
+        padding: 8px 13px; border-radius: 999px; pointer-events: none;
+        background: linear-gradient(180deg, #37a047, #1c5c26);
+        border: 2px solid #b9ec96; color: #efffdf;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 15px; letter-spacing: .07em;
+        box-shadow: 0 0 0 3px rgba(55,160,71,.35), 0 0 24px rgba(96,255,130,.55), 0 10px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.45);
+        animation: vezPulse 1s ease-in-out infinite;
+      }
+      @keyframes vezPulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.07); } }
+      .vez-banner .vez-tempo { background: rgba(0,0,0,.38); border-radius: 999px; padding: 3px 9px; font-size: 14.5px; min-width: 34px; text-align: center; }
+      .vez-banner .vez-bar { width: 70px; height: 7px; border-radius: 99px; background: rgba(0,0,0,.42); overflow: hidden; flex: none; }
+      .vez-banner .vez-bar i { display: block; height: 100%; background: #c9ff9e; border-radius: 99px; transition: width .3s linear; }
+      .vez-banner.urgente { background: linear-gradient(180deg, #c0452f, #7c1d10); border-color: #ffc4b0; box-shadow: 0 0 0 3px rgba(192,69,47,.4), 0 0 24px rgba(255,110,70,.65), 0 10px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4); }
+      .vez-banner.urgente .vez-bar i { background: #ffe1a3; }
+      @media (prefers-reduced-motion: reduce) { .vez-banner { animation: none; } }
       .dama-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
       .dama-btns .ghost-btn { width: auto; min-height: 44px; padding: 10px 20px; }
       /* ---------- v5.65 — CONVITE PRA DAMA: a lista de quem está online,
@@ -1895,7 +1951,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v5.98</span></div>
+        <div><span class="ver-badge">v5.99</span></div>
       </div>
     </div>
 
@@ -1958,8 +2014,11 @@
           </button>
         </div>
         <p id="damaStatus" class="dama-status"></p>
-        <p id="damaPlacar" class="dama-placar" style="display:none"></p>
-        <canvas id="damaCanvas" width="480" height="480" aria-label="Tabuleiro de dama da praça da encruzilhada"></canvas>
+        <div id="damaPlacar" class="placar-painel" style="display:none"></div>
+        <div class="canvas-wrap">
+          <canvas id="damaCanvas" width="480" height="480" aria-label="Tabuleiro de dama da praça da encruzilhada"></canvas>
+          <div class="vez-banner" id="damaVez" style="display:none"><span class="vez-txt">SUA VEZ!</span><span class="vez-tempo">30</span><span class="vez-bar"><i></i></span></div>
+        </div>
         <p id="damaInfo" class="dama-info"></p>
         <div class="dama-btns">
           <button class="ghost-btn" id="damaNovaBtn" style="display:none">Nova partida</button>
@@ -2017,8 +2076,11 @@
           </button>
         </div>
         <p id="trucoStatus" class="dama-status"></p>
-        <p id="trucoPlacar" class="dama-placar" style="display:none"></p>
-        <canvas id="trucoCanvas" width="480" height="540" aria-label="Mesa de truco da taverna"></canvas>
+        <div id="trucoPlacar" class="placar-painel" style="display:none"></div>
+        <div class="canvas-wrap">
+          <canvas id="trucoCanvas" width="480" height="540" aria-label="Mesa de truco da taverna"></canvas>
+          <div class="vez-banner" id="trucoVez" style="display:none"><span class="vez-txt">SUA VEZ!</span><span class="vez-tempo">30</span><span class="vez-bar"><i></i></span></div>
+        </div>
         <p id="trucoInfo" class="dama-info"></p>
         <div class="dama-btns">
           <button class="ghost-btn" id="trucoPedirBtn" style="display:none">Pedir truco</button>
@@ -2082,8 +2144,11 @@
           </button>
         </div>
         <p id="jgStatus" class="dama-status"></p>
-        <p id="jgPlacar" class="dama-placar" style="display:none"></p>
-        <canvas id="jgCanvas" width="480" height="480" aria-label="Mesa de jogo da taverna"></canvas>
+        <div id="jgPlacar" class="placar-painel" style="display:none"></div>
+        <div class="canvas-wrap">
+          <canvas id="jgCanvas" width="480" height="480" aria-label="Mesa de jogo da taverna"></canvas>
+          <div class="vez-banner" id="jgVez" style="display:none"><span class="vez-txt">SUA VEZ!</span><span class="vez-tempo">30</span><span class="vez-bar"><i></i></span></div>
+        </div>
         <p id="jgInfo" class="dama-info"></p>
         <div class="dama-btns" id="jgBtns"></div>
       </div>
@@ -10754,6 +10819,7 @@ function sentarNoBanco(it) {
   player.moving = false;
   initAudio(); talkSound();
   salaEnviarPos(false); /* a sala vê a pose nova (campo sentado no pacote de posição) */
+  if (typeof salaAgendarReanuncio === "function") salaAgendarReanuncio(); /* v5.99: a pose sentada se reanuncia — quem está em volta vê a pessoa NA CADEIRA na hora, sem ela precisar andar */
 }
 function levantarDoBanco() {
   if (!player.sit) return;
@@ -10782,6 +10848,7 @@ function levantarDoBanco() {
   }
   talkSound();
   salaEnviarPos(false);
+  if (typeof salaAgendarReanuncio === "function") salaAgendarReanuncio(); /* v5.99: idem pro levantar — a sala confirma a pose nova fora da janela do anti-flood */
 }
 
 /* v5.19 — DEITAR NA CAMA DAS CASAS (pedido do Rafael): a MESMA
@@ -12016,6 +12083,24 @@ function salaAddRemoto(j) {
     dourado: (typeof j.dourado === "number" && j.dourado > 0) ? Math.floor(j.dourado) : 0
   };
 }
+/* v5.99 — REANÚNCIO DA POSE (bug dos convites que o Rafael
+   pegou: aceitava o convite, o personagem sentava neste aparelho,
+   mas quem estava em volta NÃO via ele na cadeira — só aparecia
+   sentado depois de fechar a tela do jogo e ANDAR). A causa: o
+   pacote de posição do sentar é ÚNICO e pode cair no anti-flood
+   do relay (90ms) se o jogador mandou posição há pouco (andando
+   ou parando); depois disso, parado, o cliente NÃO manda mais
+   posição nenhuma — o estado sentado nunca chegava à sala. O
+   conserto: quem senta/levanta/deita reanuncia a pose ~280ms
+   depois (fora da janela do anti-flood), e o laço da sala (em
+   salaUpdate) reanuncia a pose de quem está sentado ou deitado
+   a cada ~1s, parado ou não — a sala converge sozinha */
+var salaReanuncioTimer = null;
+function salaAgendarReanuncio() {
+  if (salaReanuncioTimer) clearTimeout(salaReanuncioTimer);
+  salaReanuncioTimer = setTimeout(function () { salaReanuncioTimer = null; salaEnviarPos(false); }, 280);
+}
+var salaPoseT = 0;
 function salaEnviarPos(andando) {
   if (!sala.ws || sala.ws.readyState !== 1) return;
   try {
@@ -12490,6 +12575,16 @@ function salaUpdate(dt, now) {
     sala.ultimoLocal = locAtual;
     salaEnviarPos(player.moving);
     sala.estavaAndando = player.moving;
+    return;
+  }
+  /* v5.99: SENTADO ou DEITADO e parado, a pose se reanuncia a cada
+     ~1s — é a rede de segurança do bug dos convites: mesmo que o
+     pacote único do sentar se perca no anti-flood do relay, quem
+     está em volta me vê na cadeira em até um segundo, sem eu
+     precisar fechar a tela do jogo nem andar */
+  if ((player.sit || player.lie) && !player.moving && now - salaPoseT >= 1000) {
+    salaPoseT = now;
+    salaEnviarPos(false);
     return;
   }
   if (player.moving) {
@@ -13019,6 +13114,48 @@ function damaChaveDupla() {
    encerra por desistência se um levanta no meio, e recomeça
    quando um par novo senta — sempre pelas mãos de quem está na
    mesa (o cliente das Claras comanda o começo/recomeço) */
+/* ================================================================
+   v5.99 — O RELÓGIO DA VEZ DA DAMA + A JOGADA AUTOMÁTICA: 30s
+   por lance (a cadeia de capturas renova o relógio a cada salto);
+   estourou, o aparelho das CLARAS — que já comanda os começos —
+   faz o primeiro lance legal por quem parou, seguindo a cadeia
+   se houver. O selo SUA VEZ! com bip e contagem sai daqui.
+   ================================================================ */
+var damaVez = { sig: "", prazo: 0, bipou: false, ator: "" };
+function damaAuto() {
+  var guarda = 0;
+  while (dama.st === "jogando" && guarda++ < 12) {
+    var L = damaLances(), from = -1;
+    for (var sq = 0; sq < 64; sq++) { if (L.por[sq] && L.por[sq].length) { from = sq; break; } }
+    if (from < 0) return;
+    damaAplicarSalto(from, L.por[from][0]);
+    if (dama.lock < 0) return; /* sem cadeia pendente, a vez já passou */
+  }
+}
+function damaVezTick() {
+  var ator = dama.st === "jogando" ? dama.turno : "";
+  damaVez.ator = ator;
+  if (!ator) { damaVez.sig = ""; damaVez.prazo = 0; return; }
+  var sig = ator + "|" + dama.lock + "|" + damaEncode();
+  if (sig !== damaVez.sig) { damaVez.sig = sig; damaVez.prazo = performance.now() + JG_VEZ_TEMPO; damaVez.bipou = false; return; }
+  if (performance.now() >= damaVez.prazo && damaMeuLado() === "C") {
+    damaVez.prazo = performance.now() + JG_VEZ_TEMPO;
+    damaAuto();
+    if (ator !== damaMeuLado()) showToast("O tempo acabou — jogada automática na dama.", 2600);
+  }
+}
+function damaVezBanner() {
+  var el = document.getElementById("damaVez"); if (!el) return;
+  var meu = damaMeuLado();
+  if (!meu || damaVez.ator !== meu || !damaVez.prazo) { el.style.display = "none"; return; }
+  if (!damaVez.bipou) { damaVez.bipou = true; vezBip(); }
+  var restaMs = Math.max(0, damaVez.prazo - performance.now());
+  var resta = Math.ceil(restaMs / 1000);
+  el.style.display = "";
+  el.classList.toggle("urgente", resta <= 5);
+  var t = el.querySelector(".vez-tempo"); if (t) t.textContent = resta;
+  var bar = el.querySelector(".vez-bar i"); if (bar) bar.style.width = Math.max(0, Math.min(100, restaMs / JG_VEZ_TEMPO * 100)) + "%";
+}
 function damaTick() {
   var ocC = damaOcupante("C"), ocE = damaOcupante("E");
   var par = (ocC || "-") + "|" + (ocE || "-");
@@ -13059,6 +13196,7 @@ function damaTick() {
     if (!damaPlacarDesde) damaPlacarDesde = performance.now();
     else if (performance.now() - damaPlacarDesde > 2500) { dama.placarC = 0; dama.placarE = 0; dama.parPlacar = ""; damaPlacarDesde = 0; }
   } else damaPlacarDesde = 0;
+  damaVezTick(); /* v5.99: o relógio da vez (contagem + jogada automática) */
   if (damaOpen) drawDama();
 }
 function damaComecar() {
@@ -13129,13 +13267,15 @@ function drawDama() {
   var st = document.getElementById("damaStatus"), info = document.getElementById("damaInfo");
   var nomeC = damaNome("C"), nomeE = damaNome("E");
   if (dama.st === "espera") st.textContent = "Aguardando dois jogadores";
-  else if (dama.st === "fim") st.textContent = dama.win === "D" ? "Partida empatada" : "Vitória das " + (dama.win === "C" ? "Claras" : "Escuras") + (dama.desist ? " por desistência" : "") + "!";
+  else if (dama.st === "fim") st.textContent = dama.win === "D" ? "Partida empatada" : (meu ? ((dama.win === meu ? "Vitória de NÓS!" : "ELES venceram a partida!") + (dama.desist ? " (por desistência)" : "")) : ("Vitória das " + (dama.win === "C" ? "Claras" : "Escuras") + (dama.desist ? " por desistência" : "") + "!"));
   else if (!meu) st.textContent = "Partida ao vivo — vez das " + (dama.turno === "C" ? "Claras" : "Escuras");
-  else st.textContent = dama.turno === meu ? "Sua vez, " + (meu === "C" ? "Claras" : "Escuras") + "!" : "Vez das " + (dama.turno === "C" ? "Claras" : "Escuras") + "…";
+  else st.textContent = dama.turno === meu ? "Sua vez, " + (meu === "C" ? "Claras" : "Escuras") + "!" : "Vez deles…";
   var capC = 0, capE = 0;
   dama.board.forEach(function (v) { if (v === 3 || v === 4) capC++; if (v === 1 || v === 2) capE++; });
-  info.textContent = "Claras: " + nomeC + " · Escuras: " + nomeE +
-    (dama.st === "jogando" ? " · capturas: " + capC + " × " + capE : "") +
+  /* v5.99: pra quem joga, os lados se leem NÓS e ELES (com a cor
+     das peças entre parênteses); o espectador vê os nomes */
+  info.textContent = (meu ? ((meu === "C" ? "Nós (Claras)" : "Nós (Escuras)") + " · " + (meu === "C" ? "Eles (Escuras)" : "Eles (Claras)")) : ("Claras: " + nomeC + " · Escuras: " + nomeE)) +
+    (dama.st === "jogando" ? " · capturas: " + (meu === "E" ? capE : capC) + " × " + (meu === "E" ? capC : capE) : "") +
     (!meu && dama.st !== "fim" ? " · você está assistindo" : "") +
     (dama.st === "jogando" && meu && dama.turno === meu && L && L.captura ? " · captura obrigatória!" : "") +
     (dama.lock >= 0 && dama.st === "jogando" ? " · a cadeia continua!" : "");
@@ -13143,14 +13283,21 @@ function drawDama() {
      as vitórias de cada um nesta mesa, quem está nas Claras
      primeiro; só aparece com os DOIS bancos ocupados (partida
      rolando ou fim com a dupla ainda sentada) */
+  /* v5.99 — o PLACAR da dama no painel emoldurado da margem:
+     vitórias da dupla nesta mesa, NÓS × ELES pra quem joga */
   var pl = document.getElementById("damaPlacar");
   if (pl) {
     var atC = damaAt("C"), atE = damaAt("E");
     if (atC && atE) {
       pl.style.display = "";
-      pl.textContent = atC + "  " + dama.placarC + " × " + dama.placarE + "  " + atE;
-    } else { pl.style.display = "none"; pl.textContent = ""; }
+      if (meu) {
+        pl.innerHTML = '<div class="pp-linha"><span class="pp-lado pp-nos"><span class="pp-equipe">NÓS</span><span class="pp-num">' + (meu === "C" ? dama.placarC : dama.placarE) + '</span></span><span class="pp-meio"><span class="pp-rotulo">Vitórias na mesa</span><span class="pp-x">×</span></span><span class="pp-lado pp-eles"><span class="pp-num">' + (meu === "C" ? dama.placarE : dama.placarC) + '</span><span class="pp-equipe">ELES</span></span></div>';
+      } else {
+        pl.innerHTML = '<div class="pp-linha"><span class="pp-lado pp-nos"><span class="pp-equipe">' + escHtml(atC) + '</span><span class="pp-num">' + dama.placarC + '</span></span><span class="pp-meio"><span class="pp-rotulo">Vitórias na mesa</span><span class="pp-x">×</span></span><span class="pp-lado pp-eles"><span class="pp-num">' + dama.placarE + '</span><span class="pp-equipe">' + escHtml(atE) + '</span></span></div>';
+      }
+    } else { pl.style.display = "none"; pl.innerHTML = ""; }
   }
+  damaVezBanner(); /* v5.99: o selo SUA VEZ! com bip e contagem */
   document.getElementById("damaNovaBtn").style.display = (dama.st === "fim" && meu) ? "" : "none";
   document.getElementById("damaLevantarBtn").style.display = player.sit ? "" : "none";
 }
@@ -14133,20 +14280,26 @@ function trucoNovaMao(primeira) {
   truco.turno = truco.mao; truco.liderVaza = truco.mao; truco.fase = "c";
   trucoBroadcast();
 }
-function trucoJogarCarta(id) {
-  var meu = trucoMeuLugar(); if (!meu) return;
-  if (truco.st !== "jogando" || truco.fase !== "c" || truco.turno !== meu) return;
-  var mao = truco.maos[meu] || [];
-  var ix = mao.indexOf(id); if (ix < 0) return;
+/* v5.99: jogar carta POR ASSENTO — a jogada automática do relógio
+   da vez joga a carta de quem parou pelo mesmo caminho do toque */
+function trucoJogarCartaDe(lugar, id) {
+  if (truco.st !== "jogando" || truco.fase !== "c" || truco.turno !== lugar) return false;
+  var mao = truco.maos[lugar] || [];
+  var ix = mao.indexOf(id); if (ix < 0) return false;
   mao.splice(ix, 1);
-  truco.mesa[meu] = id;
-  trucoMaoSel = -1;
+  truco.mesa[lugar] = id;
+  if (lugar === trucoMeuLugar()) trucoMaoSel = -1;
   pluck(500 + Math.random() * 80, 0.06, 0.1, "triangle");
   var ativos = trucoAtivos();
   var faltam = ativos.filter(function (l) { return !(l in truco.mesa); });
   if (!faltam.length) truco.fase = "v"; /* vaza completa: a pausa mostra as cartas e quem fecha é o vencedor (ver trucoTick) */
-  else truco.turno = trucoProximo(meu, faltam);
+  else truco.turno = trucoProximo(lugar, faltam);
   trucoBroadcast();
+  return true;
+}
+function trucoJogarCarta(id) {
+  var meu = trucoMeuLugar(); if (!meu) return;
+  trucoJogarCartaDe(meu, id);
 }
 function trucoVencedorDaMao() {
   var v = truco.vazas, a = 0, b = 0, i;
@@ -14221,9 +14374,10 @@ function trucoPedir() {
   trucoBroadcast();
   pluck(740, 0.12, 0.14, "square"); setTimeout(function () { pluck(988, 0.14, 0.14, "square"); }, 120);
 }
-function trucoResponder(resp) {
-  var meu = trucoMeuLugar(); if (!meu) return;
-  if (truco.st !== "jogando" || truco.fase !== "p" || trucoResponderLugar() !== meu) return;
+/* v5.99: responder POR ASSENTO — a jogada automática do relógio
+   responde pelo assento parado pelo mesmo caminho dos botões */
+function trucoResponderDe(lugar, resp) {
+  if (truco.st !== "jogando" || truco.fase !== "p" || trucoResponderLugar() !== lugar) return false;
   if (resp === "aceitar") {
     truco.valorIdx = truco.pendIdx;
     truco.ultimoTruco = trucoTimeDe(truco.pendente);
@@ -14243,12 +14397,65 @@ function trucoResponder(resp) {
     trucoEncerrarMao(venc); /* quem pediu leva a mão pelo valor ANTIGO */
     pluck(392, 0.14, 0.12, "triangle");
   } else if (resp === "retrucar") {
-    if (truco.pendIdx >= 4) return;
+    if (truco.pendIdx >= 4) return false;
     truco.pendIdx++;
-    truco.pendente = meu; /* o pedido inverte: agora é a OUTRA dupla que responde */
+    truco.pendente = lugar; /* o pedido inverte: agora é a OUTRA dupla que responde */
     trucoBroadcast();
     pluck(740, 0.12, 0.14, "square"); setTimeout(function () { pluck(1108, 0.14, 0.14, "square"); }, 120);
   }
+  return true;
+}
+function trucoResponder(resp) {
+  var meu = trucoMeuLugar(); if (!meu) return;
+  trucoResponderDe(meu, resp);
+}
+/* ================================================================
+   v5.99 — O RELÓGIO DA VEZ DO TRUCO + A JOGADA AUTOMÁTICA: 30s
+   pra jogar a carta (ou responder ao pedido); estourou, o DONO
+   da partida joga a carta mais fraca da mão de quem parou — e,
+   com truco pedido, ACEITA por ele, pra mão continuar andando.
+   O selo SUA VEZ! com bip e contagem sai daqui pro drawTruco.
+   ================================================================ */
+var trucoVez = { sig: "", prazo: 0, bipou: false, ator: "" };
+function trucoVezAtor() {
+  if (truco.st !== "jogando") return "";
+  if (truco.fase === "c") return truco.turno || "";
+  if (truco.fase === "p") return trucoResponderLugar();
+  return "";
+}
+function trucoAuto() {
+  var ator = trucoVezAtor();
+  if (!ator) return;
+  if (truco.fase === "p") { trucoResponderDe(ator, "aceitar"); return; }
+  var mao = truco.maos[ator] || [];
+  if (!mao.length) return;
+  var pior = mao[0], piorV = 1e9;
+  mao.forEach(function (id) { var v = trucoCartaValor(id); if (v < piorV) { piorV = v; pior = id; } });
+  trucoJogarCartaDe(ator, pior);
+}
+function trucoVezTick() {
+  var ator = trucoVezAtor();
+  trucoVez.ator = ator;
+  if (!ator) { trucoVez.sig = ""; trucoVez.prazo = 0; return; }
+  var sig = ator + "|" + truco.fase + "|" + truco.v;
+  if (sig !== trucoVez.sig) { trucoVez.sig = sig; trucoVez.prazo = performance.now() + JG_VEZ_TEMPO; trucoVez.bipou = false; return; }
+  if (performance.now() >= trucoVez.prazo && trucoEuSouODono()) {
+    trucoVez.prazo = performance.now() + JG_VEZ_TEMPO;
+    trucoAuto();
+    if (ator !== trucoMeuLugar()) showToast("O tempo acabou — jogada automática na mesa de truco.", 2600);
+  }
+}
+function trucoVezBanner() {
+  var el = document.getElementById("trucoVez"); if (!el) return;
+  var meu = trucoMeuLugar();
+  if (!meu || trucoVez.ator !== meu || !trucoVez.prazo) { el.style.display = "none"; return; }
+  if (!trucoVez.bipou) { trucoVez.bipou = true; vezBip(); }
+  var restaMs = Math.max(0, trucoVez.prazo - performance.now());
+  var resta = Math.ceil(restaMs / 1000);
+  el.style.display = "";
+  el.classList.toggle("urgente", resta <= 5);
+  var t = el.querySelector(".vez-tempo"); if (t) t.textContent = resta;
+  var bar = el.querySelector(".vez-bar i"); if (bar) bar.style.width = Math.max(0, Math.min(100, restaMs / JG_VEZ_TEMPO * 100)) + "%";
 }
 /* --- o coração da mesa (batida lenta, como o da dama) --- */
 function trucoTick() {
@@ -14299,6 +14506,7 @@ function trucoTick() {
      INICIAR PARTIDA na tela da mesa (com 2 ou 4 sentados), apertado
      por qualquer jogador sentado: é ele quem dá as cartas, e a
      mesa abre sozinha na tela de todos os sentados */
+  trucoVezTick(); /* v5.99: o relógio da vez (contagem + jogada automática) */
   if (trucoOpen) drawTruco();
 }
 /* --- o desenho das cartas (vale pra tela da mesa e pras miniaturas no tampo da taverna) --- */
@@ -14391,7 +14599,11 @@ function drawTruco() {
   if (truco.fase === "p" && truco.pendente) {
     c.fillStyle = "rgba(163,51,39,.92)"; rr(c, CX - 92, CY - 86, 184, 34, 9); c.fill();
     c.fillStyle = "#ffe9b0"; c.font = "900 19px Cinzel, serif"; c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText(TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + "  DE " + trucoNome(truco.pendente).toUpperCase(), CX, CY - 68);
+    /* v5.99: o pedido se lê por EQUIPE pra quem joga (menos texto) */
+    var pedTxt = TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)];
+    if (meu) pedTxt += truco.pendente === meu ? " — VOCÊ PEDIU" : (trucoTimeDe(truco.pendente) === trucoTimeDe(meu) ? " — SEU PARCEIRO PEDIU" : " — ELES PEDIRAM");
+    else pedTxt += "  DE " + trucoNome(truco.pendente).toUpperCase();
+    c.fillText(pedTxt, CX, CY - 68);
   }
   /* os assentos ao redor */
   TRUCO_ORDEM.forEach(function (lugar) {
@@ -14412,11 +14624,15 @@ function drawTruco() {
     }
     c.font = "700 12.5px Spectral, serif"; c.textAlign = "center"; c.textBaseline = "middle";
     c.fillStyle = lugar === meu ? "#f5d78a" : (ocup ? "#f3e6c8" : "rgba(243,230,200,.45)");
-    var nomeCurto = trucoNome(lugar);
-    if (nomeCurto.length > 18) nomeCurto = nomeCurto.slice(0, 17) + "…";
+    /* v5.99: pra quem joga, os assentos se leem por EQUIPE — VOCÊ,
+       PARCEIRO, ELES — e a faixa de baixo marca NÓS ou ELES; o
+       espectador continua vendo os nomes e as duplas A/B */
+    var nomeCurto;
+    if (meu) nomeCurto = lugar === meu ? "VOCÊ" : (trucoTimeDe(lugar) === trucoTimeDe(meu) ? "PARCEIRO" : "ELES");
+    else { nomeCurto = trucoNome(lugar); if (nomeCurto.length > 18) nomeCurto = nomeCurto.slice(0, 17) + "…"; }
     c.fillText(nomeCurto, p.x, p.y + 24);
     c.font = "600 10px Spectral, serif"; c.fillStyle = trucoTimeDe(lugar) === "A" ? "#7ec8f7" : "#f79d7e";
-    c.fillText(lugar === meu ? "VOCÊ · DUPLA " + trucoTimeDe(lugar) : "DUPLA " + trucoTimeDe(lugar), p.x, p.y + 38);
+    c.fillText(meu ? (trucoTimeDe(lugar) === trucoTimeDe(meu) ? "NÓS" : "ELES") : ("DUPLA " + trucoTimeDe(lugar)), p.x, p.y + 38);
     c.textBaseline = "alphabetic";
   });
   /* a minha mão, embaixo: cartas grandes e tocáveis */
@@ -14448,22 +14664,46 @@ function drawTruco() {
     else if (trucoMesaPronta()) st.textContent = "Na mesa: " + nomesLobby.join(" · ") + (meu ? " — toque em INICIAR PARTIDA!" : " — um dos jogadores inicia a partida.");
     else st.textContent = "Na mesa: " + nomesLobby.join(" · ") + " — o truco começa com 2 ou 4 sentados.";
   }
-  else if (truco.st === "fim") st.textContent = "Vitória da dupla " + truco.win + " (" + trucoDuplaNomes(truco.win) + ")" + (truco.desist ? " por desistência" : "") + "!";
-  else if (truco.fase === "p") st.textContent = truco.pendente === meu ? "Você pediu " + TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + " — aguardando a resposta…" : (resp === meu ? "Pediram " + TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + " pra você: aceitar, correr ou retrucar?" : TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)] + " de " + trucoNome(truco.pendente) + " — " + trucoNome(resp) + " decide…");
+  else if (truco.st === "fim") st.textContent = meu ? ((truco.win === trucoTimeDe(meu) ? "Vitória de NÓS!" : "ELES venceram a partida!") + (truco.desist ? " (por desistência)" : "")) : ("Vitória da dupla " + truco.win + " (" + trucoDuplaNomes(truco.win) + ")" + (truco.desist ? " por desistência" : "") + "!");
+  else if (truco.fase === "p") {
+    var pedN = TRUCO_PEDIR_NOME[Math.min(3, truco.pendIdx - 1)];
+    if (!meu) st.textContent = pedN + " de " + trucoNome(truco.pendente) + " — " + trucoNome(resp) + " decide…";
+    else if (truco.pendente === meu) st.textContent = "Você pediu " + pedN + " — aguardando a resposta…";
+    else if (resp === meu) st.textContent = "Pediram " + pedN + " pra você: aceitar, correr ou retrucar?";
+    else st.textContent = trucoTimeDe(truco.pendente) === trucoTimeDe(meu) ? "Seu parceiro pediu " + pedN + " — ELES decidem…" : "ELES pediram " + pedN + " — seu parceiro decide…";
+  }
   else if (truco.fase === "v") st.textContent = "Vaza completa…";
-  else if (truco.fase === "m") st.textContent = truco.maoVenc ? "A dupla " + truco.maoVenc + " (" + trucoDuplaNomes(truco.maoVenc) + ") levou a mão! +" + TRUCO_VALORES[truco.valorIdx] + " pontos" : "Mão empatada — ninguém pontua";
+  else if (truco.fase === "m") st.textContent = truco.maoVenc ? (meu ? ((truco.maoVenc === trucoTimeDe(meu) ? "NÓS levamos" : "ELES levaram") + " a mão! +" + TRUCO_VALORES[truco.valorIdx] + " pontos") : ("A dupla " + truco.maoVenc + " (" + trucoDuplaNomes(truco.maoVenc) + ") levou a mão! +" + TRUCO_VALORES[truco.valorIdx] + " pontos")) : "Mão empatada — ninguém pontua";
   else if (!meu) st.textContent = "Partida ao vivo — vez de " + trucoNome(truco.turno);
-  else st.textContent = truco.turno === meu ? "Sua vez — toque numa carta pra jogar" : "Vez de " + trucoNome(truco.turno) + "…";
+  else st.textContent = truco.turno === meu ? "Sua vez — toque numa carta pra jogar" : (trucoTimeDe(truco.turno) === trucoTimeDe(meu) ? "Vez do seu parceiro…" : "Vez deles…");
   var viraTxt = truco.vira >= 0 ? " · Vira: " + trucoCartaNome(truco.vira) + " · Manilha: " + TRUCO_RANKS[(trucoViraRank() + 1) % 10] : "";
-  info.textContent = "Dupla A (" + trucoDuplaNomes("A") + "): " + truco.pontosA + " pts · Dupla B (" + trucoDuplaNomes("B") + "): " + truco.pontosB + " pts" +
-    (truco.st === "jogando" ? " · valendo " + TRUCO_VALORES[truco.valorIdx] + viraTxt : "") +
-    (!meu && truco.st !== "fim" ? " · você está assistindo" : "");
+  if (meu) {
+    var meuT = trucoTimeDe(meu);
+    info.textContent = "Nós: " + (meuT === "A" ? truco.pontosA : truco.pontosB) + " pts · Eles: " + (meuT === "A" ? truco.pontosB : truco.pontosA) + " pts" +
+      (truco.st === "jogando" ? " · valendo " + TRUCO_VALORES[truco.valorIdx] + viraTxt : "");
+  } else {
+    info.textContent = "Dupla A (" + trucoDuplaNomes("A") + "): " + truco.pontosA + " pts · Dupla B (" + trucoDuplaNomes("B") + "): " + truco.pontosB + " pts" +
+      (truco.st === "jogando" ? " · valendo " + TRUCO_VALORES[truco.valorIdx] + viraTxt : "") +
+      (truco.st !== "fim" ? " · você está assistindo" : "");
+  }
+  /* v5.99 — O PAINEL DO TRUCO: moldura de madeira e ouro na
+     margem de cima da tela (o feltro não encolhe um pixel), com
+     os TENTOS DA MÃO em destaque e, embaixo, as PARTIDAS — lidos
+     por EQUIPE (NÓS × ELES) pra quem está jogando */
   var pl = document.getElementById("trucoPlacar");
   if (pl) {
     var atsA = trucoDuplaAts("A"), atsB = trucoDuplaAts("B");
-    if (atsA && atsB) { pl.style.display = ""; pl.textContent = atsA + "  " + truco.placarA + " × " + truco.placarB + "  " + atsB; }
-    else { pl.style.display = "none"; pl.textContent = ""; }
+    if (atsA && atsB) {
+      pl.style.display = "";
+      var eqE, eqD, tE, tD, pE, pD;
+      if (meu) { var mt3 = trucoTimeDe(meu); eqE = "NÓS"; eqD = "ELES"; tE = mt3 === "A" ? truco.pontosA : truco.pontosB; tD = mt3 === "A" ? truco.pontosB : truco.pontosA; pE = mt3 === "A" ? truco.placarA : truco.placarB; pD = mt3 === "A" ? truco.placarB : truco.placarA; }
+      else { eqE = "DUPLA A"; eqD = "DUPLA B"; tE = truco.pontosA; tD = truco.pontosB; pE = truco.placarA; pD = truco.placarB; }
+      pl.innerHTML = '<div class="pp-linha"><span class="pp-lado pp-nos"><span class="pp-equipe">' + eqE + '</span><span class="pp-num">' + tE + '</span></span><span class="pp-meio"><span class="pp-rotulo">Tentos da mão</span><span class="pp-x">×</span></span><span class="pp-lado pp-eles"><span class="pp-num">' + tD + '</span><span class="pp-equipe">' + eqD + '</span></span></div>' +
+        '<div class="pp-linha pp-linha2"><span class="pp-lado pp-nos"><span class="pp-equipe">' + eqE + '</span><span class="pp-num">' + pE + '</span></span><span class="pp-meio"><span class="pp-rotulo">Partidas</span><span class="pp-x">×</span></span><span class="pp-lado pp-eles"><span class="pp-num">' + pD + '</span><span class="pp-equipe">' + eqD + '</span></span></div>';
+    }
+    else { pl.style.display = "none"; pl.innerHTML = ""; }
   }
+  trucoVezBanner(); /* v5.99: o selo SUA VEZ! com bip e contagem */
   var pedirBtn = document.getElementById("trucoPedirBtn");
   pedirBtn.style.display = trucoPossoPedir() ? "" : "none";
   if (trucoPossoPedir()) pedirBtn.textContent = "Pedir " + TRUCO_PEDIR_NOME[truco.valorIdx] + " (vale " + TRUCO_VALORES[truco.valorIdx + 1] + ")";
@@ -14937,6 +15177,147 @@ function jgEnviarEvento(gid, obj) {
   try { salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify(obj) }); } catch (e) {}
 }
 
+/* ================================================================
+   v5.99 — O BUG DO DOMINÓ TRAVADO (relato do Rafael: "acabou o
+   comprimento da mesa, jogo a pedra, ela volta pra minha mão e
+   fica nesse looping sem dar a vez pro próximo"). A causa NÃO era
+   a mesa: era o TAMANHO DO ESTADO. O relay da sala CORTA o campo
+   `dados` de qualquer ação em 512 caracteres (dadosValido, no
+   worker: v.slice(0, 512)). O estado do dominó em JSON cresce com
+   a CADEIA — cada pedra na mesa soma ~21 caracteres — e passava de
+   512 com umas 7-8 pedras na mesa (com 4 jogadores, umas 4). Daí
+   pra frente TODO broadcast saía truncado no meio do JSON, o
+   aparelho dos outros descartava o estado inteiro no JSON.parse
+   (jgAplicar volta em silêncio), a jogada nunca chegava — e o
+   coração da autoridade (que guardava o estado ANTERIOR à jogada,
+   ainda curto e válido) sobrescrevia a tela de quem jogou: a pedra
+   voltava pra mão, a vez voltava pra ele, e o ciclo recomeçava.
+   O XADREZ vivia no limite (~500 caracteres) e os DARDOS passavam
+   longe (até ~860 com 4 jogadores e 3 lances); o MENTIROSO podia
+   estourar na revelação com 4 jogadores.
+   O conserto, no mesmo espírito do trucoEncode/da dama: os jogos
+   grandes ganham um CODEC COMPACTO pro `dados` — o estado viaja
+   como uma string curta codificada (JG_ENCODE na saída do
+   jgBroadcast, JG_DECODE na entrada do jgAplicar) e o pior caso de
+   cada um fica bem abaixo dos 512: dominó ~350, xadrez ~300,
+   dardos ~400, mentiroso ~250. Estado antigo (objeto JSON de um
+   aparelho desatualizado) segue valendo: só decodifica quem
+   recebe STRING.
+   ================================================================ */
+var JG_ENCODE = {}, JG_DECODE = {};
+var JG_B36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+function jgTileChar(n) { return JG_B36[n] || "0"; }
+function jgCharTile(ch) { return JG_B36.indexOf(ch); }
+function jgEscTxt(s) { return String(s == null ? "" : s).replace(/%/g, "%25").replace(/\|/g, "%7C").replace(/,/g, "%2C").replace(/;/g, "%3B").replace(/=/g, "%3D"); }
+function jgUnescTxt(s) { return String(s == null ? "" : s).replace(/%3D/g, "=").replace(/%3B/g, ";").replace(/%2C/g, ",").replace(/%7C/g, "|").replace(/%25/g, "%"); }
+function escHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+/* ================================================================
+   v5.99 — A VEZ DE JOGAR EM DESTAQUE + O RELÓGIO DA JOGADA
+   (pedido do Rafael): quando a vez é do jogador, a tela mostra o
+   selo verde pulsante SUA VEZ! com a CONTAGEM (30s) e um BIP; se
+   o tempo acabar sem jogada, o SISTEMA joga sozinho uma
+   peça/carta válida por ele (JG_AUTO de cada jogo, executado pelo
+   aparelho da AUTORIDADE da partida) e a vez anda — partida
+   nenhuma trava mais na vez de quem distraiu. O relógio é local
+   de cada aparelho (a assinatura turno+fase+versão zera a cada
+   ação); quem executa a jogada automática é só a autoridade, pra
+   não duplicar.
+   ================================================================ */
+var JG_VEZ_TEMPO = 30000;
+var jgVez = {};   /* gid -> { sig, prazo, bipou, ator } */
+var JG_AUTO = {}; /* gid -> function(lugar): faz UMA jogada válida pelo assento da vez */
+function vezBip() {
+  pluck(1175, 0.09, 0.13, "square");
+  setTimeout(function () { pluck(1568, 0.12, 0.13, "square"); }, 105);
+}
+/* quem precisa AGIR agora neste jogo (assento), ou "" se a mesa
+   está numa pausa que se resolve sozinha (fim de rodada, revelação) */
+function jgVezAtor(gid) {
+  var s = JG[gid];
+  if (!s || s.st !== "jogando" || !s.dados) return "";
+  if (gid === "domino" || gid === "mentiroso") return s.fase ? "" : (s.turno || "");
+  if (gid === "xadrez") return s.turno || "";
+  if (gid === "gamao") return (s.fase === "rolar" || s.fase === "mover") ? (s.turno || "") : "";
+  return ""; /* queda de braço é em tempo real; dardos tem relógio próprio */
+}
+function jgVezTick(gid) {
+  var s = JG[gid];
+  var vz = jgVez[gid] || (jgVez[gid] = { sig: "", prazo: 0, bipou: false, ator: "" });
+  var ator = jgVezAtor(gid);
+  vz.ator = ator;
+  if (!ator) { vz.sig = ""; vz.prazo = 0; return; }
+  var sig = ator + "|" + s.fase + "|" + s.v;
+  if (sig !== vz.sig) { vz.sig = sig; vz.prazo = performance.now() + JG_VEZ_TEMPO; vz.bipou = false; return; }
+  if (performance.now() >= vz.prazo && jgEuAutoridade(gid) && JG_AUTO[gid]) {
+    vz.prazo = performance.now() + JG_VEZ_TEMPO; /* segura o relógio até o estado novo voltar */
+    JG_AUTO[gid](ator);
+    if (ator !== jgMeuLugar(gid)) showToast("O tempo acabou — o jogo andou sozinho na mesa de " + JGAMES[gid].nome.toLowerCase() + ".", 2600);
+  }
+}
+/* o selo SUA VEZ! sobre o tabuleiro: aparece só na MINHA vez, com
+   o bip na chegada, os segundos restantes e a barrinha esvaziando */
+function jgVezBanner(gid) {
+  var el = document.getElementById("jgVez"); if (!el) return;
+  var vz = jgVez[gid];
+  var meu = gid === "dardos" ? null : jgMeuLugar(gid);
+  var minhaVez = !!vz && ((gid === "dardos") ? (vz.ator && vz.ator === drdMeuAt()) : (vz.ator && meu && vz.ator === meu));
+  if (!minhaVez || !vz.prazo) { el.style.display = "none"; return; }
+  if (!vz.bipou) { vz.bipou = true; vezBip(); }
+  var restaMs = Math.max(0, vz.prazo - performance.now());
+  var resta = Math.ceil(restaMs / 1000);
+  el.style.display = "";
+  el.classList.toggle("urgente", resta <= 5);
+  var t = el.querySelector(".vez-tempo"); if (t) t.textContent = resta;
+  var bar = el.querySelector(".vez-bar i"); if (bar) bar.style.width = Math.max(0, Math.min(100, restaMs / JG_VEZ_TEMPO * 100)) + "%";
+}
+/* v5.99 — EQUIPES NÓS/ELES (pedido do Rafael: menos texto): nos
+   jogos de confronto direto (dois lados), a identificação vira
+   NÓS (o meu lado) e ELES (o outro) — no 1×1 e no 2×2. Nos jogos
+   de vários jogadores individuais (dardos; dominó e mentiroso
+   com 3-4), cada um segue com o próprio nome */
+function jgEquipes(gid) {
+  var s = JG[gid];
+  if (JGAMES[gid].seats.length === 2) return true;
+  return !!(s.ativos && s.ativos.length === 2);
+}
+function jgNomeLado(gid, lugar) {
+  if (!lugar) return "";
+  if (lugar === jgMeuLugar(gid)) return "Você";
+  if (jgEquipes(gid)) return "Eles";
+  return jgNome(gid, lugar);
+}
+function jgQuemVenceu(gid) {
+  var s = JG[gid];
+  if (!s.win) return "";
+  if (s.win === jgMeuLugar(gid)) return "Você venceu";
+  if (jgEquipes(gid)) return "Eles venceram";
+  return jgNome(gid, s.win) + " venceu";
+}
+/* o HTML do painel de placar (moldura .placar-painel): dois lados
+   vira NÓS × ELES; vários jogadores viram fichas com nome e número */
+function jgPlacarHTML(gid) {
+  var s = JG[gid];
+  if (gid === "dardos") {
+    var d = s.dados;
+    if (!d || !d.placarDono) return "";
+    var ks = Object.keys(d.placarDono);
+    if (!ks.length) return "";
+    return '<div class="pp-chips">' + ks.map(function (at) { return '<span class="pp-chip">' + escHtml(drdNomeDe(at)) + ' <b>' + (d.placarDono[at] || 0) + '</b></span>'; }).join("") + '</div>';
+  }
+  if (!s.par) return "";
+  var ats = s.par.split("|");
+  var meuAt = jgMeuAt();
+  if (jgEquipes(gid) && meuAt && ats.length === 2 && ats.indexOf(meuAt) >= 0) {
+    var outroAt = ats[0] === meuAt ? ats[1] : ats[0];
+    return '<div class="pp-linha">'
+      + '<div class="pp-lado pp-nos"><div class="pp-equipe">NÓS</div><div class="pp-num">' + (s.placar[meuAt] || 0) + '</div></div>'
+      + '<div class="pp-meio"><div class="pp-rotulo">PLACAR DA MESA</div><div class="pp-x">×</div></div>'
+      + '<div class="pp-lado pp-eles"><div class="pp-equipe">ELES</div><div class="pp-num">' + (s.placar[outroAt] || 0) + '</div></div></div>';
+  }
+  return '<div class="pp-chips">' + ats.map(function (at) { return '<span class="pp-chip">' + escHtml(at) + ' <b>' + (s.placar[at] || 0) + '</b></span>'; }).join("") + '</div>';
+}
+
 function jgEstadoNovo() {
   return { v: 0, st: "espera", win: "", desist: false, par: "", placar: {}, ativos: [], turno: "", fase: "", faseT: 0, dados: null, dono: "" };
 }
@@ -15052,7 +15433,7 @@ function jgBroadcast(gid) {
        vai EMBUTIDA no JSON (campo "v"), porque o relay não
        repassa o campo tv: é a versão de dentro do dados que faz
        o estado valer no outro aparelho */
-    salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify({ v: s.v, st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: s.dados, dono: s.dono || "" }), tv: s.v });
+    salaEnviarAcao({ t: "acao", acao: jgWire(gid), dados: JSON.stringify({ v: s.v, st: s.st, win: s.win, desist: s.desist, par: s.par, placar: s.placar, ativos: s.ativos, turno: s.turno, fase: s.fase, faseT: s.faseT, dados: (JG_ENCODE[gid] && s.dados) ? JG_ENCODE[gid](s.dados) : s.dados, dono: s.dono || "" }), tv: s.v }); /* v5.99: os jogos grandes (dominó, xadrez, dardos, mentiroso) mandam o `dados` pelo CODEC COMPACTO — o JSON cru passava dos 512 caracteres que o relay corta, e o estado truncado era descartado em silêncio do outro lado (a pedra do dominó "voltava pra mão") */
   } catch (e) {}
   if (jgOpen && jgAtual === gid) jgDesenhar();
 }
@@ -15079,6 +15460,10 @@ function jgAplicar(gid, dados, tv) {
   s.v = tv; s.st = d.st; s.win = d.win; s.desist = !!d.desist; s.par = d.par || "";
   s.placar = d.placar || {}; s.ativos = d.ativos || []; s.turno = d.turno || "";
   s.fase = d.fase || ""; s.faseT = d.faseT || 0; s.dados = d.dados; s.dono = d.dono || "";
+  /* v5.99: o `dados` dos jogos grandes chega como STRING do codec
+     compacto — decodifica de volta pro objeto do jogo. Objeto
+     pronto (aparelho desatualizado) passa direto */
+  if (JG_DECODE[gid] && typeof s.dados === "string") { var decJG = JG_DECODE[gid](s.dados, s); if (decJG) s.dados = decJG; }
   /* v5.97: a partida começou (alguém apertou INICIAR no lobby) — a
      tela ABRE SOZINHA pra quem está na partida e ainda não abriu:
      era a falta disso que fazia o tabuleiro aparecer pra um
@@ -15193,6 +15578,7 @@ function jgTickJogo(gid) {
     if (!faltam.length) {
       jgVazioDesde[gid] = 0;
       if (JG_TICK_GAME[gid]) JG_TICK_GAME[gid]();
+      jgVezTick(gid); /* v5.99: o relógio da vez — tempo esgotado, a autoridade joga sozinha pelo assento parado */
     } else {
       if (!jgVazioDesde[gid]) jgVazioDesde[gid] = performance.now();
       else if (performance.now() - jgVazioDesde[gid] > 2500) { jgVazioDesde[gid] = 0; jgResolverAusencia(gid, faltam); }
@@ -15253,9 +15639,10 @@ function jgDesenhar() {
     }
   }
   var pl = document.getElementById("jgPlacar");
-  var pt = gid === "dardos" ? jgDardosPlacarTexto() : jgPlacarTexto(gid);
-  if (pt) { pl.style.display = ""; pl.textContent = "Placar da mesa — " + pt; } else pl.style.display = "none";
+  var ph = jgPlacarHTML(gid); /* v5.99: o placar virou o PAINEL com moldura (NÓS × ELES nos confrontos; nomes nos jogos individuais) */
+  if (ph) { pl.style.display = ""; pl.innerHTML = ph; } else { pl.style.display = "none"; pl.innerHTML = ""; }
   document.getElementById("jgInfo").textContent = JG_INFO[gid] ? JG_INFO[gid]() : "";
+  jgVezBanner(gid); /* v5.99: o selo SUA VEZ! com bip e contagem, quando a vez é minha */
   jgRenderBtns(gid);
 }
 function jgRenderBtns(gid) {
@@ -15839,14 +16226,21 @@ function xzMover(mv) {
   if (mv.promo && !XZ.promo) { XZ.promo = mv; jgDesenhar(); return; }
   var promoTipo = XZ.promo ? (arguments[1] || "Q") : "Q";
   var mm = XZ.promo || mv;
-  var nb = xzAplica(d.b, mm, promoTipo);
+  xzMoverLugar(meu, mm, promoTipo);
+}
+/* v5.99: o lance POR ASSENTO — a jogada automática do relógio da
+   vez move pelo assento parado pelo mesmo caminho do toque */
+function xzMoverLugar(lugar, mm, promoTipo) {
+  var s = JG.xadrez, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar) return false;
+  var nb = xzAplica(d.b, mm, promoTipo || "Q");
   var ncast = xzNovoCast(d.b, d.cast, mm);
   var nep = mm.dbl ? (mm.from + mm.to) / 2 : -1;
   var eraCap = !!d.b[mm.to] || !!mm.ep;
   var nhalf = (d.b[mm.from].toUpperCase() === "P" || eraCap) ? 0 : (d.half || 0) + 1;
-  var prox = meu === "S" ? "N" : "S";
+  var prox = lugar === "S" ? "N" : "S";
   d.b = nb; d.cast = ncast; d.ep = nep; d.half = nhalf;
-  d.ultimo = meu + ":" + mm.from + ">" + mm.to;
+  d.ultimo = lugar + ":" + mm.from + ">" + mm.to;
   s.turno = prox;
   XZ.sel = -1; XZ.legais = []; XZ.promo = null;
   var legais = xzLegais(nb, prox, ncast, nep);
@@ -15854,14 +16248,41 @@ function xzMover(mv) {
   var xeque = xzAtacado(nb, xzRei(nb, corProx), corProx === "C" ? "E" : "C");
   if (!legais.length) {
     s.st = "fim"; s.fase = "";
-    if (xeque) { s.win = meu; jgPlacarAdd("xadrez", jgAt("xadrez", meu)); }
+    if (xeque) { s.win = lugar; jgPlacarAdd("xadrez", jgAt("xadrez", lugar)); }
     else s.win = "empate";
   } else if (xzMaterialMinimo(nb) || nhalf >= 100) {
     s.st = "fim"; s.win = "empate"; s.fase = "";
   }
   jgBroadcast("xadrez");
   pluck(520, 0.06, 0.1, "triangle");
+  return true;
 }
+/* v5.99 — A JOGADA AUTOMÁTICA DO XADREZ: o primeiro lance legal
+   do assento (promoção sempre pra Dama) */
+JG_AUTO.xadrez = function (lugar) {
+  var s = JG.xadrez, d = s.dados;
+  if (!d) return;
+  var legais = xzLegais(d.b, lugar, d.cast, d.ep);
+  if (legais.length) xzMoverLugar(lugar, legais[0], "Q");
+};
+/* v5.99 — O CODEC COMPACTO DO XADREZ: o tabuleiro vira uma string
+   de 64 caracteres (a letra da peça ou "."), mais direitos de
+   roque, en passant, meio-lance e último lance — o JSON cru do
+   tabuleiro vivia colado no teto de 512 do relay */
+JG_ENCODE.xadrez = function (d) {
+  if (!d || !d.b) return d;
+  var bs = "";
+  for (var i = 0; i < 64; i++) bs += d.b[i] || ".";
+  return "X1|" + bs + "|" + (d.cast || "") + "|" + (d.ep == null ? -1 : d.ep) + "|" + (d.half || 0) + "|" + (d.ultimo || "");
+};
+JG_DECODE.xadrez = function (str) {
+  var p = String(str).split("|");
+  if (p[0] !== "X1" || !p[1] || p[1].length !== 64) return null;
+  var b = [];
+  for (var i = 0; i < 64; i++) b.push(p[1][i] === "." ? "" : p[1][i]);
+  var ep = parseInt(p[3], 10);
+  return { b: b, cast: p[2] || "", ep: isNaN(ep) ? -1 : ep, half: parseInt(p[4], 10) || 0, ultimo: p[5] || "" };
+};
 JG_DRAW.xadrez = function () {
   var c = jgCtx(), s = JG.xadrez, d = s.dados;
   var meu = jgMeuLugar("xadrez");
@@ -15942,14 +16363,13 @@ JG_STATUS.xadrez = function () {
   var s = JG.xadrez, meu = jgMeuLugar("xadrez");
   if (s.st === "fim") {
     if (s.win === "empate") return "Fim de partida — empate!";
-    var nomeV = s.win ? jgNome("xadrez", s.win) : "";
-    return "Xeque-mate! " + (s.win === meu ? "Você venceu" : nomeV + " venceu") + (s.desist ? " (por desistência)" : "") + " a partida!";
+    return "Xeque-mate! " + jgQuemVenceu("xadrez") + (s.desist ? " (por desistência)" : "") + " a partida!";
   }
   if (s.st !== "jogando") return "Sentem-se os dois jogadores pra partida começar.";
   var d = s.dados;
   var xeque = d && xzAtacado(d.b, xzRei(d.b, s.turno === "S" ? "C" : "E"), s.turno === "S" ? "E" : "C");
   if (XZ.promo && s.turno === meu) return "Escolha a peça da promoção:";
-  var vez = s.turno === meu ? "Sua vez" : "Vez de " + jgNome("xadrez", s.turno);
+  var vez = s.turno === meu ? "Sua vez" : "Vez deles";
   return vez + " — " + (s.turno === "S" ? "Claras" : "Escuras") + (xeque ? " · XEQUE!" : "");
 };
 JG_INFO.xadrez = function () {
@@ -16025,11 +16445,17 @@ function dmnJogaveis(d, lugar) {
   }
   return mao.filter(function (tid) { return dmnCabe(tid, pontas[0]) || dmnCabe(tid, pontas[1]); });
 }
-function dmnJogar(tid, lado) {
-  var s = JG.domino, d = s.dados, meu = jgMeuLugar("domino");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase) return;
-  var mao = d.hands[meu];
-  var ix = mao.indexOf(tid); if (ix < 0) return;
+/* v5.99: as jogadas do dominó ganharam a versão POR ASSENTO
+   (dmnJogarLugar/dmComprarLugar/dmnPassarLugar): a jogada de
+   sempre chama com o MEU assento, e a JOGADA AUTOMÁTICA do
+   relógio da vez (JG_AUTO.domino) chama com o assento parado —
+   é o mesmo caminho, sem regra duplicada */
+function dmnJogarLugar(lugar, tid, lado) {
+  var s = JG.domino, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase) return false;
+  var mao = d.hands[lugar];
+  if (!mao) return false;
+  var ix = mao.indexOf(tid); if (ix < 0) return false;
   var t = DOM_T[tid];
   var pontas = dmnPontas(d);
   if (!pontas) {
@@ -16037,19 +16463,24 @@ function dmnJogar(tid, lado) {
   } else if (lado === "L") {
     if (t[1] === pontas[0]) d.cadeia.unshift({ t: tid, l: t[0], r: t[1] });
     else if (t[0] === pontas[0]) d.cadeia.unshift({ t: tid, l: t[1], r: t[0] });
-    else return;
+    else return false;
   } else {
     if (t[0] === pontas[1]) d.cadeia.push({ t: tid, l: t[0], r: t[1] });
     else if (t[1] === pontas[1]) d.cadeia.push({ t: tid, l: t[1], r: t[0] });
-    else return;
+    else return false;
   }
   mao.splice(ix, 1);
   d.passes = 0; d.primeira = false;
-  DMN.sel = -1;
+  if (lugar === jgMeuLugar("domino")) DMN.sel = -1;
   pluck(480, 0.06, 0.1, "triangle");
-  if (!mao.length) { dmnFecharRodada(meu, false); return; }
-  s.turno = jgProximoAssento("domino", s.ativos, meu);
+  if (!mao.length) { dmnFecharRodada(lugar, false); return true; }
+  s.turno = jgProximoAssento("domino", s.ativos, lugar);
   jgBroadcast("domino");
+  return true;
+}
+function dmnJogar(tid, lado) {
+  var meu = jgMeuLugar("domino");
+  if (meu) dmnJogarLugar(meu, tid, lado);
 }
 function dmnFecharRodada(venc, travada) {
   var s = JG.domino, d = s.dados;
@@ -16057,6 +16488,11 @@ function dmnFecharRodada(venc, travada) {
   s.ativos.forEach(function (l) { if (l !== venc) (d.hands[l] || []).forEach(function (tid) { somaOutros += dmnPips(tid); }); });
   if (venc) d.pontos[venc] = (d.pontos[venc] || 0) + somaOutros;
   d.ultimoVenc = venc || "";
+  /* v5.99: as PEÇAS da mensagem (quem, travou?, quantos pontos)
+     ficam guardadas junto — o codec compacto do dominó manda só
+     elas e cada aparelho remonta a frase, sem gastar os 512
+     caracteres do relay com texto */
+  d.msgV = venc || ""; d.msgT = travada ? 1 : 0; d.msgP = somaOutros;
   d.msg = venc ? (jgNome("domino", venc) + (travada ? " travou e levou a rodada" : " bateu") + " · +" + somaOutros + " pontos") : "Rodada travada e empatada — ninguém pontua";
   s.fase = "fimRodada"; s.faseT = Date.now();
   if (venc && d.pontos[venc] >= 100) {
@@ -16065,18 +16501,23 @@ function dmnFecharRodada(venc, travada) {
   }
   jgBroadcast("domino");
 }
-function dmnComprar() {
-  var s = JG.domino, d = s.dados, meu = jgMeuLugar("domino");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase) return;
-  if (dmnJogaveis(d, meu).length || !d.monte.length) return;
-  d.hands[meu].push(d.monte.pop());
+function dmnComprarLugar(lugar) {
+  var s = JG.domino, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase) return false;
+  if (dmnJogaveis(d, lugar).length || !d.monte.length) return false;
+  d.hands[lugar].push(d.monte.pop());
   pluck(420, 0.05, 0.09, "triangle");
   jgBroadcast("domino");
+  return true;
 }
-function dmnPassar() {
-  var s = JG.domino, d = s.dados, meu = jgMeuLugar("domino");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase) return;
-  if (dmnJogaveis(d, meu).length || d.monte.length) return;
+function dmnComprar() {
+  var meu = jgMeuLugar("domino");
+  if (meu) dmnComprarLugar(meu);
+}
+function dmnPassarLugar(lugar) {
+  var s = JG.domino, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase) return false;
+  if (dmnJogaveis(d, lugar).length || d.monte.length) return false;
   d.passes++;
   pluck(340, 0.06, 0.09, "triangle");
   if (d.passes >= s.ativos.length) {
@@ -16088,11 +16529,85 @@ function dmnPassar() {
       else if (soma === menor && q === menorQ) venc = null;
     });
     dmnFecharRodada(venc, true);
-    return;
+    return true;
   }
-  s.turno = jgProximoAssento("domino", s.ativos, meu);
+  s.turno = jgProximoAssento("domino", s.ativos, lugar);
   jgBroadcast("domino");
+  return true;
 }
+function dmnPassar() {
+  var meu = jgMeuLugar("domino");
+  if (meu) dmnPassarLugar(meu);
+}
+/* v5.99 — A JOGADA AUTOMÁTICA DO DOMINÓ (relógio da vez): joga a
+   primeira pedra que serve (na ponta que ela couber); sem pedra
+   que sirva, compra do monte até servir ou o monte acabar; sem
+   saída, passa a vez. A rodada nunca mais trava na vez de ninguém */
+JG_AUTO.domino = function (lugar) {
+  var s = JG.domino, d = s.dados;
+  if (!d) return;
+  var guarda = 0;
+  while (s.st === "jogando" && s.turno === lugar && !s.fase && guarda++ < 40) {
+    var jog = dmnJogaveis(d, lugar);
+    if (jog.length) {
+      var tid = jog[0], pontas = dmnPontas(d), lado = "R";
+      if (pontas && dmnCabe(tid, pontas[0]) && !dmnCabe(tid, pontas[1])) lado = "L";
+      if (!dmnJogarLugar(lugar, tid, lado)) break;
+    } else if (d.monte.length) {
+      if (!dmnComprarLugar(lugar)) break;
+    } else {
+      dmnPassarLugar(lugar);
+      break;
+    }
+  }
+};
+/* v5.99 — O CODEC COMPACTO DO DOMINÓ (o conserto do bug da pedra
+   que voltava pra mão): o estado inteiro vira uma string curta —
+   mãos e monte como um caractere por pedra, a cadeia como dois
+   caracteres por pedra (qual + virada ou não), pontos em base36.
+   Formato: D1|mãos(N,L,S,O)|monte|cadeia|passes|rodada|pontos|
+   primeira|últimoVenc|msgCod — o pior caso (28 pedras na mesa)
+   fica em ~160 caracteres, contra ~950 do JSON cru */
+JG_ENCODE.domino = function (d) {
+  if (!d) return d;
+  var ordem = ["N", "L", "S", "O"];
+  function maoStr(arr) { return (arr || []).map(function (n) { return jgTileChar(n); }).join(""); }
+  var hands = ordem.map(function (l) { return maoStr(d.hands ? d.hands[l] : null); }).join(",");
+  var cad = (d.cadeia || []).map(function (e) { return jgTileChar(e.t) + ((DOM_T[e.t] && DOM_T[e.t][0] === e.l) ? "0" : "1"); }).join("");
+  var pontos = ordem.map(function (l) { return trucoPad36((d.pontos && d.pontos[l]) || 0); }).join(",");
+  var msg = "";
+  if (d.msg) msg = d.msgV ? (d.msgV + (d.msgT ? "t" : "b") + (d.msgP || 0)) : "T";
+  return "D1|" + hands + "|" + maoStr(d.monte) + "|" + cad + "|" + (d.passes || 0) + "|" + (d.rodada || 1) + "|" + pontos + "|" + (d.primeira ? "1" : "0") + "|" + (d.ultimoVenc || "-") + "|" + msg;
+};
+JG_DECODE.domino = function (str, s) {
+  var p = String(str).split("|");
+  if (p[0] !== "D1" || p.length < 10) return null;
+  var ordem = ["N", "L", "S", "O"];
+  function tiles(t) { var a = []; t = t || ""; for (var i = 0; i < t.length; i++) { var n = jgCharTile(t[i]); if (n >= 0 && n < 28) a.push(n); } return a; }
+  var hands = {}, pontos = {};
+  var hs = (p[1] || "").split(","), ps = (p[6] || "").split(",");
+  var ativos = (s && s.ativos) || [];
+  ordem.forEach(function (l, i) {
+    if (hs[i] || ativos.indexOf(l) >= 0) hands[l] = tiles(hs[i]);
+    pontos[l] = ps[i] ? (parseInt(ps[i], 36) || 0) : 0;
+  });
+  var cadeia = [], cs = p[3] || "";
+  for (var i = 0; i + 1 < cs.length + 1 && i < cs.length; i += 2) {
+    var t = jgCharTile(cs[i]);
+    if (t < 0 || t > 27 || !DOM_T[t]) continue;
+    var flip = cs[i + 1] === "1";
+    cadeia.push({ t: t, l: flip ? DOM_T[t][1] : DOM_T[t][0], r: flip ? DOM_T[t][0] : DOM_T[t][1] });
+  }
+  var d = { hands: hands, monte: tiles(p[2]), cadeia: cadeia, passes: parseInt(p[4], 10) || 0, rodada: parseInt(p[5], 10) || 1, pontos: pontos, msg: "", primeira: p[7] === "1", ultimoVenc: (p[8] && p[8] !== "-") ? p[8] : "", msgV: "", msgT: 0, msgP: 0 };
+  var mc = p[9] || "";
+  if (mc === "T") { d.msgT = 1; d.msg = "Rodada travada e empatada — ninguém pontua"; }
+  else if (mc) {
+    var venc = mc.charAt(0), trav = mc.charAt(1) === "t", soma = parseInt(mc.slice(2), 10) || 0;
+    d.msgV = venc; d.msgT = trav ? 1 : 0; d.msgP = soma;
+    d.msg = jgNome("domino", venc) + (trav ? " travou e levou a rodada" : " bateu") + " · +" + soma + " pontos";
+  }
+  return d;
+};
 JG_TICK_GAME.domino = function () {
   var s = JG.domino;
   if (s.fase === "fimRodada" && Date.now() - s.faseT > 3000 && jgEuAutoridade("domino")) {
@@ -16142,7 +16657,7 @@ JG_DRAW.domino = function () {
     c.fillStyle = "rgba(0,0,0,.3)"; rr(c, x, y, 140, 54, 8); c.fill();
     c.fillStyle = s.turno === l ? "#f5d78a" : "#e6d7b4";
     c.font = "700 13.5px Spectral, serif"; c.textAlign = "left";
-    c.fillText(jgNome("domino", l), x + 9, y + 20);
+    c.fillText(jgNomeLado("domino", l), x + 9, y + 20); /* v5.99: no 1×1, o outro lado é ELES */
     c.font = "400 12.5px Spectral, serif"; c.fillStyle = "#cdb287";
     c.fillText((d.hands[l] || []).length + " pedras · " + (d.pontos[l] || 0) + " pts", x + 9, y + 40);
     for (var k = 0; k < Math.min(7, (d.hands[l] || []).length); k++) dmnDesenhaPedra(c, x + 96 + (k % 3) * 13, y + 6 + Math.floor(k / 3) * 15, 11, 13, 0, 0, true);
@@ -16220,10 +16735,10 @@ JG_TOQUE.domino = function (e) {
 };
 JG_STATUS.domino = function () {
   var s = JG.domino, d = s.dados, meu = jgMeuLugar("domino");
-  if (s.st === "fim") return jgNome("domino", s.win) + " venceu a partida de dominó!" + (s.desist ? " (por desistência)" : "");
+  if (s.st === "fim") return jgQuemVenceu("domino") + " a partida de dominó!" + (s.desist ? " (por desistência)" : "");
   if (s.st !== "jogando" || !d) return "Sentem-se de 2 a 4 jogadores pra partida começar.";
   if (s.fase === "fimRodada") return d.msg || "Fim da rodada…";
-  return s.turno === meu ? "Sua vez de jogar!" : "Vez de " + jgNome("domino", s.turno) + "…";
+  return s.turno === meu ? "Sua vez de jogar!" : (jgEquipes("domino") ? "Vez deles…" : "Vez de " + jgNome("domino", s.turno) + "…");
 };
 JG_INFO.domino = function () {
   var s = JG.domino, d = s.dados, meu = jgMeuLugar("domino");
@@ -16281,28 +16796,84 @@ function mentApostaValida(d, q, f) {
   if (!d.aposta) return q >= 1;
   return q > d.aposta.q || (q === d.aposta.q && f > d.aposta.f);
 }
+/* v5.99: apostar e desafiar POR ASSENTO — a jogada automática do
+   relógio da vez usa o mesmo caminho, com a aposta mínima que sobe */
+function mentApostarLugar(lugar, q, f) {
+  var s = JG.mentiroso, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase) return false;
+  if (!mentApostaValida(d, q, f)) return false;
+  d.aposta = { q: q, f: f, seat: lugar };
+  s.turno = jgProximoAssento("mentiroso", s.ativos.filter(function (l) { return d.vidas[l] > 0; }), lugar);
+  pluck(560, 0.07, 0.11, "triangle");
+  jgBroadcast("mentiroso");
+  return true;
+}
 function mentApostar() {
   var s = JG.mentiroso, d = s.dados, meu = jgMeuLugar("mentiroso");
   if (!d || s.st !== "jogando" || s.turno !== meu || s.fase) return;
   if (!mentApostaValida(d, MENT.q, MENT.f)) { showToast("A aposta precisa subir: mais dados, ou a mesma quantidade com face maior.", 2600); return; }
-  d.aposta = { q: MENT.q, f: MENT.f, seat: meu };
-  s.turno = jgProximoAssento("mentiroso", s.ativos.filter(function (l) { return d.vidas[l] > 0; }), meu);
-  pluck(560, 0.07, 0.11, "triangle");
-  jgBroadcast("mentiroso");
+  mentApostarLugar(meu, MENT.q, MENT.f);
 }
-function mentDesafiar() {
-  var s = JG.mentiroso, d = s.dados, meu = jgMeuLugar("mentiroso");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase || !d.aposta) return;
+function mentDesafiarLugar(lugar) {
+  var s = JG.mentiroso, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase || !d.aposta) return false;
   var ap = d.aposta, conta = 0;
   s.ativos.forEach(function (l) {
     (d.copos[l] || []).forEach(function (v) { if (v === ap.f || (ap.f !== 1 && v === 1)) conta++; });
   });
-  var perdedor = conta >= ap.q ? meu : ap.seat;
-  d.revela = { q: ap.q, f: ap.f, seat: ap.seat, conta: conta, perdedor: perdedor, desafiante: meu };
+  var perdedor = conta >= ap.q ? lugar : ap.seat;
+  d.revela = { q: ap.q, f: ap.f, seat: ap.seat, conta: conta, perdedor: perdedor, desafiante: lugar };
   s.fase = "revela"; s.faseT = Date.now();
   pluck(300, 0.14, 0.14, "sawtooth");
   jgBroadcast("mentiroso");
+  return true;
 }
+function mentDesafiar() {
+  var meu = jgMeuLugar("mentiroso");
+  if (meu) mentDesafiarLugar(meu);
+}
+/* v5.99 — A JOGADA AUTOMÁTICA DO MENTIROSO: sem aposta, abre com
+   1 × 2; com aposta, sobe o mínimo (a face, ou a quantidade); sem
+   subida possível, desafia */
+JG_AUTO.mentiroso = function (lugar) {
+  var s = JG.mentiroso, d = s.dados;
+  if (!d) return;
+  if (!d.aposta) { mentApostarLugar(lugar, 1, 2); return; }
+  var total = mentTotalDados(d);
+  if (d.aposta.f < 6) mentApostarLugar(lugar, d.aposta.q, d.aposta.f + 1);
+  else if (d.aposta.q < total) mentApostarLugar(lugar, d.aposta.q + 1, 1);
+  else mentDesafiarLugar(lugar);
+};
+/* v5.99 — O CODEC COMPACTO DO MENTIROSO: vidas e copos como
+   dígitos, aposta e revelação como campos curtos — com 4
+   jogadores e a revelação aberta, o JSON cru também estourava
+   os 512 do relay. Formato: M1|vidas(N,L,S,O)|copos|aposta|
+   revelação|rodada */
+JG_ENCODE.mentiroso = function (d) {
+  if (!d) return d;
+  var ordem = ["N", "L", "S", "O"];
+  var vidas = ordem.map(function (l) { return (d.vidas && d.vidas[l] != null) ? String(d.vidas[l]) : ""; }).join(",");
+  var copos = ordem.map(function (l) { return ((d.copos && d.copos[l]) || []).join(""); }).join(",");
+  var ap = d.aposta ? (d.aposta.q + "," + d.aposta.f + "," + d.aposta.seat) : "";
+  var rv = d.revela ? (d.revela.q + "," + d.revela.f + "," + d.revela.seat + "," + d.revela.conta + "," + d.revela.perdedor + "," + d.revela.desafiante) : "";
+  return "M1|" + vidas + "|" + copos + "|" + ap + "|" + rv + "|" + (d.rodada || 1);
+};
+JG_DECODE.mentiroso = function (str) {
+  var p = String(str).split("|");
+  if (p[0] !== "M1" || p.length < 6) return null;
+  var ordem = ["N", "L", "S", "O"];
+  var vidas = {}, copos = {};
+  var vs = (p[1] || "").split(","), cs = (p[2] || "").split(",");
+  ordem.forEach(function (l, i) {
+    if (vs[i] !== "" && vs[i] != null) vidas[l] = parseInt(vs[i], 10) || 0;
+    if (cs[i]) { copos[l] = []; for (var k = 0; k < cs[i].length; k++) copos[l].push(parseInt(cs[i][k], 10) || 1); }
+    else if (vs[i] !== "" && vs[i] != null) copos[l] = [];
+  });
+  var d = { vidas: vidas, copos: copos, aposta: null, revela: null, rodada: parseInt(p[5], 10) || 1 };
+  if (p[3]) { var a = p[3].split(","); d.aposta = { q: parseInt(a[0], 10) || 1, f: parseInt(a[1], 10) || 1, seat: a[2] || "" }; }
+  if (p[4]) { var r = p[4].split(","); d.revela = { q: parseInt(r[0], 10) || 0, f: parseInt(r[1], 10) || 0, seat: r[2] || "", conta: parseInt(r[3], 10) || 0, perdedor: r[4] || "", desafiante: r[5] || "" }; }
+  return d;
+};
 JG_TICK_GAME.mentiroso = function () {
   var s = JG.mentiroso, d = s.dados;
   if (s.fase === "revela" && Date.now() - s.faseT > 3400 && jgEuAutoridade("mentiroso")) {
@@ -16358,7 +16929,7 @@ JG_DRAW.mentiroso = function () {
     c.fillStyle = "rgba(0,0,0,.32)"; rr(c, x, y, 142, 76, 8); c.fill();
     c.fillStyle = s.turno === l ? "#f5d78a" : "#e6d7b4";
     c.font = "700 13px Spectral, serif"; c.textAlign = "left";
-    c.fillText(jgNome("mentiroso", l), x + 8, y + 18);
+    c.fillText(jgNomeLado("mentiroso", l), x + 8, y + 18); /* v5.99: no 1×1, o outro lado é ELES */
     var copo = d.copos[l] || [];
     if (d.vidas[l] <= 0) { c.fillStyle = "#cdb287"; c.font = "italic 400 12.5px Spectral, serif"; c.fillText("fora da partida", x + 8, y + 42); return; }
     copo.forEach(function (v, k) { mentDesenhaDado(c, x + 8 + k * 26, y + 28, 23, v, !revela); });
@@ -16371,11 +16942,11 @@ JG_DRAW.mentiroso = function () {
     c.fillStyle = "#f5d78a"; c.font = "700 19px Cinzel, serif";
     c.fillText("TINHA " + rv.conta + " × " + rv.f + " NA MESA", 240, 162);
     c.font = "400 15.5px Spectral, serif"; c.fillStyle = "#e6d7b4";
-    c.fillText("Aposta era " + rv.q + " × " + rv.f + " de " + jgNome("mentiroso", rv.seat), 240, 188);
-    c.fillText(jgNome("mentiroso", rv.perdedor) + " perdeu um dado!", 240, 212);
+    c.fillText((rv.seat === meu ? "Sua aposta era " : (jgEquipes("mentiroso") ? "Aposta deles era " : "Aposta de " + jgNome("mentiroso", rv.seat) + " era ")) + rv.q + " × " + rv.f, 240, 188);
+    c.fillText(rv.perdedor === meu ? "Você perdeu um dado!" : (jgEquipes("mentiroso") ? "Eles perderam um dado!" : jgNome("mentiroso", rv.perdedor) + " perdeu um dado!"), 240, 212);
   } else if (d.aposta) {
     c.fillStyle = "#e6d7b4"; c.font = "400 14px Spectral, serif";
-    c.fillText("Aposta de " + jgNome("mentiroso", d.aposta.seat) + ":", 240, 156);
+    c.fillText(d.aposta.seat === meu ? "Sua aposta:" : (jgEquipes("mentiroso") ? "Aposta deles:" : "Aposta de " + jgNome("mentiroso", d.aposta.seat) + ":"), 240, 156);
     c.fillStyle = "#f5d78a"; c.font = "900 34px Cinzel, serif";
     c.fillText(d.aposta.q + " × " + d.aposta.f, 240, 198);
     c.font = "400 13px Spectral, serif"; c.fillStyle = "#cdb287";
@@ -16446,11 +17017,11 @@ JG_TOQUE.mentiroso = function (e) {
 };
 JG_STATUS.mentiroso = function () {
   var s = JG.mentiroso, d = s.dados, meu = jgMeuLugar("mentiroso");
-  if (s.st === "fim") return jgNome("mentiroso", s.win) + " venceu — foi o último com dados na mesa!" + (s.desist ? " (por desistência)" : "");
+  if (s.st === "fim") return jgQuemVenceu("mentiroso") + " a partida — último com dados na mesa!" + (s.desist ? " (por desistência)" : "");
   if (s.st !== "jogando" || !d) return "Sentem-se de 2 a 4 jogadores pra partida começar.";
   if (s.fase === "revela") return "Os copos abriram! Conferindo a aposta…";
   if (s.turno === meu) return d.aposta ? "Sua vez: suba a aposta ou grite MENTIRA!" : "Sua vez: abra a aposta da rodada!";
-  return "Vez de " + jgNome("mentiroso", s.turno) + "…";
+  return jgEquipes("mentiroso") ? "Vez deles…" : "Vez de " + jgNome("mentiroso", s.turno) + "…";
 };
 JG_INFO.mentiroso = function () {
   var s = JG.mentiroso, d = s.dados, meu = jgMeuLugar("mentiroso");
@@ -16522,58 +17093,89 @@ function gamMovimentos(d, seat) {
   }
   return out;
 }
-function gamRolar() {
-  var s = JG.gamao, d = s.dados, meu = jgMeuLugar("gamao");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase !== "rolar") return;
+/* v5.99: rolar, mover e passar POR ASSENTO — a jogada automática
+   do relógio da vez anda as peças do assento parado pelo mesmo
+   caminho do toque */
+function gamRolarLugar(lugar) {
+  var s = JG.gamao, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase !== "rolar") return false;
   var d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
   d.dadosVez = [d1, d2];
   d.restantes = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
   s.fase = "mover"; s.faseT = Date.now();
-  GAM.sel = -99; GAM.dests = [];
+  if (lugar === jgMeuLugar("gamao")) { GAM.sel = -99; GAM.dests = []; }
   pluck(500, 0.07, 0.1, "triangle"); setTimeout(function () { pluck(620, 0.07, 0.1, "triangle"); }, 90);
   jgBroadcast("gamao");
+  return true;
 }
-function gamMover(mv) {
-  var s = JG.gamao, d = s.dados, meu = jgMeuLugar("gamao");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase !== "mover") return;
-  var sinal = gamSinal(meu);
-  var ix = d.restantes.indexOf(mv.dado); if (ix < 0) return;
+function gamRolar() {
+  var meu = jgMeuLugar("gamao");
+  if (meu) gamRolarLugar(meu);
+}
+function gamMoverLugar(lugar, mv) {
+  var s = JG.gamao, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase !== "mover") return false;
+  var sinal = gamSinal(lugar);
+  var ix = d.restantes.indexOf(mv.dado); if (ix < 0) return false;
   d.restantes.splice(ix, 1);
-  if (mv.de === -1) { if (meu === "S") d.barC--; else d.barE--; }
+  if (mv.de === -1) { if (lugar === "S") d.barC--; else d.barE--; }
   else d.pts[mv.de] -= sinal;
-  if (mv.para === -2) { if (meu === "S") d.offC++; else d.offE++; }
+  if (mv.para === -2) { if (lugar === "S") d.offC++; else d.offE++; }
   else {
     if (d.pts[mv.para] === -sinal) { /* comeu a peça sozinha: ela vai pra barra */
       d.pts[mv.para] = 0;
-      if (meu === "S") d.barE++; else d.barC++;
+      if (lugar === "S") d.barE++; else d.barC++;
       pluck(300, 0.09, 0.12, "triangle");
     }
     d.pts[mv.para] += sinal;
   }
-  GAM.sel = -99; GAM.dests = [];
+  if (lugar === jgMeuLugar("gamao")) { GAM.sel = -99; GAM.dests = []; }
   pluck(520, 0.05, 0.09, "triangle");
-  if ((meu === "S" && d.offC >= 15) || (meu === "N" && d.offE >= 15)) {
-    s.st = "fim"; s.win = meu; s.fase = "";
-    jgPlacarAdd("gamao", jgAt("gamao", meu));
+  if ((lugar === "S" && d.offC >= 15) || (lugar === "N" && d.offE >= 15)) {
+    s.st = "fim"; s.win = lugar; s.fase = "";
+    jgPlacarAdd("gamao", jgAt("gamao", lugar));
     jgBroadcast("gamao");
-    return;
+    return true;
   }
-  if (!d.restantes.length || !gamMovimentos(d, meu).length) {
-    s.turno = meu === "S" ? "N" : "S";
+  if (!d.restantes.length || !gamMovimentos(d, lugar).length) {
+    s.turno = lugar === "S" ? "N" : "S";
     s.fase = "rolar"; s.faseT = Date.now();
     d.dadosVez = []; d.restantes = [];
   }
   jgBroadcast("gamao");
+  return true;
 }
-function gamPassar() {
-  var s = JG.gamao, d = s.dados, meu = jgMeuLugar("gamao");
-  if (!d || s.st !== "jogando" || s.turno !== meu || s.fase !== "mover") return;
-  if (gamMovimentos(d, meu).length) return;
-  s.turno = meu === "S" ? "N" : "S";
+function gamMover(mv) {
+  var meu = jgMeuLugar("gamao");
+  if (meu) gamMoverLugar(meu, mv);
+}
+function gamPassarLugar(lugar) {
+  var s = JG.gamao, d = s.dados;
+  if (!d || s.st !== "jogando" || s.turno !== lugar || s.fase !== "mover") return false;
+  if (gamMovimentos(d, lugar).length) return false;
+  s.turno = lugar === "S" ? "N" : "S";
   s.fase = "rolar"; s.faseT = Date.now();
   d.dadosVez = []; d.restantes = [];
   jgBroadcast("gamao");
+  return true;
 }
+function gamPassar() {
+  var meu = jgMeuLugar("gamao");
+  if (meu) gamPassarLugar(meu);
+}
+/* v5.99 — A JOGADA AUTOMÁTICA DO GAMÃO: rola os dados se for a
+   hora e anda o primeiro lance legal de cada dado, até a vez passar */
+JG_AUTO.gamao = function (lugar) {
+  var s = JG.gamao, d = s.dados;
+  if (!d) return;
+  if (s.fase === "rolar") gamRolarLugar(lugar);
+  var guarda = 0;
+  while (s.st === "jogando" && s.turno === lugar && s.fase === "mover" && guarda++ < 10) {
+    var mvs = gamMovimentos(d, lugar);
+    if (!mvs.length) { gamPassarLugar(lugar); break; }
+    if (!gamMoverLugar(lugar, mvs[0])) break;
+  }
+};
 JG_COMECAR.gamao = function () {
   var s = JG.gamao;
   s.ativos = jgOcupados("gamao");
@@ -16692,10 +17294,10 @@ JG_TOQUE.gamao = function (e) {
 };
 JG_STATUS.gamao = function () {
   var s = JG.gamao, d = s.dados, meu = jgMeuLugar("gamao");
-  if (s.st === "fim") return jgNome("gamao", s.win) + " tirou todas as peças e venceu o gamão!" + (s.desist ? " (por desistência)" : "");
+  if (s.st === "fim") return (s.win === meu ? "Você tirou todas as peças e venceu o gamão!" : "Eles tiraram todas as peças e venceram o gamão!") + (s.desist ? " (por desistência)" : "");
   if (s.st !== "jogando" || !d) return "Sentem-se os dois jogadores pra partida começar.";
   if (s.turno === meu) return s.fase === "rolar" ? "Sua vez: role os dados!" : "Sua vez: mova as suas peças (" + (meu === "S" ? "Claras" : "Escuras") + ")";
-  return "Vez de " + jgNome("gamao", s.turno) + " (" + (s.turno === "S" ? "Claras" : "Escuras") + ")…";
+  return "Vez deles (" + (s.turno === "S" ? "Claras" : "Escuras") + ")…";
 };
 JG_INFO.gamao = function () {
   var meu = jgMeuLugar("gamao");
@@ -16796,12 +17398,10 @@ JG_DRAW.queda = function () {
   c.fillStyle = "#d99b35";
   c.beginPath(); c.arc(gx, gy, 17, 0, 7); c.fill();
   c.strokeStyle = "#8a5f14"; c.lineWidth = 3; c.stroke();
-  /* os nomes de cada lado */
+  /* os lados da disputa: NÓS e ELES pra quem está jogando (v5.99) */
   c.font = "700 16px Spectral, serif"; c.textAlign = "center";
-  c.fillStyle = "#e6d7b4"; c.fillText(jgNome("queda", "O"), 92, 226);
-  c.fillText(jgNome("queda", "L"), 388, 226);
-  if (meu === "O") { c.fillStyle = "#f5d78a"; c.fillText("(você)", 92, 246); }
-  if (meu === "L") { c.fillStyle = "#f5d78a"; c.fillText("(você)", 388, 246); }
+  c.fillStyle = "#e6d7b4"; c.fillText(meu ? (meu === "O" ? "NÓS" : "ELES") : jgNome("queda", "O"), 92, 226);
+  c.fillText(meu ? (meu === "L" ? "NÓS" : "ELES") : jgNome("queda", "L"), 388, 226);
   /* o medidor de força */
   c.fillStyle = "rgba(0,0,0,.4)"; rr(c, 40, 292, 400, 30, 9); c.fill();
   var grad = c.createLinearGradient(40, 0, 440, 0);
@@ -16825,14 +17425,14 @@ JG_DRAW.queda = function () {
   if (s.st === "fim" && s.win) {
     c.fillStyle = "rgba(20,12,4,.6)"; c.fillRect(0, 352, 480, 78);
     c.fillStyle = "#f5d78a"; c.font = "900 22px Cinzel, serif"; c.textAlign = "center";
-    c.fillText(jgNome("queda", s.win) + " VENCEU A QUEDA DE BRAÇO!", 240, 400);
+    c.fillText(meu ? (s.win === meu ? "NÓS VENCEMOS A QUEDA DE BRAÇO!" : "ELES VENCERAM A QUEDA DE BRAÇO!") : (jgNome("queda", s.win) + " VENCEU A QUEDA DE BRAÇO!"), 240, 400);
   }
   c.textBaseline = "alphabetic";
 };
 JG_TOQUE.queda = function () { qdbEmpurrar(); };
 JG_STATUS.queda = function () {
   var s = JG.queda, meu = jgMeuLugar("queda");
-  if (s.st === "fim") return jgNome("queda", s.win) + " venceu a queda de braço!" + (s.desist ? " (por desistência)" : "");
+  if (s.st === "fim") return jgQuemVenceu("queda") + " a queda de braço!" + (s.desist ? " (por desistência)" : "");
   if (s.st !== "jogando") return "Sentem-se os dois nos banquinhos da mesinha pra disputa começar.";
   if (s.fase === "conta") return "Segura firme… a contagem já vai acabar!";
   return meu ? "EMPURRA! Toque sem parar no botão (ou na mesa)!" : "A disputa está pegando fogo!";
@@ -17068,16 +17668,29 @@ function drdAvancarVez() {
   if (jgOpen && jgAtual === "dardos") jgDesenhar();
 }
 function jgDardosArremessar() {
-  var s = JG.dardos, d = s.dados;
   var meuAt = drdMeuAt(); /* v5.94: visitante arremessa com o @ local dele */
-  if (!d || s.st !== "jogando" || d.pausa) return; /* v5.95: na pausa do 3º dardo, nenhum arremesso novo */
-  if (d.jogadores[d.vez] !== meuAt) return;
-  var mira = drdMira();
-  var x = mira.x + (Math.random() - 0.5) * 0.055;
-  var y = mira.y + (Math.random() - 0.5) * 0.055;
+  drdArremessarLogica(meuAt, false);
+}
+/* v5.99: o arremesso POR JOGADOR — o toque de quem joga chama com
+   o próprio @ e a mira da tela dele; a JOGADA AUTOMÁTICA do
+   relógio da vez chama com o @ de quem parou (pelo aparelho do
+   dono da partida) e o dardo sai num ponto qualquer do alvo */
+function drdArremessarLogica(at, auto) {
+  var s = JG.dardos, d = s.dados;
+  if (!d || s.st !== "jogando" || d.pausa) return false; /* v5.95: na pausa do 3º dardo, nenhum arremesso novo */
+  if (d.jogadores[d.vez] !== at) return false;
+  var x, y;
+  if (auto) {
+    x = (Math.random() * 2 - 1) * 0.72;
+    y = (Math.random() * 2 - 1) * 0.72;
+  } else {
+    var mira = drdMira();
+    x = mira.x + (Math.random() - 0.5) * 0.055;
+    y = mira.y + (Math.random() - 0.5) * 0.055;
+  }
   var res = drdPontosDe(x, y);
-  d.pontos[meuAt] = (d.pontos[meuAt] || 0) + res.p;
-  d.lances.push({ at: meuAt, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000, p: res.p, rotulo: res.rotulo });
+  d.pontos[at] = (d.pontos[at] || 0) + res.p;
+  d.lances.push({ at: at, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000, p: res.p, rotulo: res.rotulo });
   /* v5.98: sem evento solto de arremesso — o lance viaja nos
      lances do estado (jgBroadcast logo abaixo) e quem recebe
      mostra o dardo na parede a partir dele (ver jgAplicar). O
@@ -17098,7 +17711,51 @@ function jgDardosArremessar() {
       if (JG.dardos.dados === dRef && dRef.pausa && JG.dardos.st === "jogando") drdAvancarVez();
     }, DRD_PAUSA_3);
   }
+  return true;
 }
+/* v5.99 — O CODEC COMPACTO DOS DARDOS: com 4 jogadores, nomes e 3
+   lances, o JSON cru do estado passava de 850 caracteres — muito
+   além dos 512 que o relay corta (a partida dessincronizava no
+   meio). Agora viaja: jogadores, nomes (escapados), pontos na
+   ordem da lista, vez/dardo/rodada/pausa, o placar da mesa e os
+   lances como índice+x+y (pontos e rótulo se recalculam do ponto,
+   pela mesma drdPontosDe). Formato: R1|jogadores|nomes|pontos|
+   vez|dardo|rodada|pausa|placar|lances */
+JG_ENCODE.dardos = function (d) {
+  if (!d) return d;
+  var jog = d.jogadores || [];
+  var nomes = jog.map(function (at) { return jgEscTxt((d.nomes && d.nomes[at]) || ""); }).join(",");
+  var pontos = jog.map(function (at) { return (d.pontos && d.pontos[at]) || 0; }).join(",");
+  var placar = Object.keys(d.placarDono || {}).map(function (at) { return jgEscTxt(at) + "=" + (d.placarDono[at] || 0); }).join(";");
+  var lances = (d.lances || []).map(function (L) {
+    return jog.indexOf(L.at) + ":" + Math.round((L.x || 0) * 1000) + ":" + Math.round((L.y || 0) * 1000);
+  }).join(",");
+  return "R1|" + jog.map(jgEscTxt).join(",") + "|" + nomes + "|" + pontos + "|" + (d.vez || 0) + "|" + (d.dardo || 1) + "|" + (d.rodada || 1) + "|" + (d.pausa ? "1" : "0") + "|" + placar + "|" + lances;
+};
+JG_DECODE.dardos = function (str) {
+  var p = String(str).split("|");
+  if (p[0] !== "R1" || p.length < 10) return null;
+  var jog = p[1] ? p[1].split(",").map(jgUnescTxt) : [];
+  var nomes = {}, pontos = {}, placarDono = {}, lances = [];
+  var ns = p[2] ? p[2].split(",") : [], ps = p[3] ? p[3].split(",") : [];
+  jog.forEach(function (at, i) {
+    if (ns[i]) nomes[at] = jgUnescTxt(ns[i]);
+    pontos[at] = parseInt(ps[i], 10) || 0;
+  });
+  if (p[8]) p[8].split(";").forEach(function (par) {
+    var ix = par.lastIndexOf("=");
+    if (ix > 0) placarDono[jgUnescTxt(par.slice(0, ix))] = parseInt(par.slice(ix + 1), 10) || 0;
+  });
+  if (p[9]) p[9].split(",").forEach(function (cod) {
+    var f = cod.split(":");
+    var at = jog[parseInt(f[0], 10)];
+    if (!at) return;
+    var x = (parseInt(f[1], 10) || 0) / 1000, y = (parseInt(f[2], 10) || 0) / 1000;
+    var res = drdPontosDe(x, y);
+    lances.push({ at: at, x: x, y: y, p: res.p, rotulo: res.rotulo });
+  });
+  return { jogadores: jog, nomes: nomes, pontos: pontos, vez: parseInt(p[4], 10) || 0, dardo: parseInt(p[5], 10) || 1, rodada: parseInt(p[6], 10) || 1, lances: lances, placarDono: placarDono, pausa: p[7] === "1" };
+};
 function jgDardosLancaReceber(m) {
   if (!m || typeof m.x !== "number" || typeof m.y !== "number") return;
   dardosMundo = { x: m.x, y: m.y, ate: performance.now() + 2600 };
@@ -17153,6 +17810,24 @@ function jgTickDardos() {
        valendo no saguão (espera/fim), pra quem chega convergir */
     if (s.st !== "jogando" && (!jgBeatT.dardos || agora - jgBeatT.dardos > 6000)) { jgBeatT.dardos = agora; if (!mudou) jgBroadcast("dardos"); }
   }
+  /* v5.99 — O RELÓGIO DA VEZ DOS DARDOS: quem está arremessando
+     tem os mesmos 30s das outras mesas (a pausa do 3º dardo não
+     conta — ela se resolve sozinha); estourou, o DONO EFETIVO
+     arremessa um dardo qualquer por ele e a vez anda. O relógio
+     anda em TODO aparelho (é dele que sai o selo SUA VEZ! de quem
+     joga); a jogada automática, só no dono, pra não duplicar */
+  var vzD = jgVez.dardos || (jgVez.dardos = { sig: "", prazo: 0, bipou: false, ator: "" });
+  if (s.st === "jogando" && !d.pausa && d.jogadores.length) {
+    var atorD = d.jogadores[d.vez] || "";
+    vzD.ator = atorD;
+    var sigD = atorD + "|" + d.dardo + "|" + d.rodada + "|" + s.v;
+    var agoraD = performance.now();
+    if (sigD !== vzD.sig) { vzD.sig = sigD; vzD.prazo = agoraD + JG_VEZ_TEMPO; vzD.bipou = false; }
+    else if (agoraD >= vzD.prazo && atorD && donoEf && donoEf === drdMeuAt()) {
+      vzD.prazo = agoraD + JG_VEZ_TEMPO;
+      if (drdArremessarLogica(atorD, true) && atorD !== drdMeuAt()) showToast("O tempo acabou — dardo automático na mesa de dardos.", 2600);
+    }
+  } else { vzD.ator = ""; vzD.sig = ""; vzD.prazo = 0; }
   if (jgOpen && jgAtual === "dardos") jgDesenhar();
 }
 function drdDesenhaAlvo(c, cx, cy, R, lances, mira) {
@@ -26388,6 +27063,9 @@ function frame(ts) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+/* v5.99: a página publicada NÃO carrega nenhum script de teste
+   nem harness de acesso — a entrada é sempre pelo portão normal
+   (visitante ou login do morador, com a senha dele) */
 </script>
 </body>
 </html>
