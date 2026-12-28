@@ -4,7 +4,51 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.18 — O GAMÃO: A SEXTA PEDRA NÃO SUMIA MAIS NO TRIÂNGULO
+    <!-- v6.19 — A FLORESTA PROIBIDA REFEITA E AS TRAVADAS DO
+         COMBATE (relatos do Rafael: "dá umas travadinhas ao andar,
+         bem aleatórias" e "na Floresta Proibida, matando os
+         bichinhos, trava demais, literalmente trava e fica
+         segundos sem conseguir se mexer" + a nova direção da área:
+         espíritos como monstros principais, TEMPLO em ruínas no
+         lugar da caverna, chefão de raízes e cipós com um espírito
+         dentro, e NENHUMA recompensa na área por enquanto).
+         AS TRAVADAS: o caminho da MORTE de cada monstro fazia, no
+         meio da luta, uma gravação SÍNCRONA no armazenamento do
+         aparelho (a recompensa em moedas chamava pescaStore →
+         localStorage + carimbo da nuvem, a cada bicho morto) —
+         escrita síncrona em celular é pausa na certa, e somada ao
+         envio imediato do coração e ao toast, era o "congela
+         quando eu mato". Com as recompensas FORA da área (ordem
+         do Rafael), a morte de monstro e a queda do chefão NÃO
+         gravam mais nada: sem escrita, sem moeda, sem troféu,
+         sem drop — a luta roda só na memória. E o GOVERNADOR de
+         resolução, que reajustava a escala a cada 0,7s quando o
+         quadro apertava (cada reajuste REALOCA o canvas inteiro:
+         um soluço visível andando), agora espera 1,6s entre
+         ajustes e pede uma média pior (~22ms) pra descer — menos
+         realocações, menos soluço andando pela vila e pela mata.
+         A FLORESTA NOVA: os ESPÍRITOS DA FLORESTA (os mesmos dos
+         capítulos da história) são agora os monstros principais
+         da mata — 8 deles, espectrais, flutuando entre as
+         clareiras; lobo e javali sombrios viraram secundários
+         (2 de cada). A CAVERNA SAIU: no lugar da boca de pedra
+         do nordeste fica um TEMPLO ANTIGO EM RUÍNAS a céu aberto
+         — piso de pedra rachado, colunas quebradas e uma arena
+         ampla e boa de lutar — e o chefão mora DENTRO do templo,
+         sem interior separado e sem tela escura. O chefão ganhou
+         o visual do monstro do episódio: um corpo de RAÍZES de
+         árvore e CIPÓS retorcidos, com um ESPÍRITO habitando
+         dentro dele — o brilho espectral pulsa no peito e o rosto
+         espectral aparece entre as raízes da cabeça. As mecânicas
+         ficam as mesmas: vida COMPARTILHADA do chefão (600),
+         barra pra quem está no templo, corações, espada e escudo,
+         renascimento de ~3h (o horário segue guardado no save,
+         como estado da luta — não é prêmio). Recompensa NENHUMA
+         na área inteira até o sistema estar redondo e o Rafael
+         decidir o prêmio depois; pesca, minijogos e o resto do
+         jogo seguem pagando como sempre. NÃO publicada no Portal:
+         só nesta amostra, pro Rafael aprovar, como sempre.
+         v6.18 — O GAMÃO: A SEXTA PEDRA NÃO SUMIA MAIS NO TRIÂNGULO
          (relato do Rafael: "quando cai a sexta pedra num triângulo
          a gente não consegue ver ela encaixando lá. Isso é ruim").
          No desenho das casas (JG_DRAW.gamao), o passo das pedras
@@ -465,7 +509,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.18</title>
+    <title>Joguinho de Emberule — Amostra v6.19</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -2468,9 +2512,10 @@
     </div>
 
     <!-- v6.11: o clarão vermelho do dano sofrido e a barra de vida
-         do BOSS da Floresta Proibida (visível pra todos na caverna) -->
-    <div id="bossBar" role="img" aria-label="Vida do Guardião Sombrio">
-      <div class="bb-name">GUARDIÃO SOMBRIO</div>
+         do BOSS da Floresta Proibida · v6.19: visível pra todos no
+         TEMPLO em ruínas, e o chefão é o Guardião Enraizado -->
+    <div id="bossBar" role="img" aria-label="Vida do Guardião Enraizado">
+      <div class="bb-name">GUARDIÃO ENRAIZADO</div>
       <div class="bb-track"><div id="bossFill"></div></div>
     </div>
 
@@ -2602,7 +2647,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.18</span></div>
+        <div><span class="ver-badge">v6.19</span></div>
       </div>
     </div>
 
@@ -3108,7 +3153,7 @@
           <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
           <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão da mochila</b>: toque nele pra abrir a sua <b>mochila</b>, onde mora a <b>tela de equipar</b> — o seu personagem no meio, com os espaços das <b>duas mãos</b> (os espaços de arma) e os de <b>armadura</b>: <b>capacete</b>, <b>peitoral</b> e <b>pernas</b> (por enquanto não há peça de armadura no reino: os espaços ficam vazios, esperando). A mochila tem duas seções: <b>Armas</b> e <b>Itens</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>) — e a forja vende também a <b>segunda espada</b>, pelo mesmo preço, pra quem quer uma em cada mão; a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da quadra oeste; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. <b>Regras das mãos:</b> cada arma ocupa <b>uma mão</b> — dá pra ter <b>espada + escudo</b> ou <b>tocha + espada</b>; <b>duas espadas</b>, uma em cada mão, só com <b>duas espadas no inventário</b>: com uma espada só, a outra mão não equipa espada — a segunda se compra na <b>forja</b> ou se encontra numa missão. O <b>arco ocupa as duas mãos</b> e fica sozinho. Pra equipar, toque na arma na mochila e escolha a mão; toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. Com <b>duas espadas</b>, cada golpe é com <b>uma mão só, alternando</b> entre a direita e a esquerda. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> com uma espada só, e um pouco menos, uns <b>0,30 s</b>, com duas espadas (mais rápido, mas nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
-          <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: árvores escuras e esparsas, clareiras largas e trilhas que levam até a <b>caverna</b> do nordeste da mata. A entrada está <b>aberta</b> — é só passar pela placa. Lá dentro moram <b>lobos e javalis sombrios</b>: eles vagam pelas clareiras e <b>perseguem</b> quem chega perto. Dentro da mata (e da caverna) você tem <b>5 corações</b>: monstro que encosta tira um coração (com um piscar de proteção logo depois), e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a única arma que fere os monstros — sem ela, o ataque não causa dano. Monstro derrotado pode deixar <b>moedas</b> e renasce depois de um tempo. Se os corações zerarem, você cai e <b>acorda na entrada da mata</b>, sem perder nada. No fundo da caverna dorme o <b>Guardião Sombrio</b>, um chefão de vida enorme feita pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na caverna, cada espadada de qualquer morador conta, e quem ajudou na luta divide a recompensa quando ele cai — mas ele volta algumas horas depois</span>
+          <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: árvores escuras e esparsas, clareiras largas e trilhas que levam até o <b>templo antigo em ruínas</b> do nordeste da mata. A entrada está <b>aberta</b> — é só passar pela placa. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata você tem <b>5 corações</b>: monstro que encosta tira um coração (com um piscar de proteção logo depois), e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a única arma que fere os monstros — sem ela, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. Se os corações zerarem, você cai e <b>acorda na entrada da mata</b>, sem perder nada. No meio do templo mora o <b>Guardião Enraizado</b>, um monstro de <b>raízes e cipós</b> com um espírito habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos no templo, cada espadada de qualquer morador conta — e quando ele cai, volta algumas horas depois</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). E durante a <b>pesca</b>, esse mesmo botão vira um botão <b>branco de falar</b> na coluna da direita, abaixo do botão da mochilinha, bem longe da caixa de texto do chat (que abre na metade de cima da tela e nunca fica tampada pelo botão) — a função é a mesma. Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
         </div>
@@ -3938,11 +3983,12 @@ SOLIDS.push({ x: 1250, y: 4760, w: 32, h: 800 });          /* v6.11: lateral les
    sem checagem de item, sem segredo — ordem expressa do Rafael
    nesta versão (a trava entra numa rodada futura, com o roteiro
    de abertura que ele vai criar). A placa FLORESTA PROIBIDA fica
-   logo depois do vão, em (1420, 4710). A CAVERNA fica na clareira
-   do NORDESTE da área, com a boca em (2720, 4520) — entrar nela é
-   enterInterior(FP_CAVE_PLACE), igualzinho à Caverna da
-   Cachoeira, e lá dentro mora o BOSS (ver o módulo da Floresta
-   Proibida, junto do combate, mais abaixo neste arquivo).
+   logo depois do vão, em (1420, 4710). Na clareira do NORDESTE
+   da área fica o TEMPLO ANTIGO EM RUÍNAS (v6.19: ele SUBSTITUI
+   a caverna — é a céu aberto, sem interior e sem tela separada),
+   com a arena ampla em volta de (2720, 4520), e dentro do
+   templo mora o BOSS (ver o módulo da Floresta Proibida, junto
+   do combate, mais abaixo neste arquivo).
    Clima: árvores ESCURAS e ESPARSAS (24 só, bem menos que a
    Floresta normal — dá pra caminhar sem ficar enroscando),
    clareiras BEM ABERTAS e TRILHAS LARGAS (FP_TRAILS) desenhadas
@@ -3951,12 +3997,12 @@ SOLIDS.push({ x: 1250, y: 4760, w: 32, h: 800 });          /* v6.11: lateral les
    ================================================================ */
 var FP_AREA = { x0: 1330, y0: 4300, x1: 3110, y1: 5500 };
 var FP_ENTRADA = { x: 1420, y: 4710 };       /* o ponto de renascimento de quem cai na área (logo depois da placa) */
-var FP_CAVE_MOUTH = { x: 2720, y: 4520 };    /* a boca da caverna, na clareira do nordeste */
+var FP_TEMPLE = { cx: 2720, cy: 4520, x0: 2520, y0: 4320, x1: 2920, y1: 4720 };  /* v6.19: o TEMPLO em ruínas na clareira do nordeste — arena a céu aberto do chefão (substitui a caverna) */
 /* as trilhas LARGAS da área (polilinhas, UMA arte única contínua
    pela trailNet): da entrada às clareiras, à caverna e ao sul */
 var FP_TRAILS = [
   [[1330, 4710], [1520, 4690], [1750, 4650], [1980, 4700], [2250, 4750]],   /* entrada → clareira oeste → entroncamento central */
-  [[2250, 4750], [2480, 4650], [2720, 4520]],                               /* entroncamento → clareira da caverna (nordeste) */
+  [[2250, 4750], [2480, 4650], [2720, 4520]],                               /* entroncamento → clareira do templo (nordeste) */
   [[2250, 4750], [2280, 5000], [2250, 5250]],                               /* entroncamento → clareira do sul */
   [[2250, 5250], [2500, 5280], [2750, 5300]]                                /* clareira do sul → clareira do sudeste */
 ];
@@ -3975,29 +4021,33 @@ var FP_TREES = [
   [3050, 5150], [1450, 4780], [2380, 5450], [2850, 4700], [1680, 5300], [3020, 4380]
 ];
 FP_TREES.forEach(function (t) { SOLIDS.push({ x: t[0] - 8, y: t[1] - 6, w: 16, h: 14 }); });
-/* os rochedos da boca da caverna: a boca (o vão entre eles) é o
-   gatilho de entrada — andar pra dentro do vão escuro entra na
-   caverna (o gatilho mora em update, no molde do da gruta) */
-SOLIDS.push({ x: 2652, y: 4470, w: 36, h: 110 });   /* rochedo oeste da boca */
-SOLIDS.push({ x: 2752, y: 4470, w: 36, h: 110 });   /* rochedo leste da boca */
-SOLIDS.push({ x: 2652, y: 4440, w: 136, h: 30 });   /* a testa de pedra sobre a boca */
+/* v6.19: as COLUNAS QUEBRADAS do templo — a base de cada uma
+   colide (a arena do meio fica LIVRE pra luta; as colunas
+   moram nas bordas do retângulo do templo) */
+SOLIDS.push({ x: 2709, y: 4349, w: 22, h: 22 });   /* coluna do norte */
+SOLIDS.push({ x: 2709, y: 4669, w: 22, h: 22 });   /* coluna do sul */
+SOLIDS.push({ x: 2859, y: 4389, w: 22, h: 22 });   /* coluna do nordeste */
+SOLIDS.push({ x: 2859, y: 4629, w: 22, h: 22 });   /* coluna do sudeste */
+SOLIDS.push({ x: 2559, y: 4389, w: 22, h: 22 });   /* coluna do noroeste */
+SOLIDS.push({ x: 2559, y: 4629, w: 22, h: 22 });   /* coluna do sudoeste */
 /* os MONSTROS da mata (a simulação e o combate moram no módulo
-   da v6.11, mais abaixo): 2 tipos — LOBO SOMBIO (rápido, 3 de
-   vida) e JAVALI SOMBIO (lento, 4 de vida) — cada um com seu
-   ponto de morada numa clareira ou trecho de trilha */
+   da Floresta Proibida, mais abaixo). v6.19 — OS ESPÍRITOS DA
+   FLORESTA viraram os monstros PRINCIPAIS (8 deles, como os
+   espíritos dos capítulos da história); lobo e javali sombrios
+   ficaram como secundários, em menor número (2 de cada) */
 var FP_MONSTER_DEFS = [
-  { tipo: "lobo", hx: 1750, hy: 4650 }, { tipo: "javali", hx: 1900, hy: 4820 },
-  { tipo: "lobo", hx: 2250, hy: 4750 }, { tipo: "javali", hx: 2420, hy: 4580 },
-  { tipo: "lobo", hx: 2720, hy: 5100 }, { tipo: "javali", hx: 2550, hy: 5300 },
-  { tipo: "lobo", hx: 1980, hy: 5250 }, { tipo: "javali", hx: 2250, hy: 5050 }
+  { tipo: "espirito", hx: 1750, hy: 4650 }, { tipo: "espirito", hx: 2250, hy: 4750 },
+  { tipo: "espirito", hx: 1980, hy: 4700 }, { tipo: "espirito", hx: 2420, hy: 4900 },
+  { tipo: "espirito", hx: 2250, hy: 5250 }, { tipo: "espirito", hx: 2750, hy: 5300 },
+  { tipo: "espirito", hx: 1900, hy: 5300 }, { tipo: "espirito", hx: 2500, hy: 5050 },
+  { tipo: "lobo", hx: 1600, hy: 4900 }, { tipo: "lobo", hx: 2900, hy: 5200 },
+  { tipo: "javali", hx: 2100, hy: 4450 }, { tipo: "javali", hx: 2650, hy: 5450 }
 ];
 var FP_MONSTER_STATS = {
-  lobo: { hp: 3, velVaga: 30, velPersegue: 108, moedasMin: 6, moedasMax: 12, nome: "Lobo sombrio" },
-  javali: { hp: 4, velVaga: 22, velPersegue: 84, moedasMin: 8, moedasMax: 15, nome: "Javali sombrio" }
+  espirito: { hp: 3, velVaga: 26, velPersegue: 96, nome: "Espírito da floresta" },
+  lobo: { hp: 3, velVaga: 30, velPersegue: 108, nome: "Lobo sombrio" },
+  javali: { hp: 4, velVaga: 22, velPersegue: 84, nome: "Javali sombrio" }
 };
-/* o lugar da CAVERNA DA FLORESTA PROIBIDA (o interior é o
-   INTERIORS.cavernafp, definido junto dos demais interiores) */
-var FP_CAVE_PLACE = { id: "cavernafp", name: "Caverna da Floresta Proibida", enter: "cavernafp" };
 
 /* v5.62 — O MACIÇO DA CACHOEIRA (x 460–940, y 4200–4440): paredão de
    pedra no fundo da Floresta, com a GRUTA atrás da queda d'água
@@ -7846,22 +7896,38 @@ function buildGround() {
       });
       /* as trilhas largas, UMA arte única contínua (trailNet) */
       trailNet(null, FP_TRAILS);
-      /* a BOCA DA CAVERNA, na clareira do nordeste: um monte de
-         pedra escura com o vão negro no meio (os rochedos que
-         colidem são os SOLIDS da boca; a testa de pedra é o
-         sólido de cima). Quem anda pro vão escuro entra na
-         caverna (o gatilho mora em update) */
-      var cmx = FP_CAVE_MOUTH.x, cmy = FP_CAVE_MOUTH.y;
-      g.fillStyle = "rgba(8,8,6,.4)"; g.beginPath(); g.ellipse(cmx, cmy + 62, 108, 20, 0, 0, 7); g.fill();   /* a sombra do monte */
-      g.fillStyle = "#4a463f"; g.beginPath(); g.arc(cmx - 52, cmy + 28, 52, 0, 7); g.fill();
-      g.fillStyle = "#555149"; g.beginPath(); g.arc(cmx + 52, cmy + 28, 52, 0, 7); g.fill();
-      g.fillStyle = "#3c3831"; g.beginPath(); g.arc(cmx, cmy - 6, 62, 0, 7); g.fill();
-      g.fillStyle = "#5d594f"; g.beginPath(); g.arc(cmx - 18, cmy - 22, 26, 0, 7); g.fill();
-      g.fillStyle = "#100e0c"; g.beginPath(); g.ellipse(cmx, cmy + 34, 33, 46, 0, 0, 7); g.fill();          /* o vão negro da boca */
-      g.fillStyle = "rgba(0,0,0,.55)"; g.beginPath(); g.ellipse(cmx, cmy + 72, 40, 9, 0, 0, 7); g.fill();
-      /* pedrinhas soltas em volta da boca */
-      g.fillStyle = "#6a655b";
-      [[-92, 66], [-70, 84], [88, 70], [66, 88], [-40, 92], [44, 94]].forEach(function (p) { g.beginPath(); g.arc(cmx + p[0], cmy + p[1], 5 + fprnd() * 4, 0, 7); g.fill(); });
+      /* v6.19 — O TEMPLO ANTIGO EM RUÍNAS, na clareira do
+         nordeste (substitui a boca da caverna): um piso amplo de
+         lajes de pedra rachadas a céu aberto — a ARENA do chefão,
+         boa e larga de lutar — com as bases das colunas quebradas
+         nas bordas (as que colidem são os SOLIDS do templo) e
+         musgo tomando as juntas das pedras */
+      var tmx = FP_TEMPLE.cx, tmy = FP_TEMPLE.cy;
+      g.fillStyle = "rgba(20,18,12,.35)"; g.beginPath(); g.ellipse(tmx, tmy + 8, 218, 208, 0, 0, 7); g.fill();   /* a sombra suave do conjunto */
+      g.fillStyle = "#7d7668"; g.beginPath(); g.ellipse(tmx, tmy, 208, 198, 0, 0, 7); g.fill();                 /* o piso de lajes */
+      g.fillStyle = "#8a8272"; g.beginPath(); g.ellipse(tmx, tmy, 168, 158, 0, 0, 7); g.fill();                 /* o miolo mais claro, de tanto passo */
+      g.fillStyle = "#6d675b"; g.beginPath(); g.ellipse(tmx, tmy, 74, 68, 0, 0, 7); g.fill();                   /* o círculo central gasto */
+      g.strokeStyle = "rgba(52,48,40,.5)"; g.lineWidth = 2;                                                    /* as juntas e rachaduras das lajes */
+      for (var tj = 0; tj < 9; tj++) {
+        var ta = tj / 9 * Math.PI * 2 + 0.35;
+        g.beginPath(); g.moveTo(tmx + Math.cos(ta) * 76, tmy + Math.sin(ta) * 70);
+        g.lineTo(tmx + Math.cos(ta + 0.12) * 150, tmy + Math.sin(ta + 0.12) * 140);
+        g.lineTo(tmx + Math.cos(ta - 0.06) * 204, tmy + Math.sin(ta - 0.06) * 192); g.stroke();
+      }
+      g.strokeStyle = "rgba(52,48,40,.4)";
+      g.beginPath(); g.ellipse(tmx, tmy, 118, 110, 0, 0, 7); g.stroke();
+      g.fillStyle = "rgba(74,110,52,.5)";                                                                      /* o musgo nas juntas */
+      [[-150, -90], [120, -130], [-90, 130], [150, 80], [-170, 30], [60, -170], [-40, 175], [180, -40]].forEach(function (p) { g.beginPath(); g.ellipse(tmx + p[0], tmy + p[1], 16 + fprnd() * 12, 8 + fprnd() * 6, fprnd() * 3, 0, 7); g.fill(); });
+      /* as bases das colunas quebradas (pedra clara, topo rachado) */
+      [[0, -160], [0, 160], [150, -120], [150, 120], [-150, -120], [-150, 120]].forEach(function (p) {
+        g.fillStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.ellipse(tmx + p[0], tmy + p[1] + 10, 20, 7, 0, 0, 7); g.fill();
+        g.fillStyle = "#97907e"; g.fillRect(tmx + p[0] - 13, tmy + p[1] - 16, 26, 26);
+        g.fillStyle = "#a89f8b"; g.fillRect(tmx + p[0] - 13, tmy + p[1] - 16, 26, 7);
+        g.fillStyle = "#6d675b"; g.fillRect(tmx + p[0] - 13, tmy + p[1] + 6, 26, 4);
+      });
+      /* pedras caídas das colunas, espalhadas pela arena */
+      g.fillStyle = "#847d6e";
+      [[-96, -60], [88, 96], [-60, 96], [104, -84], [30, -120], [-120, -140]].forEach(function (p) { g.beginPath(); g.arc(tmx + p[0], tmy + p[1], 5 + fprnd() * 5, 0, 7); g.fill(); });
     })();
     /* veios de lava no chão do Vulcão (faixa nova, x 1755–2228) */
     g.strokeStyle = "rgba(255,106,26,.75)"; g.lineWidth = 3; g.lineCap = "round";
@@ -11220,26 +11286,10 @@ var INTERIORS = {
     I("lamp", 560, 250, 18, 26, { s: 0 }),
     I("plaque", 393, 52, 54, 36, { s: 0, label: "Pedra antiga", info: plaqueInfo("Caverna da Cachoeira", "Atrás da queda d'água", ["O córrego que desce pra cachoeira se espalha pelo chão inteiro da caverna: água rasa por tudo, que não segura o passo de ninguém — só faz barulhinho de água andando.", "No meio da caverna, uma ilhota de areia seca e elevada escapa da água — o único chão seco daqui. Poucos moradores de Emberule sabem que este lugar existe."]) })
   ] },
-  /* v6.11 — A CAVERNA DA FLORESTA PROIBIDA: interior GRANDE e
-     escuro de pedra (1100×760, dark como a mina e a outra
-     caverna), com a ARENA do BOSS aberta no meio: os rochedos
-     ficam nas bordas e o centro (onde o Guardião Sombrio mora,
-     em volta de (550, 300)) fica livre pra luta em grupo. A
-     porta/spawn é no centro-sul, como em todo interior. O boss
-     em si NÃO é um item: é uma entidade viva (ver o módulo da
-     Floresta Proibida), desenhada na ordenação por Y daqui */
-  cavernafp: { title: "Caverna da Floresta Proibida", floor: "#2e2a26", wall: "#17140f", dark: true, w: 1100, h: 760, spawn: { x: 550, y: 696 }, items: [
-    I("ore", 92, 140, 96, 58, { label: "Rocha da caverna" }),
-    I("ore", 912, 140, 104, 60, { label: "Rocha da caverna" }),
-    I("ore", 928, 560, 88, 54, { label: "Rocha da caverna" }),
-    I("ore", 84, 566, 80, 50, { label: "Rocha da caverna" }),
-    I("ore", 120, 380, 70, 44, { label: "Rocha da caverna" }),
-    I("ore", 916, 372, 76, 46, { label: "Rocha da caverna" }),
-    I("lamp", 238, 620, 18, 26, { s: 0 }),
-    I("lamp", 844, 620, 18, 26, { s: 0 }),
-    I("lamp", 550, 128, 18, 26, { s: 0 }),
-    I("plaque", 523, 52, 54, 36, { s: 0, label: "Pedra antiga", info: plaqueInfo("Caverna da Floresta Proibida", "O Guardião Sombrio", ["No fundo da Floresta Proibida dorme o Guardião Sombrio — grande demais pra cair diante de uma espada só.", "A vida dele é UMA SÓ pra todos que lutam aqui: cada espadada de qualquer viajante presente arranca um pedaço do mesmo coração sombrio. Juntem-se, levantem o escudo quando ele avançar — e quem participar da queda divide a glória: moedas e o troféu do Guardião, guardado no save de cada um."]) })
-  ] },
+  /* v6.19: o interior "cavernafp" SAIU — o chefão da Floresta
+     Proibida mora agora no TEMPLO em ruínas a céu aberto, dentro
+     da própria mata (ver FP_TEMPLE e o módulo da Floresta
+     Proibida): sem interior, sem tela escura separada */
   hospital: { title: "Casa de Cura", floor: "#77603c", wall: "#4a3a22", spawn: { x: 420, y: 496 }, items: [
     I("bed", 84, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }), I("bed", 170, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }), I("bed", 256, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }),
     I("shelf", 470, 108, 170, 42, { label: "Prateleira de frascos" }),
@@ -12237,7 +12287,7 @@ function doAttack() {
      ATACAR de mãos vazias NÃO causa dano — e avisa que precisa da
      espada conquistada (o golpe de verdade é fpGolpeChecar, chamado
      nos ramos da espada logo abaixo) */
-  if (!equip.sword && !equip.bow && (fpNaArea() || fpNaCaverna())) fpAvisarSemEspada();
+  if (!equip.sword && !equip.bow && fpNaArea()) fpAvisarSemEspada();
   if (equip.dual) {
     /* v3.9.2 — DUAS ESPADAS: ALTERNANDO a mão a cada golpe — um
        golpe com a direita, o próximo com a esquerda. O evento da
@@ -21039,31 +21089,36 @@ document.getElementById("portariaCard").addEventListener("click", function () { 
    o estado do dono (e preveem o próprio golpe na hora, pra
    resposta imediata — o coração corrige). Visitante e morador
    solo são o próprio dono: tudo funciona offline igual.
-   BOSS: o Guardião Sombrio mora na caverna (interior
-   "cavernafp"). Vida 600 COMPARTILHADA — o dano de espada de
-   QUALQUER presente reduz a MESMA vida (a barra #bossBar mostra
-   pra todos na caverna). Sozinho são ~2 golpes/s contra 600:
-   minutos de luta perfeita — luta de grupo, como o Rafael
-   pediu. O dono simula o boss (persegue o mais perto, golpe
-   frontal telegrafado de 0,6s que tira coração de quem estiver
-   no arco — escudo bloqueia); o golpe sai com um atkId novo no
-   coração, e cada cliente aplica o dano em si mesmo pela
-   posição. Derrotado: cada participante (quem acertou o boss
-   nesta luta) ganha 300 moedas + o Troféu do Guardião no save
-   (pescaSave.bossTrofeu), e o boss renasce em 3h — o horário
-   fica no save de quem estava na caverna
-   (pescaSave.fpBossRenascEm) e a caverna avisa enquanto ele
-   está ausente.
+   BOSS: o Guardião Enraizado mora no TEMPLO em ruínas a céu
+   aberto, dentro da própria mata (v6.19 — a caverna saiu). É um
+   monstro de RAÍZES e CIPÓS com um ESPÍRITO habitando dentro
+   dele (o brilho espectral no peito e no rosto, ver drawFpBoss).
+   Vida 600 COMPARTILHADA — o dano de espada de QUALQUER presente
+   reduz a MESMA vida (a barra #bossBar mostra pra todos no
+   templo). Sozinho são ~2 golpes/s contra 600: minutos de luta
+   perfeita — luta de grupo, como o Rafael pediu. O dono simula
+   o boss (persegue o mais perto, golpe frontal telegrafado de
+   0,6s que tira coração de quem estiver no arco — escudo
+   bloqueia); o golpe sai com um atkId novo no coração, e cada
+   cliente aplica o dano em si mesmo pela posição. Derrotado,
+   ele renasce em 3h — o horário fica guardado no save de quem
+   estava no templo (pescaSave.fpBossRenascEm, que é ESTADO da
+   luta, não prêmio) e o templo avisa enquanto ele está ausente.
+   v6.19 — RECOMPENSA NENHUMA NA ÁREA (ordem do Rafael): nem
+   monstro nem chefão pagam moeda, troféu ou drop — a morte roda
+   só na memória, sem gravar nada no aparelho (era a gravação
+   síncrona da recompensa, a cada bicho morto, parte das
+   travadas do combate). O tipo de recompensa será decidido
+   depois, quando o sistema estiver redondo.
    ================================================================ */
 var FP_BOSS_HP = 600;
 var FP_BOSS_RENASC_MS = 3 * 60 * 60 * 1000;
-var FP_BOSS_RECOMPENSA = 300;
 var fpMonstros = [];
-var fpBoss = { x: 550, y: 300, tx: 550, ty: 300, hp: FP_BOSS_HP, vivo: true, dir: "down", face: 1, walk: 0, atkFase: 0, atkT: 0, atkCd: 0, atkId: 0, hitT: 0, respawnEm: 0 };
+var fpBoss = { x: FP_TEMPLE.cx, y: FP_TEMPLE.cy, tx: FP_TEMPLE.cx, ty: FP_TEMPLE.cy, hp: FP_BOSS_HP, vivo: true, dir: "down", face: 1, walk: 0, atkFase: 0, atkT: 0, atkCd: 0, atkId: 0, hitT: 0, respawnEm: 0 };
 var fpInvAte = 0;
 var fpFlashAte = 0;
 var fpEstavaNaZona = false;
-var fpCavernaArmada = true;
+var fpEstavaNoTemplo = false;
 var fpBossToquei = false;
 var fpSemEspadaAvisoT = 0;
 var fpBloqueioAvisoT = 0;
@@ -21078,7 +21133,7 @@ var fpUltimoEnvioM = 0, fpUltimoEnvioB = 0;     /* v6.13: instante do último en
 /* v6.15: o clarão do dano é desenhado no canvas (drawFpFlash) — nenhuma escrita de DOM por ele */
 
 function fpNaArea() { return !interiorOpen && player.x > FP_AREA.x0 && player.x < FP_AREA.x1 && player.y > FP_AREA.y0 && player.y < FP_AREA.y1; }
-function fpNaCaverna() { return interiorOpen && !!curPlace && curPlace.id === "cavernafp"; }
+function fpNoTemplo() { return !interiorOpen && player.x > FP_TEMPLE.x0 && player.x < FP_TEMPLE.x1 && player.y > FP_TEMPLE.y0 && player.y < FP_TEMPLE.y1; } /* v6.19: a zona do chefão é o TEMPLO a céu aberto (era o interior "cavernafp") */
 function fpInvencivelAgora() { return performance.now() < fpInvAte; }
 function fpMeuId() { return identity ? identity.at : "@visitante"; }
 var fpDirScratch = { x: 0, y: 0 };
@@ -21096,12 +21151,12 @@ function fpDono(zona) {
   if (agoraC - fpDonoCacheT < 120) { var cacheC = zona === "mata" ? fpDonoCacheM : fpDonoCacheC; if (cacheC !== null) return cacheC; }
   var dono = null;
   function cand(u) { if (u && (dono === null || u < dono)) dono = u; }
-  if (zona === "mata" ? fpNaArea() : fpNaCaverna()) cand(fpMeuId());
+  if (zona === "mata" ? fpNaArea() : fpNoTemplo()) cand(fpMeuId());
   if (sala.ativa) {
     for (var k in sala.remotos) {
       var r = sala.remotos[k];
       if (zona === "mata") { if (!r.local && r.x > FP_AREA.x0 && r.x < FP_AREA.x1 && r.y > FP_AREA.y0 && r.y < FP_AREA.y1) cand(r.u); }
-      else if (r.local === "cavernafp") cand(r.u);
+      else if (!r.local && r.x > FP_TEMPLE.x0 && r.x < FP_TEMPLE.x1 && r.y > FP_TEMPLE.y0 && r.y < FP_TEMPLE.y1) cand(r.u); /* v6.19: o templo é a céu aberto — o remoto presente está no EXTERIOR, dentro do retângulo do templo */
     }
   }
   dono = dono || fpMeuId();
@@ -21127,11 +21182,11 @@ function fpJogadoresNaMata() {
   fpListaM.length = n;
   return fpListaM;
 }
-function fpJogadoresNaCaverna() {
+function fpJogadoresNoTemplo() {
   var n = 0, p;
-  if (fpNaCaverna()) { p = fpPoolC[n]; p.x = player.x; p.y = player.y; fpListaC[n++] = p; }
+  if (fpNoTemplo()) { p = fpPoolC[n]; p.x = player.x; p.y = player.y; fpListaC[n++] = p; }
   if (sala.ativa) for (var k in sala.remotos) { if (n >= fpPoolC.length) break; var r = sala.remotos[k];
-    if (r.local === "cavernafp") { p = fpPoolC[n]; p.x = r.x; p.y = r.y; fpListaC[n++] = p; } }
+    if (!r.local && r.x > FP_TEMPLE.x0 && r.x < FP_TEMPLE.x1 && r.y > FP_TEMPLE.y0 && r.y < FP_TEMPLE.y1) { p = fpPoolC[n]; p.x = r.x; p.y = r.y; fpListaC[n++] = p; } }
   fpListaC.length = n;
   return fpListaC;
 }
@@ -21159,17 +21214,9 @@ function fpSolido(x, y, r) {
   }
   return false;
 }
-function fpSolidoInt(x, y, r) {
-  if (!curInt) return false;
-  for (var i = 0; i < curInt.items.length; i++) {
-    var s = curInt.items[i];
-    if (s.s === 0) continue;
-    var nx = clamp(x, s.x, s.x + s.w), ny = clamp(y, s.y, s.y + s.h);
-    var dx = x - nx, dy = y - ny;
-    if (dx * dx + dy * dy < r * r) return true;
-  }
-  return false;
-}
+/* v6.19: fpSolidoInt SAIU — era a colisão do chefão dentro do
+   interior da caverna; no templo a céu aberto o chefão usa a
+   colisão do mundo (fpSolido), como os monstros da mata */
 
 /* ---------- monstros: nascimento ---------- */
 function fpMonstroNovo(def, i) {
@@ -21199,9 +21246,9 @@ function fpEnviarMonstros() { fpUltimoCorpoM = fpMonstrosCorpo(); fpUltimoEnvioM
 function fpEnviarBoss() { fpUltimoCorpoB = fpBossCorpo(); fpUltimoEnvioB = performance.now(); salaEnviarAcao({ t: "acao", acao: "reclama", npc: "fp-boss", frase: fpEncodeBoss() }); }
 function fpReceberWire(m) {
   if (!m || typeof m.frase !== "string" || !m.u || m.u === fpMeuId()) return;
-  var zona = m.npc === "fp-boss" ? "caverna" : "mata";
+  var zona = m.npc === "fp-boss" ? "templo" : "mata";
   var agora = performance.now();
-  var ultimoBeat = zona === "caverna" ? fpBeatRecebidoB : fpBeatRecebidoM;
+  var ultimoBeat = zona === "templo" ? fpBeatRecebidoB : fpBeatRecebidoM;
   if (m.u !== fpDono(zona) && agora - ultimoBeat < 7000) return; /* só o dono manda — salvo se o dono sumiu (>7s sem coração) */
   if (zona === "mata") {
     if (m.frase.indexOf("M1.") !== 0) return;
@@ -21213,7 +21260,7 @@ function fpReceberWire(m) {
       var id = fpN36(tok.charAt(0)), mon = fpMonstros[id];
       if (!mon) return;
       var wx = fpN36(tok.substr(1, 3)), wy = fpN36(tok.substr(4, 3)), whp = fpN36(tok.charAt(7)), wvivo = tok.charAt(8) === "1";
-      if (!wvivo && fpMateiPendente[id]) { delete fpMateiPendente[id]; fpMonstroRecompensa(mon); } /* o dono confirmou a minha kill: a moeda cai (v6.11, correção da confirmação: quem previu a kill já marcou o monstro morto na própria tela, então a confirmação NÃO pode exigir ele vivo aqui — só a pendência importa) */
+      if (!wvivo && fpMateiPendente[id]) { delete fpMateiPendente[id]; fpMonstroQueda(mon); } /* o dono confirmou a minha kill: o aviso da queda sobe (v6.19: sem recompensa — a confirmação NÃO pode exigir ele vivo aqui, quem previu a kill já o marcou morto na própria tela; só a pendência importa) */
       mon.tx = wx; mon.ty = wy; mon.hp = whp;
       if (!wvivo) { mon.vivo = false; mon.x = wx; mon.y = wy; }
       else if (!mon.vivo) { mon.vivo = true; mon.x = wx; mon.y = wy; } /* renasceu lá no dono: nasce no ponto dele */
@@ -21221,7 +21268,7 @@ function fpReceberWire(m) {
   } else {
     if (m.frase.indexOf("B1.") !== 0) return;
     fpBeatRecebidoB = agora;
-    if (fpSouDono("caverna")) return;
+    if (fpSouDono("templo")) return;
     var p = m.frase.split(".");
     var meio = p[2] || "";
     if (meio.length < 12) return;
@@ -21231,7 +21278,7 @@ function fpReceberWire(m) {
     fpBoss.hp = bhp; fpBoss.tx = bx; fpBoss.ty = by;
     if (!bvivo) {
       fpBoss.vivo = false; fpBoss.respawnEm = respawnEm;
-      if (estavaVivo) fpBossRecompensar(respawnEm); /* a queda chegou pelo coração do dono */
+      if (estavaVivo) fpBossRegistrarQueda(respawnEm); /* a queda chegou pelo coração do dono */
     } else {
       if (!fpBoss.vivo) { fpBoss.x = bx; fpBoss.y = by; fpBossToquei = false; }
       fpBoss.vivo = true;
@@ -21286,7 +21333,6 @@ function fpSofrerDano(sx, sy) {
   return true;
 }
 function fpCair() {
-  if (fpNaCaverna()) exitInterior();
   player.x = FP_ENTRADA.x; player.y = FP_ENTRADA.y; player.dir = "down";
   vida.atual = vida.max; renderVida();
   fpInvAte = performance.now() + 3000;
@@ -21310,9 +21356,12 @@ function fpArcoOk(x, y, dir, tx, ty, alcance) {
   return (dx * v.x + dy * v.y) / d > 0.05;
 }
 function fpGolpeChecar() {
-  if (!equip.sword) return; /* v6.11: sem espada, NENHUM dano na mata nem na caverna — a guarda mora também aqui (o aviso curto sai no doAttack); o escudo segue defendendo sem espada */
-  if (fpNaCaverna()) { fpBossMeuGolpe(); return; }
+  if (!equip.sword) return; /* v6.11: sem espada, NENHUM dano na mata nem no templo — a guarda mora também aqui (o aviso curto sai no doAttack); o escudo segue defendendo sem espada */
   if (!fpNaArea()) return;
+  /* v6.19: o templo fica DENTRO da mata — no templo, a espadada
+     procura o CHEFÃO primeiro (se ele estiver no arco); não
+     achando, cai na busca dos monstros logo abaixo */
+  if (fpNoTemplo() && fpBoss.vivo && fpArcoOk(player.x, player.y, player.dir, fpBoss.x, fpBoss.y, 104)) { fpBossMeuGolpe(); return; }
   var melhor = null, md = 1e9;
   fpMonstros.forEach(function (m) {
     if (!m.vivo) return;
@@ -21333,20 +21382,25 @@ function fpMonstroGolpe(m, autor) {
 function fpMonstroMorrer(m, autor) {
   m.vivo = false;
   m.respawnEm = performance.now() + 45000;
-  if (autor === fpMeuId()) fpMonstroRecompensa(m);
+  if (autor === fpMeuId()) fpMonstroQueda(m);
   fpEnviarMonstros(); /* coração imediato: a sala inteira vê a queda */
 }
-function fpMonstroRecompensa(m) {
+/* v6.19 — A QUEDA DO MONSTRO, SEM RECOMPENSA (ordem do Rafael:
+   nada de moedas, troféu ou drop na Floresta Proibida por
+   enquanto). A queda é SÓ o aviso na tela: nenhuma gravação no
+   aparelho, nenhuma moeda — era a escrita síncrona da recompensa
+   (pescaStore a cada bicho morto) parte das travadas do combate */
+function fpMonstroQueda(m) {
   var st = FP_MONSTER_STATS[m.tipo];
-  var moedas = st.moedasMin + Math.floor(Math.random() * (st.moedasMax - st.moedasMin + 1));
-  if (typeof pescaSave !== "undefined" && pescaSave) { pescaSave.moedas = (pescaSave.moedas || 0) + moedas; pescaStore(); }
-  showToast(st.nome + " caiu! +" + moedas + " moedas 🪙", 2400);
+  showToast(m.tipo === "espirito" ? "O espírito se dissipou na mata…" : st.nome + " caiu!", 2000);
 }
 function fpGolpeRemoto(u, x, y, dir) {
   var r = sala.remotos[u];
   if (!r) return;
-  if (r.local === "cavernafp") {
-    if (!fpSouDono("caverna") || !fpBoss.vivo) return;
+  if (!r.local && r.x > FP_TEMPLE.x0 && r.x < FP_TEMPLE.x1 && r.y > FP_TEMPLE.y0 && r.y < FP_TEMPLE.y1) {
+    /* v6.19: o golpe remoto no TEMPLO (a céu aberto: o remoto
+       está no exterior, dentro do retângulo do templo) */
+    if (!fpSouDono("templo") || !fpBoss.vivo) return;
     if (fpArcoOk(x, y, dir, fpBoss.x, fpBoss.y, 104)) {
       fpBoss.hp -= 1; fpBoss.hitT = 0.15;
       if (fpBoss.hp <= 0) fpBossMorrer();
@@ -21372,30 +21426,30 @@ function fpBossMeuGolpe() {
   fpBossToquei = true;
   fpBoss.hp -= 1; fpBoss.hitT = 0.15;
   pluck(300, 0.06, 0.11, "square");
-  if (fpBoss.hp <= 0 && fpSouDono("caverna")) fpBossMorrer();
+  if (fpBoss.hp <= 0 && fpSouDono("templo")) fpBossMorrer();
 }
 function fpBossMorrer() {
   fpBoss.vivo = false; fpBoss.hp = 0;
   fpBoss.respawnEm = Date.now() + FP_BOSS_RENASC_MS;
   fpEnviarBoss(); /* coração imediato da queda */
-  fpBossRecompensar(fpBoss.respawnEm);
+  fpBossRegistrarQueda(fpBoss.respawnEm);
 }
-function fpBossRecompensar(respawnEm) {
+/* v6.19 — A QUEDA DO CHEFÃO, SEM RECOMPENSA (ordem do Rafael:
+   nada de moedas nem troféu por enquanto). O que se guarda é só
+   o HORÁRIO do renascimento (~3h) no save — estado da luta, pra
+   o templo continuar vazio de chefão em qualquer aparelho —
+   mais o aviso na tela de quem lutou */
+function fpBossRegistrarQueda(respawnEm) {
   if (typeof pescaSave !== "undefined" && pescaSave) {
     pescaSave.fpBossRenascEm = respawnEm;
-    if (fpBossToquei) {
-      pescaSave.moedas = (pescaSave.moedas || 0) + FP_BOSS_RECOMPENSA;
-      pescaSave.bossTrofeu = (pescaSave.bossTrofeu || 0) + 1;
-      showToast("O Guardião Sombrio CAIU! +" + FP_BOSS_RECOMPENSA + " moedas e o Troféu do Guardião ficou guardado no seu save 🏆", 5600);
-    } else {
-      showToast("O Guardião Sombrio caiu! Ele renasce em algumas horas.", 4200);
-    }
     pescaStore();
   }
+  if (fpBossToquei) showToast("O Guardião Enraizado CAIU! O espírito se soltou das raízes… ele renasce em algumas horas.", 5600);
+  else showToast("O Guardião Enraizado caiu! Ele renasce em algumas horas.", 4200);
   fpBossToquei = false;
 }
 function fpBossGolpeDoBoss() {
-  if (!fpNaCaverna() || !fpBoss.vivo) return;
+  if (!fpNoTemplo() || !fpBoss.vivo) return;
   var b = fpBoss;
   var dx = player.x - b.x, dy = player.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
   if (d > 118) return;
@@ -21410,11 +21464,11 @@ function fpBossAoEntrar() {
   if (typeof pescaSave !== "undefined" && pescaSave && pescaSave.fpBossRenascEm && pescaSave.fpBossRenascEm > agora) {
     fpBoss.vivo = false; fpBoss.respawnEm = pescaSave.fpBossRenascEm;
     var restam = Math.ceil((pescaSave.fpBossRenascEm - agora) / 60000);
-    showToast("A caverna está vazia: o Guardião Sombrio caiu e renasce em " + (restam >= 60 ? Math.floor(restam / 60) + "h" + (restam % 60 ? " e " + (restam % 60) + " min" : "") : restam + " min") + ".", 4600);
+    showToast("O templo está vazio: o Guardião Enraizado caiu e renasce em " + (restam >= 60 ? Math.floor(restam / 60) + "h" + (restam % 60 ? " e " + (restam % 60) + " min" : "") : restam + " min") + ".", 4600);
     return;
   }
   if (!fpBoss.vivo && fpBoss.respawnEm && agora >= fpBoss.respawnEm) { fpBoss.vivo = true; fpBoss.hp = FP_BOSS_HP; }
-  if (fpBoss.vivo) showToast("Um rugido ecoa na caverna… o Guardião Sombrio está aqui. Não lute sozinho: chamem reforço!", 4600);
+  if (fpBoss.vivo) showToast("As raízes do templo se mexem… o Guardião Enraizado está aqui, com um espírito preso dentro dele. Não lute sozinho: chamem reforço!", 4600);
 }
 
 /* ---------- simulações do dono ---------- */
@@ -21509,19 +21563,22 @@ function fpSimMonstros(dt, now) {
 }
 function fpMoverBoss(dx, dy) {
   var b = fpBoss;
+  /* v6.19: o chefão anda no MUNDO (a arena do templo), com a
+     colisão do mundo (fpSolido) e preso ao retângulo do templo
+     com folga — a arena é o ringue dele */
   var nx = b.x + dx;
-  if (nx > 90 && nx < 1010 && !fpSolidoInt(nx, b.y, 34)) b.x = nx;
+  if (nx > FP_TEMPLE.x0 + 60 && nx < FP_TEMPLE.x1 - 60 && !fpSolido(nx, b.y, 34)) b.x = nx;
   var ny = b.y + dy;
-  if (ny > 120 && ny < 690 && !fpSolidoInt(b.x, ny, 34)) b.y = ny;
+  if (ny > FP_TEMPLE.y0 + 60 && ny < FP_TEMPLE.y1 - 60 && !fpSolido(b.x, ny, 34)) b.y = ny;
   b.tx = b.x; b.ty = b.y;
 }
 function fpSimBoss(dt, now) {
   var b = fpBoss;
   if (!b.vivo) {
-    if (b.respawnEm && Date.now() >= b.respawnEm) { b.vivo = true; b.hp = FP_BOSS_HP; b.x = 550; b.y = 300; b.tx = 550; b.ty = 300; fpBossToquei = false; fpEnviarBoss(); } /* v6.13: o respawnEm nasce de Date.now (fpBossMorrer) — a comparação é com Date.now, não com o now do requestAnimationFrame (relógios diferentes: na v6.11 o boss nunca renasceria por esta simulação) */
+    if (b.respawnEm && Date.now() >= b.respawnEm) { b.vivo = true; b.hp = FP_BOSS_HP; b.x = FP_TEMPLE.cx; b.y = FP_TEMPLE.cy; b.tx = FP_TEMPLE.cx; b.ty = FP_TEMPLE.cy; fpBossToquei = false; fpEnviarBoss(); } /* v6.13: o respawnEm nasce de Date.now (fpBossMorrer) — a comparação é com Date.now, não com o now do requestAnimationFrame (relógios diferentes: na v6.11 o boss nunca renasceria por esta simulação) */
     return;
   }
-  var jogadores = fpJogadoresNaCaverna();
+  var jogadores = fpJogadoresNoTemplo();
   var alvo = null, ad = 1e9;
   jogadores.forEach(function (j) { var d = dist(b.x, b.y, j.x, j.y); if (d < ad) { ad = d; alvo = j; } });
   if (b.atkCd > 0) b.atkCd -= dt;
@@ -21562,27 +21619,26 @@ function drawFpFlash() {
 
 /* ---------- o coração da Floresta Proibida (chamado de update) ---------- */
 function fpUpdate(dt, now) {
-  var naZona = fpNaArea() || fpNaCaverna();
+  var naZona = fpNaArea();
   if (naZona && !fpEstavaNaZona) {
     vida.max = 5; vida.atual = 5; renderVida();
-    if (fpNaArea()) showToast("🌲 Floresta Proibida — monstros rondam a mata escura. ESPADA ataca, ESCUDO defende.", 4400);
-    if (fpNaCaverna()) fpBossAoEntrar();
+    showToast("🌲 Floresta Proibida — os espíritos rondam a mata escura. ESPADA ataca, ESCUDO defende.", 4400);
   } else if (!naZona && fpEstavaNaZona) {
     vida.max = 3; vida.atual = 3; renderVida();
   }
   fpEstavaNaZona = naZona;
+  /* v6.19: a saudação do chefão dispara ao PISAR no templo
+     (a céu aberto, sem porta nem interior) */
+  var noTemplo = fpNoTemplo();
+  if (noTemplo && !fpEstavaNoTemplo) fpBossAoEntrar();
+  fpEstavaNoTemplo = noTemplo;
   /* v6.15: o clarão do dano NÃO mora mais no DOM — é desenhado
      dentro do canvas no fim do draw (drawFpFlash); aqui só a
      busca única dos elementos da barra do boss */
   if (!fpBossBarEl) { fpBossBarEl = document.getElementById("bossBar"); fpBossFillEl = document.getElementById("bossFill"); }
-  /* o gatilho da BOCA DA CAVERNA (no molde do gatilho da gruta da
-     cachoeira): andar pro vão escuro entra; o gatilho só rearma
-     quando o viajante se afasta de verdade da boca */
-  if (!interiorOpen && started && !dlg && !sailing && !player.fall && !player.climb) {
-    var naBoca = player.x > 2692 && player.x < 2748 && player.y > 4496 && player.y < 4562;
-    if (naBoca) { if (fpCavernaArmada) { fpCavernaArmada = false; enterInterior(FP_CAVE_PLACE); } }
-    else if (player.x < 2620 || player.x > 2820 || player.y < 4430 || player.y > 4640) fpCavernaArmada = true;
-  }
+  /* v6.19: o gatilho da boca da caverna SAIU junto com a caverna
+     — o templo é a céu aberto: pisou no retângulo dele, está na
+     arena do chefão (a saudação e a barra cuidam do resto) */
   /* v6.15 — A SIMULAÇÃO DO COMBATE EM PASSO FIXO (o "Fix Your
      Timestep" de Glenn Fiedler, o padrão de jogo 2D fluido):
      monstros, boss, mordidas e postura de guarda andam SEMPRE em
@@ -21596,7 +21652,7 @@ function fpUpdate(dt, now) {
      dt variável do quadro: passo metade a 120Hz, passo dobro no
      quadro travado — a luta mudava de ritmo junto com o
      sofrimento do aparelho, e era parte do "trava" sentido na mão */
-  if (fpNaArea() || fpNaCaverna()) {
+  if (fpNaArea()) {
     fpAcc = Math.min(fpAcc + dt, FP_STEP * 4);
     while (fpAcc >= FP_STEP) { fpAcc -= FP_STEP; fpSimPasso(FP_STEP, now); }
   } else fpAcc = 0;
@@ -21607,7 +21663,7 @@ function fpUpdate(dt, now) {
      animação perpétua sobre o canvas durante a luta inteira do
      boss, justamente o cenário que mais travava (ver #bossFill) */
   if (fpBossBarEl && fpBossFillEl) {
-    var bbShow = fpNaCaverna() && fpBoss.vivo;
+    var bbShow = fpNoTemplo() && fpBoss.vivo;
     if (bbShow !== fpBossBarVis) { fpBossBarVis = bbShow; if (bbShow) fpBossBarEl.classList.add("show"); else fpBossBarEl.classList.remove("show"); }
     if (bbShow) {
       var bbFrac = Math.max(0, fpBoss.hp / FP_BOSS_HP);
@@ -21682,7 +21738,7 @@ function fpSimPasso(dt, now) {
     });
   }
   /* o boss: o dono simula; os demais deslizam (a barra mora no fpUpdate) */
-  if (fpNaCaverna()) {
+  if (fpNoTemplo()) {
     /* v6.14: a postura de guarda também vale pro Guardião — escudo
        levantado encara o boss (até 170px) enquanto o joystick anda
        pra qualquer lado */
@@ -21691,7 +21747,7 @@ function fpSimPasso(dt, now) {
       if (bgx * bgx + bgy * bgy < 28900) player.dir = Math.abs(bgx) > Math.abs(bgy) ? (bgx < 0 ? "left" : "right") : (bgy < 0 ? "up" : "down");
     }
     if (fpBoss.hitT > 0) fpBoss.hitT -= dt;
-    if (fpSouDono("caverna")) {
+    if (fpSouDono("templo")) {
       fpSimBoss(dt, now);
       if (now - fpBeatB > 2000) { fpBeatB = now; if (fpBossCorpo() !== fpUltimoCorpoB || now - fpUltimoEnvioB > 10000) fpEnviarBoss(); } /* v6.13: idem — só envia com o estado mudado (ou keepalive) */
     } else if (fpBoss.vivo) {
@@ -21733,6 +21789,55 @@ function drawFpPlaca(c, x, y) {
 function drawFpMonstro(c, x, y, m, t) {
   var bob = m.moving ? Math.sin(m.walk * 5.2) * 1.6 : Math.sin(t * 2 + m.id * 1.7) * 0.8;
   var f = m.face || 1;
+  if (m.tipo === "espirito") {
+    /* v6.19 — O ESPÍRITO DA FLORESTA: uma figura espectral que
+       FLUTUA (sem pernas, sem sombra dura — só um véu de luz fria
+       sobre o chão), o corpo um manto translúcido esverdeado-azul
+       que ondula, o núcleo brilhando no peito e dois olhos de luz
+       na cabeça encapuzada. O balanço é de flutuação, não de passo */
+    var flutua = Math.sin(t * 1.8 + m.id * 2.3) * 3 + (m.moving ? Math.sin(m.walk * 3.4) * 1.4 : 0);
+    var pulso = 0.75 + 0.25 * Math.sin(t * 2.6 + m.id * 1.7);
+    c.fillStyle = "rgba(140,255,215,.13)"; c.beginPath(); c.ellipse(x, y + 8, 17, 5, 0, 0, 7); c.fill();
+    c.save(); c.translate(x, y - 6 + flutua); c.scale(f, 1);
+    var ond = Math.sin(t * 3.1 + m.id * 2.3) * 2.2;
+    var halo = c.createRadialGradient(0, -16, 2, 0, -16, 30);
+    halo.addColorStop(0, "rgba(160,255,220," + (0.34 * pulso).toFixed(3) + ")"); halo.addColorStop(1, "rgba(160,255,220,0)");
+    c.fillStyle = halo; c.beginPath(); c.arc(0, -16, 30, 0, 7); c.fill();
+    c.fillStyle = "rgba(196,240,222,.82)";   /* o manto espectral */
+    c.beginPath();
+    c.moveTo(0, -38);
+    c.quadraticCurveTo(13, -36, 13.5, -20);
+    c.quadraticCurveTo(13, -6, 8 + ond, 2);
+    c.quadraticCurveTo(4, -3, 0, 3 + ond * 0.6);
+    c.quadraticCurveTo(-4, -3, -8 + ond, 2);
+    c.quadraticCurveTo(-13, -6, -13.5, -20);
+    c.quadraticCurveTo(-13, -36, 0, -38);
+    c.fill();
+    c.fillStyle = "rgba(120,215,185,.55)";   /* a dobra interna do manto */
+    c.beginPath();
+    c.moveTo(0, -34);
+    c.quadraticCurveTo(8, -32, 8.5, -18);
+    c.quadraticCurveTo(8, -8, 4 + ond, -1);
+    c.quadraticCurveTo(0, -4, -4 + ond, -1);
+    c.quadraticCurveTo(-8, -8, -8.5, -18);
+    c.quadraticCurveTo(-8, -32, 0, -34);
+    c.fill();
+    c.strokeStyle = "rgba(196,240,222,.6)"; c.lineWidth = 3; c.lineCap = "round";   /* os bracinhos espectrais */
+    c.beginPath(); c.moveTo(10, -24); c.quadraticCurveTo(17, -20 + ond, 19, -13 + ond); c.stroke();
+    c.beginPath(); c.moveTo(-10, -24); c.quadraticCurveTo(-17, -22 - ond, -18, -15 - ond); c.stroke();
+    var nuc = c.createRadialGradient(0, -19, 1, 0, -19, 9);   /* o núcleo de luz no peito */
+    nuc.addColorStop(0, "rgba(235,255,248,.95)"); nuc.addColorStop(0.45, "rgba(140,255,210," + (0.75 * pulso).toFixed(3) + ")"); nuc.addColorStop(1, "rgba(140,255,210,0)");
+    c.fillStyle = nuc; c.beginPath(); c.arc(0, -19, 9, 0, 7); c.fill();
+    c.fillStyle = "rgba(16,34,28,.85)"; c.beginPath(); c.ellipse(3.5, -31, 6.4, 5.4, 0, 0, 7); c.fill();   /* o vão escuro do capuz */
+    c.fillStyle = "#c8ffe9"; c.beginPath(); c.arc(1.6, -31.5, 1.6, 0, 7); c.arc(5.6, -31.5, 1.6, 0, 7); c.fill();   /* os olhos de luz */
+    c.restore();
+    if (m.hitT > 0) { c.fillStyle = "rgba(255,255,255," + Math.min(0.65, m.hitT * 3.4) + ")"; c.beginPath(); c.ellipse(x, y - 20 + flutua, 16, 22, 0, 0, 7); c.fill(); }
+    if (m.vivo && m.hp < m.maxHp) {
+      c.fillStyle = "rgba(8,6,4,.72)"; c.fillRect(x - 18, y - 52, 36, 5.4);
+      c.fillStyle = "#7fe8c3"; c.fillRect(x - 17, y - 51.2, 34 * Math.max(0, m.hp) / m.maxHp, 3.8);
+    }
+    return;
+  }
   c.fillStyle = "rgba(0,0,0,.32)"; c.beginPath(); c.ellipse(x, y + 8, 20, 5.5, 0, 0, 7); c.fill();
   c.save(); c.translate(x, y + bob); c.scale(f, 1);
   var legSwing = m.moving ? Math.sin(m.walk * 5.2) * 4 : 0;
@@ -21771,10 +21876,18 @@ function drawFpMonstro(c, x, y, m, t) {
   }
 }
 function drawFpBoss(c, x, y, t) {
+  /* v6.19 — O GUARDIÃO ENRAIZADO: o monstro do episódio — um
+     corpo feito de RAÍZES de árvore e CIPÓS retorcidos, com um
+     ESPÍRITO habitando dentro dele: o brilho espectral pulsa no
+     PEITO (entre as raízes do tronco) e o ROSTO espectral
+     aparece entre as raízes da cabeça, com olhos de luz fria.
+     Pernas e braços são raízes grossas; cipós com folhas escuras
+     enrolam o corpo inteiro */
   var b = fpBoss;
   var bob = Math.sin(b.walk * 4.4) * 2 + Math.sin(t * 1.6) * 1.2;
   var f = b.face || 1;
-  c.fillStyle = "rgba(0,0,0,.4)"; c.beginPath(); c.ellipse(x, y + 12, 46, 11, 0, 0, 7); c.fill();
+  var pulso = 0.72 + 0.28 * Math.sin(t * 2.4);
+  c.fillStyle = "rgba(0,0,0,.4)"; c.beginPath(); c.ellipse(x, y + 12, 48, 11, 0, 0, 7); c.fill();
   if (b.atkFase > 0) {
     /* o golpe telegrafado: o arco da frente acende em vermelho */
     var v = fpDirVec(b.dir);
@@ -21785,28 +21898,70 @@ function drawFpBoss(c, x, y, t) {
   }
   c.save(); c.translate(x, y + bob); c.scale(f, 1);
   var legSwing = Math.sin(b.walk * 4.4) * 6;
-  c.fillStyle = "#191a20";
-  c.fillRect(-26, -8 + legSwing * 0.4, 9, 20); c.fillRect(16, -8 - legSwing * 0.4, 9, 20);
-  c.fillStyle = "#26272f"; c.beginPath(); c.ellipse(0, -34, 47, 27, 0, 0, 7); c.fill();
-  c.strokeStyle = "#191a20"; c.lineWidth = 8; c.lineCap = "round";
-  c.beginPath(); c.moveTo(-42, -44); c.quadraticCurveTo(-58, -54 + legSwing * 0.5, -62, -40); c.stroke();
-  c.strokeStyle = "#31323b"; c.lineWidth = 4;
-  for (var br2 = -30; br2 <= 28; br2 += 9) { c.beginPath(); c.moveTo(br2, -58); c.lineTo(br2 + 4, -70); c.stroke(); }
-  c.fillStyle = "#26272f"; c.beginPath(); c.arc(42, -46, 21, 0, 7); c.fill();
-  c.fillStyle = "#31323b";
-  c.beginPath(); c.moveTo(28, -60); c.lineTo(33, -76); c.lineTo(40, -62); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(44, -62); c.lineTo(52, -76); c.lineTo(55, -60); c.closePath(); c.fill();
-  c.fillStyle = "#3d3f49"; c.beginPath(); c.ellipse(59, -40, 10, 7.4, 0, 0, 7); c.fill();
-  c.strokeStyle = "#efe6cf"; c.lineWidth = 3.4;
-  c.beginPath(); c.moveTo(52, -31); c.quadraticCurveTo(58, -24, 64, -30); c.stroke();
-  c.beginPath(); c.moveTo(60, -31); c.quadraticCurveTo(65, -25, 69, -29); c.stroke();
-  c.fillStyle = "#ff3b30"; c.beginPath(); c.arc(45, -49, 3.6, 0, 7); c.fill();
-  c.fillStyle = "rgba(255,59,48,.4)"; c.beginPath(); c.arc(45, -49, 8, 0, 7); c.fill();
+  /* as pernas-raiz: troncos retorcidos que se abrem em dedos de raiz no chão */
+  c.strokeStyle = "#3a2a16"; c.lineCap = "round";
+  c.lineWidth = 10;
+  c.beginPath(); c.moveTo(-16, -34); c.quadraticCurveTo(-22, -16, -24, -2 + legSwing * 0.4); c.stroke();
+  c.beginPath(); c.moveTo(16, -34); c.quadraticCurveTo(22, -16, 24, -2 - legSwing * 0.4); c.stroke();
+  c.lineWidth = 4.4;
+  c.beginPath(); c.moveTo(-24, -2 + legSwing * 0.4); c.lineTo(-33, 3 + legSwing * 0.4); c.moveTo(-24, -2 + legSwing * 0.4); c.lineTo(-22, 5 + legSwing * 0.4); c.moveTo(-24, -2 + legSwing * 0.4); c.lineTo(-14, 4 + legSwing * 0.4); c.stroke();
+  c.beginPath(); c.moveTo(24, -2 - legSwing * 0.4); c.lineTo(33, 3 - legSwing * 0.4); c.moveTo(24, -2 - legSwing * 0.4); c.lineTo(22, 5 - legSwing * 0.4); c.moveTo(24, -2 - legSwing * 0.4); c.lineTo(14, 4 - legSwing * 0.4); c.stroke();
+  /* o tronco de raízes entrelaçadas */
+  c.fillStyle = "#4a3517"; c.beginPath(); c.ellipse(0, -52, 40, 30, 0, 0, 7); c.fill();
+  c.strokeStyle = "#2e2010"; c.lineWidth = 5;
+  for (var rz = -30; rz <= 30; rz += 12) { c.beginPath(); c.moveTo(rz, -78); c.quadraticCurveTo(rz + 7, -52, rz - 3, -28); c.stroke(); }
+  c.strokeStyle = "#5d4423"; c.lineWidth = 3;
+  for (var rz2 = -24; rz2 <= 24; rz2 += 12) { c.beginPath(); c.moveTo(rz2, -76); c.quadraticCurveTo(rz2 - 6, -52, rz2 + 4, -30); c.stroke(); }
+  /* os cipós enrolados, com folhas escuras */
+  c.strokeStyle = "#3f6128"; c.lineWidth = 3.4;
+  c.beginPath(); c.moveTo(-38, -66); c.quadraticCurveTo(0, -50 + Math.sin(t * 1.7) * 2, 38, -70); c.stroke();
+  c.beginPath(); c.moveTo(-36, -40); c.quadraticCurveTo(0, -28, 36, -44); c.stroke();
+  c.fillStyle = "#2c4d1c";
+  [[-26, -58], [4, -47], [28, -62], [-12, -33], [18, -36]].forEach(function (lf) { c.beginPath(); c.ellipse(lf[0], lf[1], 5.4, 3, lf[0] * 0.1, 0, 7); c.fill(); });
+  /* os braços de raiz, com garras de galho */
+  c.strokeStyle = "#3a2a16"; c.lineWidth = 9;
+  c.beginPath(); c.moveTo(-36, -62); c.quadraticCurveTo(-54, -52 + legSwing * 0.5, -58, -34); c.stroke();
+  c.beginPath(); c.moveTo(36, -62); c.quadraticCurveTo(54, -52 - legSwing * 0.5, 58, -34); c.stroke();
+  c.lineWidth = 3.6;
+  c.beginPath(); c.moveTo(-58, -34); c.lineTo(-66, -26); c.moveTo(-58, -34); c.lineTo(-64, -20); c.moveTo(-58, -34); c.lineTo(-52, -22); c.stroke();
+  c.beginPath(); c.moveTo(58, -34); c.lineTo(66, -26); c.moveTo(58, -34); c.lineTo(64, -20); c.moveTo(58, -34); c.lineTo(52, -22); c.stroke();
+  /* O ESPÍRITO NO PEITO: o brilho espectral pulsando entre as raízes */
+  var peito = c.createRadialGradient(0, -50, 2, 0, -50, 30);
+  peito.addColorStop(0, "rgba(225,255,244," + (0.9 * pulso).toFixed(3) + ")");
+  peito.addColorStop(0.4, "rgba(130,255,205," + (0.55 * pulso).toFixed(3) + ")");
+  peito.addColorStop(1, "rgba(130,255,205,0)");
+  c.fillStyle = peito; c.beginPath(); c.arc(0, -50, 30, 0, 7); c.fill();
+  c.fillStyle = "rgba(240,255,250,.95)"; c.beginPath(); c.arc(0, -50, 6.4 + pulso * 1.6, 0, 7); c.fill();
+  /* a cabeça de raízes — e o ROSTO DO ESPÍRITO entre elas */
+  c.fillStyle = "#43301a"; c.beginPath(); c.arc(0, -92, 24, 0, 7); c.fill();
+  var rosto = c.createRadialGradient(3, -92, 2, 3, -92, 17);
+  rosto.addColorStop(0, "rgba(215,255,238," + (0.92 * pulso).toFixed(3) + ")");
+  rosto.addColorStop(0.7, "rgba(150,240,205," + (0.5 * pulso).toFixed(3) + ")");
+  rosto.addColorStop(1, "rgba(150,240,205,0)");
+  c.fillStyle = rosto; c.beginPath(); c.ellipse(3, -92, 15, 17, 0, 0, 7); c.fill();
+  c.fillStyle = "#0d231a"; c.beginPath(); c.arc(0, -95, 2.4, 0, 7); c.arc(8.4, -95, 2.4, 0, 7); c.fill();   /* os olhos do espírito */
+  c.strokeStyle = "#0d231a"; c.lineWidth = 1.8; c.beginPath(); c.arc(4.2, -86.5, 3.6, 0.25, Math.PI - 0.6); c.stroke();   /* a boquinha espectral */
+  c.strokeStyle = "#2e2010"; c.lineWidth = 4.6;   /* as raízes que cruzam a cabeça (o espírito aparece ENTRE elas) */
+  c.beginPath(); c.moveTo(-20, -106); c.quadraticCurveTo(-4, -96, -12, -80); c.stroke();
+  c.beginPath(); c.moveTo(20, -108); c.quadraticCurveTo(10, -94, 18, -79); c.stroke();
+  c.beginPath(); c.moveTo(-6, -114); c.quadraticCurveTo(2, -100, -2, -84); c.stroke();
+  c.strokeStyle = "#3f6128"; c.lineWidth = 3;   /* cipós caindo da cabeça, com folha */
+  c.beginPath(); c.moveTo(-22, -100); c.quadraticCurveTo(-28, -86, -25, -74 + Math.sin(t * 2 + 1) * 2); c.stroke();
+  c.beginPath(); c.moveTo(23, -98); c.quadraticCurveTo(29, -84, 26, -72 + Math.sin(t * 2) * 2); c.stroke();
+  c.fillStyle = "#2c4d1c";
+  c.beginPath(); c.ellipse(-25, -72 + Math.sin(t * 2 + 1) * 2, 5, 2.8, 0.6, 0, 7); c.fill();
+  c.beginPath(); c.ellipse(26, -70 + Math.sin(t * 2) * 2, 5, 2.8, -0.6, 0, 7); c.fill();
+  /* os chifres de galho seco */
+  c.strokeStyle = "#2e2010"; c.lineWidth = 4;
+  c.beginPath(); c.moveTo(-16, -108); c.quadraticCurveTo(-26, -120, -34, -122); c.stroke();
+  c.beginPath(); c.moveTo(16, -108); c.quadraticCurveTo(26, -120, 34, -122); c.stroke();
+  c.lineWidth = 2.6;
+  c.beginPath(); c.moveTo(-27, -118); c.lineTo(-30, -126); c.moveTo(27, -118); c.lineTo(30, -126); c.stroke();
   c.restore();
-  if (b.hitT > 0) { c.fillStyle = "rgba(255,255,255," + Math.min(0.6, b.hitT * 3.4) + ")"; c.beginPath(); c.ellipse(x, y - 34 + bob, 48, 30, 0, 0, 7); c.fill(); }
+  if (b.hitT > 0) { c.fillStyle = "rgba(255,255,255," + Math.min(0.6, b.hitT * 3.4) + ")"; c.beginPath(); c.ellipse(x, y - 52 + bob, 46, 42, 0, 0, 7); c.fill(); }
   c.font = "700 12px Cinzel, serif"; c.textAlign = "center"; c.textBaseline = "middle";
-  c.fillStyle = "rgba(8,6,4,.66)"; var tw = c.measureText("GUARDIÃO SOMBRIO").width + 14; c.fillRect(x - tw / 2, y - 108, tw, 17);
-  c.fillStyle = "#f0d9a0"; c.fillText("GUARDIÃO SOMBRIO", x, y - 99);
+  c.fillStyle = "rgba(8,6,4,.66)"; var tw = c.measureText("GUARDIÃO ENRAIZADO").width + 14; c.fillRect(x - tw / 2, y - 140, tw, 17);
+  c.fillStyle = "#b9f4d8"; c.fillText("GUARDIÃO ENRAIZADO", x, y - 131);
 }
 
 function collide(px, py) {
@@ -23457,7 +23612,9 @@ function drawInteriorWorld(now) {
   /* v6.11: o BOSS da Caverna da Floresta Proibida entra na mesma
      ordenação por Y dos interiores (pelo pé) — quem passa atrás
      dele fica atrás, quem passa na frente cobre as patas dele */
-  if (curPlace && curPlace.id === "cavernafp" && fpBoss.vivo) ents.push({ y: fpBoss.y, fpBoss: true });
+  /* v6.19: o chefão NÃO é mais empurrado aqui — ele saiu do
+     interior "cavernafp" (que não existe mais) e é desenhado no
+     mundo, na ordenação por Y do draw() exterior */
   ents.push({ y: player.y, player: true });
   /* v3.9.6: os moradores REMOTOS que estão NESTE MESMO interior
      (local === id deste lugar) entram na ordenação por Y junto —
@@ -23969,6 +24126,9 @@ function draw(now) {
   fpMonstros.forEach(function (mo) {
     if (mo.vivo && mo.x > cam.x - 70 && mo.x < vx1 + 70 && mo.y > cam.y - 90 && mo.y < vy1 + 70) ents.push({ y: mo.y, fpMonstro: mo });
   });
+  /* v6.19: o CHEFÃO do templo entra na mesma ordenação por Y do
+     mundo (ele mora a céu aberto agora, não num interior) */
+  if (fpBoss.vivo && fpBoss.x > cam.x - 90 && fpBoss.x < vx1 + 90 && fpBoss.y > cam.y - 160 && fpBoss.y < vy1 + 70) ents.push({ y: fpBoss.y, fpBoss: true });
   /* v5.75: os COQUEIROS da praia do lago da cachoeira entram na
      mesma ordenação por Y das árvores, pelo tronco */
   PALMS.forEach(function (pm, pi) {
@@ -24091,7 +24251,9 @@ function draw(now) {
     } else if (e.fpPlaca) {
       drawFpPlaca(ctx, FP_ENTRADA.x + 60 - cam.x, FP_ENTRADA.y - cam.y); /* v6.11: a placa FLORESTA PROIBIDA da entrada */
     } else if (e.fpMonstro) {
-      drawFpMonstro(ctx, e.fpMonstro.x - cam.x, e.fpMonstro.y - cam.y, e.fpMonstro, t); /* v6.11: lobo/javali sombrio */
+      drawFpMonstro(ctx, e.fpMonstro.x - cam.x, e.fpMonstro.y - cam.y, e.fpMonstro, t); /* v6.11: os monstros da mata · v6.19: espírito/lobo/javali */
+    } else if (e.fpBoss) {
+      drawFpBoss(ctx, fpBoss.x - cam.x, fpBoss.y - cam.y, t); /* v6.19: o Guardião Enraizado, no templo a céu aberto */
     } else if (e.palm) {
       drawPalm(ctx, e.palm[0] - cam.x, e.palm[1] - cam.y, t, e.pi); /* v5.75: coqueiro da praia do lago da cachoeira */
     } else if (e.banco) {
@@ -24483,6 +24645,7 @@ function drawMinimap() {
     line.forEach(function (p, i) { var X = mx(p[0]), Y = p[1] * sy; if (i === 0) mm.moveTo(X, Y); else mm.lineTo(X, Y); });
     mm.stroke();
   });
+  mm.fillStyle = "#8a8272"; mm.fillRect(mx(FP_TEMPLE.x0), FP_TEMPLE.y0 * sy, (FP_TEMPLE.x1 - FP_TEMPLE.x0) * sx, (FP_TEMPLE.y1 - FP_TEMPLE.y0) * sy); /* v6.19: o TEMPLO em ruínas marcado no minimapa (o círculo de pedra da arena) */
   mm.fillStyle = "rgba(243,230,200,.92)"; mm.font = "700 6.5px Cinzel, serif"; mm.textAlign = "center";
   mm.fillText("FLORESTA PROIBIDA", mx((FP_AREA.x0 + FP_AREA.x1) / 2), (FP_AREA.y0 + 92) * sy);
   /* v5.86: o MAR, a PRAIA e a RESTINGA da ÁREA NOVA no mapinha —
@@ -24632,7 +24795,8 @@ PLACES.forEach(function (p) {
   var major = (p.name === "Grande Salão" || p.name === "Mina de Ferro" || p.name === "Píer do Lago" || p.name === "Portão de Emberule");
   MAP_LABELS.push({ x: p.x, y: p.y, name: p.name, major: major });
 });
-MAP_LABELS.push({ x: 2220, y: 4900, name: "Floresta Proibida", major: true }); /* v6.11: a área nova rotulada no mapa grande (a caverna de dentro dela segue fora dos mapas, como a outra caverna) */
+MAP_LABELS.push({ x: 2220, y: 4900, name: "Floresta Proibida", major: true }); /* v6.11: a área nova rotulada no mapa grande */
+MAP_LABELS.push({ x: 2720, y: 4330, name: "Templo Antigo", major: false }); /* v6.19: o templo em ruínas rotulado no mapa grande (ele é a céu aberto — aparece no mapa, ao contrário da caverna que saiu) */
 MAP_LABELS.push({ x: 2500, y: 118, name: "Distrito do Lago", district: true });
 MAP_LABELS.push({ x: 880, y: 1332, name: "Distrito Sul", district: true });
 
@@ -31004,8 +31168,15 @@ function frame(ts) {
      com histerese (desce acima de ~20ms, só sobe com folga
      sustentada) pra escala não ficar oscilando no meio da luta */
   qEmaMs = qEmaMs * 0.95 + dt * 1000 * 0.05;
-  if (now - qLastAdj > 700) {
-    if (qEmaMs > 20 && qualityScale > 0.5) { qualityScale = Math.max(0.5, qualityScale - 0.15); qLastAdj = now; qGoodT = 0; qEmaMs = 17; resize(); }
+  /* v6.19: o intervalo entre ajustes subiu de 0,7s pra 1,6s e o
+     gatilho de descida de ~20ms pra ~22ms — cada ajuste chama
+     resize(), que REALOCA o canvas inteiro (a tela pisca e o
+     quadro soluça): com o intervalo curto, andar por um trecho
+     pesado virava uma sequência de realocações, sentida como
+     "travadinhas aleatórias andando". Ajuste mais raro e mais
+     certo = menos soluço, mesma proteção nos trechos pesados */
+  if (now - qLastAdj > 1600) {
+    if (qEmaMs > 22 && qualityScale > 0.5) { qualityScale = Math.max(0.5, qualityScale - 0.15); qLastAdj = now; qGoodT = 0; qEmaMs = 17; resize(); }
     else if (qEmaMs < 12.5 && qualityScale < 1) {
       if (!qGoodT) qGoodT = now;
       else if (now - qGoodT > 3500) { qualityScale = Math.min(1, qualityScale + 0.15); qLastAdj = now; qGoodT = 0; qEmaMs = 17; resize(); }
