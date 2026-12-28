@@ -4,7 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.09 — COMPONENTE INSTALADOR / SERVICE WORKER (pedido do
+    <!-- v6.10 — CORREÇÃO DO MANIFESTO DO APLICATIVO (pedido do
+         Rafael): o start_url do manifest virou "/jogo.html" (caminho
+         ABSOLUTO a partir da raiz) e o scope virou "/", pra o
+         aplicativo instalado no Android abrir na página certa do
+         jogo. Antes o start_url "jogo.html" com scope "../" se
+         resolvia a partir da pasta do manifesto (/assets/) e
+         apontava pra uma página que não existe — por isso o Chrome
+         dizia "instalando" e o aplicativo não aparecia. Name/
+         short_name "Reino Emberule", display standalone,
+         theme_color e os ícones seguem exatamente como estavam
+         (os srcs relativos dos ícones estão corretos: eles moram
+         em /assets/). Na mesma v6.10, o MAPA GRANDE trocou os dois
+         botões soltos de visualização (Lugares/Jogadores, da v6.09)
+         por uma GAVETA LATERAL RETRÁTIL: fechada, só uma setinha
+         pequena aparece na borda esquerda do mapa; ao tocar, ela
+         abre deslizando pro lado com as duas opções (mostrar/
+         esconder nomes dos lugares e mostrar/esconder jogadores);
+         ao fechar, volta a ficar só a setinha. O pontinho vermelho
+         forte dos jogadores segue como estava. Fora isso, nada
+         mais muda no jogo.
+         v6.09 — COMPONENTE INSTALADOR / SERVICE WORKER (pedido do
          Rafael): o Chrome do Android só oferece "Instalar app" de
          verdade quando o site tem um service worker registrado, e o
          teste de instalação no Android não completou por falta dele.
@@ -50,7 +70,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.09</title>
+    <title>Joguinho de Emberule — Amostra v6.10</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1206,25 +1226,57 @@
       .map-zoom button:active { transform: scale(.93); }
       /* v6.09: os botões de VISUALIZAÇÃO do mapa grande — a pessoa
          escolhe o que quer ver: nomes dos lugares e jogadores online,
-         cada um liga/desliga. Ficam no canto superior esquerdo do
-         mapa, no mesmo padrão dos botões de zoom (fundo escuro,
-         borda dourada); desligado, o botão apaga e ganha um risco
-         sobre o ícone */
-      .map-toggles {
-        position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 8px;
+         cada um liga/desliga; desligado, o botão apaga e ganha um
+         risco sobre o ícone.
+         v6.10 — GAVETA LATERAL RETRÁTIL (refino do Rafael): os dois
+         botões soltos ficaram grandes demais e tomavam espaço do
+         mapa. Agora o menu fica OCULTO: só uma SETINHA/pegador
+         pequeno na borda esquerda do mapa; ao tocar, a gaveta abre
+         DESLIZANDO PRO LADO com as duas opções; ao fechar, volta a
+         ficar só a setinha. A gaveta mora dentro do .map-wrap
+         (overflow hidden recorta o painel escondido) e desliza com
+         transition no transform */
+      .map-drawer {
+        position: absolute; left: 0; top: 50%; z-index: 4;
+        display: flex; align-items: stretch;
+        transform: translateY(-50%) translateX(-138px);
+        transition: transform .28s ease;
       }
+      .map-drawer.open { transform: translateY(-50%) translateX(0); }
+      .map-drawer-panel {
+        width: 138px; flex: none; display: flex; flex-direction: column; gap: 8px;
+        padding: 10px 9px; box-sizing: border-box;
+        background: rgba(18,12,5,.94); border: 1px solid rgba(224,170,78,.6); border-left: none;
+        border-radius: 0 12px 12px 0; box-shadow: 6px 6px 18px rgba(0,0,0,.5);
+      }
+      .map-drawer-title {
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 10.5px;
+        letter-spacing: .13em; color: #e0aa4e; text-transform: uppercase; text-align: center;
+      }
+      .map-drawer-handle {
+        flex: none; width: 24px; min-height: 64px; align-self: center; cursor: pointer;
+        display: grid; place-items: center; padding: 0;
+        color: #f5d78a; background: rgba(22,15,7,.92);
+        border: 1px solid rgba(224,170,78,.65); border-left: none;
+        border-radius: 0 10px 10px 0; box-shadow: 4px 4px 12px rgba(0,0,0,.45);
+      }
+      .map-drawer-handle svg { width: 15px; height: 15px; transition: transform .28s ease; }
+      .map-drawer.open .map-drawer-handle svg { transform: rotate(180deg); }
+      .map-drawer-handle:active { transform: scale(.94); }
       .map-toggle {
-        display: flex; align-items: center; gap: 7px;
-        min-height: 38px; padding: 7px 12px 7px 9px; border-radius: 10px; cursor: pointer;
+        display: flex; align-items: center; gap: 7px; width: 100%;
+        min-height: 38px; padding: 7px 10px 7px 8px; border-radius: 10px; cursor: pointer;
         font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .05em;
-        color: #f5d78a; background: rgba(22,15,7,.9); border: 1px solid rgba(224,170,78,.6);
-        box-shadow: 0 4px 14px rgba(0,0,0,.45);
+        color: #f5d78a; background: rgba(0,0,0,.35); border: 1px solid rgba(224,170,78,.5);
       }
       .map-toggle svg { width: 19px; height: 19px; flex: none; }
       .map-toggle:active { transform: scale(.95); }
       .map-toggle.off { color: #8d7a55; border-color: rgba(224,170,78,.28); opacity: .72; }
       .map-toggle.off svg { opacity: .45; }
       .map-toggle.off .map-toggle-txt { text-decoration: line-through; }
+      @media (prefers-reduced-motion: reduce) {
+        .map-drawer, .map-drawer-handle svg { transition: none; }
+      }
       .map-hint { font-size: 13px; color: #a98f5f; font-style: italic; margin-top: 8px; text-align: center; }
 
       /* ---------- v4.0: MINIJOGO DE PESCA — tela própria do lago, no
@@ -2082,7 +2134,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.09</span></div>
+        <div><span class="ver-badge">v6.10</span></div>
       </div>
     </div>
 
@@ -2127,14 +2179,20 @@
         <div class="map-msg" id="mapMsg"></div>
         <div class="map-wrap">
           <canvas id="mapCanvas"></canvas>
-          <div class="map-toggles">
-            <button class="map-toggle" id="mapToggleLabels" aria-pressed="true" aria-label="Mostrar ou esconder os nomes dos lugares no mapa">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-              <span class="map-toggle-txt">Lugares</span>
-            </button>
-            <button class="map-toggle" id="mapTogglePlayers" aria-pressed="true" aria-label="Mostrar ou esconder os jogadores online no mapa">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>
-              <span class="map-toggle-txt">Jogadores</span>
+          <div class="map-drawer" id="mapDrawer">
+            <div class="map-drawer-panel">
+              <div class="map-drawer-title">Ver no mapa</div>
+              <button class="map-toggle" id="mapToggleLabels" aria-pressed="true" aria-label="Mostrar ou esconder os nomes dos lugares no mapa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <span class="map-toggle-txt">Lugares</span>
+              </button>
+              <button class="map-toggle" id="mapTogglePlayers" aria-pressed="true" aria-label="Mostrar ou esconder os jogadores online no mapa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>
+                <span class="map-toggle-txt">Jogadores</span>
+              </button>
+            </div>
+            <button class="map-drawer-handle" id="mapDrawerHandle" aria-expanded="false" aria-label="Abrir ou fechar as opções de visualização do mapa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
           <div class="map-zoom">
@@ -22996,6 +23054,16 @@ function mapToggleSync() {
 mapToggleLabelsBtn.addEventListener("click", function () { mapShowLabels = !mapShowLabels; mapToggleSync(); drawMap(); });
 mapTogglePlayersBtn.addEventListener("click", function () { mapShowPlayers = !mapShowPlayers; mapToggleSync(); drawMap(); });
 mapToggleSync();
+/* v6.10: a GAVETA LATERAL do mapa — fechada, só a setinha aparece
+   na borda esquerda; tocar na setinha abre a gaveta deslizando pro
+   lado com as duas opções; tocar de novo fecha e volta só a
+   setinha. A setinha gira junto (vira pra esquerda quando aberta) */
+var mapDrawerEl = document.getElementById("mapDrawer");
+var mapDrawerHandleBtn = document.getElementById("mapDrawerHandle");
+mapDrawerHandleBtn.addEventListener("click", function () {
+  var open = mapDrawerEl.classList.toggle("open");
+  mapDrawerHandleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
 document.getElementById("mapClose").addEventListener("click", closeMap);
 document.getElementById("mapZoomIn").addEventListener("click", function () { mapZoomCenter(1.35); });
 document.getElementById("mapZoomOut").addEventListener("click", function () { mapZoomCenter(1 / 1.35); });
