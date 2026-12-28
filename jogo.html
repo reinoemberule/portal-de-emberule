@@ -4,8 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>Joguinho de Emberule — Amostra v6.05</title>
+    <!-- v6.07 — ÍCONE DE APLICATIVO (pedido do Rafael): quem salva
+         o jogo na Tela de Início ganha o ESCUDO DE EMBERULE como
+         ícone, nos dois sistemas — iPhone pelo apple-touch-icon
+         (180×180) e Android pelo manifest (192/512, any +
+         maskable), abrindo em tela cheia (standalone) com o nome
+         sugerido "Reino Emberule" (apple-mobile-web-app-title e
+         name/short_name do manifest). O favicon do navegador também é o
+         escudo. A arte é o escudo oficial do reino, sobre o fundo
+         do jogo (#0d0a06), centralizada com respiro e dentro da
+         zona segura do maskable -->
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icone-emberule-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-emberule-192.png" />
+    <link rel="apple-touch-icon" href="assets/icone-emberule-180.png" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <meta name="theme-color" content="#0d0a06" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
+    <meta name="application-name" content="Reino Emberule" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Joguinho de Emberule — Amostra v6.07</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -2016,7 +2035,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.05</span></div>
+        <div><span class="ver-badge">v6.07</span></div>
       </div>
     </div>
 
@@ -2491,7 +2510,7 @@
           <span>Missão</span><span><b>O Escudo do Lago:</b> quem passa a missão é a <b>Kim</b>, a Taverneira, na <b>Taverna do Ember Dourado</b> — o <b>!</b> dourado sobre a cabeça dela marca quem tem missão. Ela conta que o escudo de um antigo guarda caiu no <b>lago</b> na noite da fundação e nunca foi resgatado. O <b>objetivo</b>, no canto da tela, acompanha o estado da missão: <b>não iniciada</b> (ainda não falou com a Kim), <b>em andamento</b> (escudo no fundo do lago) e <b>concluída</b> (escudo resgatado). Pra cumprir: vá ao <b>píer</b>, toque em <b>PESCAR</b> e desça até o <b>fundo do lago (30 m)</b> pra resgatar o escudo. Ele é o <b>único escudo do jogo</b>: resgatado, ele aparece na sua <b>mochila</b> com o selo <b>DO LAGO</b>, pronto pra equipar. E equipamento único não se pega duas vezes: se o escudo <b>está no seu inventário</b> e você pescar até o fundo de novo, o anzol passa direto por ele e o jogo avisa em vermelho: <b>“Você já tem este equipamento.”</b> A conta é sempre a do inventário de verdade: se o escudo não estiver na sua mochila, o resgate continua valendo — desça e pegue. E se você resgatar o escudo antes mesmo de falar com a Kim, a missão se cumpre do mesmo jeito — ela reconhece o feito quando você aparecer na taverna</span>
           <span>Mapa completo</span><span>Toque no <b>minimapa</b>, no canto da tela, pra abrir o mapa inteiro do reino: arraste pra navegar, dê zoom e <b>busque a casa de qualquer morador pelo @</b> dele</span>
           <span>Música e sons</span><span>No canto da tela, logo abaixo do minimapa, ficam <b>dois botões</b>: o da <b>nota musical</b> liga e desliga só a <b>música</b> do jogo (o tema da vila, a melodia dos interiores e a camada indígena da floresta), e o do <b>alto-falante</b> liga e desliga os <b>sons e efeitos</b> (o ambiente da floresta, a cachoeira, o mar, os passos e os sons de ação). Um não mexe no outro, e a sua escolha fica <b>salva neste aparelho</b>. Os mesmos dois botões aparecem também na tela da pesca</span>
-          <span>Truco na taverna</span><span>A <b>Taverna do Ember Dourado</b> cresceu e ganhou uma <b>mesa de truco</b> de verdade no centro do salão: sente-se num dos <b>4 assentos</b>: a tela da mesa mostra <b>quem já sentou</b> (o lobby da mesa) e, com <b>2 ou 4 sentados</b>, qualquer jogador da mesa toca em <b>INICIAR PARTIDA</b> e o jogo começa <b>pra todos ao mesmo tempo</b> — com 2 é <b>1×1</b> e os dois são <b>adversários em qualquer assento</b>, até sentados de frente; com 4 é <b>2×2</b>, e aí <b>Norte+Sul</b> formam uma dupla e <b>Oeste+Leste</b> a outra, parceiros sempre <b>frente a frente</b>. É <b>truco paulista</b>: a <b>vira</b> manda a <b>manilha</b> (Pinta, Espadilha, Coração e Zap, da mais fraca pra mais forte), a mão é em <b>melhor de 3 vazas</b> e a partida vai até <b>12 pontos</b>. Na sua vez, dá pra <b>pedir truco</b> antes de jogar a carta: o valor sobe <b>1 → 3 → 6 → 9 → 12</b>, e a outra dupla pode <b>aceitar</b> (vale o valor novo), <b>correr</b> (quem pediu leva a mão pelo valor antigo) ou <b>retrucar</b> (sobe de novo). Perto da mesa, o botão <b>CONVIDAR</b> chama quem está online na sala pra jogar com você; sem sentar, o botão <b>VER</b> abre a mesa como <b>espectador</b>. A mesa tem <b>placar próprio</b>, com os @ dos jogadores: ele acumula nas revanchas do mesmo grupo e <b>zera quando o grupo se desfaz</b>. E levantar no meio da partida pede confirmação — <b>quem levanta, perde a partida</b>. E a taverna tem TODOS os jogos funcionando, no mesmo modelo do truco: a mesa de <b>xadrez</b> (regras completas — roque, en passant, promoção e xeque-mate), a de <b>dominó</b> (2 a 4 jogadores, compra do monte, pontos pelo tipo da batida: 4 pontos fecham uma rodada e 4 rodadas fecham uma partida), a de <b>dados do mentiroso</b> (blefe com copos e dados escondidos: o 1 é coringa, quem desafiar e errar perde um dado, e o último com dados vence), a de <b>gamão</b> (comer a peça sozinha, voltar pela barra e tirar as peças no fim), a mesinha de <b>queda de braço</b> (contagem de 3, 2, 1 e tocar sem parar no EMPURRAR, com o medidor de força ao vivo) e o <b>alvo de dardos</b> (1 a 4 jogadores, sem precisar completar a mesa — dá pra jogar <b>sozinho</b>, inclusive como <b>visitante</b>, sem login: quem está arremessando joga em <b>primeira pessoa</b>, com a mira passeando sobre o alvo, e quem está na taverna vê o personagem arremessar ao vivo, com o dardo cravado no alvo). Em todas as mesas: sente-se num assento pra jogar, a tela mostra <b>quem entrou na mesa</b> e, com a mesa completa, o botão <b>INICIAR PARTIDA</b> começa o jogo <b>pra todos ao mesmo tempo</b> (a tela abre sozinha pra quem está jogando; enquanto um joga, os outros assistem ao vivo, com o <b>nome de quem é a vez</b> na tela), o botão <b>CONVIDAR</b> chama quem está online na sala, sem sentar o <b>VER</b> abre a mesa como espectador, cada mesa tem o <b>placar</b> dela com os @ dos jogadores (acumula nas revanchas do mesmo grupo e zera quando o grupo se desfaz) e levantar no meio da partida pede confirmação — quem levanta, perde a partida</span>
+          <span>Truco na taverna</span><span>A <b>Taverna do Ember Dourado</b> cresceu e ganhou uma <b>mesa de truco</b> de verdade no centro do salão: sente-se num dos <b>4 assentos</b>: a tela da mesa mostra <b>quem já sentou</b> (o lobby da mesa) e, com <b>2 ou 4 sentados</b>, qualquer jogador da mesa toca em <b>INICIAR PARTIDA</b> e o jogo começa <b>pra todos ao mesmo tempo</b> — com 2 é <b>1×1</b> e os dois são <b>adversários em qualquer assento</b>, até sentados de frente; com 4 é <b>2×2</b>, e aí <b>Norte+Sul</b> formam uma dupla e <b>Oeste+Leste</b> a outra, parceiros sempre <b>frente a frente</b>. É <b>truco paulista</b>: a <b>vira</b> manda a <b>manilha</b> (Pinta, Espadilha, Coração e Zap, da mais fraca pra mais forte), a mão é em <b>melhor de 3 vazas</b> e a partida vai até <b>12 pontos</b>. Na sua vez, dá pra <b>pedir truco</b> antes de jogar a carta: o valor sobe <b>1 → 3 → 6 → 9 → 12</b>, e a outra dupla pode <b>aceitar</b> (vale o valor novo), <b>correr</b> (quem pediu leva a mão pelo valor antigo) ou <b>retrucar</b> (sobe de novo). Perto da mesa, o botão <b>CONVIDAR</b> chama quem está online na sala pra jogar com você; sem sentar, o botão <b>VER</b> abre a mesa como <b>espectador</b>. A mesa tem <b>placar próprio</b>, com os @ dos jogadores: ele acumula nas revanchas do mesmo grupo e <b>zera quando o grupo se desfaz</b>. E levantar no meio da partida pede confirmação — <b>quem levanta, perde a partida</b>. E a taverna tem TODOS os jogos funcionando, no mesmo modelo do truco: a mesa de <b>xadrez</b> (regras completas — roque, en passant, promoção e xeque-mate), a de <b>dominó</b> (2 a 4 jogadores, compra do monte, pontos pelo tipo da batida: 4 pontos fecham uma rodada e 4 rodadas fecham uma partida), a de <b>dados do mentiroso</b> (blefe com copos e dados escondidos: o 1 é coringa, quem desafiar e errar perde um dado, e o último com dados vence), a de <b>gamão</b> (comer a peça sozinha, voltar pela barra e tirar as peças no fim), a mesinha de <b>queda de braço</b> (contagem de 3, 2, 1 e tocar sem parar no EMPURRAR, com o medidor de força ao vivo) e o <b>alvo de dardos</b> (1 a 4 jogadores, sem precisar completar a mesa — dá pra jogar <b>sozinho</b>, inclusive como <b>visitante</b>, sem login: quem está arremessando joga em <b>primeira pessoa</b>, com <b>duas barras</b> — a da <b>força</b> e a da <b>mira</b>: em cada uma, um marcador corre bem rápido de um lado pro outro e o toque <b>trava ele na zona certa</b> (a posição da zona muda a cada arremesso; bem no meio dela, o tiro é perfeito — quanto mais longe do meio, mais o dardo desvia do centro), e cada dardo tem <b>15 segundos</b> no relógio (estourou sem arremessar, o dardo é perdido, sem arremesso automático), e quem está na taverna vê o personagem arremessar ao vivo, com o dardo cravado no alvo). Em todas as mesas: sente-se num assento pra jogar, a tela mostra <b>quem entrou na mesa</b> e, com a mesa completa, o botão <b>INICIAR PARTIDA</b> começa o jogo <b>pra todos ao mesmo tempo</b> (a tela abre sozinha pra quem está jogando; enquanto um joga, os outros assistem ao vivo, com o <b>nome de quem é a vez</b> na tela), o botão <b>CONVIDAR</b> chama quem está online na sala, sem sentar o <b>VER</b> abre a mesa como espectador, cada mesa tem o <b>placar</b> dela com os @ dos jogadores (acumula nas revanchas do mesmo grupo e zera quando o grupo se desfaz) e levantar no meio da partida pede confirmação — quem levanta, perde a partida</span>
           <span>A banda da taverna</span><span>No <b>palquinho</b> encostado na parede leste da taverna, uma <b>banda de 4 músicos</b> (alaúde, flauta, tamborim e harpa) toca sem parar — e a música dela é <b>compartilhada</b>: todo mundo que está na taverna ouve <b>a mesma faixa, ao mesmo tempo</b>, inclusive quem entra no meio da música. São <b>9 músicas</b> na rotação: cantos gregorianos, canções de trovador e instrumentais. Quando ninguém pede nada, a banda segue a <b>rotação aleatória</b> dela. Chegando perto do palco, o botão <b>MÚSICA</b> abre o menu de <b>capas</b> das músicas: por <b>20 moedas</b>, você escolhe uma e ela começa a tocar <b>na hora, pra taverna inteira</b> — o valor sai do seu saldo de moedas na hora, e sem saldo a banda avisa e não cobra nada. O <b>volume</b> da banda também se pede no mesmo menu, nos botões <b>MAIS ALTO</b> e <b>MAIS BAIXO</b>: é <b>grátis</b> e muda <b>na hora pra todo mundo</b> que está na taverna</span>
           <span>Entrar nos lugares</span><span>Casas e estabelecimentos têm porta de verdade: toque em <b>ENTRAR</b> e <b>ande lá dentro</b> com os mesmos controles — móveis do ofício e placa com as informações. Volte à porta e toque em <b>SAIR</b> pra voltar à vila</span>
           <span>Trocar de roupa</span><span>Logado como morador, dentro da <b>sua própria casa</b>, aproxime-se do <b>armário</b> e toque em <b>VESTIR</b>: o editor do seu personagem abre (o mesmo da criação), e ao salvar a troca vale na hora e fica guardada no seu @ — dá pra trocar quantas vezes quiser. No editor dá pra escolher o <b>estilo do cabelo</b> (curto, longo, franja, careca e mais, conforme Feminino ou Masculino — agora também <b>trança</b>, <b>tranças duplas</b> e <b>ondulado</b> pra elas, e <b>curtinho</b>, <b>moicano</b> e <b>topete</b> pra eles), a <b>barba</b> (sem barba, curta ou longa, com cor própria) e as cores: é a <b>mesma paleta de cores</b> pra cabelo, barba, roupa, calça e sapato — e ela ganhou <b>cores novas</b>: rosas, lilás e coral. Tem também a <b>cor da pele</b>, numa faixa de tons do mais claro ao mais escuro. No editor, a <b>prévia do personagem fica fixa no topo</b> e as opções rolam embaixo dela, então dá pra ver cada mudança na hora. Nas casas dos outros o armário é só decoração</span>
@@ -15753,7 +15772,8 @@ document.getElementById("trucoConviteCancelar").addEventListener("click", functi
      acabou de abrir a mesa — o comandante responde na hora).
    Os DARDOS seguem o desenho do Rafael: 1 a 4 jogadores sem
    precisar completar a mesa, visão em PRIMEIRA PESSOA pra quem
-   está arremessando (o alvo grande, a mira se mexendo) e quem
+   está arremessando (o alvo grande e as DUAS BARRAS de força e
+   mira — v6.06) e quem
    está na taverna VÊ o personagem arremessar ao vivo (o braço
    dele se mexe e o dardo fica cravado no alvo por uns segundos).
    A QUEDA DE BRAÇO é a disputa rápida de tocar sem parar no
@@ -15921,7 +15941,8 @@ function jgVezBanner(gid) {
   el.style.display = "";
   el.classList.toggle("urgente", resta <= 5);
   var t = el.querySelector(".vez-tempo"); if (t) t.textContent = resta;
-  var bar = el.querySelector(".vez-bar i"); if (bar) bar.style.width = Math.max(0, Math.min(100, restaMs / JG_VEZ_TEMPO * 100)) + "%";
+  var totVez = gid === "dardos" ? DRD_TEMPO_DARDO : JG_VEZ_TEMPO; /* v6.06: nos dardos, o relógio é de 15s POR DARDO */
+  var bar = el.querySelector(".vez-bar i"); if (bar) bar.style.width = Math.max(0, Math.min(100, restaMs / totVez * 100)) + "%";
 }
 /* v5.99 — EQUIPES NÓS/ELES (pedido do Rafael: menos texto): nos
    jogos de confronto direto (dois lados), a identificação vira
@@ -16545,7 +16566,9 @@ function jgAbrir(gid) {
   if (identity && sala.ativa) jgEnviarEvento(gid, { tipo: "sync", de: identity.at }); /* v5.98: o pedido de sincronia vai como evento com tipo na ação base — o nome <jogo>Sync não passava pelo relay */
   if (jgAnimTimer) { clearInterval(jgAnimTimer); jgAnimTimer = null; }
   if (gid === "dardos" || gid === "queda") {
-    jgAnimTimer = setInterval(function () { if (jgOpen && jgAtual === gid) jgDesenhar(); }, 60);
+    /* v6.06: os dardos redesenham a cada 30ms — o marcador das
+       barras de força/mira corre bem rápido e precisa de fluidez */
+    jgAnimTimer = setInterval(function () { if (jgOpen && jgAtual === gid) jgDesenhar(); }, gid === "dardos" ? 30 : 60);
   }
   jgDesenhar();
 }
@@ -18753,18 +18776,45 @@ JG_BTNS.queda = function () {
 /* ================================================================
    DARDOS — o desenho do Rafael: partida de 1 a 4 jogadores,
    sem precisar completar a mesa. Quem está arremessando joga
-   em PRIMEIRA PESSOA: o alvo grande na tela, a mira passeando
-   sozinha — tocar em ARREMESSAR crava o dardo onde a mira
-   estiver (com um desviozinho da emoção). Quem está na taverna
-   VÊ o personagem arremessar ao vivo: o braço dele se move e o
-   dardo fica cravado no alvo da parede por uns segundos.
+   em PRIMEIRA PESSOA: o alvo grande na tela e, embaixo dele,
+   as DUAS BARRAS do arremesso (v6.06 — a mira passeando saiu
+   por completo). Quem está na taverna VÊ o personagem
+   arremessar ao vivo: o braço dele se move e o dardo fica
+   cravado no alvo da parede por uns segundos.
    Formato: 5 rodadas de 3 dardos pra cada jogador; a maior
    pontuação total vence. Alvo clássico: setores de 1 a 20,
    anel de duplo, anel de triplo, 25 no círculo de fora do
    centro e 50 bem no meio.
+
+   v6.06 — A MECÂNICA DAS DUAS BARRAS (decisão do Rafael em
+   ligação): pra arremessar, o jogador trava DUAS barras em
+   sequência — primeiro a FORÇA, depois a MIRA. Em cada barra,
+   um marcador corre de um lado pro outro BEM RÁPIDO, indo e
+   voltando, e há uma ZONA CERTA destacada cuja posição muda
+   a cada arremesso. Tocar (no botão TRAVAR ou na tela) para o
+   marcador na hora: bem no centro da zona = arremesso
+   perfeito; quanto mais longe do centro ele travar, maior o
+   desvio do dardo — o erro da FORÇA joga o dardo pra cima ou
+   pra baixo, o erro da MIRA joga pros lados, e os dois se
+   combinam no ponto final. A máquina joga pela MESMA
+   mecânica: o "travamento" dela é sorteado com um erro em
+   volta do centro de cada zona.
+   E O CRONÔMETRO POR DARDO: cada dardo tem 15 SEGUNDOS
+   próprios (DRD_TEMPO_DARDO) — jogou, o relógio volta pra 15
+   pro próximo dardo. O relógio NÃO roda na vez da máquina
+   (era ele correndo por baixo, com a âncora velha da vez, que
+   fazia o prazo nascer vencido quando a vez voltava pro
+   jogador — o "dardo sozinho" do relato). Estourou os 15s
+   sem arremesso, o jogador PERDE aquele dardo (0 pontos,
+   lance marcado como perdido) e o relógio reinicia pro
+   próximo — NUNCA um arremesso automático no lugar dele.
    ================================================================ */
 var DRD_ORDEM = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
-var DRD = { miraT0: 0, entrarPendente: 0 };
+var DRD_TEMPO_DARDO = 15000; /* v6.06: 15 segundos por dardo */
+var DRD_BARRA_VELO = 540;    /* v6.06: ms de cada travessia do marcador (ida OU volta) — bem rápido */
+var DRD_ZONA_MEIA = 0.075;   /* v6.06: meia-largura da zona certa, em fração da barra */
+var DRD_DESVIO = 1.25;       /* v6.06: quanto o erro de cada barra vira desvio no alvo (0..1 do raio) */
+var DRD = { entrarPendente: 0, barra: null }; /* barra: a sessão local das duas barras do dardo atual */
 function drdLobbyNovo() {
   return { jogadores: [], nomes: {}, pontos: {}, vez: 0, dardo: 1, rodada: 1, lances: [], placarDono: {}, pausa: false };
 }
@@ -18911,7 +18961,7 @@ function jgDardosComecar() {
   d.jogadores.forEach(function (at) { d.pontos[at] = 0; });
   d.vez = 0; d.dardo = 1; d.rodada = 1; d.lances = []; d.pausa = false;
   s.st = "jogando"; s.win = ""; s.desist = false;
-  DRD.miraT0 = performance.now();
+  DRD.barra = null; /* v6.06: a sessão das duas barras nasce com o primeiro dardo */
   jgBroadcast("dardos");
   pluck(660, 0.1, 0.12, "triangle");
 }
@@ -18936,9 +18986,55 @@ function jgDardosNovaPartida() {
   d.jogadores.forEach(function (at) { d.pontos[at] = 0; });
   jgBroadcast("dardos");
 }
-function drdMira() {
-  var t = (performance.now() - DRD.miraT0) / 1000;
-  return { x: 0.34 * Math.sin(t * 1.9), y: 0.30 * Math.sin(t * 2.6 + 1.2) };
+/* v6.06 — AS DUAS BARRAS DO ARREMESSO (substituem a mira
+   passeando, que saiu por completo): a sessão é LOCAL, no
+   aparelho de quem está arremessando — só o PONTO FINAL do
+   dardo viaja no estado, como sempre. Cada dardo ganha uma
+   sessão nova (chave vez|rodada|dardo), com a posição da zona
+   certa sorteada pras duas barras. O marcador de cada barra é
+   uma onda triangular no tempo: vai e volta sem parar, uma
+   travessia a cada DRD_BARRA_VELO ms. */
+function drdBarraAtual() {
+  var s = JG.dardos, d = s.dados;
+  if (!d || s.st !== "jogando" || d.pausa || d.jogadores[d.vez] !== drdMeuAt()) return null;
+  var chave = d.vez + "|" + d.rodada + "|" + d.dardo;
+  if (!DRD.barra || DRD.barra.chave !== chave) {
+    DRD.barra = {
+      chave: chave, etapa: "forca", t0: performance.now(),
+      zonaF: 0.24 + Math.random() * 0.52, /* a zona certa muda de lugar a cada dardo */
+      zonaM: 0.24 + Math.random() * 0.52,
+      forca: null
+    };
+  }
+  return DRD.barra;
+}
+function drdBarraPos(b) {
+  var t = (performance.now() - b.t0) / DRD_BARRA_VELO;
+  var f = t - Math.floor(t / 2) * 2;
+  return f <= 1 ? f : 2 - f;
+}
+/* o toque de quem joga (botão TRAVAR ou a tela): na primeira
+   vez trava a FORÇA e a barra da MIRA começa a correr; na
+   segunda trava a MIRA e o dardo sai — o erro de cada barra
+   (distância do ponto travado pro CENTRO da zona) se combina
+   no desvio final: força errada joga pra cima/baixo, mira
+   errada pros lados. Travar bem no centro das duas = centro
+   do alvo (com o desviozinho da emoção) */
+function jgDardosTravar() {
+  var b = drdBarraAtual();
+  if (!b) return;
+  var pos = drdBarraPos(b);
+  if (b.etapa === "forca") {
+    b.forca = pos; b.etapa = "mira"; b.t0 = performance.now();
+    pluck(520, 0.07, 0.1, "triangle");
+    if (jgOpen && jgAtual === "dardos") jgDesenhar();
+    return;
+  }
+  var erroF = b.forca - b.zonaF, erroM = pos - b.zonaM;
+  var x = erroM * DRD_DESVIO + (Math.random() - 0.5) * 0.04;
+  var y = -erroF * DRD_DESVIO + (Math.random() - 0.5) * 0.04;
+  DRD.barra = null;
+  drdArremessarLogica(drdMeuAt(), x, y); /* v5.94: visitante arremessa com o @ local dele */
 }
 function drdPontosDe(x, y) {
   var r = Math.sqrt(x * x + y * y);
@@ -18978,31 +19074,23 @@ function drdAvancarVez() {
       if (!empate && venc) d.placarDono[venc] = (d.placarDono[venc] || 0) + 1;
     }
   }
-  DRD.miraT0 = performance.now();
+  DRD.barra = null; /* v6.06: vez nova, sessão de barras nova */
   jgBroadcast("dardos");
   if (jgOpen && jgAtual === "dardos") jgDesenhar();
 }
-function jgDardosArremessar() {
-  var meuAt = drdMeuAt(); /* v5.94: visitante arremessa com o @ local dele */
-  drdArremessarLogica(meuAt, false);
-}
-/* v5.99: o arremesso POR JOGADOR — o toque de quem joga chama com
-   o próprio @ e a mira da tela dele; a JOGADA AUTOMÁTICA do
-   relógio da vez chama com o @ de quem parou (pelo aparelho do
-   dono da partida) e o dardo sai num ponto qualquer do alvo */
-function drdArremessarLogica(at, auto) {
+/* v6.06: o arremesso POR JOGADOR, já com o PONTO FINAL do
+   dardo — quem chama calcula o ponto pela mecânica das duas
+   barras: o jogador, travando força e mira na tela dele
+   (jgDardosTravar); a máquina, com o erro sorteado em volta do
+   centro das zonas (jgTickDardos). NÃO existe mais arremesso
+   automático do relógio: tempo esgotado é dardo PERDIDO
+   (drdPerderDardo), nunca um tiro no lugar do jogador */
+function drdArremessarLogica(at, x, y) {
   var s = JG.dardos, d = s.dados;
   if (!d || s.st !== "jogando" || d.pausa) return false; /* v5.95: na pausa do 3º dardo, nenhum arremesso novo */
   if (d.jogadores[d.vez] !== at) return false;
-  var x, y;
-  if (auto) {
-    x = (Math.random() * 2 - 1) * 0.72;
-    y = (Math.random() * 2 - 1) * 0.72;
-  } else {
-    var mira = drdMira();
-    x = mira.x + (Math.random() - 0.5) * 0.055;
-    y = mira.y + (Math.random() - 0.5) * 0.055;
-  }
+  x = Math.max(-1.25, Math.min(1.25, x));
+  y = Math.max(-1.25, Math.min(1.25, y));
   var res = drdPontosDe(x, y);
   d.pontos[at] = (d.pontos[at] || 0) + res.p;
   d.lances.push({ at: at, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000, p: res.p, rotulo: res.rotulo });
@@ -19013,9 +19101,31 @@ function drdArremessarLogica(at, auto) {
      disputava a janela anti-flood com o broadcast do estado */
   dardosMundo = { x: x, y: y, ate: performance.now() + (d.dardo === 3 ? 3200 : 2600) }; /* v5.95: no 3º dardo, o dardo da parede fica os 3s do respiro */
   pluck(180, 0.08, 0.13, "square");
-  if (d.dardo < 3) { d.dardo++; DRD.miraT0 = performance.now(); jgBroadcast("dardos"); }
+  drdFecharDardo();
+  return true;
+}
+/* v6.06 — O DARDO PERDIDO DO RELÓGIO: os 15s do dardo acabaram
+   sem arremesso — o jogador perde ESTE dardo (0 pontos, nenhum
+   dardo cravado no alvo) e a contagem da vez anda pro próximo
+   dardo, com o relógio zerado. O lance entra marcado como
+   perdido (perdido: true) só pra todo mundo ver o que houve */
+function drdPerderDardo(at) {
+  var s = JG.dardos, d = s.dados;
+  if (!d || s.st !== "jogando" || d.pausa) return false;
+  if (d.jogadores[d.vez] !== at) return false;
+  d.lances.push({ at: at, x: 0, y: 0, p: 0, rotulo: "Tempo esgotado — dardo perdido!", perdido: true });
+  pluck(140, 0.12, 0.12, "sawtooth");
+  drdFecharDardo();
+  return true;
+}
+/* o fecho de CADA dardo (cravado ou perdido): dardo 1 e 2 só
+   avançam a contagem; o TERCEIRO segura a vez no respiro de 3s
+   (v5.95) e só então a vez anda */
+function drdFecharDardo() {
+  var s = JG.dardos, d = s.dados;
+  if (d.dardo < 3) { d.dardo++; jgBroadcast("dardos"); }
   else {
-    /* v5.95: TERCEIRO dardo — segura a vez por 3s com os 3 dardos
+    /* v5.95: TERCEIRO dardo — segura a vez por 3s com os dardos
        cravados à vista; o avanço (limpar os lances e passar a vez,
        ou fechar a partida na rodada 5) só acontece no fim da pausa */
     d.pausa = true;
@@ -19026,7 +19136,6 @@ function drdArremessarLogica(at, auto) {
       if (JG.dardos.dados === dRef && dRef.pausa && JG.dardos.st === "jogando") drdAvancarVez();
     }, DRD_PAUSA_3);
   }
-  return true;
 }
 /* v5.99 — O CODEC COMPACTO DOS DARDOS: com 4 jogadores, nomes e 3
    lances, o JSON cru do estado passava de 850 caracteres — muito
@@ -19035,7 +19144,10 @@ function drdArremessarLogica(at, auto) {
    ordem da lista, vez/dardo/rodada/pausa, o placar da mesa e os
    lances como índice+x+y (pontos e rótulo se recalculam do ponto,
    pela mesma drdPontosDe). Formato: R1|jogadores|nomes|pontos|
-   vez|dardo|rodada|pausa|placar|lances */
+   vez|dardo|rodada|pausa|placar|lances
+   v6.06: o formato vira R2 — o dardo PERDIDO pelo relógio viaja
+   como "índice:P" (sem ponto nenhum no alvo). A leitura aceita
+   R1 e R2. */
 JG_ENCODE.dardos = function (d) {
   if (!d) return d;
   var jog = d.jogadores || [];
@@ -19043,13 +19155,14 @@ JG_ENCODE.dardos = function (d) {
   var pontos = jog.map(function (at) { return (d.pontos && d.pontos[at]) || 0; }).join(",");
   var placar = Object.keys(d.placarDono || {}).map(function (at) { return jgEscTxt(at) + "=" + (d.placarDono[at] || 0); }).join(";");
   var lances = (d.lances || []).map(function (L) {
+    if (L.perdido) return jog.indexOf(L.at) + ":P"; /* v6.06: dardo perdido pelo relógio */
     return jog.indexOf(L.at) + ":" + Math.round((L.x || 0) * 1000) + ":" + Math.round((L.y || 0) * 1000);
   }).join(",");
-  return "R1|" + jog.map(jgEscTxt).join(",") + "|" + nomes + "|" + pontos + "|" + (d.vez || 0) + "|" + (d.dardo || 1) + "|" + (d.rodada || 1) + "|" + (d.pausa ? "1" : "0") + "|" + placar + "|" + lances;
+  return "R2|" + jog.map(jgEscTxt).join(",") + "|" + nomes + "|" + pontos + "|" + (d.vez || 0) + "|" + (d.dardo || 1) + "|" + (d.rodada || 1) + "|" + (d.pausa ? "1" : "0") + "|" + placar + "|" + lances;
 };
 JG_DECODE.dardos = function (str) {
   var p = String(str).split("|");
-  if (p[0] !== "R1" || p.length < 10) return null;
+  if ((p[0] !== "R1" && p[0] !== "R2") || p.length < 10) return null;
   var jog = p[1] ? p[1].split(",").map(jgUnescTxt) : [];
   var nomes = {}, pontos = {}, placarDono = {}, lances = [];
   var ns = p[2] ? p[2].split(",") : [], ps = p[3] ? p[3].split(",") : [];
@@ -19065,6 +19178,7 @@ JG_DECODE.dardos = function (str) {
     var f = cod.split(":");
     var at = jog[parseInt(f[0], 10)];
     if (!at) return;
+    if (f[1] === "P") { lances.push({ at: at, x: 0, y: 0, p: 0, rotulo: "Tempo esgotado — dardo perdido!", perdido: true }); return; } /* v6.06 */
     var x = (parseInt(f[1], 10) || 0) / 1000, y = (parseInt(f[2], 10) || 0) / 1000;
     var res = drdPontosDe(x, y);
     lances.push({ at: at, x: x, y: y, p: res.p, rotulo: res.rotulo });
@@ -19130,38 +19244,108 @@ function jgTickDardos() {
     if (s.st !== "jogando" && (!jgBeatT.dardos || agora - jgBeatT.dardos > 6000)) { jgBeatT.dardos = agora; if (!mudou) jgBroadcast("dardos"); }
   }
   /* v6.03 — A VEZ DA MÁQUINA NOS DARDOS: sendo a vez dela e eu o
-     dono da partida, arremesso por ela a cada ~1,2s, com a mira
-     solta da jogada automática (os pontos variam de verdade) */
+     dono da partida, ela arremessa a cada ~1,3s.
+     v6.06: pela MESMA mecânica das duas barras — o erro de
+     "travamento" dela é sorteado em volta do centro de cada
+     zona (triangular, quase sempre pequeno, às vezes grande),
+     e os dois erros se combinam no ponto final igual ao do
+     jogador: força pra cima/baixo, mira pros lados */
   if (s.st === "jogando" && !d.pausa && d.jogadores[d.vez] === "@maquina" && jgSouDonoDardos()) {
     if (!drdBotDesde) drdBotDesde = performance.now();
-    else if (performance.now() - drdBotDesde > 1200) { drdBotDesde = 0; drdArremessarLogica("@maquina", true); }
+    else if (performance.now() - drdBotDesde > 1300) {
+      drdBotDesde = 0;
+      var eF = (Math.random() + Math.random() - 1) * 0.30;
+      var eM = (Math.random() + Math.random() - 1) * 0.30;
+      drdArremessarLogica("@maquina", eM * DRD_DESVIO + (Math.random() - 0.5) * 0.04, -eF * DRD_DESVIO + (Math.random() - 0.5) * 0.04);
+    }
   } else drdBotDesde = 0;
-  /* v5.99 — O RELÓGIO DA VEZ DOS DARDOS: quem está arremessando
-     tem os mesmos 30s das outras mesas (a pausa do 3º dardo não
-     conta — ela se resolve sozinha); estourou, o DONO EFETIVO
-     arremessa um dardo qualquer por ele e a vez anda. O relógio
-     anda em TODO aparelho (é dele que sai o selo SUA VEZ! de quem
-     joga); a jogada automática, só no dono, pra não duplicar */
+  /* v6.06 — O CRONÔMETRO POR DARDO (15s, DRD_TEMPO_DARDO):
+     cada dardo tem o seu próprio relógio, ancorado LOCALMENTE
+     na assinatura do dardo (jogador|vez|rodada|dardo): dardo
+     novo na tela = 15s novos, sempre. A CORREÇÃO DO BUG do
+     "dardo sozinho": o relógio antigo ancorava no carimbo da
+     vez (s.vezT) e seguia correndo DURANTE a vez da máquina —
+     quando a vez voltava pro jogador, o prazo já nascera
+     vencido e o sistema arremessava por ele na hora. Agora:
+     (1) na vez da MÁQUINA o relógio fica DESLIGADO (assinatura
+     e prazo zerados), então nada atravessa a vez dela; (2) o
+     prazo só nasce quando o dardo atual aparece, nunca de um
+     carimbo velho; (3) estourou sem arremesso, o jogador PERDE
+     o dardo (drdPerderDardo, 0 pontos) — arremesso automático
+     não existe mais. O relógio anda em TODO aparelho (é dele
+     que sai o selo SUA VEZ! com a contagem de quem joga); quem
+     executa a perda é só o DONO EFETIVO, pra não duplicar */
   var vzD = jgVez.dardos || (jgVez.dardos = { sig: "", prazo: 0, bipou: false, ator: "" });
   if (s.st === "jogando" && !d.pausa && d.jogadores.length) {
     var atorD = d.jogadores[d.vez] || "";
-    vzD.ator = atorD;
-    /* v6.01: mesma âncora dos outros jogos — a assinatura da vez
-       dos dardos NÃO usa mais a versão do estado (era ela que
-       resetava a contagem a cada sincronização); a âncora é o
-       carimbo da vez (s.vezT) quando ele existe */
-    var sigD = atorD + "|" + d.dardo + "|" + d.rodada + "|" + (d.lances ? d.lances.length : 0);
-    var agoraD = Date.now();
-    if (s.vezT && vzD.ancora !== s.vezT) { vzD.ancora = s.vezT; vzD.sig = sigD; vzD.bipou = false; vzD.prazo = s.vezT + JG_VEZ_TEMPO; }
-    else if (!s.vezT && sigD !== vzD.sig) { vzD.sig = sigD; vzD.prazo = agoraD + JG_VEZ_TEMPO; vzD.bipou = false; }
-    else if (agoraD >= vzD.prazo && atorD && donoEf && donoEf === drdMeuAt()) {
-      vzD.prazo = agoraD + JG_VEZ_TEMPO;
-      if (drdArremessarLogica(atorD, true) && atorD !== drdMeuAt()) showToast("O tempo acabou — dardo automático na mesa de dardos.", 2600);
+    if (atorD === "@maquina") {
+      vzD.ator = ""; vzD.sig = ""; vzD.prazo = 0; vzD.bipou = false; /* a máquina não tem relógio */
+    } else {
+      vzD.ator = atorD;
+      var sigD = atorD + "|" + d.vez + "|" + d.rodada + "|" + d.dardo;
+      var agoraD = Date.now();
+      if (sigD !== vzD.sig) { vzD.sig = sigD; vzD.prazo = agoraD + DRD_TEMPO_DARDO; vzD.bipou = false; }
+      else if (agoraD >= vzD.prazo && donoEf && donoEf === drdMeuAt()) {
+        vzD.sig = ""; vzD.prazo = 0; /* o próximo dardo ganha 15s novos pela assinatura nova */
+        if (drdPerderDardo(atorD)) showToast(atorD === drdMeuAt() ? "Tempo esgotado — você perdeu esse dardo!" : ("O tempo de " + drdNomeDe(atorD) + " acabou — dardo perdido na mesa de dardos."), 2600);
+      }
     }
-  } else { vzD.ator = ""; vzD.sig = ""; vzD.prazo = 0; vzD.ancora = 0; }
+  } else { vzD.ator = ""; vzD.sig = ""; vzD.prazo = 0; }
   if (jgOpen && jgAtual === "dardos") jgDesenhar();
 }
-function drdDesenhaAlvo(c, cx, cy, R, lances, mira) {
+/* v6.06 — O DESENHO DE UMA BARRA DO ARREMESSO: o trilho, a
+   ZONA CERTA dourada (com a linha branca do ponto perfeito bem
+   no centro dela) e o marcador — correndo na barra da etapa
+   atual, travado em dourado na que já foi, ausente na que ainda
+   não chegou. Os rótulos das pontas explicam o sentido: na
+   FORÇA, esquerda é fraco e direita é forte; na MIRA, esquerda
+   e direita são os lados do desvio */
+function drdDesenhaBarra(c, rotulo, yLabel, yBar, b, qual, fimE, fimD) {
+  var x0 = 36, x1 = 444, w = x1 - x0;
+  var ativa = !!b && b.etapa === qual;
+  var travada = !!b && qual === "forca" && b.etapa === "mira";
+  c.textBaseline = "alphabetic";
+  c.fillStyle = ativa ? "#f5d78a" : "#c9b48a";
+  c.font = "700 13px Cinzel, serif"; c.textAlign = "left";
+  c.fillText(rotulo, x0, yLabel);
+  c.textAlign = "right"; c.font = "700 11px Cinzel, serif";
+  c.fillStyle = travada ? "#f5c542" : "#9a8a68";
+  c.fillText(travada ? "TRAVADA" : (ativa ? "" : "AGUARDA"), x1, yLabel);
+  c.textAlign = "left";
+  /* o trilho */
+  c.fillStyle = "#171008"; rr(c, x0, yBar, w, 24, 6); c.fill();
+  c.strokeStyle = "rgba(224,170,78,.55)"; c.lineWidth = 1.4; rr(c, x0, yBar, w, 24, 6); c.stroke();
+  if (b) {
+    var zc = qual === "forca" ? b.zonaF : b.zonaM;
+    var zx = x0 + (zc - DRD_ZONA_MEIA) * w, zw = DRD_ZONA_MEIA * 2 * w;
+    c.fillStyle = "rgba(245,197,66,.45)"; c.fillRect(zx, yBar + 2, zw, 20);
+    c.strokeStyle = "#f5c542"; c.lineWidth = 1.6; c.strokeRect(zx, yBar + 2, zw, 20);
+    /* a linha do ponto perfeito: o centro exato da zona */
+    c.fillStyle = "#fff3cf"; c.fillRect(x0 + zc * w - 1.5, yBar - 3, 3, 30);
+    var posM = ativa ? drdBarraPos(b) : (travada ? b.forca : null);
+    if (posM !== null) {
+      var mx = x0 + posM * w;
+      if (ativa) {
+        c.fillStyle = "#f5c542";
+        c.beginPath(); c.moveTo(mx - 6, yBar - 10); c.lineTo(mx + 6, yBar - 10); c.lineTo(mx, yBar - 2); c.closePath(); c.fill();
+        c.strokeStyle = "#fff"; c.lineWidth = 5; c.lineCap = "round";
+        c.beginPath(); c.moveTo(mx, yBar - 2); c.lineTo(mx, yBar + 26); c.stroke();
+        c.strokeStyle = "#d23c2a"; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(mx, yBar - 2); c.lineTo(mx, yBar + 26); c.stroke();
+        c.lineCap = "butt";
+      } else {
+        c.strokeStyle = "#f5c542"; c.lineWidth = 4; c.lineCap = "round";
+        c.beginPath(); c.moveTo(mx, yBar - 2); c.lineTo(mx, yBar + 26); c.stroke();
+        c.lineCap = "butt";
+      }
+    }
+  }
+  c.fillStyle = "#9a8a68"; c.font = "400 10.5px Spectral, serif";
+  c.textAlign = "left"; c.fillText(fimE, x0, yBar + 40);
+  c.textAlign = "right"; c.fillText(fimD, x1, yBar + 40);
+  c.textAlign = "left";
+}
+function drdDesenhaAlvo(c, cx, cy, R, lances) {
   var anel = function (r, cor) { c.fillStyle = cor; c.beginPath(); c.arc(cx, cy, R * r, 0, 7); c.fill(); };
   anel(1.03, "#2e1d0c");
   for (var i = 0; i < 20; i++) {
@@ -19189,6 +19373,7 @@ function drdDesenhaAlvo(c, cx, cy, R, lances, mira) {
   anel(0.11, "#31572c");
   anel(0.045, "#a33327");
   (lances || []).forEach(function (L) {
+    if (L.perdido) return; /* v6.06: dardo perdido pelo relógio não crava no alvo */
     /* v5.95 — DARDOS MAIORES E MAIS VISÍVEIS (pedido do Rafael): o
        dardo cravado cresceu ~2,5× — haste grossa e comprida saindo
        em diagonal do ponto exato, pena grande em azul vivo com
@@ -19221,15 +19406,9 @@ function drdDesenhaAlvo(c, cx, cy, R, lances, mira) {
     c.beginPath(); c.arc(px, py, 6.4 * k, 0, 7); c.stroke();
     c.lineCap = "butt";
   });
-  if (mira) {
-    var mxp = cx + mira.x * R, myp = cy + mira.y * R;
-    c.strokeStyle = "#f5c542"; c.lineWidth = 2.4;
-    c.beginPath(); c.arc(mxp, myp, 13, 0, 7); c.stroke();
-    c.beginPath();
-    c.moveTo(mxp - 19, myp); c.lineTo(mxp - 6, myp); c.moveTo(mxp + 6, myp); c.lineTo(mxp + 19, myp);
-    c.moveTo(mxp, myp - 19); c.lineTo(mxp, myp - 6); c.moveTo(mxp, myp + 6); c.lineTo(mxp, myp + 19);
-    c.stroke();
-  }
+  /* v6.06: a mira passeando saiu por completo — quem arremessa
+     joga pelas DUAS BARRAS (drdDesenhaBarra), o alvo não tem
+     mais cursor nenhum */
   c.textBaseline = "alphabetic";
 }
 JG_DRAW.dardos = function () {
@@ -19237,16 +19416,28 @@ JG_DRAW.dardos = function () {
   c.fillStyle = "#33241a"; c.fillRect(0, 0, 480, 660);
   var euArremesso = !!(d && s.st === "jogando" && d.jogadores[d.vez] === drdMeuAt());
   if (euArremesso) {
-    /* PRIMEIRA PESSOA: o alvo enche a tela de quem está arremessando */
+    /* PRIMEIRA PESSOA: o alvo grande em cima e, embaixo dele, as
+       DUAS BARRAS do arremesso (v6.06) de quem está arremessando */
     c.fillStyle = "#f5d78a"; c.font = "700 15px Cinzel, serif"; c.textAlign = "center";
     c.fillText("SUA VEZ — RODADA " + d.rodada + " · DARDO " + d.dardo + " DE 3", 240, 30);
-    drdDesenhaAlvo(c, 240, 296, 188, d.lances, drdMira()); /* v6.04: o alvo cresceu com a tela mais alta */
+    drdDesenhaAlvo(c, 240, 214, 140, d.lances);
     var ult = d.lances[d.lances.length - 1];
-    c.fillStyle = "#e6d7b4"; c.font = "700 16px Spectral, serif";
-    c.fillText(ult ? ("Último dardo: " + ult.rotulo + " · Seus pontos: " + (d.pontos[drdMeuAt()] || 0)) : "A mira está passeando… toque em ARREMESSAR na hora certa!", 240, 552);
+    c.fillStyle = "#e6d7b4"; c.font = "700 15.5px Spectral, serif";
+    if (d.pausa) {
+      /* v5.95: o respiro do 3º dardo — sem barras, só os 3 cravados */
+      c.fillText("Olha onde os 3 dardos caíram…", 240, 452);
+      if (ult) c.fillText("Último dardo: " + ult.rotulo + " · Seus pontos: " + (d.pontos[drdMeuAt()] || 0), 240, 556);
+      return;
+    }
+    var b = drdBarraAtual();
+    drdDesenhaBarra(c, "FORÇA", 408, 418, b, "forca", "fraco", "forte");
+    drdDesenhaBarra(c, "MIRA", 478, 488, b, "mira", "esquerda", "direita");
+    if (b && b.etapa === "mira") c.fillText("Força travada! Agora trave a MIRA no meio da zona dourada.", 240, 556);
+    else if (ult) c.fillText("Último dardo: " + ult.rotulo + " · Seus pontos: " + (d.pontos[drdMeuAt()] || 0), 240, 556);
+    else c.fillText("Trave a FORÇA no meio da zona dourada!", 240, 556);
     return;
   }
-  drdDesenhaAlvo(c, 150, 168, 108, d ? d.lances : [], null);
+  drdDesenhaAlvo(c, 150, 168, 108, d ? d.lances : []);
   c.fillStyle = "#f5d78a"; c.font = "700 17px Cinzel, serif"; c.textAlign = "left";
   c.fillText("Jogadores", 292, 62);
   if (!d || !d.jogadores.length) {
@@ -19292,7 +19483,7 @@ JG_DRAW.dardos = function () {
 };
 JG_TOQUE.dardos = function () {
   var s = JG.dardos, d = s.dados;
-  if (d && s.st === "jogando" && d.jogadores[d.vez] === drdMeuAt()) jgDardosArremessar();
+  if (d && s.st === "jogando" && !d.pausa && d.jogadores[d.vez] === drdMeuAt()) jgDardosTravar(); /* v6.06: tocar na tela trava a barra da etapa */
 };
 JG_STATUS.dardos = function () {
   var s = JG.dardos, d = s.dados;
@@ -19300,18 +19491,30 @@ JG_STATUS.dardos = function () {
   if (s.st === "fim") return s.win === "empate" ? "Fim de partida — empate nos pontos!" : drdNomeDe(s.win) + " venceu a partida de dardos!";
   if (s.st === "jogando") {
     if (d.pausa) { var ultP = d.lances[d.lances.length - 1]; return "Terceiro dardo cravado" + (ultP ? (": " + ultP.rotulo) : "") + " — olha onde os 3 caíram…"; } /* v5.95: o respiro de 3s do 3º dardo */
-    return (d.jogadores[d.vez] === drdMeuAt()) ? "Sua vez de arremessar — dardo " + d.dardo + " de 3!" : "Vez de " + drdNomeDe(d.jogadores[d.vez]) + " arremessar…";
+    if (d.jogadores[d.vez] === drdMeuAt()) {
+      var bS = drdBarraAtual(); /* v6.06: o status acompanha a etapa das barras */
+      return (bS && bS.etapa === "mira")
+        ? "Força travada! Trave a MIRA na zona dourada — dardo " + d.dardo + " de 3 (15s por dardo)."
+        : "Sua vez — trave a FORÇA na zona dourada! Dardo " + d.dardo + " de 3 (15s por dardo).";
+    }
+    return "Vez de " + drdNomeDe(d.jogadores[d.vez]) + " arremessar…";
   }
   return d.jogadores.length + " jogador(es) na mesa — " + (jgSouDonoDardos() ? "toque em COMEÇAR quando estiver pronto." : "aguardando " + drdNomeDe(d.jogadores[0]) + " começar.");
 };
 JG_INFO.dardos = function () {
-  if (drdSouJogador()) return "Você está na partida. Na sua vez, a tela vira primeira pessoa: a mira passeia sozinha e o toque em ARREMESSAR crava o dardo onde ela estiver.";
+  if (drdSouJogador()) return "Você está na partida. Na sua vez, a tela vira primeira pessoa com as duas barras: trave a FORÇA e depois a MIRA no meio da zona dourada de cada uma — quanto mais longe do meio, mais o dardo desvia. Cada dardo tem 15 segundos: estourou, o dardo é perdido.";
   return "Quem está na taverna vê o arremesso ao vivo: o braço do jogador se mexe e o dardo fica cravado no alvo da parede.";
 };
 JG_BTNS.dardos = function () {
   var out = [], s = JG.dardos, d = s.dados;
   var souJog = drdSouJogador();
-  if (s.st === "jogando" && d && !d.pausa && d.jogadores[d.vez] === drdMeuAt()) out.push({ t: "ARREMESSAR", fn: jgDardosArremessar }); /* v5.95: some durante o respiro do 3º dardo */
+  /* v6.06: o botão do arremesso é o TRAVAR da barra da etapa —
+     primeiro TRAVAR FORÇA, depois TRAVAR MIRA (some no respiro
+     do 3º dardo, como o ARREMESSAR antigo) */
+  if (s.st === "jogando" && d && !d.pausa && d.jogadores[d.vez] === drdMeuAt()) {
+    var bB = drdBarraAtual();
+    out.push({ t: (bB && bB.etapa === "mira") ? "TRAVAR MIRA" : "TRAVAR FORÇA", fn: jgDardosTravar });
+  }
   if (s.st !== "jogando" && !souJog) out.push({ t: "Entrar na partida", fn: jgDardosEntrar });
   /* v6.03: o CONTRA A MÁQUINA dos dardos — a máquina entra como
      jogadora "@maquina" (nome Máquina, placar separado) e o dono
@@ -19657,20 +19860,30 @@ var AJUDA = {
     objetivo: "<b>Objetivo:</b> a <b>maior pontuação total</b> em <b>5 rodadas de 3 dardos</b>. De 1 a 4 jogadores — dá pra jogar <b>sozinho</b>, inclusive como <b>visitante</b>, sem login.",
     passos: [
       "Toque em <b>ENTRAR NA PARTIDA</b>; com todos dentro, quem abriu a mesa toca em <b>COMEÇAR A PARTIDA</b>.",
-      "Na sua vez, a tela vira <b>primeira pessoa</b>: a <b>mira passeia sozinha</b> sobre o alvo.",
-      "Toque em <b>ARREMESSAR</b> no instante certo: o dardo crava onde a mira estiver (com um desviozinho da emoção).",
+      "Na sua vez, a tela vira <b>primeira pessoa</b> com <b>duas barras</b>: primeiro a da <b>FORÇA</b>, depois a da <b>MIRA</b>.",
+      "Em cada barra, um <b>marcador corre bem rápido</b> de um lado pro outro e há uma <b>zona dourada</b> — a posição dela muda a cada arremesso. Toque em <b>TRAVAR</b> (ou na tela) pra parar o marcador: <b>bem no meio da zona, o tiro é perfeito</b>; quanto mais longe do meio, mais o dardo desvia (força errada joga pra cima ou pra baixo; mira errada, pros lados).",
+      "Cada dardo tem <b>15 segundos</b> no relógio: jogou, volta pra 15 pro próximo. Estourou sem arremessar, o dardo é <b>perdido</b> (0 pontos) — o jogo nunca arremessa por você.",
       "Pontos do alvo: setores de <b>1 a 20</b>, o anel fino de fora <b>dobra</b>, o anel fino do meio <b>triplica</b>, o círculo verde vale <b>25</b> e o centro vermelho, <b>50</b>.",
       "Quem está na taverna vê o seu personagem <b>arremessar ao vivo</b>, com o dardo cravado no alvo da parede."
     ],
     desenha: function (c) {
       c.fillStyle = "#3a2a16"; c.fillRect(0, 0, 440, 230);
-      /* a mira em primeira pessoa */
-      c.strokeStyle = "#7ee787"; c.lineWidth = 3;
-      c.beginPath(); c.arc(102, 104, 30, 0, 7); c.stroke();
-      c.beginPath(); c.moveTo(102, 62); c.lineTo(102, 84); c.moveTo(102, 124); c.lineTo(102, 146); c.moveTo(60, 104); c.lineTo(82, 104); c.moveTo(122, 104); c.lineTo(144, 104); c.stroke();
-      c.fillStyle = "#7ee787"; c.beginPath(); c.arc(102, 104, 3.4, 0, 7); c.fill();
-      ajLegenda(c, 102, 168, "a mira passeia sozinha", "#b9ec96", 12.5);
-      ajLegenda(c, 102, 204, "3 dardos por vez · 5 rodadas", "#e6d7b4", 12.5);
+      /* v6.06: as duas barras do arremesso, em miniatura */
+      [["FORÇA", 62, 124, 0.62], ["MIRA", 118, 84, 0.38]].forEach(function (bb) {
+        c.fillStyle = "#f5d78a"; c.font = "700 11px Cinzel, serif"; c.textAlign = "left";
+        c.fillText(bb[0], 28, bb[1] - 8);
+        c.fillStyle = "#171008"; rr(c, 28, bb[1], 148, 16, 4); c.fill();
+        c.strokeStyle = "rgba(224,170,78,.55)"; c.lineWidth = 1.2; rr(c, 28, bb[1], 148, 16, 4); c.stroke();
+        var zx = 28 + (bb[3] - 0.11) * 148;
+        c.fillStyle = "rgba(245,197,66,.5)"; c.fillRect(zx, bb[1] + 1.5, 0.22 * 148, 13);
+        c.fillStyle = "#fff3cf"; c.fillRect(28 + bb[3] * 148 - 1, bb[1] - 2, 2, 20);
+        c.strokeStyle = "#fff"; c.lineWidth = 3.4;
+        c.beginPath(); c.moveTo(bb[2], bb[1] - 2); c.lineTo(bb[2], bb[1] + 18); c.stroke();
+        c.strokeStyle = "#d23c2a"; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(bb[2], bb[1] - 2); c.lineTo(bb[2], bb[1] + 18); c.stroke();
+      });
+      ajLegenda(c, 102, 168, "trave o marcador no meio da zona", "#b9ec96", 12.5);
+      ajLegenda(c, 102, 204, "3 dardos por vez · 5 rodadas · 15s por dardo", "#e6d7b4", 12.5);
       ajSeta(c, 142, 104, 196, 104, "rgba(245,215,138,.8)");
       /* o alvo clássico */
       var tx = 308, ty = 115;
