@@ -4,7 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.07 — ÍCONE DE APLICATIVO (pedido do Rafael): quem salva
+    <!-- v6.08 — START_URL DO APLICATIVO (pedido do Rafael): o
+         start_url do manifest aponta pra PRÓPRIA página do jogo
+         (jogo.html, resolvido em relação à URL do manifesto), pra
+         quem salva o jogo como aplicativo abrir direto no jogo,
+         sem abrir o Portal por baixo. Name/short_name, display,
+         theme_color e ícones seguem os da v6.07. Na mesma v6.08:
+         os JOGADORES ONLINE agora aparecem também no MAPA GRANDE
+         (pontinho azul com o @ ao lado, como no minimapa) — antes
+         eles só apareciam no minimapa.
+         v6.07 — ÍCONE DE APLICATIVO (pedido do Rafael): quem salva
          o jogo na Tela de Início ganha o ESCUDO DE EMBERULE como
          ícone, nos dois sistemas — iPhone pelo apple-touch-icon
          (180×180) e Android pelo manifest (192/512, any +
@@ -24,7 +33,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.07</title>
+    <title>Joguinho de Emberule — Amostra v6.08</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -2035,7 +2044,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.07</span></div>
+        <div><span class="ver-badge">v6.08</span></div>
       </div>
     </div>
 
@@ -22771,6 +22780,31 @@ function drawMap() {
       if (nx < -6 || nx > mapCW + 6 || ny < -6 || ny > mapCH + 6) return;
       mctx.beginPath(); mctx.arc(nx, ny, 3, 0, 7); mctx.fill();
     });
+  }
+  /* v6.08 — JOGADORES ONLINE NO MAPA GRANDE (pedido do Rafael): eles
+     só apareciam no minimapa; agora cada morador online na sala vira
+     um pontinho AZUL na posição dele no mundo, com o @ escrito ao
+     lado do pontinho (no estilo das plaquinhas de @ das casas deste
+     mapa) — o mesmo azul #4da3ff do minimapa. Quem está dentro de um
+     interior não aparece (o mapa grande é do mundo de fora), igual
+     ao minimapa. O PRÓPRIO jogador segue com o marcador branco
+     "Você", desenhado logo depois, por cima de todos, como já era. */
+  if (sala.ativa) {
+    for (var omk in sala.remotos) {
+      var omr = sala.remotos[omk];
+      if (omr.local) continue;
+      var orx = w2sX(omr.x), ory = w2sY(omr.y);
+      if (orx < -70 || orx > mapCW + 70 || ory < -14 || ory > mapCH + 14) continue;
+      mctx.fillStyle = "#4da3ff";
+      mctx.beginPath(); mctx.arc(orx, ory, 3.4, 0, 7); mctx.fill();
+      if (mv.scale >= 0.2) {
+        mctx.font = "600 10.5px Spectral, serif"; mctx.textAlign = "left"; mctx.textBaseline = "middle";
+        var otw = mctx.measureText(omr.u).width + 8;
+        mctx.fillStyle = "rgba(20,13,6,.55)";
+        mctx.fillRect(orx + 6, ory - 7, otw, 14);
+        mctx.fillStyle = "#f3e6c8"; mctx.fillText(omr.u, orx + 10, ory + 1);
+      }
+    }
   }
   /* rótulos dos lugares e distritos (os grandes aparecem sempre) */
   MAP_LABELS.forEach(function (L) {
