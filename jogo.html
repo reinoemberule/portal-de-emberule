@@ -4,7 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.08 — START_URL DO APLICATIVO (pedido do Rafael): o
+    <!-- v6.09 — COMPONENTE INSTALADOR / SERVICE WORKER (pedido do
+         Rafael): o Chrome do Android só oferece "Instalar app" de
+         verdade quando o site tem um service worker registrado, e o
+         teste de instalação no Android não completou por falta dele.
+         O sw.js mora na RAIZ do site, ao lado deste jogo.html, e é
+         registrado no fim desta página com caminho relativo
+         ('sw.js'). A estratégia dele: documentos HTML sempre
+         NETWORK-FIRST (o jogo nunca fica preso numa versão velha em
+         cache; o cache só entra se a rede falhar), cache-first só
+         para imagens e áudios, e todo o resto direto da rede, sem
+         cache. Na mesma v6.09, o MAPA GRANDE ganhou opções de
+         visualização: dois botões pequenos dentro da tela do mapa
+         ligam/desligam os NOMES DOS LUGARES e os JOGADORES online;
+         e o pontinho dos jogadores online (mapa grande e minimapa)
+         trocou o azul por um VERMELHO FORTE, mantendo o @ ao lado
+         no mapa grande. Fora isso e o selo, nenhuma regra, tela ou
+         comportamento do jogo muda nesta versão.
+         v6.08 — START_URL DO APLICATIVO (pedido do Rafael): o
          start_url do manifest aponta pra PRÓPRIA página do jogo
          (jogo.html, resolvido em relação à URL do manifesto), pra
          quem salva o jogo como aplicativo abrir direto no jogo,
@@ -33,7 +50,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.08</title>
+    <title>Joguinho de Emberule — Amostra v6.09</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1187,6 +1204,27 @@
         box-shadow: 0 4px 14px rgba(0,0,0,.45);
       }
       .map-zoom button:active { transform: scale(.93); }
+      /* v6.09: os botões de VISUALIZAÇÃO do mapa grande — a pessoa
+         escolhe o que quer ver: nomes dos lugares e jogadores online,
+         cada um liga/desliga. Ficam no canto superior esquerdo do
+         mapa, no mesmo padrão dos botões de zoom (fundo escuro,
+         borda dourada); desligado, o botão apaga e ganha um risco
+         sobre o ícone */
+      .map-toggles {
+        position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .map-toggle {
+        display: flex; align-items: center; gap: 7px;
+        min-height: 38px; padding: 7px 12px 7px 9px; border-radius: 10px; cursor: pointer;
+        font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .05em;
+        color: #f5d78a; background: rgba(22,15,7,.9); border: 1px solid rgba(224,170,78,.6);
+        box-shadow: 0 4px 14px rgba(0,0,0,.45);
+      }
+      .map-toggle svg { width: 19px; height: 19px; flex: none; }
+      .map-toggle:active { transform: scale(.95); }
+      .map-toggle.off { color: #8d7a55; border-color: rgba(224,170,78,.28); opacity: .72; }
+      .map-toggle.off svg { opacity: .45; }
+      .map-toggle.off .map-toggle-txt { text-decoration: line-through; }
       .map-hint { font-size: 13px; color: #a98f5f; font-style: italic; margin-top: 8px; text-align: center; }
 
       /* ---------- v4.0: MINIJOGO DE PESCA — tela própria do lago, no
@@ -2044,7 +2082,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.08</span></div>
+        <div><span class="ver-badge">v6.09</span></div>
       </div>
     </div>
 
@@ -2089,6 +2127,16 @@
         <div class="map-msg" id="mapMsg"></div>
         <div class="map-wrap">
           <canvas id="mapCanvas"></canvas>
+          <div class="map-toggles">
+            <button class="map-toggle" id="mapToggleLabels" aria-pressed="true" aria-label="Mostrar ou esconder os nomes dos lugares no mapa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <span class="map-toggle-txt">Lugares</span>
+            </button>
+            <button class="map-toggle" id="mapTogglePlayers" aria-pressed="true" aria-label="Mostrar ou esconder os jogadores online no mapa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>
+              <span class="map-toggle-txt">Jogadores</span>
+            </button>
+          </div>
           <div class="map-zoom">
             <button id="mapZoomIn" aria-label="Aproximar o mapa">+</button>
             <button id="mapZoomOut" aria-label="Afastar o mapa">−</button>
@@ -22638,13 +22686,14 @@ function drawMinimap() {
     mm.beginPath(); mm.arc(mx(n.x), n.y * sy, talked[n.id] ? 2.4 : 3.4, 0, 7); mm.fill();
   });
   /* v4.2 — MORADORES ONLINE NO MINIMAPA (pedido do Rafael): cada pessoa
-     conectada na sala vira um pontinho AZUL onde ela está de verdade,
+     conectada na sala vira um pontinho VERMELHO FORTE onde ela está
+     de verdade (v6.09: era azul; a cor vive em MAP_PLAYER_DOT),
      atualizando com a posição dela. Sem nome, só o pontinho. Quem está
      dentro de um interior não aparece aqui (o minimapa é da vila).
      O pontinho do PRÓPRIO jogador continua BRANCO, desenhado logo
      depois, por cima de todos. */
   if (sala.ativa) {
-    mm.fillStyle = "#4da3ff";
+    mm.fillStyle = MAP_PLAYER_DOT; /* v6.09: era azul (#4da3ff); agora VERMELHO FORTE, igual ao mapa grande */
     for (var mmk in sala.remotos) {
       var mmr = sala.remotos[mmk];
       if (mmr.local) continue;
@@ -22684,6 +22733,17 @@ function updateLeaves(dt, t) {
    O fundo é o próprio chão pré-renderizado do jogo (o canvas `ground`).
    ============================================================ */
 var mapOpen = false;
+/* v6.09 — OPÇÕES DE VISUALIZAÇÃO DO MAPA GRANDE (pedido do Rafael):
+   a pessoa escolhe o que quer ver no mapa aberto — os NOMES DOS
+   LUGARES e os JOGADORES ONLINE, cada um com seu botão liga/desliga
+   dentro da própria tela do mapa (os dois começam ligados). Vale só
+   pro mapa grande; o minimapa segue como sempre foi. Na mesma
+   versão, o pontinho dos jogadores online trocou de azul pra
+   VERMELHO FORTE (#ff2020), no mapa grande E no minimapa, pra ficar
+   bem visível e consistente nos dois. */
+var mapShowLabels = true;
+var mapShowPlayers = true;
+var MAP_PLAYER_DOT = "#ff2020"; /* v6.09: vermelho forte dos jogadores online (mapa grande e minimapa) */
 var mapEl = document.getElementById("fullmap");
 var mapCanvas = document.getElementById("mapCanvas");
 var mctx = mapCanvas.getContext("2d");
@@ -22783,19 +22843,22 @@ function drawMap() {
   }
   /* v6.08 — JOGADORES ONLINE NO MAPA GRANDE (pedido do Rafael): eles
      só apareciam no minimapa; agora cada morador online na sala vira
-     um pontinho AZUL na posição dele no mundo, com o @ escrito ao
-     lado do pontinho (no estilo das plaquinhas de @ das casas deste
-     mapa) — o mesmo azul #4da3ff do minimapa. Quem está dentro de um
-     interior não aparece (o mapa grande é do mundo de fora), igual
-     ao minimapa. O PRÓPRIO jogador segue com o marcador branco
-     "Você", desenhado logo depois, por cima de todos, como já era. */
-  if (sala.ativa) {
+     um pontinho na posição dele no mundo, com o @ escrito ao lado do
+     pontinho (no estilo das plaquinhas de @ das casas deste mapa).
+     Quem está dentro de um interior não aparece (o mapa grande é do
+     mundo de fora), igual ao minimapa. O PRÓPRIO jogador segue com
+     o marcador branco "Você", desenhado logo depois, por cima de
+     todos, como já era.
+     v6.09: a cor do pontinho virou VERMELHO FORTE (MAP_PLAYER_DOT,
+     #ff2020) — era o azul #4da3ff — e o bloco inteiro só desenha
+     quando a opção JOGADORES do mapa está ligada (mapShowPlayers). */
+  if (sala.ativa && mapShowPlayers) {
     for (var omk in sala.remotos) {
       var omr = sala.remotos[omk];
       if (omr.local) continue;
       var orx = w2sX(omr.x), ory = w2sY(omr.y);
       if (orx < -70 || orx > mapCW + 70 || ory < -14 || ory > mapCH + 14) continue;
-      mctx.fillStyle = "#4da3ff";
+      mctx.fillStyle = MAP_PLAYER_DOT;
       mctx.beginPath(); mctx.arc(orx, ory, 3.4, 0, 7); mctx.fill();
       if (mv.scale >= 0.2) {
         mctx.font = "600 10.5px Spectral, serif"; mctx.textAlign = "left"; mctx.textBaseline = "middle";
@@ -22806,8 +22869,10 @@ function drawMap() {
       }
     }
   }
-  /* rótulos dos lugares e distritos (os grandes aparecem sempre) */
-  MAP_LABELS.forEach(function (L) {
+  /* rótulos dos lugares e distritos (os grandes aparecem sempre)
+     v6.09: só desenha quando a opção LUGARES do mapa está ligada
+     (mapShowLabels) */
+  if (mapShowLabels) MAP_LABELS.forEach(function (L) {
     if (!L.district && !L.major && mv.scale < 0.2) return;
     var lx = w2sX(L.x), ly = w2sY(L.y);
     if (lx < -80 || lx > mapCW + 80 || ly < -20 || ly > mapCH + 20) return;
@@ -22916,6 +22981,21 @@ function mapSearch() {
 }
 document.getElementById("mapSearchBtn").addEventListener("click", mapSearch);
 document.getElementById("mapSearchInput").addEventListener("keydown", function (e) { if (e.key === "Enter") mapSearch(); });
+/* v6.09: os botões de visualização do mapa grande — LUGARES liga/
+   desliga os nomes dos lugares, JOGADORES liga/desliga os pontinhos
+   vermelhos com @ dos moradores online. O botão reflete o estado
+   (classe .off + aria-pressed) e o mapa redesenha na hora. */
+var mapToggleLabelsBtn = document.getElementById("mapToggleLabels");
+var mapTogglePlayersBtn = document.getElementById("mapTogglePlayers");
+function mapToggleSync() {
+  mapToggleLabelsBtn.classList.toggle("off", !mapShowLabels);
+  mapToggleLabelsBtn.setAttribute("aria-pressed", mapShowLabels ? "true" : "false");
+  mapTogglePlayersBtn.classList.toggle("off", !mapShowPlayers);
+  mapTogglePlayersBtn.setAttribute("aria-pressed", mapShowPlayers ? "true" : "false");
+}
+mapToggleLabelsBtn.addEventListener("click", function () { mapShowLabels = !mapShowLabels; mapToggleSync(); drawMap(); });
+mapTogglePlayersBtn.addEventListener("click", function () { mapShowPlayers = !mapShowPlayers; mapToggleSync(); drawMap(); });
+mapToggleSync();
 document.getElementById("mapClose").addEventListener("click", closeMap);
 document.getElementById("mapZoomIn").addEventListener("click", function () { mapZoomCenter(1.35); });
 document.getElementById("mapZoomOut").addEventListener("click", function () { mapZoomCenter(1 / 1.35); });
@@ -29060,6 +29140,19 @@ requestAnimationFrame(frame);
    nenhum enterMoradorGame fora do fluxo do tryLogin aprovado
    pelo servidor; este é o fim do único script da página, sem
    nada anexado depois dele */
+</script>
+<script>
+/* v6.09 — REGISTRO DO SERVICE WORKER (componente instalador):
+   registra o sw.js da RAIZ do site com caminho relativo, para o
+   Chrome do Android reconhecer o jogo como aplicativo instalável.
+   O .catch silencia qualquer falha de registro (ex.: prévia sem o
+   sw.js ao lado, ou navegador sem suporte) — o jogo roda igual,
+   com ou sem o service worker. */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
