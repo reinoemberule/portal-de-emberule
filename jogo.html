@@ -4,7 +4,74 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.16 — O GAMÃO DA TAVERNA: A PEDRA COMIDA TRAVAVA A VEZ
+    <!-- v6.18 — O GAMÃO: A SEXTA PEDRA NÃO SUMIA MAIS NO TRIÂNGULO
+         (relato do Rafael: "quando cai a sexta pedra num triângulo
+         a gente não consegue ver ela encaixando lá. Isso é ruim").
+         No desenho das casas (JG_DRAW.gamao), o passo das pedras
+         era travado na 5ª posição: da 6ª em diante, todas caíam
+         EXATAMENTE sobre a 5ª, invisíveis — só um número solto na
+         última dizia o total. CORREÇÃO: casa com mais de 5 pedras
+         COMPRIME o passo (120/(qtd-1)) pra pilha inteira caber no
+         espaço das 5 primeiras, cada pedra sobreposta e visível
+         dentro do triângulo, e a pedra do topo ganha um SELINHO
+         redondo no canto com o total de pedras da casa. Vale pros
+         dois lados do tabuleiro (fileira de cima e de baixo) e pras
+         duas cores (selo vinho/dourado nas Claras, dourado/escuro
+         nas Escuras). Com 5 ou menos, nada muda. NÃO publicada no
+         Portal: só nesta amostra, pro Rafael aprovar, como sempre.
+         v6.17 — A CAVERNA TODA PRETA E AS TRAVADINHAS DA FLORESTA
+         (relato do Rafael: "a floresta tá fluindo melhor mas às
+         vezes dá umas travadona. E dentro da caverna tá tudo
+         preto, tudo preto, não dá pra ver nada nem ligando a
+         tocha"). A CAVERNA: a causa era a vinheta dos interiores
+         escuros da v6.15 — ela é montada num canvas auxiliar de
+         meia resolução que NUNCA ERA LIMPO entre um quadro e
+         outro: o degradé de cada quadro (que tem alfa parcial em
+         quase toda a tela) se SOMAVA sobre o anterior, e em
+         poucos segundos dentro da mina/caverna o canvas inteiro
+         virava preto opaco, menos um buraquinho — e nem a tocha
+         adiantava, porque o "calor" dela é só um brilho aditivo
+         sutil por cima, sem abrir recorte nenhum na vinheta.
+         CORREÇÕES: (1) o canvas da vinheta é LIMPO a cada quadro
+         antes de redesenhar o degradé (some o acúmulo); (2) a
+         TOCHA DE MÃO agora abre a vinheta de verdade: com ela
+         equipada, o raio limpo ao redor do viajante cresce
+         (90→185px), o alcance do degradé quase dobra
+         (330→560px) e a borda fica mais leve — e as LAMPARINAS
+         do interior recortam a escuridão ao redor delas
+         (destination-out sobre a camada da vinheta), então a
+         caverna tem pontos de luz legíveis mesmo sem tocha;
+         (3) o calor das lamparinas/tocha dentro dos interiores
+         ESCUROS (mina e as duas cavernas, os de dark:true) agora
+         vale em QUALQUER hora — antes ele só existia à noite
+         (kc.dark), e de dia a caverna ficava sem luz nenhuma das
+         lamparinas que estão desenhadas nela.
+         A FLORESTA (as travadinhas que restaram): dois custos
+         PERIÓDICOS que sobravam depois da v6.15. (1) A COLISÃO
+         varria a lista INTEIRA de sólidos do mundo (~centenas)
+         a cada teste — e o deslize de canto do andar (v6.14)
+         faz até ~24 testes extras por quadro quando o viajante
+         encosta num tronco/cerca, que na mata é quase sempre:
+         cada encostada virava uma rajada de varreduras. Agora
+         os sólidos do mundo moram numa GRADE ESPACIAL (células
+         de 160px, montada uma vez e refeita só se a lista mudar)
+         e cada teste de colisão lê só os sólidos das células
+         vizinhas — o resultado é o MESMO (todo sólido que pode
+         tocar o círculo do viajante está nas células que o
+         círculo alcança), só que sem varrer o mundo inteiro.
+         (2) O MINIMAPA era redesenhado INTEIRO a cada 0,18s —
+         terreno, trilhas, casas, névoa dos biomas, o traçado do
+         lago — um pico de trabalho ~5,5× por segundo, sentido
+         como uma travadinha ritmada andando pela mata. Agora a
+         BASE ESTÁTICA do minimapa é desenhada uma vez num
+         canvas próprio e só é refeita quando a assinatura muda
+         (quais biomas estão bloqueados); a cada chamada, a base
+         pronta é colada e só os pontinhos vivos (moradores,
+         jogadores online, o viajante e o retângulo da câmera)
+         são desenhados por cima, como sempre.
+         NÃO publicada no Portal: só nesta amostra, pro Rafael
+         aprovar, como sempre.
+         v6.16 — O GAMÃO DA TAVERNA: A PEDRA COMIDA TRAVAVA A VEZ
          (relato do Rafael: "a gente come a pedra do outro e está
          meio bugado… o jogo fica travado até acabar o tempo e aí
          joga sozinho; a gente não está conseguindo jogar"). A
@@ -398,7 +465,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.16</title>
+    <title>Joguinho de Emberule — Amostra v6.18</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -2535,7 +2602,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.16</span></div>
+        <div><span class="ver-badge">v6.18</span></div>
       </div>
     </div>
 
@@ -19249,13 +19316,38 @@ JG_DRAW.gamao = function () {
     c.beginPath(); c.moveTo(cxp, yBase); c.lineTo(cxp + colW - 3, yBase); c.lineTo(cxp + (colW - 3) / 2, yPonta); c.closePath(); c.fill();
     if (selDests[idx]) { c.fillStyle = "rgba(245,215,138,.45)"; c.beginPath(); c.moveTo(cxp, yBase); c.lineTo(cxp + colW - 3, yBase); c.lineTo(cxp + (colW - 3) / 2, yPonta); c.closePath(); c.fill(); }
     var n = d.pts[idx], qtd = Math.abs(n);
+    /* v6.18 — PILHA ALTA VISÍVEL (relato do Rafael: "quando cai a
+       sexta pedra num triângulo a gente não consegue ver ela
+       encaixando lá"). Até a v6.17, da 6ª pedra em diante TODAS
+       eram desenhadas exatamente sobre a 5ª (o passo era travado
+       com Math.min(k, 4)): a pilha parecia ter 5 pedras e só um
+       número solto na última denunciava o total. Agora, quando a
+       casa tem MAIS de 5 pedras, o passo COMPRIME — a distância
+       entre as pedras encolhe pra pilha inteira caber no mesmo
+       espaço das 5 primeiras (a última termina onde a 5ª
+       terminaria) — e cada pedra seguinte fica SOBREPOSTA e
+       VISÍVEL dentro do triângulo, nos dois lados do tabuleiro.
+       A pedra do TOPO (a última da pilha, a que fica por cima)
+       ganha um SELINHO redondo no canto com o TOTAL de pedras
+       da casa, nas duas cores: selo vinho com número dourado
+       sobre as Claras, selo dourado com número escuro sobre as
+       Escuras. Com 5 ou menos, o desenho é o de sempre. */
+    var passo = qtd > 5 ? 120 / (qtd - 1) : 30;
     for (var k = 0; k < qtd; k++) {
-      var cy = linha === 0 ? topoY + 15 + Math.min(k, 4) * 30 : botY - 15 - Math.min(k, 4) * 30;
+      var cy = linha === 0 ? topoY + 15 + k * passo : botY - 15 - k * passo;
       var cx2 = cxp + (colW - 3) / 2;
       c.fillStyle = n > 0 ? "#efe8d2" : "#241a12";
       c.beginPath(); c.arc(cx2, cy, 13.5, 0, 7); c.fill();
       c.strokeStyle = n > 0 ? "#8a7a5c" : "#d8c49a"; c.lineWidth = 1.6; c.stroke();
-      if (k === 4 && qtd > 5) { c.fillStyle = n > 0 ? "#4a3208" : "#f5d78a"; c.font = "900 13px Spectral, serif"; c.textAlign = "center"; c.fillText(String(qtd), cx2, cy + 5); }
+      if (qtd > 5 && k === qtd - 1) {
+        var bx = cx2 + 10, by = cy - 10;
+        c.fillStyle = n > 0 ? "#7a1f1f" : "#f5d78a";
+        c.beginPath(); c.arc(bx, by, 8.5, 0, 7); c.fill();
+        c.strokeStyle = n > 0 ? "#f5d78a" : "#7a1f1f"; c.lineWidth = 1.4; c.stroke();
+        c.fillStyle = n > 0 ? "#f5d78a" : "#4a3208";
+        c.font = "900 11px Spectral, serif"; c.textAlign = "center";
+        c.fillText(String(qtd), bx, by + 4);
+      }
     }
     if (GAM.sel === idx) { c.strokeStyle = "#f5c542"; c.lineWidth = 3; c.beginPath(); c.arc(cxp + (colW - 3) / 2, linha === 0 ? topoY + 15 : botY - 15, 16.5, 0, 7); c.stroke(); }
   }
@@ -21842,18 +21934,85 @@ function collide(px, py) {
        da Floresta pulando a portaria */
     if (!florestaLiberada() && player.x <= -2 && px > -2 && py > 4190 - player.r && py < 4400 + player.r) return true;
   }
-  var list = (interiorOpen && curInt) ? curInt.items : SOLIDS;
-  for (var i = 0; i < list.length; i++) {
-    var s = list[i];
+  if (interiorOpen && curInt) {
+    /* interiores: a lista é pequena (os móveis do cômodo) — varredura direta, como sempre */
+    var listI = curInt.items;
+    for (var ii = 0; ii < listI.length; ii++) {
+      var sI = listI[ii];
+      if (sI.s === 0) continue; /* tapetes, trilhos, estandartes e placas não colidem */
+      if (player.sitBench && sI === player.sitBench) continue;
+      if (player.lieBed && sI === player.lieBed) continue; /* v5.19: a cama em que deitei não me trava — a mesma graça do banco, pra deitar sobre ela e sair andando */
+      var nxI = clamp(px, sI.x, sI.x + sI.w), nyI = clamp(py, sI.y, sI.y + sI.h);
+      var dxI = px - nxI, dyI = py - nyI;
+      if (dxI * dxI + dyI * dyI < player.r * player.r) return true;
+    }
+    return false;
+  }
+  /* v6.17 — NO MUNDO, a varredura lê só os sólidos PERTO do ponto
+     (a grade espacial de solidsPerto): até a v6.16 CADA teste de
+     colisão varria os ~centenas de sólidos do mundo inteiro, e o
+     deslize de canto do andar (v6.14) faz até ~24 testes extras
+     por quadro quando o viajante encosta num tronco ou cerca —
+     na mata, onde encostar é o normal, cada quadro virava uma
+     rajada de varreduras completas (parte das "travadonas" da
+     floresta). O resultado é idêntico: a grade só devolve
+     sólidos que podem tocar o círculo testado */
+  var cand = solidsPerto(px, py, player.r);
+  for (var i = 0; i < cand.length; i++) {
+    var s = cand[i];
     if (s.s === 0) continue; /* tapetes, trilhos, estandartes e placas não colidem */
     /* v5.66: a exceção da face sul sobre a antiga rampa do maciço SAIU junto com a rampa — a CLIFF_FACE colide SEMPRE, por todos os lados; a subida ao platô é só pela CORDA da face leste (escalada animada, que não passa por collide) */
     if (player.sitBench && s === player.sitBench) continue; /* v5.10: o banco em que sentei (ou do qual acabei de levantar) não me trava — graça pra sentar e sair andando · v5.63: a graça vale também ao ar livre (os bancos da praça moram nos SOLIDS do mundo, com a mesma identidade de objeto) */
-    if (interiorOpen && player.lieBed && s === player.lieBed) continue; /* v5.19: a cama em que deitei (ou da qual acabei de levantar) não me trava — a mesma graça, pra deitar sobre ela e sair andando */
     var nx = clamp(px, s.x, s.x + s.w), ny = clamp(py, s.y, s.y + s.h);
     var dx = px - nx, dy = py - ny;
     if (dx * dx + dy * dy < player.r * player.r) return true;
   }
   return false;
+}
+/* v6.17 — A GRADE ESPACIAL DOS SÓLIDOS DO MUNDO (ver collide):
+   os sólidos são estáticos (todos entram na lista na carga da
+   página), então eles são repartidos UMA VEZ em células de
+   160px — cada sólido mora em todas as células que o retângulo
+   dele alcança — e cada consulta devolve, sem repetir (carimbo
+   _qs por consulta), só os sólidos das células que o círculo
+   (ponto + raio) alcança: qualquer sólido capaz de tocar esse
+   círculo está necessariamente numa dessas células, então o
+   teste de colisão dá exatamente o mesmo resultado da
+   varredura completa, por uma fração do custo. A grade se
+   reconstrói sozinha se o tamanho da lista mudar. O array de
+   candidatos é reutilizado entre consultas (solidsCandBuf):
+   collide é síncrono e nunca se chama a si mesmo, então o
+   buffer nunca é lido por duas consultas ao mesmo tempo */
+var solidsGrid = null, solidsGridLen = -1, solidsStamp = 0, solidsCandBuf = [];
+function solidsPerto(px, py, r) {
+  var CS = 160;
+  if (!solidsGrid || solidsGridLen !== SOLIDS.length) {
+    solidsGrid = {}; solidsGridLen = SOLIDS.length;
+    for (var gi = 0; gi < SOLIDS.length; gi++) {
+      var gs = SOLIDS[gi];
+      var gx0 = Math.floor(gs.x / CS), gx1 = Math.floor((gs.x + gs.w) / CS);
+      var gy0 = Math.floor(gs.y / CS), gy1 = Math.floor((gs.y + gs.h) / CS);
+      for (var gx = gx0; gx <= gx1; gx++) for (var gy = gy0; gy <= gy1; gy++) {
+        var gk = gx + "," + gy;
+        (solidsGrid[gk] || (solidsGrid[gk] = [])).push(gs);
+      }
+    }
+  }
+  solidsStamp++;
+  var out = solidsCandBuf; out.length = 0;
+  var cx0 = Math.floor((px - r) / CS), cx1 = Math.floor((px + r) / CS);
+  var cy0 = Math.floor((py - r) / CS), cy1 = Math.floor((py + r) / CS);
+  for (var qx = cx0; qx <= cx1; qx++) for (var qy = cy0; qy <= cy1; qy++) {
+    var cell = solidsGrid[qx + "," + qy];
+    if (!cell) continue;
+    for (var ci = 0; ci < cell.length; ci++) {
+      var cs = cell[ci];
+      if (cs._qs === solidsStamp) continue;
+      cs._qs = solidsStamp;
+      out.push(cs);
+    }
+  }
+  return out;
 }
 function moveEntity(e, dx, dy) {
   var nx = e.x + dx;
@@ -23369,11 +23528,47 @@ function drawInteriorWorld(now) {
     if (!vigCv) { vigCv = document.createElement("canvas"); vigCx = vigCv.getContext("2d"); }
     var vw2 = Math.max(2, Math.ceil(canvas.width / 2)), vh2 = Math.max(2, Math.ceil(canvas.height / 2));
     if (vigCv.width !== vw2 || vigCv.height !== vh2) { vigCv.width = vw2; vigCv.height = vh2; }
+    /* v6.17 — O CANVAS DA VINHETA É LIMPO A CADA QUADRO (a causa
+       do "tudo preto" da caverna): na v6.15 o degradé era pintado
+       sobre o quadro anterior SEM limpar — como o degradé tem
+       alfa parcial em quase toda a tela, cada quadro SOMAVA
+       escuridão sobre o anterior e em segundos o interior escuro
+       inteiro virava preto opaco, sem volta (nem a tocha abria
+       nada: o brilho dela é aditivo e sutil, por cima do preto).
+       Limpar antes de pintar devolve a vinheta de um quadro só */
+    vigCx.setTransform(1, 0, 0, 1, 0, 0);
+    vigCx.globalCompositeOperation = "source-over";
+    vigCx.clearRect(0, 0, vigCv.width, vigCv.height);
     var ve = DPR * S / 2;
     vigCx.setTransform(ve, 0, 0, ve, 0, 0);
-    var vg = vigCx.createRadialGradient(player.x + ox, player.y + oy, 90, player.x + ox, player.y + oy, 330);
-    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)");
+    /* v6.17 — A TOCHA ABRE A VINHETA DE VERDADE: com a tocha de
+       mão equipada, o núcleo limpo ao redor do viajante cresce
+       (90 → 185px), o alcance do degradé quase dobra (330 →
+       560px) e a escuridão da borda fica mais leve — ligar a
+       tocha dentro da caverna agora se VÊ. Sem tocha, os valores
+       são os de sempre */
+    var vIn = equip.torch ? 185 : 90, vOut = equip.torch ? 560 : 330, vAlfa = equip.torch ? 0.46 : 0.55;
+    var vg = vigCx.createRadialGradient(player.x + ox, player.y + oy, vIn, player.x + ox, player.y + oy, vOut);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0," + vAlfa + ")");
     vigCx.fillStyle = vg; vigCx.fillRect(0, 0, viewW, viewH);
+    /* v6.17 — AS LAMPARINAS RECORTAM A ESCURIDÃO: cada lamparina
+       (e tochinha de parede) do interior apaga a vinheta ao redor
+       dela (destination-out sobre a camada de escuridão), então
+       mina e cavernas têm ILHAS DE LUZ legíveis ao redor das
+       lamparinas que já estão desenhadas nelas — mesmo sem tocha
+       e em qualquer hora do reino */
+    vigCx.globalCompositeOperation = "destination-out";
+    for (var vli = 0; vli < curInt.items.length; vli++) {
+      var vit = curInt.items[vli];
+      if (vit.k !== "lamp" && vit.k !== "wtorch") continue;
+      var vlx = vit.x + vit.w / 2 + ox, vly = vit.y + 10 + oy;
+      if (vlx < -150 || vly < -150 || vlx > viewW + 150 || vly > viewH + 150) continue;
+      var vlg = vigCx.createRadialGradient(vlx, vly, 4, vlx, vly, 135);
+      vlg.addColorStop(0, "rgba(0,0,0,.85)"); vlg.addColorStop(0.6, "rgba(0,0,0,.55)"); vlg.addColorStop(1, "rgba(0,0,0,0)");
+      vigCx.fillStyle = vlg;
+      vigCx.beginPath(); vigCx.arc(vlx, vly, 135, 0, 7); vigCx.fill();
+    }
+    vigCx.globalCompositeOperation = "source-over";
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(vigCv, 0, 0, canvas.width, canvas.height);
     ctx.restore();
@@ -23520,7 +23715,18 @@ function drawInteriorWarmth(now, d) {
 function applyDayNight(now, indoor) {
   var kc = kingdomClock(now);
   /* v3.5: dentro, a noite não escurece NADA — só o calor das tochinhas */
-  if (indoor) { if (kc.dark > 0.01) drawInteriorWarmth(now, kc.dark); return; }
+  if (indoor) {
+    var dIn = kc.dark;
+    /* v6.17: interior ESCURO (dark:true — mina e as duas cavernas)
+       é escuro em QUALQUER hora, então o calor das lamparinas e
+       da tocha de mão vale nele também de DIA (com força de noite
+       fechada): antes o calor só existia com kc.dark > 0,01 e de
+       dia as lamparinas desenhadas na caverna não davam luz
+       nenhuma. Nos interiores comuns, nada muda: calor só à noite */
+    if (curInt && curInt.dark && dIn < 0.85) dIn = 0.85;
+    if (dIn > 0.01) drawInteriorWarmth(now, dIn);
+    return;
+  }
   if (kc.dark <= 0.01) return;
   var d = kc.dark;
   var nc = getNightCx();
@@ -24192,6 +24398,12 @@ function draw(now) {
 }
 
 /* ---------- minimapa ---------- */
+/* v6.17: a BASE ESTÁTICA do minimapa do mundo (terreno, trilhas,
+   casas, névoa dos biomas, o traçado das águas) mora num canvas
+   próprio e só é redesenhada quando a assinatura muda — a
+   assinatura é quais biomas estão bloqueados, a única coisa da
+   base que muda em jogo. Ver drawMinimap */
+var mmBaseCv = null, mmBaseCx = null, mmBaseSig = null;
 function drawMinimap() {
   if (interiorOpen && curInt) {
     /* v5.62: a CAVERNA é segredo ATÉ no minimapa do interior — quem
@@ -24214,6 +24426,24 @@ function drawMinimap() {
      não muda (o mundo não cresceu em Y) */
   var sx = 296 / WW, sy = 208 / H;
   function mx(x) { return (x - X_MIN) * sx; }
+  /* v6.17 — A BASE DO MINIMAPA TEM CACHE: até a v6.16 o minimapa
+     inteiro era redesenhado a cada chamada (o frame o chama a
+     cada 0,18s): terreno, trilhas, casas, praças, o traçado do
+     lago, a névoa esfumaçada dos biomas bloqueados — centenas de
+     operações e alocações ~5,5× por segundo, um pico ritmado que
+     se somava ao quadro justamente andando pela mata (parte das
+     "travadonas" da floresta). A base é ESTÁTICA: ela é desenhada
+     uma vez (o bloco else abaixo) e fotografada em mmBaseCv; nas
+     chamadas seguintes, com a mesma assinatura (quais biomas
+     estão bloqueados), ela é só COLADA e o desenho pula direto
+     pros pontinhos vivos — moradores, jogadores online, o
+     viajante e o retângulo da câmera, que seguem desenhados a
+     cada chamada, por cima da base, como sempre */
+  var mmSig = "";
+  for (var mbi = 0; mbi < BIOME_AREAS.length; mbi++) mmSig += biomaBloqueado(BIOME_AREAS[mbi].id) ? "1" : "0";
+  if (mmBaseCv && mmBaseSig === mmSig) {
+    mm.drawImage(mmBaseCv, 0, 0);
+  } else {
   mm.fillStyle = "#476b2c"; mm.fillRect(0, 0, 296, 208);
   mm.fillStyle = "#b08d57";
   mm.fillRect(mx(796), 0, 168 * sx, 208); mm.fillRect(0, 552 * sy, 296, 136 * sy);
@@ -24317,6 +24547,15 @@ function drawMinimap() {
       mm.fill();
     }
   });
+  /* v6.17: a base recém-desenhada é fotografada pro cache — da
+     próxima chamada em diante (com a mesma assinatura) ela é só
+     colada no lugar deste bloco inteiro, e o desenho segue
+     direto pros pontinhos vivos logo abaixo */
+  if (!mmBaseCv) { mmBaseCv = document.createElement("canvas"); mmBaseCv.width = 296; mmBaseCv.height = 208; mmBaseCx = mmBaseCv.getContext("2d"); }
+  mmBaseCx.clearRect(0, 0, 296, 208);
+  mmBaseCx.drawImage(mm.canvas, 0, 0);
+  mmBaseSig = mmSig;
+  } /* v6.17: fim do bloco da base (só roda quando a assinatura muda) */
   mm.fillStyle = "#f5d78a";
   if (!isKingdomNight()) NPCS.forEach(function (n) { /* v3.5: à noite os pontinhos somem — todos dentro de casa */
     mm.beginPath(); mm.arc(mx(n.x), n.y * sy, talked[n.id] ? 2.4 : 3.4, 0, 7); mm.fill();
