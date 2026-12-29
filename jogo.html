@@ -4,7 +4,304 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.27 — O CONSUMO DE PEDIDOS DA SALA + A MATA SOMBRIA
+    <!-- v6.33 — A CASA DE CURA VOLTA A SER DE MADEIRA, COM O
+         AMBIENTE DA CURANDEIRA E A EQUIPE TRABALHANDO DENTRO
+         (correção do Rafael sobre a v6.32, 2026-12-28 23:43:
+         "quero de madeira mesmo, tudo branco assim tá feio";
+         NÃO publicada: só a amostra; v6.23–v6.32 intactas — o
+         coração-relógio, a espadada multi-alvo e o respawn na
+         Casa de Cura da v6.32 NÃO regrediram).
+         ITEM 1 (madeira, não branco): REVERTIDO o interior
+         claro/branco da v6.32 — a Casa de Cura volta ao DNA de
+         madeira/troncos do resto da vila: paredes e piso de
+         madeira (floor/wall nos tons dos outros interiores),
+         leitos, mesa e prateleira com a estrutura de madeira
+         de sempre (a flag hosp SAIU do desenho da cama, da mesa
+         e da prateleira). O branco fica SÓ como detalhe de
+         leito: a roupa de cama dos três leitos é branca (flag
+         branco: travesseiro e lençol brancos sobre a estrutura
+         de madeira) e o paninho da mesa de curativos é branco
+         com faixa verde de ervas. As tochinhas de parede
+         VOLTAM à casa de cura (a exceção da v6.32 saiu de
+         enterInterior): interior de madeira aceso como todos
+         os outros.
+         ITEM 2 (o ambiente da Curandeira): ervas e plantas
+         medicinais pelo interior inteiro — feixes de ervas
+         secas pendurados na parede (item novo "ervas"), vasos
+         de ervas espalhados pelos cantos, prateleira de
+         frascos e poções, caixa de curativos e barril de ervas
+         junto à mesa de curativos de madeira.
+         ITEM 3 (a equipe trabalhando): a ZOE, a Curandeira, e
+         DOIS AJUDANTES DA CURA agora ANDAM pelo interior da
+         casa de cura (HOSP_STAFF + hospStaffUpdate, no mesmo
+         padrão visual dos moradores): circulam num circuito
+         de postos de trabalho — junto aos leitos, em frente à
+         prateleira de frascos, junto à mesa de curativos e
+         aos vasos de ervas — andando de um posto ao outro e
+         parando um pouco em cada um, como quem está
+         trabalhando; não atravessam o viajante (esperam ele
+         sair do caminho). A Zoe anda identificada pela
+         plaquinha dela; os ajudantes são presença de trabalho,
+         sem interação nova. Fora da casa de cura, a equipe
+         fica quieta (a simulação só roda com o viajante lá
+         dentro).
+         ITEM 4 (o que NÃO mudou): as camas deitam de verdade
+         (a mesma mecânica de cama das casas e da estalagem,
+         flag deitar intacta nos leitos livres) e quem morre
+         (corações zerados) renasce DEITADO numa cama da Casa
+         de Cura com a vida cheia, como na v6.32
+         (renascerNaCasaDeCura intacto).
+         ITEM 5 (acréscimo do Rafael, 23:47 — o GEELISON
+         INTERNADO): o terceiro leito é o do GEELISON, o Mestre
+         Escudeiro: ele fica DEITADO nele permanentemente,
+         doente/em recuperação aos cuidados da Zoe (é o Eco
+         dele, postado hoje: fora de combate até se recuperar),
+         desenhado na pose deitada de sempre com as cores dele,
+         e os DOIS ESCUDOS dele — a marca do personagem —
+         encostados ao lado do leito (item "escudos"). O leito
+         dele NÃO tem a flag deitar, NÃO entra na rotação de
+         camas livres do respawn e o camaOcupada o trata como
+         ocupado por garantia: os outros DOIS leitos seguem
+         livres e funcionais pra deitar e pro respawn. Tocar no
+         leito dele (VER) abre a ficha contando a recuperação.
+         NOTA DE ENTREGA v6.33: a entrada no jogo segue sendo
+         SÓ pelo login autenticado (emberule-auth) ou pelo botão
+         de visitante — nenhum script de teste/harness embutido
+         nesta fonte (conferido por busca completa no fonte e no
+         artefato compilado: sem identity forjada, sem @ de
+         teste, sem lsSet de casa de teste, sem clique
+         automático), como já registrado na v6.27.
+         v6.32 — O CORAÇÃO APAGA COMO UM RELÓGIO, A ESPADADA
+         ACERTA TODOS NO ARCO E A CASA DE CURA VIRA O HOSPITAL
+         DO REINO (três ordens do Rafael, ligação 2026-12-28
+         22:49/22:50; NÃO publicada: só a amostra; v6.23–v6.31
+         intactas — ponte, combate fluido, redução de pedidos
+         da sala, véu de escuridão, Tambores com teto 0,35,
+         ambiente Modelo 5 "Mata Viva", o corredor exato da
+         investida, a tabela de dano em quartos, o chefão sem
+         dano por contato, o sangue crítico e os olhos
+         vermelhos nos bichos não regrediram).
+         ITEM 1 (o coração-relógio): SAIU o recorte em FAIXA
+         vertical do coração parcial (heartSvgParcial, v6.29).
+         O coração do HUD agora apaga RADIAL, em quadrantes de
+         90° no sentido horário a partir do topo, como um
+         relógio: o 1º quarto perdido apaga das 12h às 15h
+         (superior direito), o 2º das 15h às 18h (inferior
+         direito), o 3º das 18h às 21h (inferior esquerdo) e o
+         4º das 21h à meia-noite (superior esquerdo). O clipPath
+         é a fatia que RESTA (setor centrado no coração,
+         varrendo no sentido horário do fim da parte apagada
+         até o topo); mesmo sprite, mesmas cores e contorno.
+         Os VALORES não mudam: monstrinhos 0,25, chefão 0,5, a
+         vida andando em quartos como na v6.29.
+         ITEM 2 (a espadada acerta todos no arco): SAIU o alvo
+         único prioritário das duas rotinas de acerto da
+         Floresta Proibida. Em fpGolpeChecar, o chefão no arco
+         não toma mais a espadada SOZINHO (o return fazia um
+         espírito do lado ficar intocado, mordendo sem o
+         viajante conseguir revidar) e fora do templo não é
+         mais só o monstro mais perto: a MESMA espadada
+         resolve no chefão (alcance 104, no templo) E em TODOS
+         os monstros vivos dentro do arco (alcance 62) —
+         espírito, lobo sombrio e javali sombrio — cada um com
+         o dano/efeito que já recebia. fpGolpeRemoto segue a
+         mesma regra (chefão pelo dono do templo, monstros
+         pelo dono da mata).
+         ITEM 3 (a Casa de Cura): o prédio da vila (no lote
+         oeste, entre a mina e a carpintaria, com a plaquinha
+         "cura" e a porta que já entrava no interior) NÃO
+         mudou por fora — e
+         NENHUMA casinha precisou sair. Por dentro, virou
+         HOSPITAL DE VERDADE: paredes e piso CLAROS, tudo
+         BRANCO (nada do interior escuro de madeira dos outros
+         lugares) — leitos todos brancos (flag hosp no desenho
+         da cama: estrutura clara, lençol e travesseiro
+         brancos), mesa de curativos e prateleira claras, o
+         tapete vermelho SAIU e as tochinhas de parede NÃO são
+         injetadas nela (ambiente limpo, sem chama medieval;
+         interior comum não escurece à noite, então a luz não
+         muda). Os três leitos ganharam a flag deitar: deitar e
+         levantar neles é a mecânica de cama de sempre (a
+         mesma das casas e da estalagem, com a pose sincronizada
+         na sala). E o RESPAWN MUDOU: morrer (corações
+         zerados), em qualquer lugar do jogo — inclusive na
+         Floresta Proibida — agora acorda DEITADO numa cama da
+         Casa de Cura, com a vida restaurada como já era
+         (fpCair → renascerNaCasaDeCura; o reset do chefão
+         solitário da v6.22 segue intacto; sair da casa de
+         cura devolve o viajante à porta dela, na vila; com os
+         três leitos ocupados por outros moradores, acorda em
+         pé ao lado da porta). O texto da Ajuda acompanhou.
+         v6.31 — CHEFÃO SEM DANO POR CONTATO PASSIVO, SANGUE
+         CRÍTICO VISÍVEL DE VERDADE E OS OLHOS VERMELHOS NOS
+         BICHOS CERTOS (três itens do playtest do Rafael,
+         2026-12-28 17:32/17:33; NÃO publicada: só a amostra;
+         v6.23–v6.30 intactas — ponte, combate fluido, redução
+         de pedidos da sala, véu de escuridão, Tambores com
+         teto 0,35 e gatilho na ponte, ambiente Modelo 5
+         "Mata Viva" e o corredor exato da investida não
+         regrediram).
+         ITEM 1 (o chefão não fere mais por encostar): SAIU o
+         dano de contato passivo do corpo do Guardião (o toque
+         de 50px da v6.28, com a recarga fpBossToqueCd):
+         encostar nele não custa NADA — ele só machuca pelos
+         ATAQUES (garra/investida na cápsula, pisão na elipse,
+         em fpBossGolpeDoBoss), com a geometria e a regra de
+         sempre (escudo bloqueia a garra; o pisão segue
+         indefensável; 0,5 de coração por golpe, tabela da
+         v6.29). Se o jogador estiver encostado quando o golpe
+         executa, quem acerta é o ATAQUE, não o contato. Os
+         monstrinhos NÃO mudam: a mordida por contato segue
+         sendo o ataque deles (0,25, v6.29).
+         ITEM 2 (sangue visível com 1 coração): o resíduo
+         pulsante da v6.28 usava o sprite do clarão (degradê
+         que só começa em 0,52 do raio, alfa de borda 0,42)
+         carimbado a 0,26–0,36 — alfa efetivo de ~0,13 nos
+         cantos e ZERO no meio das bordas numa tela de celular
+         em pé. A VIDA CRÍTICA (≤ 1 coração) ganhou sprite
+         PRÓPRIO pré-renderizado (fpGetSangueSprite): degradê
+         desde 0,22 do raio com 0,92 de alfa na borda, MANCHAS
+         de sangue (borrões de alfa 0,35–0,75 com núcleo 0,75)
+         nas quatro bordas e nos cantos e filetes escorrendo
+         do topo, tudo de semente fixa, carimbado com a mesma
+         pulsação de ~3s, agora 0,66–0,94. O estado de
+         ≤ 2 corações segue sutil (0,12, sprite do clarão) e
+         o clarão do golpe não mudou. Por quadro continua
+         sendo UM drawImage — sem degradê nem custo novo.
+         ITEM 3 (os olhos vermelhos são DOS BICHOS): SAÍRAM os
+         pares de olhos soltos/sorteados da v6.28 (olho sem
+         dono, nascendo em ponto aleatório da mata). O olho
+         vermelho agora brilha NO javali sombrio e NO lobo
+         sombrio: o olhinho do corpo (drawFpMonstro) ganha um
+         brilho pré-renderizado por cima do véu
+         (drawFpOlhosAnimais, "lighter", só dentro da zona do
+         véu), colado na posição, na direção e no balanço do
+         animal. Os espíritos seguem só com a chama amarela,
+         sem olho vermelho nenhum.
+         v6.30 — O AMBIENTE DA FLORESTA VIRA O MODELO 5
+         "MATA VIVA" (tema ÚNICO, decisão do Rafael em
+         2026-12-28 16:39; NÃO publicada: só a amostra;
+         v6.23–v6.29 intactas — ponte, combate fluido,
+         redução de pedidos da sala, véu de escuridão,
+         Tambores com teto 0,35, olhos vermelhos, sangue
+         nas bordas, dano por contato do chefão, telegraph
+         da investida em corredor exato e a tabela de dano
+         em quartos de coração não regrediram).
+         A TROCA: assets/ambiente-floresta-sombria.mp3
+         agora é o MODELO 5 "MATA VIVA" (a floresta manda:
+         grilos, sapos, coruja e vento, espíritos só em
+         brilhos raros) no lugar da v2 — MESMO asset (mesmo
+         caminho), mesmo loop, mesmo FP_AMB_MAX 0,30,
+         mesmos fades de entrada/saída, mesma zona (só a
+         mata antes da ponte, fpAntesDaPonte) e a mesma
+         regra de ceder pros Tambores quando eles entram.
+         Integridade conferida na integração: 60,0s
+         exatos, 1.441.376 bytes, md5
+         9b312f8d165f1fb504a3958d92b7ab29 (distinto da v2).
+         NENHUM código de áudio mudou: só o conteúdo do
+         arquivo.
+         ITEM CANCELADO (correção do Rafael, 16:40): o
+         gatilho dos Tambores da Tempestade NÃO mudou —
+         eles continuam começando ao PASSAR A PONTE,
+         baixinhos, aumentando devagarinho na travessia
+         até o teto de 0,35 na arena (fpBossMusicaAlvo/
+         syncBossMusica intactos). Nada de gatilho por
+         chefão visível na tela. E a música segue 100%
+         LOCAL por jogador, como já era: nenhuma chamada
+         de servidor/rede foi adicionada pra música.
+         v6.29 — A NOVA TABELA DE DANO DA FLORESTA PROIBIDA
+         (tema ÚNICO, ditado pelo Rafael em 2026-12-28 16:32;
+         NÃO publicada: só a amostra; v6.23–v6.28 intactas —
+         ponte, combate fluido, redução de pedidos da sala,
+         véu de escuridão, Tambores com teto 0,35, ambiente v2,
+         olhos vermelhos, sangue nas bordas, contato do chefão
+         e o corredor exato da investida não regrediram).
+         A TABELA (só dentro da Floresta Proibida — dano de
+         nenhum outro lugar do jogo foi tocado): MONSTRINHOS
+         do bioma (espíritos da floresta, javali sombrio e lobo
+         sombrio) tiram 1/4 DE CORAÇÃO (0,25) por golpe ou
+         contato; o CHEFÃO Guardião Enraizado tira MEIO
+         CORAÇÃO (0,5) em TODAS as fontes dele — garra/
+         investida, pisão e o dano por contato do corpo.
+         COMO: fpSofrerDano ganhou o 4º parâmetro `dano` e as
+         constantes FP_DANO_MONSTRO/FP_DANO_CHEFAO; os quatro
+         pontos de dano do bioma passam o valor da fonte (a
+         mordida dos monstros 0,25; pisão, garra e contato do
+         chefão 0,5) e vidaDano aplica o valor fracionário sem
+         arredondar — a vida anda em QUARTOS (3 corações = 12
+         unidades de 0,25; 0,25/0,5 são exatos em binário).
+         HUD: renderVida desenha cada coração pela fração que
+         resta dele — cheio, 3/4, 1/2, 1/4 ou vazio — com o
+         coração cheio recortado por clipPath sobre o vazio,
+         no mesmo sprite e estilo de sempre (heartSvgParcial);
+         sem isso o dano de 0,25 seria invisível.
+         NÃO MUDOU: escudo bloqueia o que já bloqueava, o
+         pisão segue indefensável, a janela de invulnerabi-
+         lidade (1,3s) e as recargas são as mesmas — muda o
+         VALOR, não a cadência; morte/respawn idem. SANGUE
+         NAS BORDAS: os limiares do resíduo acompanham a vida
+         fracionária (era === 1): ≤ 1 coração pulsa, ≤ 2
+         corações fica o resíduo sutil, acima disso só o
+         clarão do golpe. MULTIPLAYER: a tabela mora em
+         fpSofrerDano, o caminho único por onde TODO dano da
+         FP resolve em cada cliente (o golpe do chefão que
+         chega pelo coração da sala cai em fpBossGolpeDoBoss
+         → fpSofrerDano) — os valores novos valem pra todos
+         os clientes ao mesmo tempo.
+         v6.28 — TAMBORES MAIS BAIXOS, OLHOS VERMELHOS NA MATA,
+         AMBIENTE V2 DA FLORESTA + SANGUE NAS BORDAS, DANO POR
+         CONTATO DO CHEFÃO E A INVESTIDA COM MARCA VERDADEIRA
+         (seis itens do Rafael, 2026-12-28 16:20/16:23; NÃO
+         publicada: só a amostra; v6.23–v6.27 intactas — ponte,
+         combate, redução de pedidos da sala e véu de escuridão
+         não regrediram).
+         ITEM 1 (o volume do chefão): BOSS_MUS_MAX 0,50 → 0,35;
+         a rampa da ponte deriva do teto (fpBossMusicaAlvo), então
+         a curva INTEIRA desce proporcional — nasce baixinha e
+         sobe aos poucos igual, só que com teto menor. Gatilho por
+         posição, setTargetAtTime e fade de saída intactos.
+         ITEM 2 (os bichos observando): PARES DE OLHOS VERMELHOS
+         brilhando no escuro da florestinha antes da ponte — SÓ na
+         zona do véu permanente (fpVeuNoPonto), por cima dele como
+         o brilho da chama dos espíritos. 4 vagas; cada par surge
+         em fade de ~1,4s num ponto sorteado da mata (longe de
+         trilhas, do jogador e dos outros pares), fica ~5–10s —
+         alguns PISCAM (~0,13s) — e some em fade, renascendo em
+         outro ponto. Sem corpo, colisão, interação ou som. O
+         brilho é PRÉ-RENDERIZADO em dois sprites (aberto/
+         piscando): por quadro, só drawImage — drawFpOlhos.
+         ITEM 3 (o ambiente novo): assets/ambiente-floresta-
+         sombria.mp3 agora é a V2 (60,0s exatos, loop; espíritos
+         em destaque, sem sons altos) no lugar da v1 — mesmo
+         asset, mesmo loop, mesmo FP_AMB_MAX 0,30, mesmos fades
+         e a mesma regra de ceder pros Tambores na travessia.
+         ITEM 4 (sangue nas bordas): o clarão de dano ganhou o
+         RESÍDUO de quem está machucado — com os corações baixos,
+         a vinheta vermelha pré-renderizada (o mesmo sprite do
+         clarão, fpGetFlashSprite) fica nas bordas: pulsante
+         suave com 1 coração, resíduo sutil e parado com 2.
+         Nenhum degradê por quadro (drawFpFlash).
+         ITEM 5 (dano por contato): os monstros da mata já
+         mordiam por contato (laço de mordidas da v6.13/6.14,
+         intacto); quem NÃO feria por contato era o GUARDIÃO —
+         agora o corpo dele encostando (50px) fora de golpe
+         resolve fpSofrerDano como tudo: escudo bloqueia, a
+         invencibilidade breve de 1,3s impede drenar a vida de
+         uma vez, e o pisão segue indefensável como sempre.
+         ITEM 6 (a marca verdadeira da investida): SAIU o setor
+         da garra herdado do javali (a mira congelava o rumo
+         cardeal; o corpo deslizava pra cima da presa no fim do
+         telegraph — duas direções). A direção agora congela NO
+         telegraph, rumo à presa daquele instante, e o lunge
+         nasce com o MESMO vetor; a marca nova é o CORREDOR do
+         deslizamento (cápsula de FP_GARRA_LARG=46 em volta do
+         segmento de FP_GARRA_DESLIZE=103, a trajetória real) e
+         o dano testa exatamente essa cápsula (fpGarraDentro):
+         fora da marca, sem dano; dentro, dano certo. O javali
+         sombrio não tem investida nem telegraph (ele persegue e
+         morde por contato) — nada a trocar nele. O pisão e sua
+         elipse não mudaram.
+         v6.27 — O CONSUMO DE PEDIDOS DA SALA + A MATA SOMBRIA
          SEMPRE ESCURA (dois itens do Rafael, 2026-12-28; NÃO
          publicada: só a amostra; v6.23–v6.26 intactas — ponte,
          combate, Tambores da Tempestade e ambiente da floresta
@@ -102,7 +399,7 @@
          música da travessia pro chefão — alvo 0 antes da ponte; ao
          pisar na ponte nasce em 0,07 e sobe com o progresso da
          travessia (bordas do vão, fpAbismoBordas); na arena
-         sustenta em loop no teto moderado 0,50; ao sair, desvanece
+         sustenta em loop no teto moderado 0,50 (v6.28: 0,35); ao sair, desvanece
          em rampa e pausa. Elemento próprio preguiçoso + sync de
          0,25s perseguindo o alvo (setTargetAtTime), canal de
          MÚSICA (musicOn), pausa com a aba oculta.
@@ -985,7 +1282,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.27</title>
+    <title>Joguinho de Emberule — Amostra v6.33</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -3139,7 +3436,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.27</span></div>
+        <div><span class="ver-badge">v6.33</span></div>
       </div>
     </div>
 
@@ -3645,7 +3942,7 @@
           <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
           <span>Equipamentos</span><span>No <b>canto direito da tela, no meio da altura</b>, fica o <b>botão da mochila</b>: toque nele pra abrir a sua <b>mochila</b>, onde mora a <b>tela de equipar</b> — o seu personagem no meio, com os espaços das <b>duas mãos</b> (os espaços de arma) e os de <b>armadura</b>: <b>capacete</b>, <b>peitoral</b> e <b>pernas</b> (por enquanto não há peça de armadura no reino: os espaços ficam vazios, esperando). A mochila tem duas seções: <b>Armas</b> e <b>Itens</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>) — e a forja vende também a <b>segunda espada</b>, pelo mesmo preço, pra quem quer uma em cada mão; a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da quadra oeste; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. <b>Regras das mãos:</b> cada arma ocupa <b>uma mão</b> — dá pra ter <b>espada + escudo</b> ou <b>tocha + espada</b>; <b>duas espadas</b>, uma em cada mão, só com <b>duas espadas no inventário</b>: com uma espada só, a outra mão não equipa espada — a segunda se compra na <b>forja</b> ou se encontra numa missão. O <b>arco ocupa as duas mãos</b> e fica sozinho. Pra equipar, toque na arma na mochila e escolha a mão; toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — e dá pra <b>atacar com a espada ao mesmo tempo</b>, cada um numa mão. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. Com <b>duas espadas</b>, cada golpe é com <b>uma mão só, alternando</b> entre a direita e a esquerda. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> com uma espada só, e um pouco menos, uns <b>0,30 s</b>, com duas espadas (mais rápido, mas nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
-          <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>nevoeiro</b> baixo e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata você tem <b>3 corações</b>: monstro que encosta tira um coração (com um piscar de proteção logo depois), e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a única arma que fere os monstros — sem ela, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. Se os corações zerarem, você cai e <b>acorda na entrada da mata</b>, sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta algumas horas depois. Cuidado com os golpes dele: ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. E se você cair na arena <b>sem ninguém por perto</b>, o Guardião se enraíza de novo e recupera <b>toda a vida</b></span>
+          <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>nevoeiro</b> baixo e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata você tem <b>3 corações</b>: monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>1/4 de coração</b> — os corações do topo mostram os quartos que restam — (com um piscar de proteção logo depois), e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a única arma que fere os monstros — sem ela, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. Se os corações zerarem, você cai e <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe — sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta algumas horas depois. Cuidado com os golpes dele — a garra e o pisão tiram <b>meio coração</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. E se você cair na arena <b>sem ninguém por perto</b>, o Guardião se enraíza de novo e recupera <b>toda a vida</b></span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). E durante a <b>pesca</b>, esse mesmo botão vira um botão <b>branco de falar</b> na coluna da direita, abaixo do botão da mochilinha, bem longe da caixa de texto do chat (que abre na metade de cima da tela e nunca fica tampada pelo botão) — a função é a mesma. Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro das casas e dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia e cada um está dentro da própria casa; de manhã, todos voltam pros seus lugares</span>
         </div>
@@ -4496,7 +4793,7 @@ SOLIDS.push({ x: 1250, y: 4760, w: 32, h: 800 });          /* v6.11: lateral les
    aprovadas: nada de emendas nem sobreposições.
    ================================================================ */
 var FP_AREA = { x0: 1330, y0: 4300, x1: 3110, y1: 5500 };
-var FP_ENTRADA = { x: 1420, y: 4710 };       /* o ponto de renascimento de quem cai na área (logo depois da placa) */
+var FP_ENTRADA = { x: 1420, y: 4710 };       /* a entrada da área, logo depois da placa (até a v6.31 era o ponto de renascimento de quem caía; desde a v6.32 quem morre acorda na Casa de Cura — ver renascerNaCasaDeCura; a constante fica como destino de segurança) */
 var FP_TEMPLE = { cx: 2450, cy: 4900, x0: 1980, y0: 4300, x1: 3110, y1: 5500 };  /* v6.21: a TOCA DO GUARDIÃO — o PLANALTO inteiro do leste da Floresta Proibida (o nome da constante ficou por compatibilidade: é a ZONA do chefão — presença, barra e dono —, não mais um templo). ARENA 6× MAIOR (correção do Rafael: a da v6.20 era apertada pras esquivas): a zona foi de 660×400 (264.000px²) pra 1320×1200 (1.584.000px² — 6,0× a zona da v6.20), e a clareira de batalha foi do círculo de raio 235 (173.494px²) pra elipse rx 620 × ry 580 (1.129.751px² — 6,5×), em volta de (2450, 4900), cercada pelo anel de pinheiros novo · v6.22: a zona começa em x 1980 (a leste da borda mais larga do ABISMO novo) e a clareira de batalha ENCOLHEU um pouco a pedido do Rafael: elipse rx 500 × ry 470 (738.274px² — ~4,25× a v6.20, ainda folgada pras esquivas), com anel DUPLO de pinheiros (mata mais fechada em volta) */
 /* as trilhas LARGAS da área (polilinhas, UMA arte única contínua
    pela trailNet): da entrada às clareiras da mata e, cruzando a
@@ -5578,15 +5875,53 @@ var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT:
    então os corações ficam sempre cheios — vidaDano/vidaCura já
    nascem prontos e renderVida redesenha os corações do estado. */
 var vida = { atual: 3, max: 3 };
-var HEART_SVG_FULL = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\" fill=\"#e23b3b\" stroke=\"#7a1420\" stroke-width=\"1.4\"/></svg>";
-var HEART_SVG_EMPTY = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\" fill=\"rgba(10,6,4,.45)\" stroke=\"rgba(243,230,200,.35)\" stroke-width=\"1.4\"/></svg>";
+var HEART_PATH_D = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+var HEART_SVG_FULL = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"" + HEART_PATH_D + "\" fill=\"#e23b3b\" stroke=\"#7a1420\" stroke-width=\"1.4\"/></svg>";
+var HEART_SVG_EMPTY = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"" + HEART_PATH_D + "\" fill=\"rgba(10,6,4,.45)\" stroke=\"rgba(243,230,200,.35)\" stroke-width=\"1.4\"/></svg>";
+/* v6.29 — O CORAÇÃO EM QUARTOS (a exibição da nova tabela de
+   dano da Floresta Proibida): com dano de 0,25/0,5, cada coração
+   do HUD precisa mostrar a FRAÇÃO que resta dele — cheio, 3/4,
+   1/2, 1/4 ou vazio — senão o dano dos monstrinhos ficaria
+   invisível. O coração parcial é o MESMO sprite de sempre (o
+   mesmo caminho, as mesmas cores e contorno): o coração vazio
+   por baixo e o cheio por cima recortado por um clipPath, com o
+   contorno redesenhado por cima pra borda ficar inteira.
+   v6.32 — O CORAÇÃO APAGA COMO UM RELÓGIO (correção do Rafael):
+   SAIU o recorte em FAIXA vertical da v6.29 (um retângulo cuja
+   largura andava da esquerda pra direita). Agora o esvaziar é
+   RADIAL, em QUADRANTES de 90° no sentido horário a partir do
+   topo, como um relógio apagando: perder o 1º quarto apaga o
+   quadrante das 12h às 15h (superior direito); o 2º, das 15h às
+   18h (inferior direito); o 3º, das 18h às 21h (inferior
+   esquerdo); o 4º, das 21h à meia-noite (superior esquerdo) — e
+   o coração fica vazio. O clipPath virou a FATIA que RESTA: um
+   setor circular de raio 20 centrado no coração (12,12) que
+   varre, no sentido horário, do fim da parte apagada até o topo
+   — a parte apagada é o setor complementar, do topo girando no
+   sentido horário por (1 − fração) × 360°. Os VALORES não
+   mudam: a vida segue andando em quartos (0,25/0,5, v6.29) */
+function heartSvgParcial(frac, idx) {
+  var a = (1 - frac) * 2 * Math.PI;            /* fim da parte apagada, em radianos no sentido horário a partir do topo */
+  var sx = (12 + 20 * Math.sin(a)).toFixed(2); /* ponto do círculo nesse ângulo (centro 12,12 · raio 20 cobre o viewBox inteiro) */
+  var sy = (12 - 20 * Math.cos(a)).toFixed(2);
+  var grande = frac > 0.5 ? 1 : 0;             /* a fatia que resta passa de 180°? (3/4 → sim) */
+  var cid = "hqp" + idx;
+  return "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><defs><clipPath id=\"" + cid + "\"><path d=\"M12 12 L" + sx + " " + sy + " A20 20 0 " + grande + " 1 12 -8 Z\"/></clipPath></defs>" +
+    "<path d=\"" + HEART_PATH_D + "\" fill=\"rgba(10,6,4,.45)\"/>" +
+    "<g clip-path=\"url(#" + cid + ")\"><path d=\"" + HEART_PATH_D + "\" fill=\"#e23b3b\"/></g>" +
+    "<path d=\"" + HEART_PATH_D + "\" fill=\"none\" stroke=\"#7a1420\" stroke-width=\"1.4\"/></svg>";
+}
+function vidaTxt(v) { return (Math.round(v * 100) / 100).toString().replace(".", ","); } /* 2.75 → "2,75" pro aria-label */
 function renderVida() {
   var el = document.getElementById("hearts");
   if (!el) return;
   var html = "";
-  for (var i = 0; i < vida.max; i++) html += i < vida.atual ? HEART_SVG_FULL : HEART_SVG_EMPTY;
+  for (var i = 0; i < vida.max; i++) {
+    var f = vida.atual - i;   /* quanto DESTE coração resta: ≥1 cheio · ≤0 vazio · entre os dois, a fração (quartos) */
+    html += f >= 1 ? HEART_SVG_FULL : (f <= 0 ? HEART_SVG_EMPTY : heartSvgParcial(f, i));
+  }
   el.innerHTML = html;
-  el.setAttribute("aria-label", "Sua vida: " + vida.atual + " de " + vida.max + " corações");
+  el.setAttribute("aria-label", "Sua vida: " + vidaTxt(vida.atual) + " de " + vida.max + " corações");
 }
 function vidaDano(n) { vida.atual = clamp(vida.atual - (n || 1), 0, vida.max); renderVida(); }
 function vidaCura(n) { vida.atual = clamp(vida.atual + (n || 1), 0, vida.max); renderVida(); }
@@ -6327,6 +6662,65 @@ NPCS.forEach(function (n) {
   n.homeX = n.x; n.homeY = n.y;
   n.tx = n.x; n.ty = n.y; n.wait = Math.random() * 3; n.walk = 0; n.moving = false; n.face = 1; n.dir = "down";
 });
+
+/* ============================================================
+   v6.33 — A EQUIPE DA CASA DE CURA TRABALHANDO (correção do
+   Rafael: "coloca a curandeira e ajudantes andando pelo
+   hospital dentro dele como se tivessem trabalhando mesmo"):
+   a ZOE (a Curandeira, com a mesma roupa/cruz do NPC dela da
+   vila) e DOIS AJUDANTES DA CURA circulam pelo interior da
+   casa de cura num CIRCUITO DE POSTOS de trabalho — junto aos
+   leitos, em frente à prateleira de frascos e poções, junto à
+   mesa de curativos e aos vasos de ervas: andam de um posto
+   ao outro pelo corredor livre entre os móveis (a rota foge
+   das camas, da mesa, da prateleira e dos vasos) e PARAM um
+   pouco em cada posto, como quem está cuidando de um leito ou
+   mexendo nos frascos. É o mesmo padrão visual dos moradores
+   (drawPerson, com andar, direção e balanço de passo) e o
+   mesmo ritmo de andar dos NPCs da rua. A simulação só roda
+   com o viajante DENTRO da casa de cura (hospStaffUpdate, no
+   update); lá fora a equipe fica onde estava. Ninguém
+   atravessa o viajante: com ele no caminho, o funcionário
+   espera parado. Sem interação nova: é presença de trabalho.
+   ============================================================ */
+var HOSP_ROTA = [
+  { x: 360, y: 205 },   /* junto aos leitos, na ponta leste deles */
+  { x: 560, y: 205 },   /* em frente à prateleira de frascos */
+  { x: 700, y: 205 },   /* canto leste, ervas penduradas */
+  { x: 700, y: 400 },   /* sudeste, vaso de ervas */
+  { x: 490, y: 420 },   /* ao sul da mesa de curativos */
+  { x: 250, y: 420 },   /* sudoeste, vasos de ervas */
+  { x: 250, y: 290 }    /* oeste, entre os leitos e os vasos */
+];
+var HOSP_STAFF = [
+  { id: "zoe", nome: "Zoe", tunic: "#e6e0cc", trim: "#7a9a4d", hair: "#8a3b2a", skin: "#f0c193", dress: true, cross: true,
+    x: 360, y: 205, rota: 1, dirRota: 1, wait: 0.6, walk: 0, moving: false, dir: "down", face: 1, fase: 0 },
+  { id: "ajud1", nome: "Ajudante da cura", tunic: "#7a9a4d", trim: "#4c6128", hair: "#5d3418", skin: "#f0c193", dress: true,
+    x: 700, y: 205, rota: 3, dirRota: 1, wait: 1.8, walk: 0, moving: false, dir: "down", face: 1, fase: 2.1 },
+  { id: "ajud2", nome: "Ajudante da cura", tunic: "#3f6b8a", trim: "#2a4a61", hair: "#2e1d10", skin: "#c98d5f",
+    x: 490, y: 420, rota: 3, dirRota: -1, wait: 1.1, walk: 0, moving: false, dir: "down", face: 1, fase: 4.2 }
+];
+function hospStaffUpdate(dt) {
+  if (!interiorOpen || !curPlace || curPlace.id !== "hospital") return;
+  HOSP_STAFF.forEach(function (s) {
+    if (s.wait > 0) { s.wait -= dt; s.moving = false; return; } /* parado no posto, trabalhando */
+    var alvo = HOSP_ROTA[s.rota];
+    var dd = dist(s.x, s.y, alvo.x, alvo.y);
+    if (dd < 5) {
+      s.rota = (s.rota + s.dirRota + HOSP_ROTA.length) % HOSP_ROTA.length;
+      s.wait = 1.4 + Math.random() * 2.6;
+      s.moving = false;
+      return;
+    }
+    if (dist(s.x, s.y, player.x, player.y) < 26) { s.moving = false; return; } /* o viajante está no caminho: espera, sem atravessar */
+    var sp = 36 * dt;
+    var mvx = (alvo.x - s.x) / dd, mvy = (alvo.y - s.y) / dd;
+    s.x += mvx * sp; s.y += mvy * sp;
+    if (mvx < -0.1) s.face = -1; else if (mvx > 0.1) s.face = 1;
+    s.dir = Math.abs(mvx) > Math.abs(mvy) ? (mvx < 0 ? "left" : "right") : (mvy < 0 ? "up" : "down");
+    s.walk += dt * 8; s.moving = true;
+  });
+}
 
 /* ---------- DIA E NOITE (v3.1; relógio contínuo na v3.4) ----------
    O TEMPO DO REINO anda sozinho: um ciclo completo de 24h do reino a
@@ -7323,7 +7717,11 @@ function syncForestAmb() {
    Rafael entre as 10 prévias: a faixa 02 "Tambores da
    Tempestade", assets/boss-tambores.mp3) e o AMBIENTE DA MATA
    SOMBRIA (ITEM C: assets/ambiente-floresta-sombria.mp3, 60s em
-   loop perfeito, já masterizada baixa — RMS ≈ −25 dBFS). As duas
+   loop perfeito, já masterizada baixa — RMS ≈ −25 dBFS;
+   v6.28: o arquivo era a V2 — espíritos em destaque, sem sons
+   altos — substituindo a v1 no mesmo asset, mesmo mecanismo;
+   v6.30: o arquivo é o MODELO 5 "MATA VIVA", no mesmo asset e
+   com o mesmo mecanismo — só o conteúdo do arquivo mudou). As duas
    faixas dividem a Floresta Proibida pela PONTE DE CORDAS, no
    mesmo espírito da tempestade em estágios da v6.23 (alvo por
    posição + rampa, nada de corte seco):
@@ -7344,9 +7742,11 @@ function syncForestAmb() {
      progresso da travessia (progresso medido nas bordas do vão,
      fpAbismoBordas — a mesma régua do estágio 0,62 da
      tempestade); cruzado o abismo (fpDepoisDoAbismo, a arena do
-     Guardião), sustenta em LOOP no teto cheio BOSS_MUS_MAX =
-     0,50 — teto moderado, abaixo dos efeitos de combate, pra
-     sustentar a tensão sem estourar a luta. É MÚSICA: obedece ao
+     Guardião), sustenta em LOOP no teto cheio BOSS_MUS_MAX
+     (0,50 na v6.26; v6.28: 0,35 — o Rafael achou alto e a curva
+     inteira desceu proporcional, porque a rampa da ponte deriva
+     deste teto) — abaixo dos efeitos de combate, pra sustentar
+     a tensão sem estourar a luta. É MÚSICA: obedece ao
      musicOn (com a música desligada, não toca). Elemento próprio
      criado preguiçosamente + sync na cadência de 0,25s do
      ambiente perseguindo o alvo com setTargetAtTime (tau 0,55
@@ -7360,7 +7760,7 @@ function syncForestAmb() {
      sempre não mudam: o tema da vila segue só dentro do reino e o
      ambiente dia/noite da floresta segue como está fora daqui. As
      duas faixas pausam com a aba oculta (pauseAudioForHidden). */
-var BOSS_MUS_MAX = 0.50; /* o teto moderado dos Tambores da Tempestade na arena */
+var BOSS_MUS_MAX = 0.35; /* v6.28: o teto dos Tambores da Tempestade na arena — era 0,50 na v6.26 e o Rafael achou alto ("abaixa um pouco o volume da musica do bos"); a rampa da ponte deriva deste teto (fpBossMusicaAlvo), então a curva inteira desce proporcional */
 var bossMusAudio = null, bossMusSource = null, bossMusGain = null, bossMusZeroAt = 0;
 function ensureBossMusGain() {
   if (!bossMusAudio) return;
@@ -7413,7 +7813,7 @@ function syncBossMusica() {
     else { try { bossMusAudio.volume = clamp(target, 0, 1); } catch (e) {} } /* sem WebAudio, o .volume é o que há (desktop obedece) */
   }
 }
-var FP_AMB_MAX = 0.30; /* o teto CONSERVADOR do ambiente da mata sombria — arquivo já baixo (RMS ≈ −25 dBFS): fundo, nunca protagonista */
+var FP_AMB_MAX = 0.30; /* o teto CONSERVADOR do ambiente da mata sombria — v6.30: o arquivo é o MODELO 5 "MATA VIVA" (grilos, sapos, coruja e vento; espíritos só em brilhos raros), no mesmo asset e com o mesmo teto: fundo, nunca protagonista */
 var fpAmbTrack = { file: "assets/ambiente-floresta-sombria.mp3", audio: null, source: null, gain: null, zeroAt: 0 };
 function fpAntesDaPonte() {
   if (!fpNaArea()) return false;
@@ -12587,13 +12987,46 @@ var INTERIORS = {
      Proibida mora agora no TEMPLO em ruínas a céu aberto, dentro
      da própria mata (ver FP_TEMPLE e o módulo da Floresta
      Proibida): sem interior, sem tela escura separada */
-  hospital: { title: "Casa de Cura", floor: "#77603c", wall: "#4a3a22", spawn: { x: 420, y: 496 }, items: [
-    I("bed", 84, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }), I("bed", 170, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }), I("bed", 256, 130, 58, 104, { c: "#e6e0cc", label: "Leito" }),
-    I("shelf", 470, 108, 170, 42, { label: "Prateleira de frascos" }),
-    I("table", 430, 300, 120, 52, { label: "Mesa de curativos" }),
-    I("plant", 120, 330, 30, 30, { label: "Vaso de ervas" }), I("plant", 580, 340, 30, 30, { label: "Vaso de ervas" }),
-    I("rug", 270, 260, 180, 100, { s: 0 }),
-    I("plaque", 340, 100, 54, 36, { s: 0, label: "Quadro da casa de cura", info: plaqueInfo("Casa de Cura", "Zoe · Curandeira LV 4", ["Leitos limpos, frascos de ervas e bandagens: aqui a Zoe cuida de quem volta machucado da mina e das patrulhas.", "Os remédios vêm das estufas da Sarah, logo ali atrás."]) })
+  /* v6.32 — A CASA DE CURA VIROU HOSPITAL (ordem do Rafael):
+     os leitos ganharam a flag deitar (deitar/levantar neles é a
+     mecânica de cama de sempre, a mesma das casas e da
+     estalagem) e quem MORRE é trazido pra cá: acorda deitado
+     num destes leitos (ver renascerNaCasaDeCura).
+     v6.33 — MAS DE MADEIRA, NÃO DE BRANCO (correção do Rafael:
+     "quero de madeira mesmo, tudo branco assim tá feio"): o
+     interior claro/branco da v6.32 foi REVERTIDO — paredes e
+     piso de MADEIRA nos tons dos outros interiores da vila
+     (floor/wall de madeira), leitos, mesa e prateleira com a
+     estrutura de madeira de sempre (a flag hosp saiu). O
+     branco fica SÓ na roupa de cama dos leitos (flag branco:
+     travesseiro e lençol brancos sobre a madeira) e no paninho
+     da mesa de curativos. O ambiente é o da CURANDEIRA: feixes
+     de ervas secas pendurados na parede (item "ervas"), vasos
+     de ervas medicinais pelos cantos, prateleira de frascos e
+     poções, caixa de curativos e barril de ervas. E a equipe
+     trabalha lá dentro andando: a Zoe e dois ajudantes
+     circulam entre os leitos e as prateleiras (HOSP_STAFF) */
+  hospital: { title: "Casa de Cura", floor: "#6e4f24", wall: "#453218", spawn: { x: 420, y: 496 }, items: [
+    I("bed", 84, 130, 58, 104, { c: "#f7f3e6", label: "Leito", deitar: 1, branco: 1 }), I("bed", 170, 130, 58, 104, { c: "#f7f3e6", label: "Leito", deitar: 1, branco: 1 }),
+    /* v6.33 (acréscimo do Rafael, 23:47): o TERCEIRO leito é o do
+       GEELISON — ele fica DEITADO nele, doente/em recuperação,
+       aos cuidados da Zoe (é o Eco dele: fora de combate até se
+       recuperar). O leito NÃO tem a flag deitar: ninguém deita
+       nele, ele NÃO entra na rotação de camas livres do respawn
+       (renascerNaCasaDeCura só escolhe leito com deitar) e o
+       camaOcupada o trata como ocupado por garantia. Tocar nele
+       (VER) abre a ficha dele. Os DOIS ESCUDOS dele — a marca
+       do Mestre Escudeiro — ficam encostados ao lado do leito
+       (item "escudos", decoração s:0) */
+    I("bed", 256, 130, 58, 104, { c: "#f7f3e6", label: "Leito do Geelison", branco: 1, geelison: 1, info: plaqueInfo("Geelison", "Mestre Escudeiro · em recuperação", ["O Geelison está fora de combate, se recuperando aqui na Casa de Cura aos cuidados da Zoe.", "Os dois escudos dele — a marca do Mestre Escudeiro — ficam encostados ao lado do leito, esperando ele levantar.", "Este leito é dele: os outros dois seguem livres pra quem precisar deitar — e é num deles que quem cai em batalha acorda."]) }),
+    I("escudos", 320, 148, 30, 78, { s: 0 }),
+    I("shelf", 460, 108, 190, 42, { label: "Prateleira de frascos e poções" }),
+    I("ervas", 120, 50, 96, 38, { s: 0 }), I("ervas", 596, 50, 96, 38, { s: 0 }),
+    I("table", 430, 300, 120, 52, { label: "Mesa de curativos", branco: 1 }),
+    I("crate", 596, 296, 46, 46, { label: "Caixa de curativos" }),
+    I("barrel", 352, 306, 36, 42, { label: "Barril de ervas" }),
+    I("plant", 120, 330, 30, 30, { label: "Vaso de ervas" }), I("plant", 580, 352, 30, 30, { label: "Vaso de ervas medicinais" }), I("plant", 716, 330, 30, 30, { label: "Vaso de ervas medicinais" }), I("plant", 96, 430, 30, 30, { label: "Vaso de ervas" }), I("plant", 706, 436, 30, 30, { label: "Vaso de ervas" }),
+    I("plaque", 340, 100, 54, 36, { s: 0, label: "Quadro da casa de cura", info: plaqueInfo("Casa de Cura", "Zoe · Curandeira LV 4", ["Madeira, ervas e mãos firmes: aqui a Zoe e os ajudantes dela cuidam de quem volta machucado da mina e das patrulhas — e dá pra ver a equipe trabalhando entre os leitos e os frascos.", "Quem cai em batalha — na mata ou onde for — acorda deitado num destes leitos, com os corações cheios de novo.", "Os remédios vêm das estufas da Sarah, logo ali atrás."]) })
   ] },
   taverna: { title: "Taverna do Ember Dourado", floor: "#6e4f24", wall: "#453218", w: 1240, h: 840, spawn: { x: 620, y: 748 }, items: [
     /* ================================================================
@@ -12830,6 +13263,10 @@ function enterInterior(place) {
        prateleira de canecas realocada pra parede leste (576–744) */
     var torchY = (place.resident || place.id === "taverna") ? 62 : 96;
     var defW = def.w || INT_W; /* v5.84: a tochinha do leste acompanha a largura do interior (a taverna cresceu) */
+    /* v6.33: a exceção da v6.32 SAIU — a casa de cura voltou a ser
+       de madeira como todos os interiores, então ganha as
+       tochinhas de parede igual a todo mundo (nenhum interior é
+       exceção aqui) */
     if (place.id === "taverna") def.items.push(I("wtorch", 64, torchY, 22, 30, { s: 0 }), I("wtorch", defW - 86, torchY, 22, 30, { s: 0 }));
     else def.items.push(I("wtorch", 108, torchY, 22, 30, { s: 0 }), I("wtorch", defW - 134, torchY, 22, 30, { s: 0 }));
   }
@@ -13063,6 +13500,7 @@ function levantarDoBanco() {
    aceita um segundo deitado — deitar simplesmente não acontece,
    sem mensagem, igual à regra dos bancos da v5.17 */
 function camaOcupada(it) {
+  if (it && it.geelison) return true; /* v6.33: o leito do Geelison é DELE — ocupado permanentemente, fora de qualquer rotação de cama livre */
   if (typeof sala === "undefined" || !sala || !sala.remotos) return false;
   var meuLocal = salaLocalAtual();
   var ax = it.x + it.w / 2, ay = it.y + it.h / 2; /* âncora de quem deita — a mesma de deitarNaCama */
@@ -22484,12 +22922,55 @@ function fpTempestadeAlvo() {
    · GARRA: o SETOR vermelho à frente dele (raio, meia-abertura
      em radianos, centro 20px acima do pé) — na v6.20 o dano era
      um cone de ~87° medido de onde a investida CHEGOU, com passe
-     livre a menos de 22px (pegava do lado e até pelas costas) */
+     livre a menos de 22px (pegava do lado e até pelas costas).
+   v6.28 — A GARRA VIROU INVESTIDA DE VERDADE (ITEM 6; relato do
+     Rafael: a mira antiga — herdada do javali — NÃO condizia com
+     a direção em que o chefão de fato deslizava): o SETOR saiu.
+     A marca nova é o CORREDOR do deslizamento: uma cápsula no
+     chão do ponto de partida ao ponto de chegada, na direção
+     REAL da investida — direção que nasce congelada no instante
+     do telegraph (o rumo da presa naquele instante) e é a MESMA
+     que o corpo segue na fase 2 (nada de re-mirar no fim do
+     telegraph, como era até a v6.27: a mira apontava pro rumo
+     cardeal dele e o corpo deslizava pra cima da presa — duas
+     direções diferentes). O dano testa a MESMA cápsula que o
+     desenho pinta (fpGarraDentro): fora da marca, sem dano;
+     dentro, o dano é certo */
 var FP_PISAO_RX = 108, FP_PISAO_RY = 40;
-var FP_GARRA_R = 118, FP_GARRA_MEIOANG = 0.62;
+var FP_GARRA_DESLIZE = 103; /* v6.28: o comprimento REAL do deslizamento da investida (470px/s × 0,22s ≈ 103px) — marca, trajetória e dano usam este número */
+var FP_GARRA_LARG = 46;     /* v6.28: a MEIA-LARGURA do corredor da investida (o corpo dele tem raio 34; +12 do alcance das garras) — a marca é a cápsula deste raio em volta do segmento do deslizamento, e o dano testa exatamente ela */
+/* v6.29 — A TABELA DE DANO DA FLORESTA PROIBIDA (ditada pelo
+   Rafael, 2026-12-28 16:32; vale SÓ neste bioma — nenhum outro
+   lugar do jogo usa estes valores): os MONSTRINHOS do bioma
+   (espíritos da floresta, javali sombrio e lobo sombrio) tiram
+   1/4 de coração (0,25) por golpe/contato; o CHEFÃO Guardião
+   Enraizado tira MEIO coração (0,5) por golpe — garra/investida
+   e pisão (v6.31: o dano por contato do corpo, criado na
+   v6.28, SAIU — encostar no chefão não fere mais). A vida passa a
+   andar em QUARTOS de coração (3 corações = 12 quartos): os
+   valores 0,25/0,5 são exatos em ponto flutuante binário, então
+   vida.atual nunca acumula erro de arredondamento. Escudo, pisão
+   indefensável e a janela de invulnerabilidade NÃO mudam — muda
+   só o VALOR. Como todo cliente roda esta mesma tabela dentro
+   de fpSofrerDano, o dano sincronizado da sala sai igual pra
+   todos: a tabela é do bioma, não do cliente */
+var FP_DANO_MONSTRO = 0.25;
+var FP_DANO_CHEFAO = 0.5;
+function fpGarraDentro(px, py, ax, ay, dx, dy) {
+  /* o ponto (px,py) está dentro da cápsula do deslizamento?
+     (ax,ay) = a partida, (dx,dy) = o rumo UNITÁRIO congelado;
+     projeta no segmento, prende nas pontas (as tampas redondas)
+     e mede a distância ao ponto mais perto do eixo */
+  var t = (px - ax) * dx + (py - ay) * dy;
+  if (t < 0) t = 0; else if (t > FP_GARRA_DESLIZE) t = FP_GARRA_DESLIZE;
+  var cx = ax + dx * t, cy = ay + dy * t;
+  var ex = px - cx, ey = py - cy;
+  return ex * ex + ey * ey <= FP_GARRA_LARG * FP_GARRA_LARG;
+}
 var fpMonstros = [];
 var fpBoss = { x: FP_TEMPLE.cx, y: FP_TEMPLE.cy, tx: FP_TEMPLE.cx, ty: FP_TEMPLE.cy, hp: FP_BOSS_HP, vivo: true, dir: "down", face: 1, walk: 0, atkFase: 0, atkT: 0, atkCd: 0, atkId: 0, hitT: 0, respawnEm: 0, atkTipo: "garra", atkDur: 0.6, lungeDx: 0, lungeDy: 1, stompFxAte: 0, mirX: FP_TEMPLE.cx, mirY: FP_TEMPLE.cy, mirDx: 0, mirDy: 1 }; /* v6.20: atkTipo/atkDur/lunge = a coreografia nova dos golpes (telegrafa erguendo os braços → investida da garra, ou pisão com tremida); stompFxAte = o instante até onde o desenho mostra o impacto do pisão no chão · v6.21: mirX/mirY/mirDx/mirDy = a MIRA congelada no instante do telegraph (a posição dele e o rumo do setor vermelho) — é contra ELA que o dano da garra resolve, e é ela que o desenho mostra até o golpe cair */
 var fpInvAte = 0;
+/* v6.31: a recarga do contato do chefão (fpBossToqueCd, da v6.28) SAIU junto com o dano de contato passivo — o chefão não fere mais por encostar (ver fpUpdate) */
 var fpFlashAte = 0;
 var fpShakeAte = 0;   /* v6.20: até quando (performance.now) a tela treme com o PISÃO do Guardião — o frame() lê e desloca a câmera */
 var fpEstavaNaZona = false;
@@ -22707,9 +23188,15 @@ function fpReceberWire(m) {
    contou só 5 tentativas de mordida registradas em 10s de um
    lobo encostado nas costas do viajante (na v6.14 são 13, todas
    resolvidas) */
-function fpSofrerDano(sx, sy, tipoGolpe) {
+function fpSofrerDano(sx, sy, tipoGolpe, dano) {
   var now = performance.now();
   if (now < fpInvAte) return false;
+  /* v6.29: o VALOR do dano vem da tabela do bioma (FP_DANO_*):
+     quem chama sem dizer a fonte é monstrinho da mata (0,25);
+     TODAS as fontes do chefão passam FP_DANO_CHEFAO (0,5) —
+     garra/investida e pisão (v6.31: o contato do corpo do
+     chefão NÃO é mais fonte de dano — ver fpUpdate) */
+  if (dano == null) dano = FP_DANO_MONSTRO;
   /* v6.22 — O PISÃO NÃO SE DEFENDE (ordem do Rafael): o golpe do
      pulo/pisão do Guardião IGNORA o escudo por completo — erguido
      ou não, quem está dentro da mira toma o dano; a única defesa
@@ -22726,7 +23213,7 @@ function fpSofrerDano(sx, sy, tipoGolpe) {
       return true;
     }
   }
-  vidaDano(1);
+  vidaDano(dano);   /* v6.29: era vidaDano(1) — agora o valor fracionário da tabela (0,25 monstrinho · 0,5 chefão) */
   fpInvAte = now + 1300;
   fpFlashAte = now + 240;
   pluck(85, 0.2, 0.16, "sawtooth");
@@ -22742,6 +23229,45 @@ function fpSofrerDano(sx, sy, tipoGolpe) {
   moveEntity(player, kbDx / kbD * 26, kbDy / kbD * 26);
   if (vida.atual <= 0) fpCair();
   return true;
+}
+/* v6.32 — O RENASCIMENTO É NA CASA DE CURA (ordem do Rafael):
+   quem MORRE (corações zerados), em qualquer lugar do jogo —
+   inclusive na Floresta Proibida — NÃO renasce mais na entrada
+   da mata: acorda DEITADO numa cama da Casa de Cura da Zoe, na
+   vila, com a vida restaurada (como o respawn já fazia). A
+   entrada no interior é montada à mão, sem passar pelo
+   enterInterior: o returnSpot é a PORTA da casa de cura na vila
+   (não o ponto da queda), e deitar é a mecânica de cama de
+   sempre (deitarNaCama: posição na âncora da cama, pose deitada
+   e o envio da pose pra sala — quem estiver na casa de cura vê o
+   morador deitado no leito). Se os leitos livres estiverem ocupados
+   por outros moradores deitados, ele acorda EM PÉ no interior,
+   ao lado da porta — nunca sobre uma cama alheia.
+   v6.33: a rotação só enxerga os leitos com a flag deitar — o
+   leito do GEELISON (internado em recuperação, ver INTERIORS.
+   hospital) não tem a flag e nunca é escolhido aqui */
+function renascerNaCasaDeCura() {
+  var place = null;
+  for (var pi = 0; pi < PLACES.length; pi++) if (PLACES[pi].id === "hospital") { place = PLACES[pi]; break; }
+  var def = (typeof INTERIORS !== "undefined" && INTERIORS) ? INTERIORS.hospital : null;
+  if (!place || !def) { /* sem casa de cura definida (não acontece): o destino antigo, por segurança */
+    player.x = FP_ENTRADA.x; player.y = FP_ENTRADA.y; player.dir = "down";
+    salaEnviarPos(false);
+    return;
+  }
+  interiorOpen = true; curInt = def; curPlace = place;
+  returnSpot = { x: place.x, y: place.y + 6 }; /* sair da casa de cura devolve o viajante à porta dela, na vila */
+  player.sit = null; player.sitBench = null;   /* caiu em combate: não estava sentado nem deitado, mas a pose zera por garantia */
+  player.lie = null; player.lieBed = null;
+  moveTarget = null;
+  syncExtMusic(); /* dentro de um interior, a música é a de dentro — como em qualquer entrada */
+  var cama = null;
+  for (var ci = 0; ci < def.items.length; ci++) {
+    var it = def.items[ci];
+    if (it.k === "bed" && it.deitar && !camaOcupada(it)) { cama = it; break; }
+  }
+  if (cama) deitarNaCama(cama); /* deita de verdade, pela mecânica de sempre (ela mesma envia a pose pra sala) */
+  else { player.x = def.spawn.x; player.y = def.spawn.y; player.dir = "up"; salaEnviarPos(false); }
 }
 function fpCair() {
   /* v6.22 — O RESET DO CHEFÃO (ordem do Rafael): caiu NA ARENA e
@@ -22765,12 +23291,15 @@ function fpCair() {
       showToast("Sem ninguém na arena, o Guardião Enraizado se enraizou de novo — a vida dele se restaurou por completo.", 5200);
     }
   }
-  player.x = FP_ENTRADA.x; player.y = FP_ENTRADA.y; player.dir = "down";
+  /* v6.32: o destino do renascimento mudou — nada de entrada da
+     mata: o viajante acorda DEITADO numa cama da Casa de Cura
+     (renascerNaCasaDeCura, que também envia a pose nova pra
+     sala). A vida restaurada e a proteção breve são as de sempre */
   vida.atual = vida.max; renderVida();
   fpInvAte = performance.now() + 3000;
   fpBossToquei = false;
-  showToast("Você caiu na Floresta Proibida… e renasceu na entrada, com tudo que tinha. Corações cheios de novo.", 4800);
-  salaEnviarPos(false);
+  renascerNaCasaDeCura();
+  showToast("Você caiu… e acordou deitado numa cama da Casa de Cura, aos cuidados da Zoe. Corações cheios de novo — levante quando estiver pronto.", 5200);
 }
 function fpAvisarSemEspada() {
   var now = performance.now();
@@ -22790,17 +23319,21 @@ function fpArcoOk(x, y, dir, tx, ty, alcance) {
 function fpGolpeChecar() {
   if (!equip.sword) return; /* v6.11: sem espada, NENHUM dano na mata nem no templo — a guarda mora também aqui (o aviso curto sai no doAttack); o escudo segue defendendo sem espada */
   if (!fpNaArea()) return;
-  /* v6.19: o templo fica DENTRO da mata — no templo, a espadada
-     procura o CHEFÃO primeiro (se ele estiver no arco); não
-     achando, cai na busca dos monstros logo abaixo */
-  if (fpNoTemplo() && fpBoss.vivo && fpArcoOk(player.x, player.y, player.dir, fpBoss.x, fpBoss.y, 104)) { fpBossMeuGolpe(); return; }
-  var melhor = null, md = 1e9;
+  /* v6.32 — A ESPADADA ACERTA TODOS NO ARCO (correção do Rafael):
+     SAIU o alvo único prioritário. Antes, no templo, se o chefão
+     estivesse no arco a espadada era SÓ dele (return) — um
+     espírito do lado ficava intocado e continuava mordendo sem o
+     viajante conseguir revidar; fora do templo, só o monstro
+     MAIS PERTO tomava o golpe. Agora a MESMA espadada resolve em
+     TODOS os inimigos dentro do arco/alcance ao mesmo tempo: o
+     chefão (no templo, alcance 104) E cada monstro vivo no arco
+     (alcance 62) — espírito, lobo sombrio e javali sombrio —
+     cada um com o dano/efeito que já recebia dessa espadada */
+  if (fpNoTemplo() && fpBoss.vivo && fpArcoOk(player.x, player.y, player.dir, fpBoss.x, fpBoss.y, 104)) fpBossMeuGolpe();
   fpMonstros.forEach(function (m) {
     if (!m.vivo) return;
-    var d = dist(player.x, player.y, m.x, m.y);
-    if (d < md && fpArcoOk(player.x, player.y, player.dir, m.x, m.y, 62)) { md = d; melhor = m; } /* v6.13: alcance 56 → 62 */
+    if (fpArcoOk(player.x, player.y, player.dir, m.x, m.y, 62)) fpMonstroGolpe(m, fpMeuId()); /* v6.13: alcance 56 → 62 · v6.32: TODOS os monstros no arco, não só o mais perto */
   });
-  if (melhor) fpMonstroGolpe(melhor, fpMeuId());
 }
 function fpMonstroGolpe(m, autor) {
   if (!m || !m.vivo) return;
@@ -22831,24 +23364,30 @@ function fpGolpeRemoto(u, x, y, dir) {
   if (!r) return;
   if (!r.local && r.x > FP_TEMPLE.x0 && r.x < FP_TEMPLE.x1 && r.y > FP_TEMPLE.y0 && r.y < FP_TEMPLE.y1) {
     /* v6.19: o golpe remoto no TEMPLO (a céu aberto: o remoto
-       está no exterior, dentro do retângulo do templo) */
-    if (!fpSouDono("templo") || !fpBoss.vivo) return;
-    if (fpArcoOk(x, y, dir, fpBoss.x, fpBoss.y, 104)) {
+       está no exterior, dentro do retângulo do templo)
+       v6.32: a espadada do remoto segue a MESMA regra da local —
+       acerta TODOS no arco ao mesmo tempo, sem alvo prioritário:
+       o chefão (resolvido pelo dono do templo) E os monstros em
+       volta (resolvidos pelo dono da mata) */
+    if (fpSouDono("templo") && fpBoss.vivo && fpArcoOk(x, y, dir, fpBoss.x, fpBoss.y, 104)) {
       fpBoss.hp -= 1; fpBoss.hitT = 0.15;
       if (fpBoss.hp <= 0) fpBossMorrer();
       else fpEnviarBoss();
+    }
+    if (fpSouDono("mata")) {
+      fpMonstros.forEach(function (m) {
+        if (!m.vivo) return;
+        if (fpArcoOk(x, y, dir, m.x, m.y, 62)) fpMonstroGolpe(m, u);
+      });
     }
     return;
   }
   if (r.local) return;
   if (!fpSouDono("mata")) return;
-  var melhor = null, md = 1e9;
   fpMonstros.forEach(function (m) {
     if (!m.vivo) return;
-    var d = dist(x, y, m.x, m.y);
-    if (d < md && fpArcoOk(x, y, dir, m.x, m.y, 62)) { md = d; melhor = m; } /* v6.13: idem, alcance 62 */
+    if (fpArcoOk(x, y, dir, m.x, m.y, 62)) fpMonstroGolpe(m, u); /* v6.13: alcance 62 · v6.32: TODOS os monstros no arco, não só o mais perto */
   });
-  if (melhor) fpMonstroGolpe(melhor, u);
 }
 
 /* ---------- o BOSS: golpes, morte e recompensa ---------- */
@@ -22899,26 +23438,23 @@ function fpBossGolpeDoBoss() {
     fpTremer(450);
     bossStompSound();
     var pex = (player.x - b.x) / FP_PISAO_RX, pey = (player.y - (b.y + 6)) / FP_PISAO_RY;
-    if (pex * pex + pey * pey <= 1) fpSofrerDano(b.x, b.y, "pisao");   /* v6.22: o selo "pisao" — este dano o escudo NÃO bloqueia */
+    if (pex * pex + pey * pey <= 1) fpSofrerDano(b.x, b.y, "pisao", FP_DANO_CHEFAO);   /* v6.22: o selo "pisao" — este dano o escudo NÃO bloqueia · v6.29: o pisão do chefão tira MEIO coração (0,5) */
     return;
   }
   /* v6.21 — A GARRA (que chega pela INVESTIDA): o corte soa e o
-     dano resolve NO SETOR VERMELHO que o telegraph exibiu — o
-     teste é o setor EXATO do desenho (centro na mira congelada
-     20px acima do pé, raio FP_GARRA_R, meia-abertura
-     FP_GARRA_MEIOANG em volta do rumo congelado), medido da
-     posição em que a marca foi posta, NÃO de onde a investida
-     chegou. Na v6.20 o dano era um cone de ~87° (dot ≥ 0,05)
-     centrado em onde ele CHEGOU, com passe livre a menos de
-     22px: pegava quem estava do lado da marca, e até atrás
-     dele. Agora: fora do setor, sem dano — dentro, o dano é
-     certo (o centro do setor conta como dentro) */
+     dano resolve NA MARCA VERMELHA que o telegraph exibiu.
+     v6.28 — A MARCA MUDOU (ITEM 6): saiu o SETOR da v6.21 (que
+     apontava pro rumo cardeal congelado, enquanto o corpo
+     deslizava pra cima da presa — a mira e a investida eram
+     duas direções diferentes, o desencontro que o Rafael
+     apontou). Agora a marca é o CORREDOR do deslizamento e o
+     teste é a cápsula EXATA que o desenho pinta (fpGarraDentro
+     sobre a mira congelada: partida, rumo e comprimento reais
+     da investida): fora da cápsula, sem dano; dentro, o dano
+     é certo */
   bossSwipeSound();
-  var gcx = b.mirX, gcy = b.mirY - 20;
-  var dx = player.x - gcx, dy = player.y - gcy, d = Math.sqrt(dx * dx + dy * dy);
-  if (d > FP_GARRA_R) return;
-  if (d > 0.01 && (dx * b.mirDx + dy * b.mirDy) / d < Math.cos(FP_GARRA_MEIOANG)) return; /* fora da abertura do setor vermelho */
-  fpSofrerDano(b.x, b.y);
+  if (!fpGarraDentro(player.x, player.y, b.mirX, b.mirY, b.mirDx, b.mirDy)) return; /* fora do corredor vermelho: a investida passa raspando */
+  fpSofrerDano(b.x, b.y, "garra", FP_DANO_CHEFAO);   /* v6.29: a garra/investida do chefão tira MEIO coração (0,5) */
 }
 function fpBossAoEntrar() {
   var agora = Date.now();
@@ -23079,7 +23615,7 @@ function fpMoverBossDesviando(dx, dy) {
   b.x = ox; b.y = oy;
   fpMoverBoss(dx, dy);   /* nenhum desvio rendeu (encurralado): volta ao passo original */
 }
-function fpBossTelegrafar(tipo) {
+function fpBossTelegrafar(tipo, tx, ty) {
   /* v6.20 — o chefão ERGUE OS BRAÇOS antes de golpear: a fase 1 é
      o telegraph (o desenho levanta os braços de raiz e o anel/arco
      de perigo aparece) e o RANGIDO das raízes avisa pelo som.
@@ -23090,13 +23626,30 @@ function fpBossTelegrafar(tipo) {
   b.atkDur = tipo === "pisao" ? 0.8 : 0.6;
   b.atkT = b.atkDur;
   /* v6.21: a MIRA congela AQUI, no instante em que a marca
-     vermelha aparece — posição dele e rumo do setor. O desenho
-     mostra esta mira durante o telegraph E a investida, e o
-     dano resolve contra ela: quem estiver fora da marca quando
-     o golpe cair, não toma (nem quem a investida alcançar fora
-     do setor); quem estiver dentro, toma */
+     vermelha aparece. O desenho mostra esta mira durante o
+     telegraph E a investida, e o dano resolve contra ela.
+     v6.28 — A DIREÇÃO CONGELADA É A DA INVESTIDA DE VERDADE
+     (ITEM 6): até a v6.27 a mira congelava o rumo CARDEAL dele
+     (fpDirVec de b.dir) e o corpo, no fim do telegraph, mirava
+     de novo na presa — marca e deslizamento apontavam pra
+     lugares diferentes. AGORA, na GARRA, o rumo congelado é o
+     da presa NESTE instante (tx,ty que o fpSimBoss passa) e o
+     LUNGE nasce junto, com o MESMO vetor: a marca no chão (o
+     corredor de fpGarraDentro) é a trajetória que o corpo vai
+     seguir, nem um grau a mais. Sem presa válida, cai no rumo
+     cardeal de sempre. No PISÃO a mira não é usada (a elipse é
+     em volta dele) e o congelamento segue como estava */
   b.mirX = b.x; b.mirY = b.y;
   var mv = fpDirVec(b.dir); b.mirDx = mv.x; b.mirDy = mv.y;
+  if (tipo === "garra") {
+    if (typeof tx === "number" && typeof ty === "number") {
+      var tdx = tx - b.x, tdy = ty - b.y, td = Math.sqrt(tdx * tdx + tdy * tdy);
+      if (td > 4) { b.mirDx = tdx / td; b.mirDy = tdy / td; }
+    }
+    b.lungeDx = b.mirDx; b.lungeDy = b.mirDy;   /* a investida segue a marca — o mesmo vetor, congelado junto */
+    b.face = b.lungeDx < -0.2 ? -1 : (b.lungeDx > 0.2 ? 1 : b.face);
+    b.dir = Math.abs(b.lungeDx) > Math.abs(b.lungeDy) ? (b.lungeDx < 0 ? "left" : "right") : (b.lungeDy < 0 ? "up" : "down");
+  }
   bossCreakSound();
 }
 function fpSimBoss(dt, now) {
@@ -23136,12 +23689,15 @@ function fpSimBoss(dt, now) {
         fpEnviarBoss();
         fpBossGolpeDoBoss();
       } else {
-        /* a GARRA vira INVESTIDA: trava a direção da presa e avança */
+        /* a GARRA vira INVESTIDA: avança pelo rumo CONGELADO no
+           telegraph (b.lungeDx/lungeDy nasceram junto com a mira
+           em fpBossTelegrafar — v6.28, ITEM 6). Até a v6.27 a
+           direção era travada AQUI, na posição da presa no fim
+           do telegraph: o corpo deslizava pra um lado e a marca
+           vermelha apontava pra outro. Agora quem se mexeu
+           durante o telegraph SAIU da marca — e é exatamente
+           isso que a marca promete */
         b.atkFase = 2; b.atkT = 0.22;
-        if (alvo && ad > 1) { b.lungeDx = (alvo.x - b.x) / ad; b.lungeDy = (alvo.y - b.y) / ad; }
-        else { var lv = fpDirVec(b.dir); b.lungeDx = lv.x; b.lungeDy = lv.y; }
-        b.face = b.lungeDx < -0.2 ? -1 : (b.lungeDx > 0.2 ? 1 : b.face);
-        b.dir = Math.abs(b.lungeDx) > Math.abs(b.lungeDy) ? (b.lungeDx < 0 ? "left" : "right") : (b.lungeDy < 0 ? "up" : "down");
         fpEnviarBoss();   /* a posição do avanço entra no coração já no começo dele */
       }
     }
@@ -23154,13 +23710,17 @@ function fpSimBoss(dt, now) {
   if (ad > 88) {
     fpMoverBossDesviando(vx * 55 * dt, vy * 55 * dt); b.walk += dt * 6;   /* v6.23: perseguição com desvio de tronco — ele contorna e segue pra cima da presa */
     /* v6.20: de média distância (até ~175px) ele já arma a GARRA —
-       é a investida que fecha o resto do caminho */
-    if (b.atkCd <= 0 && ad <= 175) fpBossTelegrafar("garra");
+       é a investida que fecha o resto do caminho. v6.28: a presa
+       vai junto pro telegraph — é o rumo DELA neste instante que
+       congela como direção da investida e da marca (ITEM 6) */
+    if (b.atkCd <= 0 && ad <= 175) fpBossTelegrafar("garra", alvo.x, alvo.y);
   }
   else if (b.atkCd <= 0) {
     /* colado na presa, os golpes ALTERNAM: garra (investida
        curta) e pisão, pela paridade do próximo atkId */
-    fpBossTelegrafar(((b.atkId + 1) % 2 === 0) ? "pisao" : "garra");
+    var proxTipo = ((b.atkId + 1) % 2 === 0) ? "pisao" : "garra";
+    if (proxTipo === "garra") fpBossTelegrafar("garra", alvo.x, alvo.y);
+    else fpBossTelegrafar("pisao");
   }
 }
 
@@ -23285,14 +23845,112 @@ function fpGetFlashSprite() {
   }
   return fpFlashSprite;
 }
+/* v6.31 — O SPRITE DO SANGUE EM VIDA CRÍTICA (ITEM 2; correção
+   do Rafael: com 1 coração o resíduo da v6.28 "não está visível
+   o bastante — tem que ser algo visível"): sprite PRÓPRIO e
+   pré-renderizado, irmão do fpGetFlashSprite — nasce UMA vez
+   por tamanho de tela e o quadro só faz drawImage, sem degradê
+   nem custo novo por quadro. Por que o antigo não aparecia: o
+   degradê do clarão só começa em 0,52 do raio da tela (alfa de
+   borda 0,42) e era carimbado a 0,26–0,36 — alfa efetivo de
+   ~0,13 nos cantos e ZERO no meio das bordas laterais de uma
+   tela de celular em pé (ali a distância ao centro é ~0,45 do
+   raio: nem entrava no degradê). AGORA: a base é uma vinheta
+   radial mais fechada e mais densa (o vermelho começa em 0,22
+   do raio e chega a 0,92 de alfa na borda) e, por cima dela,
+   MANCHAS DE SANGUE de verdade — aglomerados de borrões
+   escuros (alfa 0,35–0,75, núcleo 0,75) ao longo das quatro
+   bordas, maiores nos cantos, com filetes escorrendo do topo
+   pra dentro. O sorteio usa SEMENTE FIXA: a mancha é sempre a
+   mesma, sem tremulação entre quadros ou redimensionamentos */
+var fpSangueSprite = null, fpSangueSpriteW = 0, fpSangueSpriteH = 0;
+function fpGetSangueSprite() {
+  if (!fpSangueSprite || fpSangueSpriteW !== viewW || fpSangueSpriteH !== viewH) {
+    fpSangueSprite = document.createElement("canvas");
+    fpSangueSpriteW = viewW; fpSangueSpriteH = viewH;
+    fpSangueSprite.width = Math.max(2, Math.round(viewW)); fpSangueSprite.height = Math.max(2, Math.round(viewH));
+    var sc = fpSangueSprite.getContext("2d");
+    var cx = viewW / 2, cy = viewH / 2, r1 = Math.sqrt(viewW * viewW + viewH * viewH) / 2;
+    var g = sc.createRadialGradient(cx, cy, r1 * 0.22, cx, cy, r1);
+    g.addColorStop(0, "rgba(165,12,8,0)");
+    g.addColorStop(0.65, "rgba(165,12,8,0.50)");
+    g.addColorStop(1, "rgba(150,8,6,0.92)");
+    sc.fillStyle = g;
+    sc.fillRect(0, 0, viewW, viewH);
+    var sem = 1234567;
+    function rnd() { sem = (sem * 1664525 + 1013904223) >>> 0; return sem / 4294967296; }
+    var minLado = Math.min(viewW, viewH);
+    function mancha(mx, my, raio) {
+      var n = 4 + Math.floor(rnd() * 3);
+      for (var i = 0; i < n; i++) {
+        var ang = rnd() * Math.PI * 2, dd = rnd() * raio * 0.55;
+        var rr2 = raio * (0.35 + rnd() * 0.5);
+        sc.fillStyle = "rgba(110,4,4," + (0.35 + rnd() * 0.4).toFixed(3) + ")";
+        sc.beginPath(); sc.ellipse(mx + Math.cos(ang) * dd, my + Math.sin(ang) * dd * 0.7, rr2, rr2 * (0.55 + rnd() * 0.4), rnd() * 3, 0, 7); sc.fill();
+      }
+      sc.fillStyle = "rgba(88,2,3,0.75)";
+      sc.beginPath(); sc.ellipse(mx, my, raio * 0.42, raio * 0.3, rnd() * 3, 0, 7); sc.fill();
+    }
+    var i2;
+    for (i2 = 0; i2 < 7; i2++) mancha(rnd() * viewW, rnd() * minLado * 0.03, minLado * (0.05 + rnd() * 0.06));                        /* a borda de cima */
+    for (i2 = 0; i2 < 7; i2++) mancha(rnd() * viewW, viewH - rnd() * minLado * 0.03, minLado * (0.05 + rnd() * 0.06));               /* a borda de baixo */
+    for (i2 = 0; i2 < 5; i2++) mancha(rnd() * minLado * 0.03, rnd() * viewH, minLado * (0.05 + rnd() * 0.06));                        /* a borda esquerda */
+    for (i2 = 0; i2 < 5; i2++) mancha(viewW - rnd() * minLado * 0.03, rnd() * viewH, minLado * (0.05 + rnd() * 0.06));               /* a borda direita */
+    mancha(minLado * 0.01, minLado * 0.01, minLado * 0.13); mancha(viewW - minLado * 0.01, minLado * 0.01, minLado * 0.13);           /* os cantos, maiores */
+    mancha(minLado * 0.01, viewH - minLado * 0.01, minLado * 0.13); mancha(viewW - minLado * 0.01, viewH - minLado * 0.01, minLado * 0.13);
+    for (i2 = 0; i2 < 6; i2++) {   /* os filetes de sangue escorrendo do topo pra dentro */
+      var fx = rnd() * viewW, fl = minLado * (0.10 + rnd() * 0.16), fw = 3 + rnd() * 6;
+      var fg = sc.createLinearGradient(0, 0, 0, fl);
+      fg.addColorStop(0, "rgba(120,5,5,0.80)");
+      fg.addColorStop(1, "rgba(120,5,5,0)");
+      sc.fillStyle = fg;
+      sc.beginPath(); sc.ellipse(fx, fl / 2, fw, fl / 2, 0, 0, 7); sc.fill();
+      sc.fillStyle = "rgba(120,5,5,0.70)";
+      sc.beginPath(); sc.arc(fx, fl, fw * 0.8, 0, 7); sc.fill();
+    }
+  }
+  return fpSangueSprite;
+}
 function drawFpFlash() {
   var resto = fpFlashAte - performance.now();
-  if (resto <= 0) return;
-  var a = Math.min(1, resto / 130); /* entra de uma vez, some suave nos últimos 130ms */
-  ctx.save();
-  ctx.globalAlpha = a;
-  ctx.drawImage(fpGetFlashSprite(), 0, 0, viewW, viewH);
-  ctx.restore();
+  if (resto > 0) {
+    /* o clarão do golpe: entra de uma vez, some suave nos últimos
+       130ms — EXATAMENTE como sempre foi (sprite e curva intactos) */
+    var a = Math.min(1, resto / 130);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.drawImage(fpGetFlashSprite(), 0, 0, viewW, viewH);
+    ctx.restore();
+    return;
+  }
+  if (!started || vida.atual <= 0 || vida.atual > 2) return;
+  /* v6.28 — O RESÍDUO DE SANGUE DE QUEM ESTÁ MACHUCADO (pedido
+     do Rafael: a tela manchada de sangue nas bordas ao sofrer
+     dano, com resíduo enquanto os corações estiverem baixos).
+     v6.29: os limiares acompanham a vida FRACIONÁRIA (a
+     comparação era === 1, igualdade com inteiro): vida ≤ 1
+     coração (1, 0,75, 0,5, 0,25) = resíduo PULSANTE; vida ≤ 2
+     corações = resíduo sutil e parado; acima de 2, só o clarão
+     do golpe (o ramo de cima). Corações cheios ou vida zerada
+     (a queda já resolveu): nada */
+  if (vida.atual <= 1) {
+    /* v6.31 — VIDA CRÍTICA: o sprite de sangue PRÓPRIO e forte
+       (fpGetSangueSprite), com a mesma pulsação suave de ~3s de
+       sempre, agora em 0,66–0,94 (era 0,26–0,36 sobre o sprite
+       fraco do clarão): as manchas aparecem de verdade no
+       gameplay. Um drawImage por quadro, como antes */
+    ctx.save();
+    ctx.globalAlpha = 0.80 + 0.14 * Math.sin(performance.now() / 480);
+    ctx.drawImage(fpGetSangueSprite(), 0, 0, viewW, viewH);
+    ctx.restore();
+  } else {
+    /* ≤ 2 corações: o resíduo SUTIL de sempre (0,12, parado,
+       sprite do clarão) — intacto */
+    ctx.save();
+    ctx.globalAlpha = 0.12;
+    ctx.drawImage(fpGetFlashSprite(), 0, 0, viewW, viewH);
+    ctx.restore();
+  }
 }
 
 /* v6.24 — O AQUECIMENTO DO COMBATE (correção do Rafael: ao
@@ -23319,7 +23977,7 @@ function fpAquecerCombate() {
   if (fpCombateAquecido) return;
   fpCombateAquecido = true;
   try {
-    fpGetEspiritoSprite(); fpGetGlowSprite(); fpGetFlashSprite();
+    fpGetEspiritoSprite(); fpGetGlowSprite(); fpGetFlashSprite(); fpGetSangueSprite(); fpGetOlhoBrilhoSprite();   /* v6.31: o sprite do sangue crítico e o do brilho do olho dos bichos também nascem aqui, fora da luta */
     var wc = document.createElement("canvas"); wc.width = 180; wc.height = 180;
     var wg = wc.getContext("2d");
     wg.save(); wg.translate(90, 104);
@@ -23469,7 +24127,7 @@ function fpSimPasso(dt, now) {
       var bdx = m.x - player.x, bdy = m.y - player.y;
       if (bdx * bdx + bdy * bdy < 900) { /* v6.14: o contato é 30px (era 27) — casa com a janela de contato da simulação (a "mordida" que fica encostada, ver fpSimMonstros) */
         var vidaAntesB = vida.atual;
-        if (fpSofrerDano(m.x, m.y)) {
+        if (fpSofrerDano(m.x, m.y, null, FP_DANO_MONSTRO)) {   /* v6.29: a mordida/contato dos monstrinhos do bioma (espírito, lobo, javali) tira 1/4 de coração (0,25) */
           m.meuAtkCd = 1.1;
           /* v6.14: golpe BLOQUEADO empurra o MONSTRO pra fora do
              contato (na simulação de quem é dono da mata): o escudo
@@ -23495,6 +24153,20 @@ function fpSimPasso(dt, now) {
       if (bgx * bgx + bgy * bgy < 28900) player.dir = Math.abs(bgx) > Math.abs(bgy) ? (bgx < 0 ? "left" : "right") : (bgy < 0 ? "up" : "down");
     }
     if (fpBoss.hitT > 0) fpBoss.hitT -= dt;
+    /* v6.31 — O CHEFÃO NÃO FERE MAIS POR CONTATO (ITEM 1;
+       correção do Rafael: ele testou e NÃO aprovou o toque da
+       v6.28): SAIU o dano de contato passivo do corpo do
+       Guardião (o teste de 50px com a recarga fpBossToqueCd).
+       Encostar no corpo dele não custa NADA: ele só machuca
+       pelos ATAQUES — garra/investida e pisão, resolvidos em
+       fpBossGolpeDoBoss contra a marca de cada golpe (a cápsula
+       e a elipse de sempre; escudo bloqueia a garra, o pisão
+       segue indefensável, 0,5 de coração por golpe, tabela da
+       v6.29). Se o jogador estiver encostado nele no momento
+       em que o golpe executa, quem acerta é o ATAQUE, não o
+       contato. Os monstrinhos da mata NÃO mudam: a mordida por
+       contato segue sendo o ataque deles (o laço acima, 0,25
+       desde a v6.29) */
     /* v6.23: a ÓRBITA de guardiões da v6.22 SAIU daqui — os
        espíritos da arena são monstros comuns de fpMonstros
        (simulados e mordendo pelo caminho da mata, acima) */
@@ -23718,18 +24390,39 @@ function drawFpBoss(c, x, y, t) {
     c.fillStyle = "rgba(255,72,48," + (0.05 + 0.05 * Math.sin(t * 26)).toFixed(3) + ")";
     c.beginPath(); c.ellipse(x, y + 6, FP_PISAO_RX, FP_PISAO_RY, 0, 0, 7); c.fill();
   } else if (b.atkTipo === "garra" && (b.atkFase === 1 || b.atkFase === 2)) {
-    /* v6.21 — o setor da garra é a MIRA CONGELADA (mirX/mirY/
-       mirDx/mirDy, as constantes FP_GARRA_*): no telegraph ele
-       acende na frente dele como antes — e na INVESTIDA a marca
-       CONTINUA no chão onde foi posta, até o golpe resolver,
-       pra quem está lutando ver exatamente a área que vai
-       pegar (é contra este setor, e só ele, que o dano resolve) */
-    var gmx = x + (b.mirX - b.x), gmy = y - 20 + (b.mirY - b.y);
-    var gang = Math.atan2(b.mirDy, b.mirDx);
-    c.fillStyle = "rgba(255,59,48," + (b.atkFase === 2 ? 0.10 : (0.13 + 0.10 * Math.sin(t * 26))) + ")";
+    /* v6.28 — A MARCA DA INVESTIDA É O CORREDOR DO DESLIZAMENTO
+       (ITEM 6; sai o setor da v6.21, herdado do javali, que
+       apontava pro rumo cardeal enquanto o corpo deslizava pra
+       cima da presa): uma CÁPSULA no chão da partida à chegada,
+       no rumo REAL congelado no telegraph (mirX/mirY/mirDx/
+       mirDy) — o traço grosso com tampas redondas É o conjunto
+       exato dos pontos a FP_GARRA_LARG do segmento de
+       FP_GARRA_DESLIZE, e é contra essa mesma cápsula que o
+       dano resolve (fpGarraDentro em fpBossGolpeDoBoss). No
+       telegraph ela pulsa no chão; na investida CONTINUA onde
+       foi posta, até o golpe resolver */
+    var gmx = x + (b.mirX - b.x), gmy = y + (b.mirY - b.y);
+    c.strokeStyle = "rgba(255,59,48," + (b.atkFase === 2 ? 0.16 : (0.20 + 0.13 * Math.sin(t * 26))) + ")";
+    c.lineWidth = FP_GARRA_LARG * 2; c.lineCap = "round";
     c.beginPath(); c.moveTo(gmx, gmy);
-    c.arc(gmx, gmy, FP_GARRA_R, gang - FP_GARRA_MEIOANG, gang + FP_GARRA_MEIOANG);
-    c.closePath(); c.fill();
+    c.lineTo(gmx + b.mirDx * FP_GARRA_DESLIZE, gmy + b.mirDy * FP_GARRA_DESLIZE);
+    c.stroke();
+    /* o CONTORNO exato da cápsula por cima do preenchimento —
+       duas retas paralelas a FP_GARRA_LARG do eixo ligadas
+       pelas tampas semicirculares: é a fronteira que o dano
+       testa, desenhada ponto a ponto */
+    var gpx = -b.mirDy * FP_GARRA_LARG, gpy = b.mirDx * FP_GARRA_LARG;
+    var gex = gmx + b.mirDx * FP_GARRA_DESLIZE, gey = gmy + b.mirDy * FP_GARRA_DESLIZE;
+    var gang2 = Math.atan2(b.mirDy, b.mirDx);
+    c.strokeStyle = "rgba(255,90,70," + (b.atkFase === 2 ? 0.35 : (0.45 + 0.25 * Math.sin(t * 26))) + ")";
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.moveTo(gmx + gpx, gmy + gpy);
+    c.lineTo(gex + gpx, gey + gpy);
+    c.arc(gex, gey, FP_GARRA_LARG, gang2 + Math.PI / 2, gang2 - Math.PI / 2, true);   /* a tampa da chegada, pelo lado de fora */
+    c.lineTo(gmx - gpx, gmy - gpy);
+    c.arc(gmx, gmy, FP_GARRA_LARG, gang2 - Math.PI / 2, gang2 + Math.PI / 2, true);   /* a tampa da partida, idem */
+    c.closePath(); c.stroke();
   }
   if (performance.now() < b.stompFxAte) {
     /* o impacto do pisão: anel de poeira expandindo pelo chão */
@@ -24364,6 +25057,10 @@ function update(dt, now) {
      e a barra do boss — tudo em fpUpdate, no módulo da v6.11 */
   if (started) fpUpdate(dt, now);
 
+  /* v6.33: a equipe da casa de cura trabalhando lá dentro (só
+     roda com o viajante dentro dela — ver hospStaffUpdate) */
+  if (started) hospStaffUpdate(dt);
+
   /* --- moradores --- */
   var npcNight = isKingdomNight();
   NPCS.forEach(function (n) {
@@ -24674,18 +25371,28 @@ function drawIntItem(c, it, t) {
       break;
     case "bed":
       shadow();
+      /* v6.33: TODA cama volta à estrutura de MADEIRA (a flag hosp
+         branca da v6.32 saiu — correção do Rafael: hospital de
+         madeira, como o resto da vila). O branco fica SÓ na roupa
+         de cama dos leitos da casa de cura (flag branco):
+         travesseiro branco e o lençol é o it.c claro dela; nas
+         camas comuns, travesseiro creme e lençol na cor da cama */
       c.fillStyle = "#5d421f"; rr(c, x, y, w, h, 5); c.fill();
       c.fillStyle = it.c || "#a33327"; c.fillRect(x + 4, y + 26, w - 8, h - 30);
-      c.fillStyle = "#e6e0cc"; c.fillRect(x + 6, y + 6, w - 12, 20);
+      c.fillStyle = it.branco ? "#ffffff" : "#e6e0cc"; c.fillRect(x + 6, y + 6, w - 12, 20);
       c.fillStyle = "rgba(0,0,0,.15)"; c.fillRect(x + 4, y + h - 10, w - 8, 5);
       break;
     case "table": case "council": case "counter":
       shadow();
+      /* v6.33: a mesa de curativos volta a ser de MADEIRA como
+         todas (a flag hosp clara da v6.32 saiu); o toque de casa
+         de cura é só o paninho de cima (flag branco): branco com
+         faixa verde de ervas, no lugar do creme/vermelho comum */
       c.fillStyle = "#5d421f"; c.fillRect(x + 4, y + h - 8, 7, 8); c.fillRect(x + w - 11, y + h - 8, 7, 8);
       c.fillStyle = "#7a5a30"; rr(c, x, y, w, h - 6, 4); c.fill();
       c.fillStyle = "rgba(255,220,160,.18)"; c.fillRect(x + 3, y + 3, w - 6, 4);
       if (it.k === "counter") { c.fillStyle = "#d99b35"; for (var mg = x + 14; mg < x + w - 10; mg += 26) c.fillRect(mg, y - 8, 10, 10); }
-      if (it.k === "table" || it.k === "council") { c.fillStyle = "#e6e0cc"; c.fillRect(cx - 12, cy - 8, 24, 12); c.fillStyle = "#a33327"; c.fillRect(cx - 12, cy - 8, 24, 4); }
+      if (it.k === "table" || it.k === "council") { c.fillStyle = it.branco ? "#ffffff" : "#e6e0cc"; c.fillRect(cx - 12, cy - 8, 24, 12); c.fillStyle = it.branco ? "#7a9a4d" : "#a33327"; c.fillRect(cx - 12, cy - 8, 24, 4); }
       break;
     case "chair":
       /* v5.19: o encosto fica do lado OPOSTO à face (atrás de quem
@@ -24733,7 +25440,7 @@ function drawIntItem(c, it, t) {
       c.beginPath(); c.moveTo(x, cy - 8); c.lineTo(x + w, cy - 8); c.moveTo(x, cy + 9); c.lineTo(x + w, cy + 9); c.stroke();
       break;
     case "shelf":
-      shadow(); c.fillStyle = "#5d421f"; rr(c, x, y, w, h, 4); c.fill();
+      shadow(); c.fillStyle = "#5d421f"; rr(c, x, y, w, h, 4); c.fill(); /* v6.33: a prateleira da casa de cura volta a ser de MADEIRA como todas (a flag hosp clara da v6.32 saiu); os frascos coloridos são os remédios, ficam */
       var botCols = ["#7a9a4d", "#a33327", "#3f6b8a", "#d99b35", "#8a3b5e", "#e6e0cc"];
       for (var bt = 0; bt < 6; bt++) { c.fillStyle = botCols[bt % 6]; c.fillRect(x + 12 + bt * (w - 24) / 6, y + 10, 9, 20); c.fillStyle = "#2e1d0c"; c.fillRect(x + 15 + bt * (w - 24) / 6, y + 5, 3, 6); }
       break;
@@ -24822,6 +25529,64 @@ function drawIntItem(c, it, t) {
     case "plant":
       c.fillStyle = "#a35a2a"; c.beginPath(); c.moveTo(x + 4, y + 14); c.lineTo(x + w - 4, y + 14); c.lineTo(x + w - 8, y + h); c.lineTo(x + 8, y + h); c.closePath(); c.fill();
       c.fillStyle = "#4c8a34"; c.beginPath(); c.arc(cx, y + 10, 11, 0, 7); c.arc(cx - 8, y + 14, 8, 0, 7); c.arc(cx + 8, y + 14, 8, 0, 7); c.fill();
+      break;
+    case "escudos":
+      /* v6.33 — OS DOIS ESCUDOS DO GEELISON encostados ao lado do
+         leito dele na casa de cura (a marca do Mestre Escudeiro:
+         são DOIS, sempre): escudos de cavaleiro no mesmo desenho
+         dos escudos do jogo (tábuas, moldura dourada, a chama do
+         Ember e o umbo de ferro), um ao lado do outro, inclinados
+         de leve contra a cama, com a sombrinha no chão. Item s:0:
+         decoração, sem colisão */
+      c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(cx, y + h + 2, w / 2 + 5, 4.6, 0, 0, 7); c.fill();
+      [[cx - 7, cy - 15, -0.07], [cx + 7, cy + 17, 0.07]].forEach(function (esc) {
+        c.save(); c.translate(esc[0], esc[1]); c.rotate(esc[2]); c.scale(1.12, 1.12);
+        c.beginPath();
+        c.moveTo(-11, -12); c.lineTo(11, -12); c.lineTo(11, 1);
+        c.quadraticCurveTo(11, 9, 0, 14);
+        c.quadraticCurveTo(-11, 9, -11, 1); c.closePath();
+        c.fillStyle = "#8a5f33"; c.fill();
+        c.strokeStyle = "#54380f"; c.lineWidth = 2.2; c.stroke();
+        c.beginPath();
+        c.moveTo(-8, -9.4); c.lineTo(8, -9.4); c.lineTo(8, 0.6);
+        c.quadraticCurveTo(8, 6.8, 0, 10.8);
+        c.quadraticCurveTo(-8, 6.8, -8, 0.6); c.closePath();
+        c.strokeStyle = "#d9a83f"; c.lineWidth = 1.6; c.stroke();
+        c.strokeStyle = "rgba(0,0,0,.28)"; c.lineWidth = 1.1;
+        c.beginPath(); c.moveTo(-3.7, -9.4); c.lineTo(-3.7, 8.4); c.moveTo(3.7, -9.4); c.lineTo(3.7, 8.4); c.stroke();
+        c.fillStyle = "#e8862a";
+        c.beginPath(); c.moveTo(0, -6.4);
+        c.quadraticCurveTo(4.4, -1.4, 2.8, 2.2); c.quadraticCurveTo(1.2, 4.8, 0, 4.8);
+        c.quadraticCurveTo(-3.2, 4.2, -3.2, 0.6); c.quadraticCurveTo(-3.2, -2.6, 0, -6.4); c.fill();
+        c.fillStyle = "#c9ccd4"; c.beginPath(); c.arc(0, 0.4, 2.2, 0, 7); c.fill();
+        c.restore();
+      });
+      break;
+    case "ervas":
+      /* v6.33 — FEIXES DE ERVAS SECAS PENDURADOS NA PAREDE (o
+         ambiente da Curandeira na casa de cura): um varalzinho de
+         madeira com três feixes de ervas amarrados secando —
+         folhinhas verdes em dois tons e florzinhas secas. Item
+         s:0: decoração de parede, sem colisão, como a placa */
+      c.fillStyle = "#54380f"; c.fillRect(x + 2, y + 4, w - 4, 3.4);
+      c.fillStyle = "#e0aa4e"; c.fillRect(x + 2, y + 3, 3, 5); c.fillRect(x + w - 5, y + 3, 3, 5);
+      for (var ev = 0; ev < 3; ev++) {
+        var evx = x + 16 + ev * ((w - 32) / 2), evTop = y + 7, evLen = 15 + (ev % 2) * 4;
+        c.strokeStyle = "#b57e46"; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(evx, evTop); c.lineTo(evx, evTop + 6); c.stroke();
+        c.fillStyle = "#8a5f14"; c.fillRect(evx - 3.4, evTop + 5, 6.8, 3);
+        c.fillStyle = ev % 2 ? "#5d7d33" : "#7a9a4d";
+        c.beginPath();
+        c.moveTo(evx, evTop + 8);
+        c.quadraticCurveTo(evx - 7, evTop + 12 + evLen * 0.4, evx - 3.4, evTop + 8 + evLen);
+        c.quadraticCurveTo(evx, evTop + 11 + evLen * 0.55, evx + 3.4, evTop + 8 + evLen);
+        c.quadraticCurveTo(evx + 7, evTop + 12 + evLen * 0.4, evx, evTop + 8);
+        c.closePath(); c.fill();
+        c.strokeStyle = "rgba(46,29,12,.5)"; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(evx, evTop + 9); c.lineTo(evx, evTop + 7 + evLen); c.stroke();
+        c.fillStyle = ev % 2 ? "#d9a441" : "#c9859a";
+        c.beginPath(); c.arc(evx - 4.6, evTop + 13 + evLen * 0.3, 1.7, 0, 7); c.arc(evx + 4.8, evTop + 15 + evLen * 0.3, 1.7, 0, 7); c.fill();
+      }
       break;
     case "banner":
       c.fillStyle = "#7a1f1f"; c.fillRect(x, y, w, h);
@@ -25509,8 +26274,9 @@ function drawInteriorWorld(now) {
          desenhar primeiro e o morador aparecer DEITADO POR CIMA
          dela (sem isso, a base da cama, y+h, desenharia depois e
          cobriria quem está deitado) */
-      if (it.k === "bed" && it.deitar) {
-        if (player.lie && player.lieBed === it) ey = player.y - 1;
+      if (it.k === "bed" && (it.deitar || it.geelison)) {
+        if (it.geelison) ey = it.y + it.h / 2 - 1; /* v6.33: o leito do Geelison entra JUSTINHO ANTES dele — a cama desenha primeiro e ele aparece DEITADO POR CIMA dela, como qualquer deitado */
+        else if (player.lie && player.lieBed === it) ey = player.y - 1;
         else if (sala.ativa && curPlace) {
           for (var rk3 in sala.remotos) {
             var rm3 = sala.remotos[rk3];
@@ -25535,6 +26301,20 @@ function drawInteriorWorld(now) {
       return { y: ey, it: it };
     });
   if (nightNpc && nightMq) ents.push({ y: nightMq.y + nightMq.h, npcIn: nightNpc, mq: nightMq });
+  /* v6.33: a EQUIPE DA CASA DE CURA (a Zoe e os ajudantes) entra
+     na mesma ordenação por Y dos interiores — quem passa atrás
+     de um leito fica atrás dele, quem passa na frente cobre */
+  if (curPlace && curPlace.id === "hospital") {
+    for (var hsi = 0; hsi < HOSP_STAFF.length; hsi++) ents.push({ y: HOSP_STAFF[hsi].y, hospStaff: HOSP_STAFF[hsi] });
+    /* v6.33: o GEELISON deitado no leito dele entra na ordenação
+       pela âncora da cama (o centro do leito, a mesma posição de
+       quem deita pela mecânica) — o leito dele entra um passo
+       antes na fila (ver a regra das camas acima) e ele aparece
+       deitado por cima */
+    for (var gei = 0; gei < curInt.items.length; gei++) {
+      if (curInt.items[gei].geelison) { ents.push({ y: curInt.items[gei].y + curInt.items[gei].h / 2, geelisonBed: curInt.items[gei] }); break; }
+    }
+  }
   /* v6.11: o BOSS da Caverna da Floresta Proibida entra na mesma
      ordenação por Y dos interiores (pelo pé) — quem passa atrás
      dele fica atrás, quem passa na frente cobre as patas dele */
@@ -25594,6 +26374,31 @@ function drawInteriorWorld(now) {
         hood: nn2.hood, bow: nn2.bow, glasses: nn2.glasses, strawhat: nn2.strawhat,
         miner: nn2.miner, crown: nn2.crown
       });
+    } else if (e.geelisonBed) {
+      /* v6.33: o GEELISON deitado no leito dele, em recuperação —
+         a pose deitada de sempre (cabeça no travesseiro, corpo sob
+         a coberta, o "Z" de sono subindo), com as cores dele do
+         registro (túnica de aço, cabelo escuro). A plaquinha dele
+         aparece pra quem chega perto do leito */
+      var gb2 = e.geelisonBed;
+      drawPerson(ctx, gb2.x + gb2.w / 2 + ox, gb2.y + gb2.h / 2 + oy, {
+        tunic: "#5d6b7a", trim: "#39434e", hair: "#1d1d22", skin: "#d9a06b",
+        moving: false, walk: 0, idle: t * 2 + 1.3, face: 1, dir: "down", lie: true
+      });
+      if (dist(player.x, player.y, gb2.x + gb2.w / 2, gb2.y + gb2.h / 2) < 120) {
+        drawLabel(ctx, gb2.x + gb2.w / 2 + ox, gb2.y + oy - 20, "Geelison", "Mestre Escudeiro · em recuperação", false);
+      }
+    } else if (e.hospStaff) {
+      /* v6.33: um funcionário da casa de cura, andando ou parado
+         no posto de trabalho — a Zoe com a plaquinha dela */
+      var hs2 = e.hospStaff;
+      drawPerson(ctx, hs2.x + ox, hs2.y + oy, {
+        tunic: hs2.tunic, trim: hs2.trim, hair: hs2.hair, skin: hs2.skin,
+        moving: hs2.moving, walk: hs2.walk, idle: t * 2 + hs2.fase,
+        face: hs2.face, dir: hs2.dir,
+        dress: hs2.dress, cross: hs2.cross, apron: hs2.apron
+      });
+      if (hs2.id === "zoe") drawLabel(ctx, hs2.x + ox, hs2.y + oy - 24, "Zoe", "Curandeira · LV 4", false);
     } else if (e.fpBoss) {
       drawFpBoss(ctx, fpBoss.x + ox, fpBoss.y + oy, t); /* v6.11: o Guardião Sombrio, ao vivo na caverna */
     } else {
@@ -25898,6 +26703,66 @@ function drawFpBrilhoEspiritos() {
     gr.addColorStop(1, "rgba(255,150,30,0)");
     ctx.fillStyle = gr;
     ctx.beginPath(); ctx.arc(sx, sy, 56, 0, 7); ctx.fill();
+  });
+  ctx.restore();
+}
+/* v6.31 — OS OLHOS VERMELHOS SÃO DOS BICHOS (ITEM 3; correção
+   do Rafael: os pares de olhos da v6.28 estavam ERRADOS — olho
+   sem dono nenhum, surgindo e piscando em ponto sorteado da
+   mata). SAÍRAM os pares aleatórios (fpOlhos, fpOlhoSortear,
+   drawFpOlhos e os sprites de par): o olho vermelho mora NO
+   JAVALI SOMBRIO e NO LOBO SOMBRIO. O olhinho que o corpo deles
+   já pinta (drawFpMonstro) ganha aqui o BRILHO por cima do véu,
+   no mesmo espírito do brilho da chama dos espíritos
+   (drawFpBrilhoEspiritos): uma passada em "lighter" DEPOIS do
+   véu, só pros bichos DENTRO da zona do véu (fpVeuNoPonto), na
+   posição EXATA do olho do corpo — lobo (±20,5, −20,5) e javali
+   (±18,5, −17,5) no referencial do drawFpMonstro, com o mesmo
+   balanço (bob) e o mesmo lado (face) do animal: no breu da
+   florestinha o jogador vê os olhinhos vermelhos exatamente
+   onde o bicho ESTÁ, andando com ele, mesmo com o corpo mal
+   visível na penumbra. Fora da zona do véu, quem mostra o olho
+   é o próprio corpo, como sempre. Os ESPÍRITOS NÃO têm olho
+   vermelho: seguem só a chama amarela.
+   DESEMPENHO: o brilho é UM sprite pré-renderizado de olho
+   único (fpGetOlhoBrilhoSprite, construído uma vez); por
+   quadro é um drawImage por bicho visível na zona — nenhum
+   degradê por quadro. Zona fora da vista da câmera: a função
+   nem acorda (fpVeuVisivel), como o resto da mata */
+var fpOlhoBrilhoCv = null;
+function fpGetOlhoBrilhoSprite() {
+  if (fpOlhoBrilhoCv) return fpOlhoBrilhoCv;
+  var cv = document.createElement("canvas");
+  cv.width = 34; cv.height = 34;
+  var c = cv.getContext("2d");
+  var g = c.createRadialGradient(17, 17, 1, 17, 17, 16);
+  g.addColorStop(0, "rgba(255,70,45,0.60)");
+  g.addColorStop(0.45, "rgba(235,32,18,0.22)");
+  g.addColorStop(1, "rgba(200,20,10,0)");
+  c.fillStyle = g;
+  c.beginPath(); c.arc(17, 17, 16, 0, 7); c.fill();
+  c.fillStyle = "#ff4633";
+  c.beginPath(); c.arc(17, 17, 3.4, 0, 7); c.fill();
+  c.fillStyle = "#ffd9d2";
+  c.beginPath(); c.arc(16.2, 16.2, 1.2, 0, 7); c.fill();
+  fpOlhoBrilhoCv = cv;
+  return cv;
+}
+function drawFpOlhosAnimais() {
+  if (!fpVeuVisivel()) return;   /* a zona do véu fora da vista: custo zero, como o resto da mata */
+  var t = performance.now() / 1000;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  fpMonstros.forEach(function (m) {
+    if (!m.vivo || (m.tipo !== "lobo" && m.tipo !== "javali")) return;   /* SÓ o lobo e o javali sombrios — espírito, nunca */
+    if (!fpVeuNoPonto(m.x, m.y)) return;
+    var f = m.face || 1;
+    var bob = m.moving ? Math.sin(m.walk * 5.2) * 1.6 : Math.sin(t * 2 + m.id * 1.7) * 0.8;   /* o MESMO balanço do corpo no drawFpMonstro */
+    var ex = m.tipo === "lobo" ? 20.5 : 18.5, ey = m.tipo === "lobo" ? -20.5 : -17.5;          /* a posição do olho no corpo, como o drawFpMonstro pinta */
+    var sx = m.x - cam.x + f * ex, sy = m.y - cam.y + bob + ey;
+    if (sx < -30 || sy < -30 || sx > viewW + 30 || sy > viewH + 30) return;
+    ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 2.2 + m.id * 2.1);   /* um fôlego leve no brilho — sem piscar, sem agenda: o olho é do bicho */
+    ctx.drawImage(fpGetOlhoBrilhoSprite(), sx - 17, sy - 17);
   });
   ctx.restore();
 }
@@ -26672,6 +27537,7 @@ function draw(now) {
 
   applyDayNight(now, false);
   drawFpBrilhoEspiritos(); /* v6.27: o brilho da chama dos espíritos da mata sombria POR CIMA do véu permanente (ver drawFpBrilhoEspiritos) */
+  drawFpOlhosAnimais(); /* v6.31: o brilho dos olhos vermelhos DO JAVALI e DO LOBO sombrios por cima do véu, colado nos bichos (ver drawFpOlhosAnimais) — os pares soltos da v6.28 saíram */
   drawFpFlash(); /* v6.15: o clarão do dano, dentro do canvas (ver drawFpFlash) */
   drawFpClima(); /* v6.22: o NEVOEIRO da Floresta Proibida e a TEMPESTADE do lado do chefão, no canvas e leves (ver drawFpClima) */
 }
