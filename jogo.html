@@ -3514,7 +3514,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.99</title>
+    <title>Joguinho de Emberule — Amostra v6.100</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -4461,7 +4461,15 @@
 
       .overlay {
         position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
-        background: rgba(8,5,2,.72); backdrop-filter: blur(3px);
+        /* v6.100: SEM backdrop-filter — o blur de TELA CHEIA sobre o
+           canvas animado obrigava o Chrome do Android a re-emborrar
+           o fundo inteiro a cada quadro com qualquer painel aberto
+           (Configurações era o relato: abria e TRAVAVA no Android,
+           sobretudo online, com a cena mais pesada atrás). É o mesmo
+           custo que a v6.15 já tinha banido dos chips do HUD. O véu
+           escuro sozinho (um tom mais fechado pra compensar o blur)
+           segue separando o painel do jogo igual. */
+        background: rgba(8,5,2,.80);
         /* v6.11: o TOPO de TODAS as telas desce pela área segura
            (--sat) — o X de fechar e a fileira de ícones de cada
            cartão nascem ABAIXO da barra de status/notch, no iPhone
@@ -6418,7 +6426,7 @@
       <img src="assets/floresta-sombria.webp" alt="Floresta sombria de pinheiros escuros e retorcidos, névoa no chão e espíritos dourados brilhando ao longe" />
       <div class="cb-body">
         <div class="cb-title">Floresta Proibida</div>
-        <p class="cb-text">Pinheiros escuros, névoa baixa e espíritos dourados rondando entre as árvores. Daqui pra frente, todo cuidado é pouco.</p>
+        <p class="cb-text">Pinheiros escuros e retorcidos, a mata fechada em escuridão e espíritos dourados rondando entre as árvores. Daqui pra frente, todo cuidado é pouco.</p>
         <button class="cb-close" type="button">FECHAR</button>
       </div>
     </div>
@@ -6590,7 +6598,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.99</span></div>
+        <div><span class="ver-badge">v6.100</span></div>
       </div>
     </div>
 
@@ -7041,7 +7049,7 @@
           <button class="set-info" type="button" data-setinfo="setDescLight" aria-label="O que é a dispersão de luz">i</button>
           <button class="set-toggle on" id="setLightBtn" type="button" aria-pressed="true">Ligado</button>
         </div>
-        <p class="set-desc hidden" id="setDescLight">Os feixes de luz translúcidos descendo entre as árvores da Floresta Proibida, a neblina macia sobre a mata e o brilho quente ao redor de tochas e janelas à noite. Dentro dos interiores: o halo macio das velas, lamparinas e lareiras e os feixes de luz das janelas durante o dia. Só desenho com transparência, pré-pronto. Sua escolha fica salva neste aparelho.</p>
+        <p class="set-desc hidden" id="setDescLight">Os feixes de luz translúcidos descendo entre as árvores da Floresta Proibida e o brilho quente ao redor de tochas e janelas à noite. Dentro dos interiores: o halo macio das velas, lamparinas e lareiras e os feixes de luz das janelas durante o dia. Só desenho com transparência, pré-pronto. Sua escolha fica salva neste aparelho.</p>
         <div class="set-row">
           <span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="7" r="1.3"/><circle cx="12" cy="4.8" r="1"/><circle cx="17.5" cy="7.5" r="1.3"/><circle cx="9" cy="12.5" r="1.2"/><circle cx="15.5" cy="13" r="1"/><circle cx="6" cy="17.5" r="1"/><circle cx="12.5" cy="18.5" r="1.3"/><circle cx="18" cy="18" r="1.1"/></svg></span>
           <div class="set-txt"><b>Partículas</b></div>
@@ -7256,7 +7264,7 @@
           <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
           <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa, o <b>Adri</b> faz outro na <b>forja</b> por <b>350 moedas</b>. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
-          <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>nevoeiro</b> baixo e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata valem os seus <b>corações de vida</b> (3, mais os que os corações especiais te derem): monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>meio coração</b> — os corações do topo mostram as frações que restam — (com um piscar de proteção logo depois). E quem veste o <b>manto</b> da Regina (equipado no peitoral, na guia de Armadura) toma só <b>metade</b> de todo esse dano: monstrinho tira <b>1/4</b>, boss tira <b>meio</b> — a <b>capa</b>, peça separada que equipa no slot da capa, é só enfeite e não defende nada, e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a arma de verdade contra os monstros; o <b>machado</b> também fere, mas com <b>metade do dano</b> — ele é ferramenta primeiro, defesa improvisada depois. Sem nenhum dos dois, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. O <b>lobo sombrio</b> morto deixa um <b>Couro de Lobo</b> no chão, e o <b>javali sombrio</b>, um <b>Couro de Javali</b>: encoste pra coletar — eles vão pra mochila. Se os corações zerarem, você cai e <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe — sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta 10 minutos depois — e dizem que o coração dele, todo cheio, fica pra quem lutou… uma vez só pra cada um. Cuidado com os golpes dele — a garra e o pisão tiram <b>um coração inteiro</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. A vida dos monstros e do Guardião é <b>uma só pra todos</b> e só se restaura <b>por completo</b> quando <b>não resta ninguém</b> do lado de lá da ponte: se um morador cai mas <b>outro segue na mata</b>, a vida continua <b>esgotada</b> — e quem voltar encontra o monstro <b>do jeito que o companheiro deixou</b>. Do outro lado da ponte, um <b>cercado arredondado de estacas pontudas com limo</b> fecha a beira do abismo, e no <b>trecho reto da frente</b> dele, bem <b>em cima da trilha</b>, fica um <b>portãozinho de cordas</b> — a única entrada pra clareira do Guardião, com <b>tochinhas acesas na paliçada</b> iluminando a frente do cercado à noite. E a cerca protege de verdade: com o portão fechado, <b>nenhum golpe atravessa a paliçada</b> — o Guardião não alcança quem está do lado de cá, e espadada sua também não acerta ele do lado de lá. Ele só abre com <b>dois moradores</b>, um junto a cada <b>alavanca</b>: empurrada <b>sem ninguém na outra</b>, ela <b>volta sozinha</b> à posição original; com os dois posicionados, ela <b>fica pra trás</b> aguardando — e, quando a segunda é empurrada, o portão <b>levanta pelas cordas</b> e a passagem fica livre.</span>
+          <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>escuridão</b> fechada mesmo de dia e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata valem os seus <b>corações de vida</b> (3, mais os que os corações especiais te derem): monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>meio coração</b> — os corações do topo mostram as frações que restam — (com um piscar de proteção logo depois). E quem veste o <b>manto</b> da Regina (equipado no peitoral, na guia de Armadura) toma só <b>metade</b> de todo esse dano: monstrinho tira <b>1/4</b>, boss tira <b>meio</b> — a <b>capa</b>, peça separada que equipa no slot da capa, é só enfeite e não defende nada, e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a arma de verdade contra os monstros; o <b>machado</b> também fere, mas com <b>metade do dano</b> — ele é ferramenta primeiro, defesa improvisada depois. Sem nenhum dos dois, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. O <b>lobo sombrio</b> morto deixa um <b>Couro de Lobo</b> no chão, e o <b>javali sombrio</b>, um <b>Couro de Javali</b>: encoste pra coletar — eles vão pra mochila. Se os corações zerarem, você cai e <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe — sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta 10 minutos depois — e dizem que o coração dele, todo cheio, fica pra quem lutou… uma vez só pra cada um. Cuidado com os golpes dele — a garra e o pisão tiram <b>um coração inteiro</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. A vida dos monstros e do Guardião é <b>uma só pra todos</b> e só se restaura <b>por completo</b> quando <b>não resta ninguém</b> do lado de lá da ponte: se um morador cai mas <b>outro segue na mata</b>, a vida continua <b>esgotada</b> — e quem voltar encontra o monstro <b>do jeito que o companheiro deixou</b>. Do outro lado da ponte, um <b>cercado arredondado de estacas pontudas com limo</b> fecha a beira do abismo, e no <b>trecho reto da frente</b> dele, bem <b>em cima da trilha</b>, fica um <b>portãozinho de cordas</b> — a única entrada pra clareira do Guardião, com <b>tochinhas acesas na paliçada</b> iluminando a frente do cercado à noite. E a cerca protege de verdade: com o portão fechado, <b>nenhum golpe atravessa a paliçada</b> — o Guardião não alcança quem está do lado de cá, e espadada sua também não acerta ele do lado de lá. Ele só abre com <b>dois moradores</b>, um junto a cada <b>alavanca</b>: empurrada <b>sem ninguém na outra</b>, ela <b>volta sozinha</b> à posição original; com os dois posicionados, ela <b>fica pra trás</b> aguardando — e, quando a segunda é empurrada, o portão <b>levanta pelas cordas</b> e a passagem fica livre.</span>
           <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino. E dá pra <b>demolir</b>: na plaquinha da sua casa, a opção <b>DEMOLIR</b> pede confirmação — demolida, o lote fica <b>livre</b>, <b>sem reembolso</b>, e você volta a <b>nascer no hotel</b>. E o <b>baú</b> só existe <b>depois da casa</b>: comprada a sua, a missão <b>“Construa o seu baú”</b> aparece no painel de <b>Missões</b> e guia você até o <b>Marceneiro</b>, que vende o <b>Baú Nível 1</b> por <b>1.000 moedas</b> no balcão da <b>Marcenaria</b> — antes de ter casa, ele nem aparece pra comprar. Comprado, ele aparece <b>dentro da sua casa</b> com <b>10 espaços</b> pra guardar itens, e o conteúdo <b>fica salvo</b> junto do seu progresso. Se um dia você <b>demolir</b> a casa, o que está guardado no baú <b>não volta</b> pra mochila: tire antes o que quiser levar. O baú fica <b>em espera, salvo com tudo dentro</b>, inacessível enquanto você não tiver casa — e <b>reaparece com todos os itens intactos</b> dentro da próxima casa que você comprar.</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Ou abra <b>Mensagens prontas</b> e toque numa frase pra enviar direto, sem digitar. E durante a <b>pesca</b>, esse mesmo botão vira um botão <b>branco de falar</b> na coluna da direita, abaixo do botão da mochilinha, bem longe da caixa de texto do chat (que abre na metade de cima da tela e nunca fica tampada pelo botão) — a função é a mesma. Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia; de manhã, todos voltam pros seus lugares</span>
@@ -7702,6 +7710,7 @@ function meuNomeCasa() {
 /* as casas dos OUTROS moradores, aprendidas pela sala (loteId →
    {modelo, dono, u}) — lote ocupado por remoto não constrói */
 var casasRemotas = {};
+var casasRemotasUltimoCs = {}; /* v6.100: o último cs aplicado por morador — o pacote de posição reenvia o MESMO cs a cada ~300ms, e reconstruir as casas dele a cada pacote era trabalho repetido da camada online sem mudança nenhuma */
 function casaOcupante(loteId) {
   var mc = minhasCasas();
   if (mc[loteId]) return { modelo: mc[loteId], dono: meuNomeCasa(), meu: true };
@@ -23981,6 +23990,8 @@ function casaEncode() {
 }
 function casasRemotasAplicar(u, cs) {
   if (!u) return;
+  if (casasRemotasUltimoCs[u] === cs) return; /* v6.100: cs idêntico ao já aplicado (o reforço contínuo de cada pacote de posição) — nada a reconstruir */
+  casasRemotasUltimoCs[u] = cs;
   for (var k in casasRemotas) if (casasRemotas[k].u === u) delete casasRemotas[k];
   if (typeof cs !== "string" || !cs) return;
   var rm = sala.remotos[u];
@@ -23990,7 +24001,7 @@ function casasRemotasAplicar(u, cs) {
     if (kv.length === 2 && lotePorId(kv[0]) && CASA_MODELOS[kv[1]] && !minhasCasas()[kv[0]]) casasRemotas[kv[0]] = { modelo: kv[1], dono: dono, u: u };
   });
 }
-function casasRemotasRemover(u) { for (var k in casasRemotas) if (casasRemotas[k].u === u) delete casasRemotas[k]; }
+function casasRemotasRemover(u) { delete casasRemotasUltimoCs[u]; for (var k in casasRemotas) if (casasRemotas[k].u === u) delete casasRemotas[k]; } /* v6.100: limpa também o cache do cs — quem voltar a entrar reaplica do zero */
 function casaAnunciarSala() {
   if (typeof salaEnviarAcao === "function") salaEnviarAcao({ t: "acao", acao: "casa", cs: casaEncode() });
   if (typeof salaEnviarPos === "function") salaEnviarPos(false);
@@ -35338,14 +35349,14 @@ function fpSimBoss(dt, now) {
    LEVE (pedido do Rafael: nevoeiro na área + tempestade do lado
    do chefão, sem camada pesada em tela cheia que trave o
    combate no celular):
-   · NEVOEIRO (item 11): um sprite de nuvem ÚNICO, pré-desenhado
-     uma vez num canvas pequeno, carimbado com alpha baixo,
-     derivando devagar — custo de drawImage, não de degradês
-     por quadro. Vale pra área inteira: quem está na mata vê a
-     névoa; ela nunca esconde o jogo (alpha total baixo, o chão
-     e os bichos seguem legíveis). v6.23: os carimbos foram
-     REDUZIDOS de 9 pra 5 e menores (ver drawFpClima) — era o
-     maior custo de overdraw da área.
+   · NEVOEIRO (item 11): REMOVIDO na v6.100 (autorização do
+     Rafael: "se a causa do travamento for a névoa, pode tirar").
+     Eram 5 carimbos grandes de nuvem translúcida derivando por
+     quadro (+3 da camada extra de neblina da dispersão de luz):
+     o maior overdraw da área — entrar na mata travava, sair
+     destravava. A mata segue sombria pelo VÉU permanente
+     (v6.27, um sprite só, barato) e pelos brilhos dos espíritos;
+     só a névoa que flutuava por cima saiu.
    · TEMPESTADE (item 6): v6.23 — em ESTÁGIOS graduais
      (fpTempestadeInt): a CHUVA (até 56 fios inclinados pelo
      vento, contagem proporcional ao estágio, linhas simples
@@ -35353,61 +35364,18 @@ function fpSimBoss(dt, now) {
      cinza-azulado fino (alfa proporcional) e, só no estágio
      cheio, os RAIOS: um clarão breve a cada 6–12s com o
      TROVÃO no padrão de som do jogo (fpTrovaoSom). Com
-     prefers-reduced-motion, chuva e deriva param (só o véu e
-     a névoa estática ficam) */
-var fpNevoaSprite = null;
+     prefers-reduced-motion, a chuva para (só o véu fica) */
 function drawFpClima() {
   var naArea = fpNaArea();
   var inten = fpTempestadeInt;
   if (!naArea && inten <= 0.03) return;
   var now = performance.now();
-  var t = now / 1000;
-  if (!fpNevoaSprite) {
-    fpNevoaSprite = document.createElement("canvas");
-    fpNevoaSprite.width = 256; fpNevoaSprite.height = 128;
-    var nc = fpNevoaSprite.getContext("2d");
-    var ng = nc.createRadialGradient(128, 64, 8, 128, 64, 120);
-    ng.addColorStop(0, "rgba(216,226,222,0.55)"); ng.addColorStop(0.6, "rgba(206,218,214,0.28)"); ng.addColorStop(1, "rgba(206,218,214,0)");
-    nc.fillStyle = ng;
-    nc.save(); nc.translate(128, 64); nc.scale(1, 0.5); nc.translate(-128, -64);
-    nc.fillRect(0, -64, 256, 256);
-    nc.restore();
-  }
-  /* v6.23 — O NEVOEIRO OTIMIZADO E REDUZIDO (passada de
-     desempenho; autorização do Rafael: fluidez manda, o efeito
-     é dispensável): eram 9 carimbos de 340–600px por quadro —
-     cada um cobrindo ~1/3 da tela em imagem translúcida, o
-     maior overdraw da área. Agora são 5 carimbos de 280–440px:
-     a névoa segue presente e derivando, com ~55% menos pixels
-     de nuvem por quadro. A deriva é a mesma, o sprite é o
-     mesmo — só há menos e menores nuvens por vez */
-  if (naArea) {
-    var deriva = reducedMotion ? 0 : t;
-    ctx.save();
-    ctx.globalAlpha = 0.22 + 0.07 * inten;
-    for (var fi = 0; fi < 5; fi++) {
-      var fw = 280 + (fi % 3) * 80, fh = fw * 0.5;
-      var fx = ((fi * 347 + deriva * (7 + (fi % 4) * 3)) % (viewW + fw)) - fw * 0.5;
-      var fy = viewH * (0.10 + (fi % 5) * 0.19) + Math.sin(deriva * 0.24 + fi * 1.7) * 9;
-      ctx.drawImage(fpNevoaSprite, fx, fy, fw, fh);
-    }
-    ctx.restore();
-  }
-  /* v6.41 — DISPERSÃO DE LUZ: com o efeito ligado, uma camada
-     EXTRA de neblina macia paira sobre a mata (os mesmos
-     carimbos do sprite pré-desenhado, maiores e mais fracos) */
-  if (LIGHT_ON && naArea) {
-    var deriva2 = reducedMotion ? 0 : t;
-    ctx.save();
-    ctx.globalAlpha = 0.13;
-    for (var fj = 0; fj < 3; fj++) {
-      var fw2 = 380 + (fj % 2) * 120, fh2 = fw2 * 0.42;
-      var fx2 = ((fj * 461 + deriva2 * (5 + fj * 2)) % (viewW + fw2)) - fw2 * 0.5;
-      var fy2 = viewH * (0.04 + fj * 0.16) + Math.sin(deriva2 * 0.18 + fj * 2.1) * 7;
-      ctx.drawImage(fpNevoaSprite, fx2, fy2, fw2, fh2);
-    }
-    ctx.restore();
-  }
+  /* v6.100 — A NÉVOA SAIU DAQUI (ver a nota no cabeçalho desta
+     seção): os carimbos de nuvem que derivavam sobre a mata —
+     a camada principal e a extra da dispersão de luz — foram
+     removidos; o que resta nesta função é só a TEMPESTADE do
+     lado do chefão (véu fino, chuva e raios), que não mora na
+     mata inteira e não era a causa do travamento */
   if (inten <= 0.03) return;
   /* o véu da tempestade: UM preenchimento translúcido, sem
      degradê — e a alfa ESCALA com a intensidade do estágio */
@@ -39315,8 +39283,33 @@ function fpVeuNoPonto(x, y) {
    DESTACAR na mata escura e denunciar o perigo de longe. Só vale
    pros espíritos DENTRO da zona do véu (fpVeuNoPonto): espírito da
    arena ou de fora da mata não ganha brilho novo nenhum */
+/* v6.100 — O BRILHO DA CHAMA num SPRITE PRÉ-RENDERIZADO (o mesmo
+   remédio do brilho do olho, fpGetOlhoBrilhoSprite): até aqui CADA
+   espírito criava um degradê radial NOVO a cada quadro — com a
+   mata cheia de espíritos, era uma fábrica de degradês por segundo
+   no caminho mais quente do desenho da floresta, e degradê radial
+   por quadro é custo clássico de GPU fraca de Android. Agora o
+   degradê nasce UMA vez num canvas de 112×112 e o quadro só faz
+   drawImage com o pulso no globalAlpha: mesmo brilho, mesmo pulso,
+   custo de carimbo */
+var fpChamaBrilhoCv = null;
+function fpGetChamaBrilhoSprite() {
+  if (fpChamaBrilhoCv) return fpChamaBrilhoCv;
+  var cv = document.createElement("canvas");
+  cv.width = 112; cv.height = 112;
+  var c = cv.getContext("2d");
+  var g = c.createRadialGradient(56, 56, 3, 56, 56, 56);
+  g.addColorStop(0, "rgba(255,205,70,0.34)");
+  g.addColorStop(0.5, "rgba(255,170,40,0.13)");
+  g.addColorStop(1, "rgba(255,150,30,0)");
+  c.fillStyle = g;
+  c.fillRect(0, 0, 112, 112);
+  fpChamaBrilhoCv = cv;
+  return cv;
+}
 function drawFpBrilhoEspiritos() {
   var t = performance.now() / 1000;
+  var spr = fpGetChamaBrilhoSprite();
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
   fpMonstros.forEach(function (m) {
@@ -39324,13 +39317,8 @@ function drawFpBrilhoEspiritos() {
     if (!fpVeuNoPonto(m.x, m.y)) return;
     var sx = m.x - cam.x, sy = m.y - cam.y - 20;
     if (sx < -70 || sy < -70 || sx > viewW + 70 || sy > viewH + 70) return;
-    var pulso = 0.75 + 0.25 * Math.sin(t * 2.6 + m.id * 1.7); /* o mesmo pulso do sprite da chama (drawFpMonstro) */
-    var gr = ctx.createRadialGradient(sx, sy, 3, sx, sy, 56);
-    gr.addColorStop(0, "rgba(255,205,70," + (0.34 * pulso).toFixed(3) + ")");
-    gr.addColorStop(0.5, "rgba(255,170,40," + (0.13 * pulso).toFixed(3) + ")");
-    gr.addColorStop(1, "rgba(255,150,30,0)");
-    ctx.fillStyle = gr;
-    ctx.beginPath(); ctx.arc(sx, sy, 56, 0, 7); ctx.fill();
+    ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 2.6 + m.id * 1.7); /* o mesmo pulso do sprite da chama (drawFpMonstro) — agora no alpha do carimbo */
+    ctx.drawImage(spr, sx - 56, sy - 56);
   });
   ctx.restore();
 }
