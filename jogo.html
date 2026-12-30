@@ -4,18 +4,43 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <!-- v6.93 — A PRÉVIA DO BARBEIRO, A ROTINA DO
+    <!-- v6.94 — O ARMÁRIO IGUAL AO DO HOTEL E A
+         PLAQUINHA DA PRÓPRIA CASA (correções do Rafael
+         testando, 2026-12-30; NÃO publicada: só a amostra):
+         (1) ARMÁRIO DA CASA = O DO HOTEL: a parede norte da
+         casa espelha a da Estalagem — o armário fica EM CIMA
+         NA PAREDE, em (640,108), a MESMA posição do hotel,
+         abrindo o MESMO editor de vestuário com as mesmas
+         opções (antes ele estava no canto oeste, colado na
+         cama e na lenha, e não dava pra usar direito); a
+         lareira e o quadro da casa acompanham as posições
+         do hotel. (2) TROCA DE MODELO DESTRAVADA: a
+         plaquinha do lote do PRÓPRIO morador era pulada na
+         busca de interação ("quem manda é a porta") e o
+         painel da troca nunca abria — agora, na frente da
+         própria casa, ENTRAR fica no botão grande e a
+         PLAQUINHA vira a segunda opção (botão PLAQUINHA),
+         onde mora a troca de modelo; a mudança de lote
+         segue nas plaquinhas dos lotes vazios, pagando de
+         novo e liberando o lote antigo.
+         v6.93 — A PRÉVIA DO BARBEIRO, A ROTINA DO
          CARPINTEIRO E AS CASAS COMPLETAS (pedidos do
          Rafael, 2026-12-30; NÃO publicada: só a amostra):
-         (1) BARBEIRO/ACESSÓRIOS NO PADRÃO DO ARMÁRIO: cada
-         item da lista tem a FOTINHA REAL dele (a cabecinha do
-         boneco desenhada com aquele item) e o botão VER abre
-         a PRÉVIA — o boneco DE FRENTE e DE LADO com o item;
-         compra só na CONFIRMAÇÃO, dentro da prévia. E todos
-         os itens ganharam desenho nas TRÊS VISTAS (frente,
-         lado e costas): maquiagem e pintura de rosto de
-         perfil (drawFaceArtPerfil), pulseira/anel de costas,
-         lenço espelhado de lado, tiara sem gema de costas.
+         (1) BARBEIRO/ACESSÓRIOS NO PADRÃO DO ARMÁRIO, na
+         especificação final do Rafael: DOIS QUADRINHOS FIXOS
+         NO TOPO do painel (o personagem DE FRENTE e DE LADO;
+         nos acessórios, o CORPO — acessório se vê no corpo),
+         a lista rola embaixo (com a rolagem preservada), tocar
+         num item atualiza os quadrinhos, e a COMPRA é no
+         PREÇO do item. Botão de ZOOM alterna os quadrinhos
+         entre só o rosto e o corpo inteiro. A FOTINHA da lista
+         é SÓ O ITEM (o corte, a barba, a arte ou a peça
+         sozinhos, sobre um disco neutro de manequim — sem o
+         rosto do personagem). E todos os itens ganharam
+         desenho nas TRÊS VISTAS (frente, lado e costas):
+         maquiagem e pintura de rosto de perfil
+         (drawFaceArtPerfil), pulseira/anel de costas, lenço
+         espelhado de lado, tiara sem gema de costas.
          (2) A BANCADA DA FORJA foi bem pra ESQUERDA —
          passagem livre dos dois lados dela, e a rota do
          Adri acompanha. (3) O CARPINTEIRO/MARCENEIRO virou
@@ -38,7 +63,16 @@
          TROCA DE MODELO no próprio lote (reconstrói pelo
          preço do modelo novo) e MUDANÇA DE LOTE numa
          plaquinha vazia (paga de novo, o lote antigo é
-         liberado). -->
+         liberado). (5) A PRAÇA: o PALANQUE do Magnus foi
+         REMOVIDO (desenho, colisão e lugar), a praça
+         CRESCEU (de 268×268 pra 348×348, mesmo centro) e o
+         ANEL DE CANTEIROS da Estátua foi AFASTADO (jardim
+         de 92×92 pra 176×176): as flores agora aparecem ao
+         redor dela inteira, e o ponto da reza desceu pro
+         fim do caminho novo, em (880, 722). E as duas
+         TOCHAS DO NORTE da praça subiram (500 → 460), pra
+         longe da cabeça da Estátua, espelhando o
+         afastamento das do sul. -->
     <!-- v6.92 — O BRAÇO DO ADRI NO MARTELO (correção do
          Rafael, 2026-12-30; NÃO publicada: só a amostra):
          na v6.91 o martelo do Adri batia SOZINHO, girando num
@@ -3301,7 +3335,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.93</title>
+    <title>Joguinho de Emberule — Amostra v6.94</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -5457,6 +5491,26 @@
       .prev-hint { font-size: 12px; line-height: 1.45; color: #d8c9a8; margin: 3px 0 8px; }
       .prev-info .shop-btn { min-height: 38px; }
       .sr-ver-on { border-color: #f5d78a !important; color: #f5d78a !important; }
+      /* v6.93 (especificação do Rafael): os DOIS QUADRINHOS da
+         prévia ficam FIXOS NO TOPO do painel enquanto a lista
+         rola embaixo; a COMPRA é no PREÇO do item */
+      .prev-sticky { position: sticky; top: 0; z-index: 4; background: linear-gradient(180deg, #2a1d0e, #231606); box-shadow: 0 10px 16px rgba(0,0,0,.4); }
+      .prev-zoom { min-height: 34px; font-size: 12.5px; padding: 4px 12px; }
+      .sr-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+      .sr-main:active { transform: scale(.99); }
+      .sr-txt { min-width: 0; display: block; }
+      .sr-txt .sr-name, .sr-txt .sr-meta { display: block; }
+      .shop-row.sel { border-color: #f5d78a !important; background: rgba(245,215,138,.09); }
+      .sr-price {
+        flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 13px;
+        border-radius: 999px; cursor: pointer; font-family: "Cinzel", serif; font-weight: 700; font-size: 14.5px;
+        color: #171008; background: linear-gradient(180deg, #f5d78a, #d99b35); border: 1px solid #8a5f14;
+      }
+      .sr-price:active { transform: scale(.96); }
+      .sr-price .coin-dot { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #ffe9ad, #d99b35 62%, #8a5f14); border: 1px solid #8a5f14; flex: none; }
+      .sr-price.off { opacity: .45; cursor: default; }
+      .sr-price.txt { background: rgba(0,0,0,.35); color: #f5d78a; border-color: rgba(224,170,78,.55); font-size: 13px; }
+      .pal-buy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
       .shop-row > div { min-width: 0; }   /* v6.64: o texto encolhe e quebra — quem não pode vazar a fileira é o botão */
       /* v6.64 — BALCÃO DA MARCENARIA: a fileira selecionável
          (fotinha igual à do inventário), a caixinha de
@@ -6304,7 +6358,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.93</span></div>
+        <div><span class="ver-badge">v6.94</span></div>
       </div>
     </div>
 
@@ -7145,8 +7199,6 @@ var HOUSES = [];
 var PLACES = [
   { id: "salao", x: 880, y: 316, r: 54, name: "Grande Salão", who: "Trono de Magnus Ember", enter: "salao",
     desc: "O coração político do reino, erguido em troncos como manda a Era da Madeira. É aqui que Magnus nomeia novos moradores, anuncia decretos e reúne o povo quando a história muda de rumo." },
-  { id: "palanque", x: 776, y: 702, r: 42, name: "Palanque de Magnus", who: "O palanquinho do fundador, agora vazio",
-    desc: "Um palanquinho de madeira colado na borda da praça quadrada — era daqui que o fundador falava ao povo. Agora o Magnus recebe o reino sentado no trono do Grande Salão, logo ali ao norte: o palanque ficou vazio, guardando a memória dos decretos." },
   { id: "praca", x: 880, y: 528, r: 52, name: "Praça do Ember", who: "O coração da vila",
     desc: "A praça quadrada de pedra onde o reino se encontra: feira, avisos e fofoca de taverna — e bem no meio dela, rodeada por um contorno de canteiros de flores, a Estátua Mística que o reino ergueu. Toda história grande de Emberule já passou por esta praça." },
   /* v4.9 — as duas barracas saíram da praça pros lotes do Victor
@@ -7903,19 +7955,25 @@ var SOLIDS = [
   /* Tecelagem */     { x: 470, y: 700, w: 210, h: 115 },
   /* Estalagem */     { x: 1130, y: 690, w: 230, h: 156 },
   /* Casas dos moradores: retângulos gerados da lista HOUSES, logo abaixo */
-  /* Palanquinho do Magnus: um quadradinho só, integrado na borda sudoeste da praça quadrada */ { x: 752, y: 678, w: 48, h: 48 },
   /* v6.36: a ESTÁTUA MÍSTICA no lugar do chafariz (o sólido dele
      saiu): o pedestal da estátua e a CERQUINHA do jardimzinho nos
      quatro lados — com a portinhola ao sul livre (x 864–896) */
   { x: 832, y: 606, w: 96, h: 46 },   /* pedestal da Estátua (v6.52: a base alargou com o monumento novo) */
   /* v6.91: a CERQUINHA saiu (pedido do Rafael) — no lugar dela, o
      CONTORNO DE CANTEIROS DE FLORES em volta da Estátua, com o
-     MEIO DO CAMINHO livre (x 864–896, o ponto da reza) */
-  { x: 834, y: 574, w: 92, h: 12 },   /* canteiro norte */
-  { x: 834, y: 574, w: 12, h: 92 },   /* canteiro oeste */
-  { x: 914, y: 574, w: 12, h: 92 },   /* canteiro leste */
-  { x: 834, y: 654, w: 30, h: 12 },   /* canteiro sul, a oeste do caminho */
-  { x: 896, y: 654, w: 30, h: 12 },   /* canteiro sul, a leste do caminho */
+     MEIO DO CAMINHO livre (x 864–896, o ponto da reza).
+     v6.93 — O ANEL CRESCEU (correção do Rafael): o contorno
+     antigo colava no pedestal e as flores ficavam EMBAIXO da
+     Estátua, sem aparecer. O jardim agora é 792–968 × 532–708
+     (176×176): o anel de canteiros fica AFASTADO do pedestal,
+     com terra e flores VISÍVEIS ao redor dela inteira — e o
+     meio do caminho (x 862–898) segue livre, pro ponto da
+     reza, agora em (880, 722) */
+  { x: 794, y: 534, w: 172, h: 13 },   /* canteiro norte */
+  { x: 794, y: 534, w: 13, h: 172 },   /* canteiro oeste */
+  { x: 953, y: 534, w: 13, h: 172 },   /* canteiro leste */
+  { x: 794, y: 691, w: 68, h: 13 },   /* canteiro sul, a oeste do caminho */
+  { x: 898, y: 691, w: 68, h: 13 },   /* canteiro sul, a leste do caminho */
   /* v4.9: os balcões das barracas colidiam nos lotes antigos.
      v6.91 — A FEIRINHA: as QUATRO barraquinhas moram agora sobre
      o MEZANINO DE MADEIRA abaixo do campo de treino (desenho em
@@ -9258,7 +9316,11 @@ FENCES.forEach(function (f) { SOLIDS.push({ x: f[0], y: f[1] - 2, w: f[2] - f[0]
    na casinha do lago (a armação do estaleiro, na margem norte): novo
    ponto 1296,862 — fora da passagem da ponte e do píer. */
 var TORCHES = [
-  [770,500],[990,500],[770,740],[990,740],
+  /* v6.93 (ajuste do Rafael): as duas tochas do NORTE da praça
+     subiram de 500 pra 460 — elas ficavam coladas na cabeça da
+     Estátua (a figura vai até ~446); as do sul (740) já estavam
+     afastadas da base dela e não mexeram */
+  [770,460],[990,460],[770,740],[990,740],
   [830,300],[930,300],
   [716,2406],[1044,2406],[1296,862],[1368,690],
   /* v5.10 (pedido do Rafael): TOCHAS NO CAMPO DE TREINAMENTO — o
@@ -13444,20 +13506,24 @@ function buildGround() {
     });
   })();
 
-  /* praça QUADRADA de pedra (v2.2.2), lajota a lajota: 746,486 → 1014,754 */
-  g.fillStyle = "#98907e"; g.fillRect(746, 486, 268, 268);
+  /* praça QUADRADA de pedra (v2.2.2), lajota a lajota.
+     v6.93 — A PRAÇA CRESCEU (pedido do Rafael): era
+     746,486 → 1014,754 (268×268); agora é 706,446 → 1054,794
+     (348×348), o mesmo centro (880,620) — espaço de sobra ao
+     redor da Estátua e do jardim novo dela */
+  g.fillStyle = "#98907e"; g.fillRect(706, 446, 348, 348);
   var prand = mulberry32(31337);
-  for (var pty = 486; pty < 754; pty += 27) {
-    for (var ptx = 746; ptx < 1014; ptx += 27) {
+  for (var pty = 446; pty < 794; pty += 27) {
+    for (var ptx = 706; ptx < 1054; ptx += 27) {
       g.fillStyle = shade("#98907e", 0.9 + prand() * 0.2);
       g.fillRect(ptx + 1.5, pty + 1.5, 24, 24);
     }
   }
-  speckle(g, 752, 492, 256, 256, ["rgba(0,0,0,.10)", "rgba(255,255,255,.10)"], 200, prand, 4);
+  speckle(g, 712, 452, 336, 336, ["rgba(0,0,0,.10)", "rgba(255,255,255,.10)"], 260, prand, 4);
   g.strokeStyle = "rgba(70,60,45,.45)"; g.lineWidth = 2;
-  [28, 56].forEach(function (o) { g.strokeRect(746 + o, 486 + o, 268 - o * 2, 268 - o * 2); });
+  [28, 56].forEach(function (o) { g.strokeRect(706 + o, 446 + o, 348 - o * 2, 348 - o * 2); });
   g.strokeStyle = "#6f6656"; g.lineWidth = 5;
-  g.strokeRect(746, 486, 268, 268);
+  g.strokeRect(706, 446, 348, 348);
 
   /* lago na borda leste (v3.3 — REFEITO DO ZERO): margem de areia, água
      em camadas, píer de tábuas, barquinhos e o estaleiro na margem norte.
@@ -13866,28 +13932,10 @@ function buildGround() {
     if (AO_ON) aoBandV(g, x - 3, wallBot + 12, w + 6, 26, 0.32); /* v6.41: oclusão no pé da parede do Grande Salão */
   })();
 
-  /* Palanquinho de Magnus (v2.2.2): UM quadradinho de madeira de 48x48 colado
-     na borda sudoeste da praça quadrada, integrado nela — cabe só o Magnus em
-     pé, sem tampar passagem nenhuma. v6.36: o Magnus SAIU daqui (está sentado
-     no trono do Grande Salão) — o palanque FICA, vazio. */
-  (function () {
-    var x = 752, y = 678, w = 48, h = 48;
-    g.fillStyle = "rgba(24,36,12,.3)"; rr(g, x + 3, y + h + 1, w, 7, 4); g.fill();
-    /* frente baixa do palquinho */
-    g.fillStyle = "#5d421f"; g.fillRect(x, y + 30, w, h - 30);
-    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(x, y + 30, w, 3);
-    g.fillStyle = "#4c3319"; g.fillRect(x + 5, y + 34, 6, h - 36); g.fillRect(x + w - 11, y + 34, 6, h - 36);
-    /* tampo de tábuas */
-    g.fillStyle = "#96622f"; g.fillRect(x - 3, y + 16, w + 6, 15);
-    g.fillStyle = "#a8703a"; g.fillRect(x - 3, y + 16, w + 6, 5);
-    g.fillStyle = "rgba(0,0,0,.28)";
-    for (var pb2 = x + 9; pb2 < x + w; pb2 += 13) g.fillRect(pb2, y + 17, 2, 13);
-    /* degrauzinho ao sul, dentro da praça */
-    g.fillStyle = "#7a5a30"; g.fillRect(x + w / 2 - 11, y + h, 22, 5);
-    /* tapetinho vermelho do fundador, do tamanho do posto */
-    g.fillStyle = "#7a1f1f"; g.fillRect(x + w / 2 - 13, y + 18, 26, 11);
-    g.fillStyle = "#e0aa4e"; g.fillRect(x + w / 2 - 13, y + 22.5, 26, 1.8);
-  })();
+  /* v6.93 — O PALANQUE DO MAGNUS SAIU DA PRAÇA (pedido do
+     Rafael): o palanquinho de madeira da borda sudoeste foi
+     REMOVIDO — desenho, colisão e lugar. A praça fica limpa;
+     o Magnus recebe o reino no trono do Grande Salão */
 
   /* Tenda do Oráculo */
   (function () {
@@ -14036,29 +14084,35 @@ function buildGround() {
   })();
 
   /* v6.36 — O JARDIMZINHO DA ESTÁTUA MÍSTICA (no lugar do
-     chafariz, NO MESMO espaço dele: o quadrado de 92×92 centrado
-     em 880,620, sem aumentar nada ao redor): a camada de CHÃO do
-     jardim — a terra viva e o caminhozinho de cascalho do sul ao
-     pé do pedestal. A estátua em si é entidade ao vivo
-     (drawEstatua), na ordenação por Y do mundo.
+     chafariz): a camada de CHÃO do jardim — a terra viva e o
+     caminhozinho de cascalho do sul ao pé do pedestal. A
+     estátua em si é entidade ao vivo (drawEstatua), na
+     ordenação por Y do mundo.
      v6.91 — O CONTORNO DE CANTEIROS (pedido do Rafael): a
      cerquinha de madeira SAIU e no lugar dela o jardim ganhou
-     UMA VOLTA DE CANTEIROS DE FLORES ao redor da Estátua —
-     norte, oeste, leste e sul — deixando livre SÓ O MEIO DO
-     CAMINHO (x 864–896), o ponto onde o morador faz a REZA.
+     UMA VOLTA DE CANTEIROS DE FLORES ao redor da Estátua.
+     v6.93 — O ANEL CRESCEU (correção do Rafael): o jardim era
+     92×92 colado no pedestal e as flores ficavam EMBAIXO da
+     Estátua; agora ele é 176×176 (792–968 × 532–708), com o
+     anel de canteiros AFASTADO e as flores visíveis ao redor
+     dela inteira — deixando livre SÓ O MEIO DO CAMINHO
+     (x 862–898), o ponto onde o morador faz a REZA (880,722).
      Canteiro, não cerca: a colisão deles mora em SOLIDS, nas
      mesmas medidas do desenho */
   (function () {
     var srnd = mulberry32(636);
-    /* a terra do jardim, dentro do contorno de canteiros (834–926 × 574–666) */
-    g.fillStyle = "#6e5836"; g.fillRect(836, 576, 88, 88);
-    g.fillStyle = "rgba(46,80,26,.35)"; g.fillRect(836, 576, 88, 6); g.fillRect(836, 658, 88, 6); g.fillRect(836, 576, 6, 88); g.fillRect(918, 576, 6, 88);
-    speckle(g, 836, 576, 88, 88, ["rgba(46,80,26,.30)", "rgba(150,120,70,.35)", "rgba(126,184,80,.25)"], 60, srnd, 3);
+    /* v6.93: a terra do jardim, dentro do contorno NOVO de
+       canteiros (792–968 × 532–708) — o anel afastado do
+       pedestal deixa a terra e as flores VISÍVEIS ao redor
+       da Estátua, como o Rafael pediu */
+    g.fillStyle = "#6e5836"; g.fillRect(796, 536, 168, 168);
+    g.fillStyle = "rgba(46,80,26,.35)"; g.fillRect(796, 536, 168, 6); g.fillRect(796, 698, 168, 6); g.fillRect(796, 536, 6, 168); g.fillRect(958, 536, 6, 168);
+    speckle(g, 796, 536, 168, 168, ["rgba(46,80,26,.30)", "rgba(150,120,70,.35)", "rgba(126,184,80,.25)"], 130, srnd, 3);
     /* o caminhozinho de cascalho: da entrada (sul) ao pé do pedestal —
        o MEIO DO CAMINHO fica livre de canteiro: é o ponto da reza */
-    g.fillStyle = "#b8a06a"; g.fillRect(866, 640, 28, 24);
+    g.fillStyle = "#b8a06a"; g.fillRect(864, 640, 32, 66);
     g.fillStyle = "rgba(120,95,50,.5)";
-    for (var gv = 0; gv < 12; gv++) g.fillRect(868 + srnd() * 24, 642 + srnd() * 20, 3, 2.2);
+    for (var gv = 0; gv < 20; gv++) g.fillRect(866 + srnd() * 28, 642 + srnd() * 60, 3, 2.2);
     /* os canteiros de flores: terra escura, tufinhos verdes e
        florzinhas coloridas — a VOLTA INTEIRA ao redor da Estátua */
     function flowerBed(bx, by, bw, bh) {
@@ -14074,11 +14128,11 @@ function buildGround() {
         if (srnd() > 0.42) { g.fillStyle = florE[Math.floor(srnd() * florE.length)]; g.fillRect(fx3 - 1.6, fy3 - 5.4, 3.2, 3.2); }
       }
     }
-    flowerBed(836, 576, 88, 13);   /* norte: a faixa atrás da Estátua */
-    flowerBed(836, 576, 13, 88);   /* oeste: a volta inteira do lado */
-    flowerBed(911, 576, 13, 88);   /* leste: idem */
-    flowerBed(836, 651, 27, 13);   /* sul, a oeste do caminho da reza */
-    flowerBed(897, 651, 27, 13);   /* sul, a leste do caminho da reza */
+    flowerBed(794, 534, 172, 15);   /* norte: a faixa atrás da Estátua, afastada dela */
+    flowerBed(794, 534, 15, 172);   /* oeste: a volta inteira do lado */
+    flowerBed(951, 534, 15, 172);   /* leste: idem */
+    flowerBed(794, 689, 68, 15);   /* sul, a oeste do caminho da reza */
+    flowerBed(898, 689, 68, 15);   /* sul, a leste do caminho da reza */
     /* v6.91: a cerquinha de madeira que fechava o jardim SAIU —
        o contorno agora é só os canteiros acima, como o Rafael pediu */
   })();
@@ -19741,7 +19795,7 @@ function findNearest() {
      dele, o botão vira REZAR. Sem os dois, nada aparece: a
      Estátua não se explica */
   if (typeof pescaSave !== "undefined" && pescaSave && (pescaSave.coracoes || 0) >= 2) {
-    var dOracao = dist(player.x, player.y, 880, 688);
+    var dOracao = dist(player.x, player.y, 880, 722);   /* v6.93: o ponto da reza desceu pro fim do caminho do jardim novo (o anel cresceu) */
     if (dOracao < 72 && (!best || dOracao < bd + 30)) {
       if (best && best.kind === "place") altNearest = best;
       bd = dOracao; best = { kind: "oracao", ref: null, d: dOracao };
@@ -19863,11 +19917,27 @@ function findNearest() {
      Bairro (a leste do lago), a ação é a plaquinha — comprar a
      casa ali, ou ver de quem o lote já é */
   if (!interiorOpen) {
+    var meuLoteCand = null;
     for (var li86 = 0; li86 < LOTES.length; li86++) {
-      if (LOTES[li86].id === minhaCasaLote()) continue; /* na MINHA casa, quem manda é a porta (entrar) — a plaquinha fica pras outras */
       var Lp86 = lotePlaquePos(LOTES[li86]);
       var dl86 = dist(player.x, player.y, Lp86.x, Lp86.y);
+      if (LOTES[li86].id === minhaCasaLote()) {
+        /* v6.94 — A PLAQUINHA DA MINHA CASA (correção do Rafael:
+           ele construiu uma casa, liberou outro modelo e NÃO
+           CONSEGUIA TROCAR — a plaquinha do lote dele era pulada
+           e o painel da troca nunca abria). Agora a plaquinha do
+           MEU lote existe: com a porta no alcance, ENTRAR fica no
+           botão grande e a PLAQUINHA vira a SEGUNDA opção (o
+           botão alt, onde mora a TROCA DE MODELO); sem a porta
+           no alcance, a plaquinha é a ação principal */
+        if (dl86 < 58) meuLoteCand = { kind: "lote", ref: LOTES[li86], d: dl86 };
+        continue;
+      }
       if (dl86 < 58 && dl86 < bd) { bd = dl86; best = { kind: "lote", ref: LOTES[li86], d: dl86 }; }
+    }
+    if (meuLoteCand) {
+      if (best && best.kind === "enter" && best.ref && best.ref.minhaCasa) { if (!altNearest) altNearest = meuLoteCand; }
+      else if (!best || meuLoteCand.d < bd) { bd = meuLoteCand.d; best = meuLoteCand; }
     }
   }
   return best;
@@ -20530,16 +20600,22 @@ var INTERIORS = {
   "minha-casa": { title: "Minha Casa", floor: "#77603c", wall: "#4a3520", spawn: { x: 420, y: 496 }, items: [
     I("rug", 310, 250, 220, 140, { s: 0 }),
     I("bed", 90, 130, 58, 104, { c: "#a33327", label: "Minha cama", deitar: 1 }),
-    /* v6.93: O ARMÁRIO DA CASA (pedido do Rafael: ele construiu
-       a dele e não tinha) — toda casa tem o dela, no cantinho do
-       quarto, com o mesmo VESTIR do armário da estalagem */
-    I("wardrobe", 92, 252, 66, 56, { label: "Meu armário", vestir: 1 }),
+    /* v6.94 — O ARMÁRIO DA CASA, IGUAL AO DO HOTEL (correção do
+       Rafael: o da v6.93 ficou no canto oeste, colado na cama e
+       na lenha, e não dava pra abrir/usar direito). Agora a
+       parede norte da casa espelha a da ESTALAGEM, onde estava
+       bom: lareira em (320,116), quadro em (460,52) e o ARMÁRIO
+       EM CIMA NA PAREDE, em (640,108) — a MESMA posição do
+       armário do hotel, com as MESMAS opções (é o mesmo editor
+       de vestuário, openWardrobeEditor, pros dois) e nada por
+       perto pra disputar a interação dele */
+    I("wardrobe", 640, 108, 66, 56, { label: "Meu armário", vestir: 1 }),
     I("table", 350, 300, 130, 52, { label: "Mesa de casa" }),
     I("chair", 380, 372, 26, 26, { label: "Banco", sentar: 1, face: "up" }), I("chair", 440, 372, 26, 26, { label: "Banco", sentar: 1, face: "up" }),
-    I("fireplace", 620, 116, 74, 58, { label: "Lareira" }),
+    I("fireplace", 320, 116, 74, 58, { label: "Lareira" }),
     I("crate", 560, 320, 46, 46, { label: "Caixa de guardados" }),
     I("woodpile", 110, 330, 110, 50, { label: "Lenha guardada" }),
-    I("plaque", 330, 100, 54, 36, { s: 0, label: "Quadro da casa", info: plaqueInfo("Minha Casa", "A sua casa no Bairro dos Lotes", ["Casa comprada na plaquinha do lote, depois da missão do Carpinteiro.", "É aqui que você nasce quando entra no reino — cama, armário, mesa e lareira, tudo seu. E o interior acompanha a sua casa: a madeira, a cor e a textura são as do modelo que você escolheu."]) })
+    I("plaque", 460, 52, 54, 36, { s: 0, label: "Quadro da casa", info: plaqueInfo("Minha Casa", "A sua casa no Bairro dos Lotes", ["Casa comprada na plaquinha do lote, depois da missão do Carpinteiro.", "É aqui que você nasce quando entra no reino — cama, armário, mesa e lareira, tudo seu. E o interior acompanha a sua casa: a madeira, a cor e a textura são as do modelo que você escolheu."]) })
   ] },
   tecelagem: { title: "Tecelagem", floor: "#77603c", wall: "#4a3520", spawn: { x: 420, y: 496 }, items: [
     I("loom", 100, 140, 110, 70, { label: "Tear" }), I("loom", 250, 140, 110, 70, { label: "Tear" }),
@@ -21226,6 +21302,7 @@ function interactAlt() {
   if (a.kind === "boat") { startSailing(); return; }
   if (a.kind === "place") { openDialogue("place", a.ref); return; }
   if (a.kind === "enter") { enterInterior(a.ref); return; }
+  if (a.kind === "lote") { abrirPlaquinhaLote(a.ref); return; }   /* v6.94: a plaquinha da MINHA casa no botão alt — é nela a troca de modelo */
   if (a.kind === "exit") { exitInterior(); return; }
   if (a.kind === "wardrobe") { openWardrobeEditor(); return; }
   if (a.kind === "intinfo") { openInfoDialogue(intInfoDe(a.ref)); return; }
@@ -36357,7 +36434,7 @@ function update(dt, now) {
   if (nearest) {
     var label, btnLabel;
     if (nearest.kind === "npc") { label = "Falar com <b>" + nearest.ref.name + "</b>"; btnLabel = "FALAR"; }
-    else if (nearest.kind === "lote") { var oc86 = casaOcupante(nearest.ref.id); if (oc86) { label = "Casa de <b>" + oc86.dono + "</b> — " + casaModelo(oc86.modelo).curto; btnLabel = "VER"; } else if (pescaSave && casaAlgumaLiberada()) { label = "Comprar a casa do <b>Lote " + nearest.ref.n + "</b> na plaquinha"; btnLabel = "COMPRAR"; } else { label = "Plaquinha do <b>Lote " + nearest.ref.n + "</b> — a casa se compra aqui, depois da missão do Carpinteiro"; btnLabel = "VER"; } }
+    else if (nearest.kind === "lote") { var oc86 = casaOcupante(nearest.ref.id); if (oc86 && oc86.meu) { label = "Plaquinha da <b>sua casa</b> — Lote " + nearest.ref.n + " · " + casaModelo(oc86.modelo).curto + " (trocar o modelo é aqui)"; btnLabel = "VER"; } else if (oc86) { label = "Casa de <b>" + oc86.dono + "</b> — " + casaModelo(oc86.modelo).curto; btnLabel = "VER"; } else if (pescaSave && casaAlgumaLiberada()) { label = "Comprar a casa do <b>Lote " + nearest.ref.n + "</b> na plaquinha"; btnLabel = "COMPRAR"; } else { label = "Plaquinha do <b>Lote " + nearest.ref.n + "</b> — a casa se compra aqui, depois da missão do Carpinteiro"; btnLabel = "VER"; } }
     else if (nearest.kind === "enter") { label = "Entrar: <b>" + nearest.ref.name + "</b>"; btnLabel = "ENTRAR"; }
     else if (nearest.kind === "exit") { label = "Sair de <b>" + (curInt ? curInt.title : "dentro") + "</b>"; btnLabel = "SAIR"; }
     else if (nearest.kind === "wardrobe") { label = "Trocar de roupa no <b>armário</b>"; btnLabel = "VESTIR"; }
@@ -36424,6 +36501,7 @@ function update(dt, now) {
       : altNearest.kind === "convidar" ? "CONVIDAR"
       : altNearest.kind === "convidarTruco" ? "CONVIDAR"
       : altNearest.kind === "convidarJG" ? "CONVIDAR"
+      : altNearest.kind === "lote" ? "PLAQUINHA"
       : altNearest.kind === "exit" ? "SAIR" : "VER";
     altBtn.classList.add("show");
     altBtn.classList.add("pulse");
@@ -41429,7 +41507,9 @@ function openShop(kind) {
   if (kind === "pocoes") { shopPocaoInfo = null; }   /* v6.70: cada visita ao balcão de poções começa com as descrições fechadas */
   if (kind === "forja") { shopForjaTab = "compra"; }   /* v6.88: cada visita ao Ferreiro começa na guia COMPRA */
   if (kind === "barbeiro") { shopBarbeiroTab = "cabelo"; }   /* v6.91: cada visita ao Barbeiro começa na guia CABELO */
-  shopPreview = null;   /* v6.93: toda loja abre sem item provado — a prévia nasce do toque no Ver */
+  shopPreview = null;   /* v6.93: toda loja abre sem item provado — os quadrinhos mostram o personagem atual até tocar num item */
+  shopPrevZoom = null;   /* idem: o zoom volta ao padrão da loja (barbeiro: rosto; acessórios: corpo) */
+  shopScrollReset = true;   /* e a lista abre do topo */
   document.getElementById("shop").classList.remove("hidden");
   renderShop();
   talkSound();
@@ -41497,10 +41577,22 @@ function barbeiroSemSaldo(preco) {
    serve pras fotinhas das fileiras (retrato da cabeça) e pro
    painel de prévia (o boneco inteiro, de frente e de lado) */
 var shopPreview = null;
-function itemOpts(grupo, id, dir) {
+var shopPrevZoom = null;   /* o zoom dos quadrinhos da prévia: null = o padrão da loja (barbeiro: rosto; acessórios: corpo) */
+var shopScrollReset = false;   /* a próxima renderização da loja volta a rolagem pro topo (abrir a loja, trocar de guia) */
+function prevZoomEfetivo() {
+  if (shopPrevZoom) return shopPrevZoom;
+  return (typeof shopKind !== "undefined" && shopKind === "acessorios") ? "corpo" : "rosto";
+}
+/* as opts do personagem COMO ELE ESTÁ, virado pra dir — a base
+   da prévia (sem item provado, os quadrinhos mostram o atual) */
+function baseOpts(dir) {
   var o = playerOpts(0.6, false);
   o.dir = dir; o.face = 0; o.moving = false; o.walk = 0; o.idle = 1.3;
   o.sit = false; o.lie = false; o.climb = false; o.fall = false; o.showItem = null;
+  return o;
+}
+function itemOpts(grupo, id, dir) {
+  var o = baseOpts(dir);
   if (grupo === "cabelo") o.hairStyle = id;
   else if (grupo === "barba") { o.beard = id; if (id !== "sem" && custom.barba === "sem" && !beardColorPicked) o.beardColor = o.hair; }
   else if (grupo === "maquiagem") o.makeup = id;
@@ -41516,35 +41608,79 @@ function itemOpts(grupo, id, dir) {
   }
   return o;
 }
-/* a fotinha REAL do item na fileira: um canvas com o retrato
-   (cabeça e ombros) do boneco usando aquele item — desenhado
-   pelo motor do jogo depois do render (drawShopThumbs) */
+/* as opts dos quadrinhos: o item provado, ou o personagem atual */
+function prevOpts(dir) {
+  return shopPreview ? itemOpts(shopPreview.grupo, shopPreview.id, dir) : baseOpts(dir);
+}
+/* a fotinha do item na fileira (um canvas desenhado depois do
+   render, em drawShopThumbs) */
 function itemThumbCanvas(grupo, id) {
   return "<canvas class=\"sr-thumb-cv\" data-thumb-grupo=\"" + grupo + "\" data-thumb-id=\"" + id + "\" width=\"124\" height=\"96\" aria-hidden=\"true\"></canvas>";
 }
 function drawShopThumbs(body) {
   body.querySelectorAll("canvas[data-thumb-grupo]").forEach(function (cv) {
+    var grupo = cv.getAttribute("data-thumb-grupo"), id = cv.getAttribute("data-thumb-id");
     var c2 = cv.getContext("2d");
-    c2.setTransform(2.6, 0, 0, 2.6, 0, 0);
-    drawPerson(c2, 23.8, 33, itemOpts(cv.getAttribute("data-thumb-grupo"), cv.getAttribute("data-thumb-id"), "down"));
+    /* v6.93 (correção do Rafael): a fotinha da LISTA é SÓ O
+       ITEM, sem o rosto do personagem — o corte sozinho, a
+       barba sozinha, a arte sozinha (como a fotinha do colar
+       dos acessórios), pra enxergar o item direito. Por baixo,
+       só um disco neutro no tom da pele (a "cabecinha de
+       manequim", sem feição nenhuma) pra dar o lugar do item.
+       O rosto do personagem, de frente e de lado, mora SÓ nos
+       quadrinhos fixos do topo, ao tocar no item */
+    c2.setTransform(1, 0, 0, 1, 0, 0);
+    var disco = custom.pele;
+    if (grupo === "pintura") {
+      if (id === "branca" || id === "caveira") disco = "#f4f1ea";
+      else if (id === "vermelha") disco = "#c23b2e";
+    }
+    c2.fillStyle = disco;
+    c2.beginPath(); c2.arc(62, 46, 29, 0, 7); c2.fill();
+    c2.setTransform(3.1, 0, 0, 3.1, 0, 0);
+    if (grupo === "cabelo") {
+      drawHairStyle(c2, 20, 15.5, "down", 1, { hairStyle: id, hair: custom.cabelo, female: custom.genero === "F" });
+    } else if (grupo === "barba") {
+      drawBeard(c2, 20, 12.5, "down", 1, { beard: id, beardColor: (custom.barba !== "sem" || beardColorPicked) ? custom.corBarba : custom.cabelo, hair: custom.cabelo });
+    } else if (grupo === "maquiagem" || grupo === "pintura") {
+      var oa = { skin: custom.pele, female: true };
+      if (grupo === "maquiagem") oa.makeup = id; else oa.paint = id;
+      drawFaceArt(c2, 20, 14.8, oa, "down", 1);
+    }
   });
   body.querySelectorAll("canvas[data-prevdir]").forEach(function (cv) {
-    if (!shopPreview) return;
     var c2 = cv.getContext("2d");
-    c2.setTransform(1.8, 0, 0, 1.8, 0, 0);
-    drawPerson(c2, 26.5, 44, itemOpts(shopPreview.grupo, shopPreview.id, cv.getAttribute("data-prevdir")));
+    var dir = cv.getAttribute("data-prevdir");
+    /* o ZOOM dos quadrinhos (botão no painel): SÓ O ROSTO
+       (o padrão do barbeiro) ou o CORPO INTEIRO (o padrão dos
+       acessórios — acessório se vê no corpo) */
+    if (prevZoomEfetivo() === "corpo") {
+      c2.setTransform(2.3, 0, 0, 2.3, 0, 0);
+      drawPerson(c2, 20.9, 45.8, prevOpts(dir));
+    } else {
+      c2.setTransform(2.6, 0, 0, 2.6, 0, 0);
+      drawPerson(c2, 18.5, 38.5, prevOpts(dir));
+    }
   });
 }
-/* o painel da prévia: os dois bonecos (frente e lado), o nome
-   do item e o botão de ação que quem chamou monta */
-function shopPreviewHtml(acaoHtml) {
-  if (!shopPreview) return "";
-  return "<div class=\"prev-panel\"><div class=\"prev-dolls\">"
+/* OS DOIS QUADRINHOS FIXOS DO TOPO (especificação do Rafael):
+   o personagem DE FRENTE e DE LADO, sempre visíveis no topo
+   do painel enquanto a lista rola embaixo — sem item provado,
+   mostram o personagem como ele está; tocando num item, os
+   dois atualizam com ele. A compra é no PREÇO do item */
+function shopPreviewHtml() {
+  var zoom = prevZoomEfetivo();
+  var nome = shopPreview ? shopPreview.label : "Você, agora";
+  var dica = shopPreview
+    ? "É assim que fica em você — de frente e de lado. Pra comprar, toque no <b>preço</b> do item, lá na lista."
+    : "Toque num item da lista pra ver como fica em você, aqui em cima. A compra é no <b>preço</b> do item.";
+  return "<div class=\"prev-panel prev-sticky\"><div class=\"prev-dolls\">"
     + "<figure><canvas class=\"prev-cv\" data-prevdir=\"down\" width=\"96\" height=\"116\"></canvas><figcaption>De frente</figcaption></figure>"
     + "<figure><canvas class=\"prev-cv\" data-prevdir=\"right\" width=\"96\" height=\"116\"></canvas><figcaption>De lado</figcaption></figure>"
-    + "</div><div class=\"prev-info\"><div class=\"prev-name\">" + shopPreview.label + "</div>"
-    + "<div class=\"prev-hint\">É assim que fica em você — de frente e de lado. Gostou? É só confirmar aqui embaixo.</div>"
-    + acaoHtml + "</div></div>";
+    + "</div><div class=\"prev-info\"><div class=\"prev-name\">" + nome + "</div>"
+    + "<div class=\"prev-hint\">" + dica + "</div>"
+    + "<button class=\"shop-btn prev-zoom\" type=\"button\" data-prev-zoom=\"1\">" + (zoom === "rosto" ? "Zoom: corpo inteiro" : "Zoom: só o rosto") + "</button>"
+    + "</div></div>";
 }
 /* v6.93: as fotinhas das fileiras do barbeiro NÃO são mais
    glifos de categoria — cada item desenha a cabecinha do
@@ -42038,6 +42174,12 @@ function serrarPinheiro(tudo) {
 function renderShop() {
   var body = document.getElementById("shopBody"), title = document.getElementById("shopTitle");
   if (!body || !title) return;
+  /* v6.93: a rolagem do cartão se PRESERVA entre renderizações
+     (provar um item no barbeiro não joga a lista pro topo — os
+     quadrinhos da prévia são fixos e a lista fica onde estava);
+     abrir a loja ou trocar de guia zera (shopScrollReset) */
+  var shopCardEl = body.parentElement;
+  var shopScrollAnt = shopCardEl ? shopCardEl.scrollTop : 0;
   var html = "";
   if (shopMsg) html += "<div class=\"shop-msg" + (shopMsg.erro ? " erro" : (shopMsg.warn ? " warn" : "")) + "\">" + shopMsg.txt + "</div>";
   if (shopKind === "feira") {
@@ -42451,45 +42593,31 @@ function renderShop() {
        CABELO, BARBA, MAQUIAGEM, PINTURA e CORES */
     title.textContent = "Barbeiro da Feirinha";
     html += shopSaldoHtml("");
+    html += shopPreviewHtml();   /* v6.93: os dois quadrinhos FIXOS no topo — a lista rola embaixo deles */
     var tabsB = [["cabelo", "CABELO"], ["barba", "BARBA"], ["maquiagem", "MAQUIAGEM"], ["pintura", "PINTURA"], ["cores", "CORES"]];
     html += "<div class=\"shop-tabs\">" + tabsB.map(function (tb) {
       return "<button class=\"shop-tab" + (shopBarbeiroTab === tb[0] ? " on" : "") + "\" type=\"button\" data-barb-tab=\"" + tb[0] + "\">" + tb[1] + "</button>";
     }).join("") + "</div>";
-    /* o painel da prévia, quando o item provado é desta guia */
-    var prevDaGuia = shopPreview && (shopPreview.grupo === shopBarbeiroTab || (shopBarbeiroTab === "cores" && (shopPreview.grupo === "corCabelo" || shopPreview.grupo === "corBarba")));
-    if (prevDaGuia) {
-      var pAtual = (shopPreview.grupo === "cabelo" && custom.estilo === shopPreview.id)
-        || (shopPreview.grupo === "barba" && custom.barba === shopPreview.id)
-        || (shopPreview.grupo === "maquiagem" && custom.maquiagem === shopPreview.id)
-        || (shopPreview.grupo === "pintura" && custom.pintura === shopPreview.id)
-        || (shopPreview.grupo === "corCabelo" && custom.cabelo === shopPreview.id)
-        || (shopPreview.grupo === "corBarba" && custom.corBarba === shopPreview.id);
-      var verbo = { cabelo: "Cortar", barba: "Fazer", maquiagem: "Fazer", pintura: "Pintar", corCabelo: "Tingir", corBarba: "Tingir" }[shopPreview.grupo] || "Aplicar";
-      if (shopPreview.id === "sem" || shopPreview.id === "nenhuma") verbo = shopPreview.grupo === "barba" ? "Raspar" : shopPreview.grupo === "pintura" ? "Lavar o rosto" : "Limpar";
-      html += shopPreviewHtml(pAtual
-        ? "<span class=\"sell-check\">É o seu atual</span>"
-        : "<button class=\"shop-btn\" type=\"button\" data-barb-confirm=\"1\">" + verbo + " · " + shopPreview.preco + " moedas</button>");
-    } else {
-      html += "<p class=\"fish-hint\">Toque em <b>Ver</b> num item pra provar ele no seu boneco — <b>de frente e de lado</b> — antes de gastar moeda. Só confirma quem gostou.</p>";
-    }
     function linhaBarb(grupo, id, label, preco, atual, meta) {
       var vendo = shopPreview && shopPreview.grupo === grupo && shopPreview.id === id;
-      return "<div class=\"shop-row\"><span class=\"sr-thumb\">" + itemThumbCanvas(grupo, id) + "</span>"
-        + "<div><div class=\"sr-name\">" + label + "</div><div class=\"sr-meta\">" + meta + "</div></div>"
-        + (atual ? "<button class=\"shop-btn sr-buy\" type=\"button\" disabled>Atual</button>"
-          : "<button class=\"shop-btn sr-buy" + (vendo ? " sr-ver-on" : "") + "\" type=\"button\" data-barb-ver=\"" + grupo + "|" + id + "|" + preco + "\">" + (vendo ? "Vendo" : "Ver · " + preco) + "</button>") + "</div>";
+      return "<div class=\"shop-row" + (vendo ? " sel" : "") + "\">"
+        + "<button class=\"sr-main\" type=\"button\" data-barb-ver=\"" + grupo + "|" + id + "|" + preco + "\"><span class=\"sr-thumb\">" + itemThumbCanvas(grupo, id) + "</span>"
+        + "<span class=\"sr-txt\"><span class=\"sr-name\">" + label + "</span><span class=\"sr-meta\">" + meta + "</span></span></button>"
+        + (atual ? "<span class=\"sr-price txt\">Atual</span>"
+          : "<button class=\"sr-price\" type=\"button\" data-barb-comprar=\"" + grupo + "|" + id + "|" + preco + "\" aria-label=\"Comprar por " + preco + " moedas\"><span class=\"coin-dot\"></span>" + preco + "</button>")
+        + "</div>";
     }
     if (shopBarbeiroTab === "cabelo") {
       hairStylesFor(custom.genero).forEach(function (st) {
         var novo = CABELOS_CLASSICOS.indexOf(st.id) < 0 && st.id !== "careca";
         html += linhaBarb("cabelo", st.id, st.label + (novo ? " · <span style=\"color:#e0aa4e\">novo</span>" : ""), barbeiroPrecoCabelo(st.id), custom.estilo === st.id,
-          custom.estilo === st.id ? "É o seu corte de agora." : "Prova no boneco pelo botão Ver — de frente e de lado.");
+          custom.estilo === st.id ? "É o seu corte de agora." : "Toque pra provar nos quadrinhos de cima; a compra é no preço.");
       });
       html += "<p class=\"fish-hint\">Os cortes marcados <b>novo</b> nasceram aqui na Feirinha: 10 de homem e 10 de mulher, diferentes dos do armário. A cor do cabelo muda na guia <b>CORES</b>.</p>";
     } else if (shopBarbeiroTab === "barba") {
       BEARD_STYLES.forEach(function (bs) {
         html += linhaBarb("barba", bs.id, bs.label, BARBEIRO_PRECOS.barba[bs.id], custom.barba === bs.id,
-          custom.barba === bs.id ? "É a sua barba de agora." : bs.id === "sem" ? "Raspa tudo e deixa o rosto limpo." : "Prova no boneco pelo botão Ver — de frente e de lado.");
+          custom.barba === bs.id ? "É a sua barba de agora." : bs.id === "sem" ? "Raspa tudo e deixa o rosto limpo." : "Toque pra provar nos quadrinhos de cima; a compra é no preço.");
       });
       html += "<p class=\"fish-hint\">Dez modelos: do cavanhaque ao bigode chinês, da barbinha sob o lábio à pontuda de mago. A <b>cor da barba</b> é separada da do cabelo — muda na guia <b>CORES</b>.</p>";
     } else if (shopBarbeiroTab === "maquiagem") {
@@ -42498,14 +42626,14 @@ function renderShop() {
       } else {
         MAKEUP_STYLES.forEach(function (ms) {
           html += linhaBarb("maquiagem", ms.id, ms.label, BARBEIRO_PRECOS.maquiagem[ms.id], custom.maquiagem === ms.id,
-            custom.maquiagem === ms.id ? "É a sua maquiagem de agora." : ms.id === "nenhuma" ? "Tira tudo e volta ao rosto limpo." : "Prova no boneco pelo botão Ver — de frente e de lado.");
+            custom.maquiagem === ms.id ? "É a sua maquiagem de agora." : ms.id === "nenhuma" ? "Tira tudo e volta ao rosto limpo." : "Toque pra provar nos quadrinhos de cima; a compra é no preço.");
         });
         html += "<p class=\"fish-hint\">Dez produções: batons, sombras, delineador, blush, sardinhas, brilho — ou a produção completa, com tudo junto.</p>";
       }
     } else if (shopBarbeiroTab === "pintura") {
       PAINT_STYLES.forEach(function (ps) {
         html += linhaBarb("pintura", ps.id, ps.label, BARBEIRO_PRECOS.pintura[ps.id], custom.pintura === ps.id,
-          custom.pintura === ps.id ? "É a sua pintura de agora." : ps.id === "nenhuma" ? "Lava o rosto e tira toda a pintura." : "Prova no boneco pelo botão Ver — de frente e de lado.");
+          custom.pintura === ps.id ? "É a sua pintura de agora." : ps.id === "nenhuma" ? "Lava o rosto e tira toda a pintura." : "Toque pra provar nos quadrinhos de cima; a compra é no preço.");
       });
       html += "<p class=\"fish-hint\">Dez artes pra cara: a tribal de índio, a cara branca, a cara vermelha, a caveira, a borboleta e mais cinco. Pintura de rosto é pra todo mundo.</p>";
     } else {
@@ -42525,7 +42653,19 @@ function renderShop() {
       } else {
         html += "<p class=\"fish-hint\">A cor da barba aparece aqui quando você tiver uma barba — ela tem cor própria, separada da do cabelo.</p>";
       }
-      html += "<p class=\"fish-hint\">Tocar numa cor <b>prova ela no boneco</b>, no painel de prévia aqui de cima — o barbeiro só cobra quando você confirmar a tinta.</p>";
+      /* v6.93: a compra da tinta é no PREÇO, como todo o resto —
+         o botão acende com a cor provada nos quadrinhos */
+      function pillCor(grupo, preco, rotulo) {
+        var provando = shopPreview && shopPreview.grupo === grupo;
+        return provando
+          ? "<button class=\"sr-price\" type=\"button\" data-barb-comprar=\"" + grupo + "|" + shopPreview.id + "|" + preco + "\"><span class=\"coin-dot\"></span>" + preco + " · " + rotulo + "</button>"
+          : "<button class=\"sr-price off\" type=\"button\" disabled><span class=\"coin-dot\"></span>" + preco + " · " + rotulo + "</button>";
+      }
+      html += "<div class=\"pal-row\"><div class=\"pal-label\">Comprar a tinta provada</div><div class=\"pal-buy\">"
+        + pillCor("corCabelo", BARBEIRO_PRECOS.corCabelo, "Tingir o cabelo")
+        + (custom.barba !== "sem" ? pillCor("corBarba", BARBEIRO_PRECOS.corBarba, "Tingir a barba") : "")
+        + "</div></div>";
+      html += "<p class=\"fish-hint\">Toque numa cor pra <b>provar ela nos quadrinhos de cima</b> — a compra é no <b>preço</b> da tinta, aqui embaixo.</p>";
     }
   } else if (shopKind === "acessorios") {
     /* v6.93 — A BARRACA DE ACESSÓRIOS, no mesmo padrão: a
@@ -42534,30 +42674,27 @@ function renderShop() {
        Comprado, é seu pra sempre: vestir e tirar é de graça */
     title.textContent = "Barraca de Acessórios";
     html += shopSaldoHtml("");
-    if (shopPreview && shopPreview.grupo === "acessorio") {
-      var itP = acessorioDe(shopPreview.id);
-      var temP = !!(pescaSave.acessoriosComprados && pescaSave.acessoriosComprados[shopPreview.id]);
-      var vestidoP = custom.acessorios && itP && custom.acessorios[itP.slot] === itP.id;
-      html += shopPreviewHtml(!itP ? ""
-        : vestidoP ? "<button class=\"shop-btn\" type=\"button\" data-ac-tirar=\"" + itP.id + "\">Tirar</button>"
-        : temP ? "<button class=\"shop-btn\" type=\"button\" data-ac-vestir=\"" + itP.id + "\">Vestir</button>"
-        : "<button class=\"shop-btn\" type=\"button\" data-ac-comprar=\"" + itP.id + "\">Comprar e vestir · " + itP.preco + " moedas</button>");
-    } else {
-      html += "<p class=\"fish-hint\">Toque em <b>Ver</b> numa peça pra provar ela no seu boneco — <b>de frente e de lado</b> — antes de gastar moeda.</p>";
-    }
+    html += shopPreviewHtml();   /* v6.93: os dois quadrinhos FIXOS no topo — aqui, o CORPO de frente e de lado (acessório se vê no corpo); o botão de zoom troca pra só o rosto */
     ACESSORIOS.forEach(function (it) {
       var tem = !!(pescaSave.acessoriosComprados && pescaSave.acessoriosComprados[it.id]);
       var vestido = custom.acessorios && custom.acessorios[it.slot] === it.id;
       var vendo = shopPreview && shopPreview.grupo === "acessorio" && shopPreview.id === it.id;
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + acessorioThumbSvg(it) + "</span>"
-        + "<div><div class=\"sr-name\">" + it.label + "</div>"
-        + "<div class=\"sr-meta\">" + (vestido ? "Você está <b>vestindo</b> este agora." : tem ? "É seu — guardado, esperando você vestir." : "Veste no slot de " + it.slot + " · " + it.preco + " moedas") + "</div></div>"
-        + (vestido ? "<button class=\"shop-btn sr-buy\" type=\"button\" data-ac-tirar=\"" + it.id + "\">Tirar</button>"
-          : "<button class=\"shop-btn sr-buy" + (vendo ? " sr-ver-on" : "") + "\" type=\"button\" data-ac-ver=\"" + it.id + "\">" + (vendo ? "Vendo" : tem ? "Ver" : "Ver · " + it.preco) + "</button>") + "</div>";
+      html += "<div class=\"shop-row" + (vendo ? " sel" : "") + "\">"
+        + "<button class=\"sr-main\" type=\"button\" data-ac-ver=\"" + it.id + "\"><span class=\"sr-thumb\">" + acessorioThumbSvg(it) + "</span>"
+        + "<span class=\"sr-txt\"><span class=\"sr-name\">" + it.label + "</span>"
+        + "<span class=\"sr-meta\">" + (vestido ? "Você está <b>vestindo</b> este agora." : tem ? "É seu — guardado, esperando você vestir." : "Veste no slot de " + it.slot + " · toque pra provar nos quadrinhos") + "</span></span></button>"
+        + (vestido ? "<button class=\"sr-price txt\" type=\"button\" data-ac-tirar=\"" + it.id + "\">Tirar</button>"
+          : tem ? "<button class=\"sr-price txt\" type=\"button\" data-ac-vestir=\"" + it.id + "\">Vestir</button>"
+          : "<button class=\"sr-price\" type=\"button\" data-ac-comprar=\"" + it.id + "\" aria-label=\"Comprar " + it.label + " por " + it.preco + " moedas\"><span class=\"coin-dot\"></span>" + it.preco + "</button>")
+        + "</div>";
     });
     html += "<p class=\"fish-hint\">Um acessório por parte do corpo: vestir outro do mesmo tipo troca o que estava. Comprado, é seu pra sempre — e todo mundo na vila vê você usando.</p>";
   }
   body.innerHTML = html;
+  if (shopCardEl) {
+    if (shopScrollReset) { shopCardEl.scrollTop = 0; shopScrollReset = false; }
+    else shopCardEl.scrollTop = shopScrollAnt;
+  }
   drawShopThumbs(body);   /* v6.93: as fotinhas reais dos itens e os bonecos da prévia (barbeiro/acessórios) */
   body.querySelectorAll("canvas[data-shopish]").forEach(function (cv) {
     var c2 = cv.getContext("2d");
@@ -42707,9 +42844,29 @@ function renderShop() {
       shopBarbeiroTab = btn.getAttribute("data-barb-tab");
       shopPreview = null;
       shopMsg = null;
+      shopScrollReset = true;
       renderShop();
     });
   });
+  /* v6.93 — O BOTÃO DE ZOOM DOS QUADRINHOS: alterna a vista
+     entre SÓ O ROSTO e o CORPO INTEIRO, nas duas lojas */
+  body.querySelectorAll("[data-prev-zoom]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      initAudio();
+      shopPrevZoom = prevZoomEfetivo() === "rosto" ? "corpo" : "rosto";
+      renderShop();
+    });
+  });
+  /* o nome de um item do barbeiro, pelo grupo e id */
+  function barbLabel(grupo, id) {
+    var lista = grupo === "cabelo" ? hairStylesFor(custom.genero)
+      : grupo === "barba" ? BEARD_STYLES
+      : grupo === "maquiagem" ? MAKEUP_STYLES
+      : grupo === "pintura" ? PAINT_STYLES : null;
+    if (!lista) return grupo === "corCabelo" ? "Cor de cabelo" : grupo === "corBarba" ? "Cor da barba" : id;
+    var achou = lista.filter(function (s) { return s.id === id; })[0];
+    return achou ? achou.label : id;
+  }
   function barbeiroServico(aplicar, preco, msgOk) {
     initAudio();
     if (!barbeiroCobrar(preco)) { barbeiroSemSaldo(preco); renderShop(); return; }
@@ -42725,22 +42882,20 @@ function renderShop() {
       initAudio();
       var partes = (btn.getAttribute("data-barb-ver") || "").split("|");
       if (partes.length !== 3) { renderShop(); return; }
-      var grupo = partes[0], id = partes[1], preco = parseInt(partes[2], 10) || 0;
-      var label = id;
-      if (grupo === "cabelo") { var st = hairStylesFor(custom.genero).filter(function (s) { return s.id === id; })[0]; if (st) label = st.label; }
-      else if (grupo === "barba") { var bs = BEARD_STYLES.filter(function (s) { return s.id === id; })[0]; if (bs) label = bs.label; }
-      else if (grupo === "maquiagem") { var ms = MAKEUP_STYLES.filter(function (s) { return s.id === id; })[0]; if (ms) label = ms.label; }
-      else if (grupo === "pintura") { var ps = PAINT_STYLES.filter(function (s) { return s.id === id; })[0]; if (ps) label = ps.label; }
-      shopPreview = { grupo: grupo, id: id, label: label, preco: preco };
+      shopPreview = { grupo: partes[0], id: partes[1], label: barbLabel(partes[0], partes[1]), preco: parseInt(partes[2], 10) || 0 };
       shopMsg = null;
       talkSound();
       renderShop();
     });
   });
-  body.querySelectorAll("[data-barb-confirm]").forEach(function (btn) {
+  /* v6.93 — A COMPRA DO BARBEIRO É NO PREÇO (especificação do
+     Rafael): tocar no valor do item compra AQUELE item — o
+     serviço cobra, aplica, salva e confirma, como sempre */
+  body.querySelectorAll("[data-barb-comprar]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var p = shopPreview;
-      if (!p) { renderShop(); return; }
+      var partes = (btn.getAttribute("data-barb-comprar") || "").split("|");
+      if (partes.length !== 3) { renderShop(); return; }
+      var p = { grupo: partes[0], id: partes[1], preco: parseInt(partes[2], 10) || 0, label: barbLabel(partes[0], partes[1]) };
       if (p.grupo === "cabelo") {
         if (custom.estilo === p.id) { renderShop(); return; }
         barbeiroServico(function () { custom.estilo = p.id; }, p.preco, "Corte novo no espelho: <b>" + p.label + "</b> — o barbeiro passou a tesoura e o reino já vê o resultado.");
