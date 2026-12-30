@@ -32977,7 +32977,6 @@ function fpSofrerDano(sx, sy, tipoGolpe, dano) {
     if ((dx * v.x + dy * v.y) / d > -0.45) { /* v6.13: o arco do escudo abriu — frente E lados bloqueiam; só o golpe limpo pelas costas passa (na v6.11 o monstro colado no ombro já furava a defesa) */
       fpBloqueioAte = now + 450;   /* v6.73: era fpInvAte — e era ELE que fazia o personagem PISCAR na defesa, igual ao dano. Agora o bloqueio usa o relógio próprio: sem fpInvAte, sem fpFlashAte, sem piscada — só o barulho do escudo */
       shieldBlockSound();   /* v6.73: o CLANG da defesa (ver shieldBlockSound) — é ele que marca o bloqueio agora, não a piscada */
-      if (now - fpBloqueioAvisoT > 2600) { fpBloqueioAvisoT = now; showToast("Bloqueado pelo escudo! 🛡️", 1300); }
       return true;
     }
   }
@@ -33168,12 +33167,12 @@ function fpMonstroMorrer(m, autor) {
 }
 /* v6.19 — A QUEDA DO MONSTRO, SEM RECOMPENSA (ordem do Rafael:
    nada de moedas, troféu ou drop na Floresta Proibida por
-   enquanto). A queda é SÓ o aviso na tela: nenhuma gravação no
-   aparelho, nenhuma moeda — era a escrita síncrona da recompensa
-   (pescaStore a cada bicho morto) parte das travadas do combate */
+   enquanto). Nenhuma gravação no aparelho, nenhuma moeda — era a
+   escrita síncrona da recompensa (pescaStore a cada bicho morto)
+   parte das travadas do combate. Sem texto na tela ao matar:
+   o aviso "se dissipou/caiu" saiu por ordem do Rafael (atrapalhava
+   o combate); fica só o drop do couro, quando houver */
 function fpMonstroQueda(m) {
-  var st = FP_MONSTER_STATS[m.tipo];
-  showToast(m.tipo === "espirito" ? "O espírito se dissipou na mata…" : st.nome + " caiu!", 2000);
   couroDropSurgir(m);   /* v6.73: lobo/javali deixam o COURO no chão onde caíram (drop pessoal de quem matou — esta função só roda uma vez por kill minha, no dono ou na confirmação do dono) */
 }
 function fpGolpeRemoto(u, x, y, dir, arma) {
