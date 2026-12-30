@@ -27,6 +27,69 @@
          já vem vermelha; sobrancelha no tom escuro da própria
          cor, sem preto pesado) e as demais artes de perfil
          seguem parciais como já eram. Norte e sul não mudaram.
+         v6.99 — A BARRINHA DE VIDA ÚTIL NO CORPO/ACESSO
+         RÁPIDO (bug relatado pelo Rafael, 2026-12-30; NÃO
+         publicada: só a amostra): a barrinha de durabilidade
+         das ferramentas (os machados, da v6.87) aparecia nos
+         quadradinhos da MOCHILA, mas NÃO nos do CORPO/acesso
+         rápido — a gaveta rápida da tela (renderArmaDrawer,
+         o espelho da primeira fileira) montava o slot só com
+         o ícone da arma. Agora o slot da gaveta inclui a
+         MESMA ferramentaVidaBarHtml da grade: mesma largura
+         pela vida que resta e as mesmas cores/limiares —
+         VERDE com a vida em 50% ou mais, AMARELA abaixo de
+         50%, VERMELHA abaixo de 15%. No slot quadrado da
+         gaveta (50×50) a barrinha mora no rodapé, absoluta
+         (.arma-slot .pc-vida), sem mexer no tamanho do slot.
+         v6.98 — A POSIÇÃO DO BAÚ E A TELA DO BAÚ SÓ COM
+         QUADRADINHOS (definições do Rafael, 2026-12-30; NÃO
+         publicada: só a amostra):
+         (1) A POSIÇÃO DO BAÚ DENTRO DA CASA: encostado na
+         PAREDE LESTE, BEM ABAIXO do armário — o armário fica
+         no alto (640,108) e o baú desceu pra (758,400),
+         seguindo a mesma parede leste, afastado dele (antes
+         ele ficava no meio do cômodo, ao lado da mesa).
+         (2) A TELA DO BAÚ REFEITA: SÓ OS QUADRADINHOS — a
+         grade de slots do baú (10) FIXA na tela, sem texto,
+         sem saldo e sem painel extra (saíram as fileiras com
+         nome/descrição e os botões por item). No canto
+         direito vai a SETINHA com a palavra MOCHILA escrita
+         junto: clicando, a grade do inventário abre DO LADO
+         da do baú, na mesma tela, os dois à vista ao mesmo
+         tempo. Clicar num quadradinho (de qualquer lado)
+         seleciona; embaixo aparecem MOVER 1 e MOVER TUDO,
+         que movem pro outro lado (inventário → baú e baú →
+         inventário). Mover NÃO fecha a tela: o estado
+         (bauSel/bauInvAberto) sobrevive às re-renderizações
+         e o baú fica fixo aberto até a pessoa sair.
+         v6.97 — A ÁRVORE DA VILA NÃO CORTA E O BAÚ VIRA
+         MISSÃO (pedidos do Rafael, 2026-12-30; NÃO publicada:
+         só a amostra):
+         (1) MACHADO EM ÁRVORE DA VILA: bater com o machado
+         numa árvore DENTRO da vila (as de TREES fora da
+         floresta + as coloridas da Praça da Encruzilhada)
+         NÃO corta, NÃO danifica e NÃO desgasta o machado —
+         sobe um BALÃOZINHO de fala sobre o viajante
+         (arvoreVilaBalao, estado dedicado como o do pulo):
+         "Não pode fazer isso aqui! Cortar árvore, só na
+         floresta." Árvore de floresta segue cortando normal.
+         (2) O BAÚ SÓ DEPOIS DA CASA: sem casa própria, a
+         fileira do baú NEM APARECE no balcão da Marcenaria.
+         Comprada a casa, destrava a MISSÃO "Construa o seu
+         baú" no painel de Missões (texto só com pistas, na
+         regra sem spoiler, guiando ao Marceneiro): comprado
+         o Baú Nível 1 por 1.000 no Marceneiro, a missão se
+         cumpre e o baú aparece dentro da casa, como já era.
+         A compra da casa avisa da missão nova na mensagem.
+         (3) O BAÚ NA DEMOLIÇÃO (regra fechada do Rafael):
+         demolir NÃO devolve os itens do baú pra mochila —
+         a confirmação do DEMOLIR agora avisa pra tirar
+         antes o que quiser. O baú e TUDO que está guardado
+         ficam em STAND BY no save (bauComprado/bauItens
+         intactos, como a demolição já preservava): sem
+         casa, inacessível; comprada outra casa, o baú
+         REAPARECE dentro dela com todos os itens. A fileira
+         da loja mostra o stand by nesse meio-tempo.
          v6.96 — O LAGO IRREGULAR, DEMOLIR A CASA E O BAÚ
          (pedidos do Rafael, 2026-12-30; NÃO publicada: só a
          amostra):
@@ -3451,7 +3514,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.97</title>
+    <title>Joguinho de Emberule — Amostra v6.99</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -3520,6 +3583,44 @@
       .pack-gaveta-slot .pc-ico svg { width: 25px; height: 25px; }
       .pack-gaveta-slot.vazio { background: rgba(0,0,0,.22); border-style: dashed; border-color: rgba(224,170,78,.22); cursor: default; min-height: 54px; border-radius: 11px; }
       .pack-sec-sub { font-size: 11px; color: #cdb287; }
+      /* v6.98 — A TELA DO BAÚ (gosto do Rafael): SÓ OS
+         QUADRADINHOS — a grade do baú fixa na tela e, pela
+         setinha "MOCHILA" do canto direito, a grade do
+         inventário abre DO LADO, na mesma tela; clicar num
+         quadradinho seleciona e os botões de mover aparecem */
+      .bau-wrap { position: relative; padding-top: 42px; }
+      .bau-cols { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+      .bau-lado { flex: 1 1 235px; min-width: 0; }
+      .bau-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+      .bau-slot {
+        position: relative; display: flex; align-items: center; justify-content: center;
+        height: 54px; padding: 3px; color: inherit; font: inherit;
+        background: linear-gradient(180deg, rgba(84, 58, 20, .55), rgba(0, 0, 0, .38));
+        border: 1.5px solid rgba(224, 170, 78, .45); border-radius: 9px;
+        box-shadow: inset 0 1px 0 rgba(255, 233, 173, .18);
+      }
+      button.bau-slot { cursor: pointer; }
+      .bau-slot .pc-ico { display: grid; place-items: center; color: #f5d78a; line-height: 0; }
+      .bau-slot .pc-ico svg { width: 25px; height: 25px; }
+      .bau-slot .pc-qtd {
+        position: absolute; top: -5px; right: -3px; min-width: 20px; padding: 0 5px;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 11px; color: #171008; text-align: center;
+        background: linear-gradient(180deg, #ffe9ad, #d99b35);
+        border: 1px solid #8a5f14; border-radius: 999px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, .45);
+      }
+      .bau-slot.vazio { background: rgba(0,0,0,.22); border-style: dashed; border-color: rgba(224,170,78,.22); }
+      .bau-slot.sel { border-color: #ffe9ad; box-shadow: 0 0 0 2px rgba(255,233,173,.8), inset 0 0 0 1px rgba(255,233,173,.5); }
+      .bau-setinha {
+        position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: 7px;
+        min-height: 34px; padding: 4px 12px; cursor: pointer;
+        font-family: "Cinzel", serif; font-weight: 900; font-size: 13px; letter-spacing: .08em; color: #171008;
+        background: linear-gradient(180deg, #ffe9ad, #d99b35); border: 1px solid #8a5f14; border-radius: 999px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.4);
+      }
+      .bau-setinha .bau-seta { font-size: 15px; line-height: 1; transition: transform .18s ease; }
+      .bau-setinha.aberta .bau-seta { transform: rotate(90deg); }
+      .bau-mover { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
 
       /* v6.11 — ÁREA SEGURA DO TOPO (pedido do Rafael, no iPhone):
          como o jogo agora roda também como APLICATIVO instalado
@@ -4114,6 +4215,21 @@
       .arma-slot.eq { border-color: #34d399; color: #a7f3d0; box-shadow: 0 0 0 1px rgba(52,211,153,.6); }
       .arma-slot.mochila { border-color: rgba(245,215,138,.85); background: rgba(60,42,8,.55); }
       .arma-slot:active { transform: scale(.93); }
+      /* v6.99 — A BARRINHA DE VIDA ÚTIL NA GAVETA RÁPIDA (o
+         CORPO/acesso rápido da tela — correção do Rafael: a
+         barrinha aparecia na mochila, mas não aqui): o slot é
+         quadrado e fixo (50×50), então a barrinha mora no
+         rodapé dele, absoluta; o miolo e as cores são as
+         MESMAS classes da grade (.pc-vida ok/baixa/critica,
+         verde ≥50%, amarela <50%, vermelha <15%) */
+      .arma-slot .pc-vida {
+        position: absolute; left: 5px; right: 5px; bottom: 4px; height: 5px;
+        background: rgba(0,0,0,.6); border: 1px solid rgba(0,0,0,.65); border-radius: 999px; overflow: hidden;
+      }
+      .arma-slot .pc-vida i { display: block; height: 100%; border-radius: 999px; }
+      .arma-slot .pc-vida.ok i { background: linear-gradient(180deg, #4ade80, #1f9d55); }
+      .arma-slot .pc-vida.baixa i { background: linear-gradient(180deg, #fcd34d, #d9a514); }
+      .arma-slot .pc-vida.critica i { background: linear-gradient(180deg, #f87171, #c62f36); }
       @media (prefers-reduced-motion: reduce) {
         .arma-drawer, .arma-drawer-handle svg { transition: none; }
       }
@@ -6474,7 +6590,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.97</span></div>
+        <div><span class="ver-badge">v6.99</span></div>
       </div>
     </div>
 
@@ -7141,7 +7257,7 @@
           <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa, o <b>Adri</b> faz outro na <b>forja</b> por <b>350 moedas</b>. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>nevoeiro</b> baixo e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata valem os seus <b>corações de vida</b> (3, mais os que os corações especiais te derem): monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>meio coração</b> — os corações do topo mostram as frações que restam — (com um piscar de proteção logo depois). E quem veste o <b>manto</b> da Regina (equipado no peitoral, na guia de Armadura) toma só <b>metade</b> de todo esse dano: monstrinho tira <b>1/4</b>, boss tira <b>meio</b> — a <b>capa</b>, peça separada que equipa no slot da capa, é só enfeite e não defende nada, e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a arma de verdade contra os monstros; o <b>machado</b> também fere, mas com <b>metade do dano</b> — ele é ferramenta primeiro, defesa improvisada depois. Sem nenhum dos dois, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. O <b>lobo sombrio</b> morto deixa um <b>Couro de Lobo</b> no chão, e o <b>javali sombrio</b>, um <b>Couro de Javali</b>: encoste pra coletar — eles vão pra mochila. Se os corações zerarem, você cai e <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe — sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta 10 minutos depois — e dizem que o coração dele, todo cheio, fica pra quem lutou… uma vez só pra cada um. Cuidado com os golpes dele — a garra e o pisão tiram <b>um coração inteiro</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. A vida dos monstros e do Guardião é <b>uma só pra todos</b> e só se restaura <b>por completo</b> quando <b>não resta ninguém</b> do lado de lá da ponte: se um morador cai mas <b>outro segue na mata</b>, a vida continua <b>esgotada</b> — e quem voltar encontra o monstro <b>do jeito que o companheiro deixou</b>. Do outro lado da ponte, um <b>cercado arredondado de estacas pontudas com limo</b> fecha a beira do abismo, e no <b>trecho reto da frente</b> dele, bem <b>em cima da trilha</b>, fica um <b>portãozinho de cordas</b> — a única entrada pra clareira do Guardião, com <b>tochinhas acesas na paliçada</b> iluminando a frente do cercado à noite. E a cerca protege de verdade: com o portão fechado, <b>nenhum golpe atravessa a paliçada</b> — o Guardião não alcança quem está do lado de cá, e espadada sua também não acerta ele do lado de lá. Ele só abre com <b>dois moradores</b>, um junto a cada <b>alavanca</b>: empurrada <b>sem ninguém na outra</b>, ela <b>volta sozinha</b> à posição original; com os dois posicionados, ela <b>fica pra trás</b> aguardando — e, quando a segunda é empurrada, o portão <b>levanta pelas cordas</b> e a passagem fica livre.</span>
-          <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino. E dá pra <b>demolir</b>: na plaquinha da sua casa, a opção <b>DEMOLIR</b> pede confirmação — demolida, o lote fica <b>livre</b>, <b>sem reembolso</b>, e você volta a <b>nascer no hotel</b>. No balcão da <b>Marcenaria</b>, o Marceneiro vende o <b>Baú Nível 1</b> por <b>1.000 moedas</b>: ele aparece <b>dentro da sua casa</b> com <b>10 espaços</b> pra guardar itens — e o conteúdo <b>fica salvo</b> junto do seu progresso.</span>
+          <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino. E dá pra <b>demolir</b>: na plaquinha da sua casa, a opção <b>DEMOLIR</b> pede confirmação — demolida, o lote fica <b>livre</b>, <b>sem reembolso</b>, e você volta a <b>nascer no hotel</b>. E o <b>baú</b> só existe <b>depois da casa</b>: comprada a sua, a missão <b>“Construa o seu baú”</b> aparece no painel de <b>Missões</b> e guia você até o <b>Marceneiro</b>, que vende o <b>Baú Nível 1</b> por <b>1.000 moedas</b> no balcão da <b>Marcenaria</b> — antes de ter casa, ele nem aparece pra comprar. Comprado, ele aparece <b>dentro da sua casa</b> com <b>10 espaços</b> pra guardar itens, e o conteúdo <b>fica salvo</b> junto do seu progresso. Se um dia você <b>demolir</b> a casa, o que está guardado no baú <b>não volta</b> pra mochila: tire antes o que quiser levar. O baú fica <b>em espera, salvo com tudo dentro</b>, inacessível enquanto você não tiver casa — e <b>reaparece com todos os itens intactos</b> dentro da próxima casa que você comprar.</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Ou abra <b>Mensagens prontas</b> e toque numa frase pra enviar direto, sem digitar. E durante a <b>pesca</b>, esse mesmo botão vira um botão <b>branco de falar</b> na coluna da direita, abaixo do botão da mochilinha, bem longe da caixa de texto do chat (que abre na metade de cima da tela e nunca fica tampada pelo botão) — a função é a mesma. Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia; de manhã, todos voltam pros seus lugares</span>
         </div>
@@ -10655,6 +10771,22 @@ function questsAtivas() {
       status: "Em andamento",
       desc: "Você já tem modelo de casa <b>liberado pelo Carpinteiro</b>: vá ao bairro a <b>leste do lago</b>, ache um lote <b>vazio</b> e compre a sua casa na <b>plaquinha</b> dele — os modelos liberados compram na hora; os outros mostram a missão que os libera.",
       reqs: []
+    });
+  }
+  /* v6.97 — A MISSÃO DO BAÚ (regra do Rafael): nasce na hora
+     em que a pessoa compra a casa e some quando o baú é
+     comprado no Marceneiro. Antes de ter casa, o baú não
+     existe: nem missão, nem fileira na loja. O texto dá SÓ
+     PISTAS, na regra sem spoiler do reino — guiando até o
+     Marceneiro, como o Rafael pediu */
+  if (minhaCasaLote() && !pescaSave.bauComprado) {
+    lista.push({
+      nome: "Construa o seu baú",
+      status: "Em andamento",
+      desc: "Casa nova pede um canto seguro pras suas coisas — e corre pela vila que <b>quem trabalha a madeira</b> entende de baú como ninguém: é no <b>balcão da Marcenaria</b> que o <b>Marceneiro</b> resolve isso, por <b>1.000 moedas</b>. <b>Recompensa:</b> o <b>Baú Nível 1</b> aparece <b>dentro da sua casa</b>, com <b>10 espaços</b> pra guardar itens — e o que ficar guardado <b>fica salvo</b> junto do seu progresso.",
+      reqs: [
+        { ico: (typeof BAU_SVG !== "undefined" ? BAU_SVG : ""), nome: "Baú Nível 1 (construído)", tem: 0, precisa: 1 }
+      ]
     });
   }
   if (typeof kimReceita === "function" && typeof fishSpeciesById === "function") {
@@ -21008,14 +21140,18 @@ function enterInterior(place) {
     : null;
   /* v6.96 — O BAÚ COMPRADO APARECE DENTRO DA CASA (especificação
      do Rafael): quem comprou o Baú Nível 1 no Marceneiro tem o
-     baú dele aqui dentro, ao lado da mesa — o item é injetado
-     na entrada (e some se a posse sumir, ex.: reset do MOD),
-     no mesmo molde das tochinhas de parede acima */
+     baú dele aqui dentro — o item é injetado na entrada (e some
+     se a posse sumir, ex.: reset do MOD), no mesmo molde das
+     tochinhas de parede acima.
+     v6.98 — A POSIÇÃO DO BAÚ (definição do Rafael): encostado
+     na PAREDE LESTE da casa, BEM ABAIXO do armário (o armário
+     fica no alto da parede, em 640,108; o baú fica em
+     758,400, seguindo a mesma parede leste, afastado dele) */
   if (place.minhaCasa) {
     var biB = -1;
     for (var bq2 = 0; bq2 < def.items.length; bq2++) if (def.items[bq2].bauCasa) { biB = bq2; break; }
     var temBau = !!(typeof pescaSave !== "undefined" && pescaSave && pescaSave.bauComprado);
-    if (temBau && biB < 0) def.items.push(I("chest", 498, 322, 52, 36, { label: "Meu baú", acao: "baucasa", btn: "ABRIR", prompt: "Abrir o <b>meu baú</b> — guardar e retirar itens", bauCasa: 1 }));
+    if (temBau && biB < 0) def.items.push(I("chest", 758, 400, 52, 36, { label: "Meu baú", acao: "baucasa", btn: "ABRIR", prompt: "Abrir o <b>meu baú</b> — guardar e retirar itens", bauCasa: 1 }));   /* v6.98: o baú mora encostado na PAREDE LESTE (x 758–810, a face interna da parede é x≈810), BEM ABAIXO do armário (que fica no alto, em 640,108) — mesma parede, longe dele */
     else if (!temBau && biB >= 0) def.items.splice(biB, 1);
   }
   syncExtMusic(); /* entrou num interior: pausa o tema externo, fica a música de dentro */
@@ -22811,7 +22947,7 @@ function renderArmaDrawer() {
     if (!key || !packItemNaMochila(key)) { html += '<span class="arma-slot vazio"></span>'; return; }
     if (WEAPON_INFO[key]) {
       var eq = (handL === key || handR === key);
-      html += '<button type="button" class="arma-slot' + (eq ? ' eq' : '') + '" data-arma-rapida="' + key + '" aria-label="' + WEAPON_INFO[key].nome + (eq ? ' (equipada — tocar pra guardar)' : ' — tocar pra equipar') + '">' + WEAPON_INFO[key].svg + '</button>';
+      html += '<button type="button" class="arma-slot' + (eq ? ' eq' : '') + '" data-arma-rapida="' + key + '" aria-label="' + WEAPON_INFO[key].nome + (eq ? ' (equipada — tocar pra guardar)' : ' — tocar pra equipar') + '">' + WEAPON_INFO[key].svg + ferramentaVidaBarHtml(key) + '</button>';   /* v6.99: a barrinha de vida útil TAMBÉM no acesso rápido (o espelho do CORPO) — a MESMA ferramentaVidaBarHtml da grade da mochila, então cor e limiares (verde ≥50%, amarela <50%, vermelha <15%) são idênticos nos dois lugares */
     } else {
       var vis = packItemVisual(key);
       html += '<button type="button" class="arma-slot" data-item-rapido="' + key + '" aria-label="' + vis.nome + ' — tocar pra ver o que é">' + vis.ico + '</button>';
@@ -24512,6 +24648,7 @@ var chatUltimoEnvio = 0;    /* trava local de envio (~1,2s, igual ao servidor) *
 var chatAberto = false;
 var meuBalao = null;        /* {texto, ate} — balão de fala do jogador local */
 var puloBalao = null;       /* v5.74: {texto, ate} — balãozinho de comemoração do MEU pulo da cachoeira; estado DEDICADO (não é o balão do chat: um não apaga/substitui o outro) */
+var arvoreVilaBalao = null; /* v6.97: {texto, ate} — balãozinho do "cortar árvore, só na floresta" ao bater de machado numa árvore da vila; estado DEDICADO, no mesmo molde do puloBalao */
 var chatBtnEl = document.getElementById("chatBtn");
 var chatPanelEl = document.getElementById("chatPanel");
 var chatListEl = document.getElementById("chatList");
@@ -33261,6 +33398,29 @@ function machadoDesgastar() {
       ? "Ele aguentou as 100 batidas. O Adri faz outro na Forja, por 350 moedas."
       : "Ele aguentou as 100 batidas e se acabou."), 4400);
 }
+/* v6.97 — A ÁRVORE DA VILA NÃO CORTA (pedido do Rafael): a
+   machadada que acerta uma árvore FORA da floresta — as de
+   TREES que não entram pras cortáveis (o filtro é o MESMO de
+   arvoresCortaveis) e as coloridas da Praça da Encruzilhada —
+   é BLOQUEADA: não danifica a árvore, não conta golpe, não
+   desgasta o machado. Só sobe o BALÃOZINHO de fala sobre o
+   viajante avisando que isso aqui não pode — cortar árvore,
+   só na floresta */
+function arvoreVilaGolpeChecar() {
+  var i, a;
+  for (i = 0; i < TREES.length; i++) {
+    a = TREES[i];
+    if (a[1] >= 3320 && a[0] <= 1290) continue;   /* essa é da floresta: cortável, resolvida na função principal */
+    if (fpArcoOk(player.x, player.y, player.dir, a[0], a[1], 62)) { arvoreVilaAvisar(); return; }
+  }
+  for (i = 0; i < PRACA_ARVORES.length; i++) {
+    a = PRACA_ARVORES[i];
+    if (fpArcoOk(player.x, player.y, player.dir, a.x, a.y, 62)) { arvoreVilaAvisar(); return; }
+  }
+}
+function arvoreVilaAvisar() {
+  arvoreVilaBalao = { texto: "Não pode fazer isso aqui! Cortar árvore, só na floresta.", ate: performance.now() + 3200 };
+}
 function arvoreGolpeChecar() {
   if (!machadoEquipado() || interiorOpen) return; /* v6.74: comum ou reforçado cortam */
   var lista = arvoresCortaveis(), melhor = null, melhorD = 1e9;
@@ -33271,7 +33431,7 @@ function arvoreGolpeChecar() {
     var d = dist(player.x, player.y, a.x, a.y);
     if (d < melhorD) { melhorD = d; melhor = a; }
   }
-  if (!melhor) return;
+  if (!melhor) { arvoreVilaGolpeChecar(); return; }   /* v6.97: nenhuma cortável no arco — se a machadada acertou uma árvore da vila, sobe o balãozinho do "só na floresta" */
   /* v6.86 — A REGRA DO COQUEIRO: com o machado COMUM a batida nem
      arranha o tronco dele — não conta golpe, não desgasta o
      machado — e o aviso diz que precisa de um machado mais
@@ -40198,6 +40358,12 @@ function draw(now) {
     drawSpeechBubble(ctx, player.x - cam.x, player.y - cam.y - (player.fallArc || 0) - 40, puloBalao.texto);
   }
 
+  /* v6.97: o balãozinho do corte proibido na vila — sobe sobre
+     o viajante quando a machadada acerta uma árvore da vila */
+  if (arvoreVilaBalao && performance.now() < arvoreVilaBalao.ate) {
+    drawSpeechBubble(ctx, player.x - cam.x, player.y - cam.y - 40, arvoreVilaBalao.texto);
+  }
+
   /* v5.61: o balãozinho do soldado da portaria enquanto ele fala
      (a conversa da portaria da Floresta e o aviso dos bloqueados) */
   if (portariaBalao && performance.now() < portariaBalao.ate) {
@@ -42367,7 +42533,7 @@ function comprarCasaLote(modeloId) {
     shopMsg = { txt: "🏠 <b>Casa mudada!</b> A <b>" + m.nome + "</b> nasceu no <b>Lote " + L.n + "</b> por " + m.preco + " moedas — e o <b>Lote " + (loteAntigo ? loteAntigo.n : "?") + "</b> foi <b>liberado</b>: a casa antiga saiu de lá e o lote está vazio pra outro morador. É no lote novo que você nasce ao entrar no reino." };
     showBanner("Casa mudada de lote!", "Lote " + L.n + " · " + m.curto, 3400);
   } else {
-    shopMsg = { txt: "🏠 <b>A casa é sua!</b> A <b>" + m.nome + "</b> nasceu no <b>Lote " + L.n + "</b> por " + m.preco + " moedas — todo mundo na vila já vê ela de pé, com a plaquinha do seu nome na frente. A porta dela é a sua entrada, e é lá dentro que você nasce ao entrar no reino." };
+    shopMsg = { txt: "🏠 <b>A casa é sua!</b> A <b>" + m.nome + "</b> nasceu no <b>Lote " + L.n + "</b> por " + m.preco + " moedas — todo mundo na vila já vê ela de pé, com a plaquinha do seu nome na frente. A porta dela é a sua entrada, e é lá dentro que você nasce ao entrar no reino." + (pescaSave.bauComprado ? "" : " E destravou uma missão nova no painel de <b>Missões</b>: <b>Construa o seu baú</b>.") };   /* v6.97: a compra da casa destrava a missão do baú — o aviso vai na própria mensagem da compra */
     showBanner("Casa construída!", "Lote " + L.n + " · " + m.curto, 3400);
   }
   renderShop();
@@ -42394,6 +42560,8 @@ function demolirCasaAbrir() {
   demolirPendente = loteId;
   var L = lotePorId(loteId), oc = casaOcupante(loteId);
   document.getElementById("demolirCasaTexto").innerHTML = "Demolir a sua casa, a <b>" + (oc ? casaModelo(oc.modelo).nome : "casa") + "</b> do <b>Lote " + (L ? L.n : "?") + "</b>? A casa some, o lote fica <b>livre</b> pra outro morador e você volta a <b>nascer no hotel</b>. Isso <b>não tem volta</b> e <b>não devolve moedas</b>.";
+  /* v6.97: quem tem baú ouve o aviso do STAND BY na confirmação — os itens guardados NÃO voltam pra mochila na demolição; o baú fica salvo, em espera, e reaparece na próxima casa */
+  if (typeof pescaSave !== "undefined" && pescaSave && pescaSave.bauComprado) document.getElementById("demolirCasaTexto").innerHTML += " E o <b>baú</b>: o que está guardado nele <b>não volta</b> pra sua mochila — tire antes o que quiser levar. O baú fica <b>em espera, salvo com tudo dentro</b>, e reaparece na próxima casa que você comprar.";
   document.getElementById("demolirCasaPopup").classList.add("show");
   talkSound();
 }
@@ -42486,8 +42654,29 @@ function comprarBau() {
   pescaSave.bauItens = bauSanitiza(pescaSave.bauItens);
   pescaStore();
   if (typeof coinSound === "function") coinSound();
-  shopMsg = { txt: "🗝️ <b>O baú é seu!</b> O <b>Baú Nível 1</b> (" + BAU_ESPACOS + " espaços) já está <b>dentro da sua casa</b>, ao lado da mesa — encoste nele e aperte ABRIR pra guardar e retirar os seus itens. O que ficar dentro dele <b>fica salvo</b> junto do seu progresso." };
+  shopMsg = { txt: "🗝️ <b>O baú é seu!</b> O <b>Baú Nível 1</b> (" + BAU_ESPACOS + " espaços) já está <b>dentro da sua casa</b>, encostado na <b>parede leste</b>, abaixo do armário — encoste nele e aperte ABRIR pra guardar e retirar os seus itens. O que ficar dentro dele <b>fica salvo</b> junto do seu progresso." };
   showBanner("Baú Nível 1 comprado!", "Ele já está dentro da sua casa", 3400);
+  renderShop();
+}
+/* v6.98 — O ESTADO DA TELA DO BAÚ: a seleção atual (de qual
+   lado e qual quadradinho) e se a grade da MOCHILA está aberta
+   ao lado da do baú — os dois sobrevivem às re-renderizações
+   da loja, então a tela do baú fica FIXA aberta enquanto a
+   pessoa move os itens de um lado pro outro */
+var bauSel = null;        /* {lado:"bau", idx} | {lado:"inv", key} */
+var bauInvAberto = false;
+function bauMover(tudo) {
+  if (!bauSel || !pescaSave || !pescaSave.bauComprado) return;
+  if (bauSel.lado === "inv") bauDepositar(bauSel.key, !!tudo);
+  else bauRetirar(bauSel.idx, !!tudo);
+  shopMsg = null;   /* v6.98: a tela do baú é SÓ os quadradinhos — nada de mensagem de texto por cima */
+  bauSel = null;
+  renderShop();
+}
+function bauSelecionar(lado, ref) {
+  if (bauSel && bauSel.lado === lado && (lado === "bau" ? bauSel.idx === ref : bauSel.key === ref)) bauSel = null;   /* tocar de novo no mesmo quadradinho desmarca */
+  else bauSel = lado === "bau" ? { lado: "bau", idx: ref } : { lado: "inv", key: ref };
+  shopMsg = null;
   renderShop();
 }
 function bauDepositar(key, tudo) {
@@ -42918,44 +43107,63 @@ function renderShop() {
     /* v6.96 — O BAÚ NÍVEL 1 (especificação do Rafael): 1.000
        moedas, 10 espaços, aparece dentro da casa de quem
        comprou e o conteúdo salva junto do save */
+    /* v6.97 — O BAÚ SÓ EXISTE DEPOIS DA CASA (regra do
+       Rafael): sem casa própria, a fileira do baú NEM APARECE
+       aqui — ele entra como a missão "Construa o seu baú" no
+       painel de Missões, destravada na compra da casa. Com o
+       baú comprado e a casa DEMOLIDA, a fileira mostra o
+       STAND BY: o baú e tudo que está guardado nele seguem
+       salvos no save, esperando a próxima casa */
     if (pescaSave.bauComprado) {
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\"><b>Já é seu</b> — ele está dentro da sua casa, com <b>10 espaços</b> pra guardar itens. O conteúdo fica salvo junto do seu progresso.</div></div><span class=\"sell-check\">Comprado</span></div>";
-    } else {
-      var bauSemCasa = !minhaCasaLote();
+      if (minhaCasaLote()) {
+        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\"><b>Já é seu</b> — ele está dentro da sua casa, com <b>10 espaços</b> pra guardar itens. O conteúdo fica salvo junto do seu progresso.</div></div><span class=\"sell-check\">Comprado</span></div>";
+      } else {
+        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\"><b>Em espera</b> — você está sem casa, mas o baú e <b>tudo que estava guardado nele</b> continuam <b>salvos</b>: ele reaparece dentro da próxima casa que você comprar, com os itens <b>intactos</b>.</div></div><span class=\"sell-check\">Em espera</span></div>";
+      }
+    } else if (minhaCasaLote()) {
       var bauFalta = Math.max(0, BAU_PRECO - (pescaSave.moedas || 0));
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\"><b>10 espaços</b> pra guardar itens <b>dentro da sua casa</b> — comprando, ele aparece lá dentro, e o conteúdo fica <b>salvo</b> junto do seu progresso." + (bauSemCasa ? " <b>Você ainda não tem casa</b>: o baú mora dentro dela — compre a sua num lote do bairro a leste do lago primeiro." : (bauFalta > 0 ? " Faltam <b>" + bauFalta + "</b> moedas." : "")) + "</div></div>"
-        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-bau-comprar=\"1\"" + ((bauSemCasa || bauFalta > 0) ? " disabled" : "") + ">Comprar · " + BAU_PRECO + "</button></div>";
+      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\">Da missão <b>Construa o seu baú</b>: <b>10 espaços</b> pra guardar itens <b>dentro da sua casa</b> — comprando, ele aparece lá dentro, e o conteúdo fica <b>salvo</b> junto do seu progresso." + (bauFalta > 0 ? " Faltam <b>" + bauFalta + "</b> moedas." : "") + "</div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-bau-comprar=\"1\"" + (bauFalta > 0 ? " disabled" : "") + ">Comprar · " + BAU_PRECO + "</button></div>";
     }
     html += "<p class=\"fish-hint\">Missão dos troncos — vendidos ao Marceneiro: <b>freixo " + Math.min(pescaSave.vendFreixo || 0, 100) + "/100</b> · <b>pinheiro " + Math.min(pescaSave.vendPinheiro || 0, 5) + "/5</b>" + (pescaSave.troncosMissaoFeita ? " · <b>cumpida! Recompensa entregue: o Machado Reforçado (200 batidas) — e ele agora está à venda na Forja por 600 moedas.</b>" : " · <b>Recompensa: um Machado Reforçado de presente (200 batidas, o dobro do comum).</b>") + "</p>"; /* v6.74 */
   } else if (shopKind === "baucasa") {
-    /* v6.96 — O PAINEL DO BAÚ DA CASA: os 10 espaços dele e,
-       embaixo, o que está na mochila e dá pra guardar */
+    /* v6.98 — A TELA DO BAÚ REFEITA (gosto do Rafael): SÓ OS
+       QUADRADINHOS — a grade do baú FIXA na tela, sem texto,
+       sem saldo, sem painel extra. No canto direito, a
+       SETINHA com a palavra MOCHILA: clicando, a grade do
+       inventário abre DO LADO, na mesma tela, os dois à vista
+       ao mesmo tempo. Clicar num quadradinho seleciona; os
+       botões MOVER 1 / MOVER TUDO aparecem embaixo e movem
+       pro outro lado (baú ↔ mochila) — e a tela NÃO fecha:
+       fica fixa aberta pra continuar movendo */
     title.textContent = "Meu Baú — Nível 1";
-    html += shopSaldoHtml("");
-    var slotsB = bauSlots(), usadosB = 0, iB;
-    for (iB = 0; iB < slotsB.length; iB++) if (slotsB[iB]) usadosB++;
-    html += "<p class=\"fish-hint\">O seu baú, dentro da sua casa: <b>" + usadosB + "/" + BAU_ESPACOS + " espaços</b> ocupados. O que ficar guardado aqui <b>fica salvo</b> junto do seu progresso — sai e volta, continua no baú.</p>";
+    shopMsg = null;
+    var slotsB = bauSlots(), iB;
+    html += "<div class=\"bau-wrap\">"
+      + "<button class=\"bau-setinha" + (bauInvAberto ? " aberta" : "") + "\" type=\"button\" data-bau-mochila=\"1\">MOCHILA <span class=\"bau-seta\">▸</span></button>"
+      + "<div class=\"bau-cols\"><div class=\"bau-lado\"><div class=\"bau-grid\">";
     for (iB = 0; iB < slotsB.length; iB++) {
       var sB = slotsB[iB];
-      if (!sB) { html += "<div class=\"shop-row\"><span class=\"sr-thumb\"></span><div><div class=\"sr-name\">Espaço " + (iB + 1) + "</div><div class=\"sr-meta\">Vazio</div></div></div>"; continue; }
+      if (!sB) { html += "<div class=\"bau-slot vazio\"></div>"; continue; }
       var vB = bauItemVisual(sB.k);
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + vB.ico + "<span class=\"sr-qtd\">×" + sB.q + "</span></span><div><div class=\"sr-name\">" + vB.nome + "</div><div class=\"sr-meta\">Guardado no baú: <b>" + sB.q + "</b></div></div>"
-        + "<span class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-bau-ret=\"" + iB + "\">Retirar 1</button>"
-        + (sB.q > 1 ? "<button class=\"shop-btn\" type=\"button\" data-bau-ret-tudo=\"" + iB + "\">Retirar tudo</button>" : "") + "</span></div>";
+      html += "<button class=\"bau-slot" + (bauSel && bauSel.lado === "bau" && bauSel.idx === iB ? " sel" : "") + "\" type=\"button\" data-bau-slot=\"" + iB + "\" aria-label=\"" + vB.nome + "\"><span class=\"pc-ico\">" + vB.ico + "</span><span class=\"pc-qtd\">×" + sB.q + "</span></button>";
     }
-    html += "<p class=\"fish-hint\"><b>Guardar da mochila:</b></p>";
-    var algumB = false;
-    ["sword", "axe", "axeR"].concat(Object.keys(BAU_CAMPOS)).forEach(function (kB) {
-      var qB = bauQtd(kB);
-      if (qB <= 0) return;
-      algumB = true;
-      var vB2 = bauItemVisual(kB);
-      var cheioB = usadosB >= BAU_ESPACOS && !slotsB.some(function (s) { return s && s.k === kB; });
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + vB2.ico + "<span class=\"sr-qtd\">×" + qB + "</span></span><div><div class=\"sr-name\">" + vB2.nome + "</div><div class=\"sr-meta\">Na mochila: <b>" + qB + "</b>" + (cheioB ? " · o baú está cheio" : "") + "</div></div>"
-        + "<span class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-bau-dep=\"" + kB + "\"" + (cheioB ? " disabled" : "") + ">Guardar 1</button>"
-        + (qB > 1 ? "<button class=\"shop-btn\" type=\"button\" data-bau-dep-tudo=\"" + kB + "\"" + (cheioB ? " disabled" : "") + ">Guardar tudo</button>" : "") + "</span></div>";
-    });
-    if (!algumB) html += "<p class=\"fish-empty\">Nada guardável na mochila agora: troncos, tábuas, plantas, couros, poções, flechas, madeira e as armas contáveis (espadas e machados) são o que o baú aceita.</p>";
+    html += "</div></div>";
+    if (bauInvAberto) {
+      html += "<div class=\"bau-lado\"><div class=\"bau-grid\">";
+      var invKeys = ["sword", "axe", "axeR"].concat(Object.keys(BAU_CAMPOS)).filter(function (kB) { return bauQtd(kB) > 0; });
+      invKeys.forEach(function (kB) {
+        var vB2 = bauItemVisual(kB);
+        html += "<button class=\"bau-slot" + (bauSel && bauSel.lado === "inv" && bauSel.key === kB ? " sel" : "") + "\" type=\"button\" data-inv-slot=\"" + kB + "\" aria-label=\"" + vB2.nome + "\"><span class=\"pc-ico\">" + vB2.ico + "</span><span class=\"pc-qtd\">×" + bauQtd(kB) + "</span></button>";
+      });
+      for (iB = invKeys.length; iB < 15; iB++) html += "<div class=\"bau-slot vazio\"></div>";
+      html += "</div></div>";
+    }
+    html += "</div>";
+    if (bauSel) {
+      html += "<div class=\"bau-mover\"><button class=\"shop-btn\" type=\"button\" data-bau-mover=\"1\">Mover 1</button><button class=\"shop-btn\" type=\"button\" data-bau-mover=\"tudo\">Mover tudo</button></div>";
+    }
+    html += "</div>";
   } else if (shopKind === "lote") {
     /* v6.86 — A PLAQUINHA DO LOTE: é aqui que a casa se escolhe
        e se compra — a FOTO de cada modelo com o PREÇO */
@@ -43241,6 +43449,18 @@ function renderShop() {
   body.querySelectorAll("[data-bau-ret-tudo]").forEach(function (btn) {
     btn.addEventListener("click", function () { initAudio(); bauRetirar(parseInt(btn.getAttribute("data-bau-ret-tudo"), 10), true); });
   });   /* v6.96: guardar/retirar itens no painel do baú da casa */
+  body.querySelectorAll("[data-bau-mochila]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauInvAberto = !bauInvAberto; shopMsg = null; renderShop(); });
+  });
+  body.querySelectorAll("[data-bau-slot]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauSelecionar("bau", parseInt(btn.getAttribute("data-bau-slot"), 10)); });
+  });
+  body.querySelectorAll("[data-inv-slot]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauSelecionar("inv", btn.getAttribute("data-inv-slot")); });
+  });
+  body.querySelectorAll("[data-bau-mover]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauMover(btn.getAttribute("data-bau-mover") === "tudo"); });
+  });   /* v6.98: a setinha MOCHILA, a seleção dos quadradinhos e o mover 1/tudo da tela do baú */
   body.querySelectorAll("[data-casa-entregar]").forEach(function (btn) {
     btn.addEventListener("click", function () { initAudio(); entregarCasaMissao(); });
   });
