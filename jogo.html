@@ -16225,8 +16225,12 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
       /* v3.9.1: CURTINHO de perfil refeito — a linha do cabelo ganha a
          ENTRADA na têmpora (recorte de pele no alto da testa, sem cara
          de touca) e a costeleta curta desce na frente da orelha,
-         acompanhando o rosto */
-      c.fillStyle = faceCor; c.beginPath(); c.arc(x + sgn * 5.6, hy - 4.6, 3.1, 0, 7); c.fill();
+         acompanhando o rosto
+         v6.101: a entrada ficou MAIOR e mais pra frente (r3,4 em
+         x+sgn*5,2, hy−4,2), achatando de vez a frente da linha do
+         cabelo — junto da saída do curtinho do brilho grande (logo
+         abaixo), some o caroço que ainda aparecia na testa de lado */
+      c.fillStyle = faceCor; c.beginPath(); c.arc(x + sgn * 5.2, hy - 4.2, 3.4, 0, 7); c.fill();
       c.fillStyle = hair; c.fillRect(x + (sgn > 0 ? 0.9 : -2.9), hy - 0.6, 2, 3.8);
     } else if (style === "moicano") {
       /* v3.9.1: MOICANO de perfil refeito — o lado da cabeça é RASPADO
@@ -16284,9 +16288,13 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
       c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 8);
       c.fillRect(x - sgn * 8.6, hy - 12.2, 15.4, 4.4);
     } else if (style === "afro" || style === "afroF") {
-      /* v6.91: afro de perfil — a nuvem cobre a cabeça inteira */
+      /* v6.91: afro de perfil — a nuvem cobre a cabeça inteira
+         v6.101: a nuvem NÃO tampa mais a cara de lado — o volume fica
+         pra cima e pra trás e o ROSTO é recortado numa elipse maior
+         (antes era um círculinho de r5,4 que a nuvem engolia: sobrava
+         cabelo pendurado na frente da testa e do queixo) */
       c.fillStyle = hair; c.beginPath(); c.arc(x - sgn * 1, hy - 3, style === "afro" ? 12.2 : 11.2, 0, 7); c.fill();
-      c.fillStyle = faceCor; c.beginPath(); c.arc(x + sgn * 3.4, hy + 0.8, 5.4, 0, 7); c.fill();
+      c.fillStyle = faceCor; c.beginPath(); c.ellipse(x + sgn * 3.6, hy + 1, 6.6, 7, 0, 0, 7); c.fill();
       c.fillStyle = "#241708"; c.fillRect(x + sgn * 5.2, hy - 0.6, 2, 2.6);
       c.fillStyle = faceCor; c.fillRect(x + sgn * 7.9, hy + 1.7, 1.7, 2.2);
       c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 4.4, hy - 9.4, 3.2, 0, 7); c.fill();
@@ -16340,7 +16348,16 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
     /* v3.9.1: o brilho de cabelo NÃO entra no moicano — o lado da
        cabeça dele é raspado, brilho ali viraria uma mancha de cabelo.
        v6.91: nem na COROA — o topo dela é pele calva, pelo mesmo motivo */
-    if (style !== "moicano" && style !== "coroa") { c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 1, hy - 5.6, 4.2, 0, 7); c.fill(); }
+    /* v6.101: o CURTINHO e o AFRO saem desse brilho grande — o círculo
+       de brilho (r4,2 em x−sgn*1, hy−5,6) cruzava a linha do cabelo e
+       repintava cabelo claro sobre os recortes de pele da testa: era
+       ESSE o caroço que ainda aparecia na testa do curtinho de lado,
+       e no afro ele tampava a testa de novo por cima do recorte do
+       rosto. O curtinho ganha um brilhozinho recuado no alto de trás,
+       bem dentro da massa de cabelo; o afro já tem o brilho dele no
+       topo de trás, desenhado na branch */
+    if (style === "bemcurto") { c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 2.8, hy - 6.2, 2, 0, 7); c.fill(); }
+    else if (style !== "moicano" && style !== "coroa" && style !== "afro" && style !== "afroF") { c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 1, hy - 5.6, 4.2, 0, 7); c.fill(); }
     if (style === "franja") { c.fillStyle = hair; c.fillRect(x + sgn * 0.5, hy - 8.6, sgn * 7.5, 3); }
     return;
   }
@@ -16505,13 +16522,23 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
     c.fillStyle = light; c.fillRect(x - 8.4, hy - 13, 16.8, 2);
   } else if (style === "afro" || style === "afroF") {
     /* v6.91: AFRO — a nuvem redonda e cheia em volta da cabeça;
-       a versão F leva uma florzinha enfeitada de um lado */
+       a versão F leva uma florzinha enfeitada de um lado
+       v6.101: a nuvem NÃO tampa mais a cara de frente — o volume fica
+       pra cima e pros lados e o ROSTO é recortado por cima dela, numa
+       elipse de pele com os olhos redesenhados (a nuvem cheia cobria
+       a cara inteira, olhos e tudo, porque de frente não havia
+       recorte de rosto nenhum — só o de perfil tinha) */
     c.fillStyle = hair;
     c.beginPath(); c.arc(x, hy - 3.2, style === "afro" ? 12.8 : 11.8, 0, 7); c.fill();
     c.fillStyle = shade(o.hair, 0.8);
     c.beginPath(); c.arc(x - 6.4, hy + 2.4, 3.4, 0, 7); c.arc(x + 7, hy - 6.4, 3.6, 0, 7); c.arc(x + 1, hy + 4.6, 3.2, 0, 7); c.fill();
     c.fillStyle = light;
     c.beginPath(); c.arc(x - 4.6, hy - 9.6, 3.6, 0, 7); c.arc(x + 5.4, hy + 0.4, 2.6, 0, 7); c.fill();
+    var fcAfro = (o.paint === "branca" || o.paint === "caveira") ? "#f1ebdd" : o.paint === "vermelha" ? "#c23b2e" : o.skin;
+    c.fillStyle = fcAfro; c.beginPath(); c.ellipse(x, hy + 1.2, 6.6, 7.4, 0, 0, 7); c.fill();
+    c.fillStyle = "#241708";
+    var exAfro = (o.face || 0) * 2.2;
+    c.fillRect(x - 4.4 + exAfro, hy - 1, 2, 2.6); c.fillRect(x + 2.4 + exAfro, hy - 1, 2, 2.6);
     if (style === "afroF") { c.fillStyle = "#e88ca0"; c.beginPath(); c.arc(x + 9.4, hy - 9.8, 2.4, 0, 7); c.fill(); c.fillStyle = "#f5d78a"; c.beginPath(); c.arc(x + 9.4, hy - 9.8, 1, 0, 7); c.fill(); }
   } else if (style === "coroa") {
     /* v6.91: COROA (calvo) — o topo é pele; o cabelo mora só nas
