@@ -4,6 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.95 — O NASCIMENTO E O ARMÁRIO DA CASA, DE VERDADE
+         (o Rafael testou de novo e os dois seguiam quebrados,
+         2026-12-30; NÃO publicada: só a amostra). A CAUSA dos
+         dois era a mesma: as correções anteriores só valiam
+         pro MORADOR LOGADO, mas o caminho que ele testa (e o
+         caminho do visitante) nunca passava por elas:
+         (1) NASCIMENTO UNIFICADO: a entrada do VISITANTE
+         nascia SEMPRE no hotel, sem nem olhar a casa — e o
+         resolvedor do logado consultava primeiro a chave
+         antiga emberule_casa_, que, com qualquer valor velho
+         ou desencontrado, devolvia "sem casa" mesmo com a
+         casa comprada no save. Agora existe UM resolvedor só
+         (casaCompradaPlace + nascimentoEntrar), usado pelas
+         DUAS entradas, na ordem exata da regra dele: TEM casa
+         comprada no save de quem está entrando (o registro da
+         compra, pescaSave.casas — morador ou visitante) →
+         nasce DENTRO da própria casa; NÃO tem → nasce DENTRO
+         DO HOTEL. A chave antiga virou só o desempate pras
+         casas do registro antigo da vila, consultada DEPOIS
+         da compra e nunca contra ela.
+         (2) ARMÁRIO DA CASA PRO DONO, LOGADO OU NÃO: o editor
+         de vestuário RECUSAVA abrir sem login fora do hotel
+         (a guarda era "sem morador logado e fora do hotel,
+         não abre") — dentro da casa comprada, o botão VESTIR
+         era apertado e NADA acontecia, em silêncio. Agora a
+         guarda aceita quem está dentro da PRÓPRIA casa
+         comprada (curPlace.minhaCasa), igual ao hotel: o
+         mesmo editor abre, salvar vale na hora e o visitante
+         guarda a aparência na chave "visitante" deste
+         aparelho, como já fazia no hotel. E a oferta do
+         VESTIR ficou confiável: a distância do armário agora
+         é medida até a BORDA dele (como a cama e os
+         moradores), não até o centro — encostou no armário,
+         o botão aparece. -->
     <!-- v6.94 — O ARMÁRIO IGUAL AO DO HOTEL E A
          PLAQUINHA DA PRÓPRIA CASA (correções do Rafael
          testando, 2026-12-30; NÃO publicada: só a amostra):
@@ -3335,7 +3369,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.94</title>
+    <title>Joguinho de Emberule — Amostra v6.95</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -6358,7 +6392,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.94</span></div>
+        <div><span class="ver-badge">v6.95</span></div>
       </div>
     </div>
 
@@ -20826,6 +20860,18 @@ function findInteriorNearest() {
       var bx = clamp(player.x, it.x, it.x + it.w), by = clamp(player.y, it.y, it.y + it.h);
       d = dist(player.x, player.y, bx, by);
     }
+    /* v6.95 — O ARMÁRIO TAMBÉM MEDE ATÉ A BORDA (correção do
+       Rafael: apertava o botão do armário da casa e nada
+       acontecia): o armário é móvel de parede (66×56) com
+       colisão — medindo até o CENTRO dele, quem encosta nele
+       pela lateral ou de viés ficava fora do raio de 62 e o
+       VESTIR nem era oferecido (ou perdia pra outro alvo).
+       Até a BORDA, como a cama e os moradores: encostou no
+       armário, o VESTIR aparece — na casa e no hotel, igual */
+    if (it.vestir) {
+      var wx = clamp(player.x, it.x, it.x + it.w), wy = clamp(player.y, it.y, it.y + it.h);
+      d = dist(player.x, player.y, wx, wy);
+    }
     /* v6.49: MORADOR (kind "resident") também mede até a BORDA —
        a Kim fica ATRÁS do balcão da taverna: encostado nele, o
        jogador fica a ~66px do CENTRO dela (fora do raio de 62) e
@@ -23073,26 +23119,22 @@ document.getElementById("playBtn").addEventListener("click", function () {
   refreshEquipUI();
   pescaReload(); /* v4.0: visitante tem seu próprio caderno de pesca */
   /* v5.58 — NASCIMENTO DO VISITANTE (decisão do Rafael, 2026-12-26):
-     o visitante, que não tem casa, NÃO nasce mais no ponto central
-     da vila (880,1086): nasce DENTRO DO HOTEL (a Estalagem Boa
-     Noite, o interior que já existe no jogo), pelo caminho normal
-     de entrada em interior (enterInterior) — posto na porta dela
-     antes de entrar (o returnSpot fica sendo a porta: ao sair,
-     aparece lá) e o enterInterior usa o spawn auditado daquele
-     interior (420,496 — soleira da porta, chão livre, longe das
-     camas, da mesa e da lareira: ninguém nasce embaixo de móvel
-     nem preso em objeto). A cena sincroniza pelo caminho de
-     sempre (salaLocalAtual = "estalagem"). O nascimento do
-     MORADOR logado NÃO muda: segue como já era, na própria casa. */
-  var hotelV = null, iv5;
-  for (iv5 = 0; iv5 < PLACES.length; iv5++) if (PLACES[iv5].id === "estalagem") { hotelV = PLACES[iv5]; break; }
-  if (hotelV) {
-    player.x = hotelV.x; player.y = hotelV.y;
-    enterInterior(hotelV);
-  } else {
-    player.x = 880; player.y = 1086; player.dir = "up";
-  }
-  showToast("Bem-vindo a Emberule! Fale com os moradores da vila.", 4200);
+     o visitante NÃO nasce mais no ponto central da vila
+     (880,1086): nasce dentro de um interior, pela regra geral.
+     v6.95 — A REGRA É UMA SÓ, PRA ELE E PRO MORADOR LOGADO
+     (correção do Rafael: ele tem casa e não nascia dentro dela):
+     a entrada do visitante nascia SEMPRE no hotel, sem nem olhar
+     a casa — agora ela usa o MESMO resolvedor do login
+     (nascimentoEntrar): o save de quem está entrando (aqui, o
+     caderno do visitante, recarregado no pescaReload logo acima)
+     tem casa comprada → nasce DENTRO DELA; não tem → nasce
+     DENTRO DO HOTEL (a Estalagem Boa Noite, pelo enterInterior
+     de sempre, com o spawn auditado dela: 420,496 — soleira da
+     porta, chão livre, longe de cama, mesa e lareira). */
+  var nascV = nascimentoEntrar();
+  showToast(nascV === "casa"
+    ? "Bem-vindo a Emberule! Você nasceu dentro da sua casinha — quem tem casa entra por ela."
+    : "Bem-vindo a Emberule! Fale com os moradores da vila.", 4200);
   lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
 });
 
@@ -23260,27 +23302,79 @@ function saveCasaDoMorador() {
   }
   return null;
 }
-/* resolve o campo casa do save pra casa + lugar de interior que
-   existem no jogo hoje; sem campo (ou casa ainda inexistente no
-   mapa) devolve null = morador sem casa nesta versão */
-function casaDoMorador() {
-  var casaId = saveCasaDoMorador();
-  if (!casaId) {
-    /* v6.93 — A CORREÇÃO DO NASCIMENTO (pedido do Rafael: quem
-       comprou casa nasce DENTRO dela, não no hotel): a chave
-       emberule_casa_<chave> pode se perder na ida e volta da
-       nuvem, mas o registro da COMPRA (pescaSave.casas) é o
-       mesmo que levanta a casa no mundo — tendo casa comprada,
-       ela é a casa do nascimento, e a chave se regrava sozinha.
-       O hotel fica só pra quem ainda NÃO tem casa */
-    var loteMeu = (typeof minhaCasaLote === "function") ? minhaCasaLote() : null;
-    if (!loteMeu) return null;
-    casaId = loteMeu;
-    if (typeof identity !== "undefined" && identity && identity.at) {
-      try { lsSet("emberule_casa_" + identity.at.replace(/^@+/, "").toLowerCase(), loteMeu); } catch (e) {}
-    }
+/* ================================================================
+   v6.95 — O NASCIMENTO UNIFICADO (a regra do Rafael, na ordem
+   dele, valendo pra TODO MUNDO que entra no jogo — morador
+   logado E visitante):
+     1º TEM casa comprada? → nasce DENTRO da própria casa.
+     2º NÃO tem? → nasce DENTRO DO HOTEL.
+   A verdade é o REGISTRO DA COMPRA (pescaSave.casas, o mesmo
+   que levanta a casa no mundo via syncCasasCompradas) — é ele
+   que o resolvedor consulta PRIMEIRO, sempre. A chave antiga
+   emberule_casa_<chave> NÃO decide mais nada sozinha: nas
+   versões anteriores ela era consultada primeiro e, com
+   qualquer valor velho ou desencontrado, o resolvedor
+   devolvia "sem casa" e o boneco caía no hotel MESMO COM a
+   casa comprada no save. E a entrada do VISITANTE nem
+   resolvedor tinha: nascia no hotel direto, sem olhar casa
+   nenhuma — era assim que os dois caminhos quebravam a regra
+   ao mesmo tempo. ================================================================ */
+/* a casa COMPRADA de quem está entrando (morador ou visitante):
+   devolve { house, place, lote } da casa dele, ou null se o save
+   de quem entrou não tem casa comprada nenhuma */
+function casaCompradaPlace() {
+  var loteId = (typeof minhaCasaLote === "function") ? minhaCasaLote() : null;
+  if (!loteId) return null;
+  var place = null, house = null, i;
+  for (i = 0; i < PLACES.length; i++) if (PLACES[i].id === "casa-" + loteId) { place = PLACES[i]; break; }
+  if (!place && typeof syncCasasCompradas === "function") {
+    /* a casa comprada ainda não estava no mundo (save recém-
+       descido da nuvem): levanta ela na hora e procura de novo */
+    syncCasasCompradas();
+    for (i = 0; i < PLACES.length; i++) if (PLACES[i].id === "casa-" + loteId) { place = PLACES[i]; break; }
   }
+  if (!place) return null;
+  for (i = 0; i < HOUSES.length; i++) if (HOUSES[i].id === loteId) { house = HOUSES[i]; break; }
+  if (!house) { var L = lotePorId(loteId); if (L) house = { id: L.id, x: L.x, y: L.y, w: LOTE_W, h: LOTE_H }; }
+  /* a chave antiga acompanha a compra (nunca o contrário) */
+  if (typeof identity !== "undefined" && identity && identity.at) {
+    try { lsSet("emberule_casa_" + identity.at.replace(/^@+/, "").toLowerCase(), loteId); } catch (e) {}
+  }
+  return { house: house, place: place, lote: lotePorId(loteId) };
+}
+/* o nascimento em si, UM caminho só pras duas entradas (login do
+   morador e botão do visitante): põe o jogador na porta do lugar
+   e entra pelo enterInterior de sempre. Devolve "casa", "hotel"
+   ou null (sem nenhum dos dois lugares no mapa: praça, o último
+   recurso de sempre) */
+function nascimentoEntrar() {
+  var minha = casaCompradaPlace();
+  if (minha) {
+    player.x = minha.place.x; player.y = minha.place.y;
+    enterInterior(minha.place);
+    return "casa";
+  }
+  var hotel = null, i3;
+  for (i3 = 0; i3 < PLACES.length; i3++) if (PLACES[i3].id === "estalagem") { hotel = PLACES[i3]; break; }
+  if (hotel) {
+    player.x = hotel.x; player.y = hotel.y;
+    enterInterior(hotel);
+    return "hotel";
+  }
+  player.x = 880; player.y = 1086; player.dir = "up";
+  return null;
+}
+/* resolve a casa do MORADOR LOGADO: a COMPRADA manda (acima);
+   sem compra, a chave antiga emberule_casa_ ainda pode apontar
+   uma casa do registro fixo da vila (o caminho da v5.56) — ela é
+   só o desempate, consultada DEPOIS e nunca contra a compra */
+function casaDoMorador() {
+  var comprada = casaCompradaPlace();
+  if (comprada) return { house: comprada.house, place: comprada.place };
+  var casaId = saveCasaDoMorador();
+  if (!casaId) return null;
   var id = casaId.replace(/^casa-/, "");
+  if (lotePorId(id)) return null;   /* a chave aponta um LOTE sem casa comprada no save: a compra é a verdade — sem compra, é hotel */
   var house = null, place = null, i2;
   for (i2 = 0; i2 < HOUSES.length; i2++) if (HOUSES[i2].id === id) { house = HOUSES[i2]; break; }
   if (house) for (i2 = 0; i2 < PLACES.length; i2++) if (PLACES[i2].id === "casa-" + house.id) { place = PLACES[i2]; break; }
@@ -23306,28 +23400,17 @@ function enterMoradorGame(firstTime) {
   refreshEquipUI();
   lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
   var ola = firstTime ? "Bem-vindo(a), " : "Bem-vindo(a) de volta, ";
-  var minha = casaDoMorador(); /* v5.56: a casa vem do SAVE (campo casa), não do registro da vila */
-  if (minha) {
-    player.x = minha.house.x + minha.house.w / 2; player.y = minha.house.y + minha.house.h + 12;
-    enterInterior(minha.place);
+  /* v6.95: o nascimento é o UNIFICADO (nascimentoEntrar, na
+     ordem da regra: casa comprada → dentro dela; sem casa →
+     dentro do hotel) — o mesmo caminho da entrada do visitante,
+     sem desvio nenhum por chave antiga */
+  var nasc = nascimentoEntrar();
+  if (nasc === "casa") {
     showToast(ola + identity.nome + "! Você está na sua casinha.", 4600);
+  } else if (nasc === "hotel") {
+    showToast(ola + identity.nome + "! Você está hospedado na Estalagem Boa Noite — sua casa ainda será construída na vila.", 4600);
   } else {
-    /* v5.56: SEM casa no save → nasce DENTRO DO HOTEL (a Estalagem
-       Boa Noite): posto na porta dela antes de entrar (returnSpot =
-       a porta, ao sair aparece lá) e o enterInterior usa o spawn
-       auditado do interior (420,496 — soleira da porta, chão livre,
-       longe das camas, da mesa e da lareira: ninguém nasce embaixo
-       de móvel nem preso em objeto) */
-    var hotel = null, i3;
-    for (i3 = 0; i3 < PLACES.length; i3++) if (PLACES[i3].id === "estalagem") { hotel = PLACES[i3]; break; }
-    if (hotel) {
-      player.x = hotel.x; player.y = hotel.y;
-      enterInterior(hotel);
-      showToast(ola + identity.nome + "! Você está hospedado na Estalagem Boa Noite — sua casa ainda será construída na vila.", 4600);
-    } else {
-      player.x = 880; player.y = 1086; player.dir = "up";
-      showToast(ola + identity.nome + "! Sua casa ainda será construída na vila.", 4600);
-    }
+    showToast(ola + identity.nome + "! Sua casa ainda será construída na vila.", 4600);
   }
   /* v3.7: morador logado entrou no mundo → conecta na sala online.
      O VISITANTE nunca passa por esta função, logo nunca conecta. */
@@ -24374,10 +24457,24 @@ function openWardrobeEditor() {
      de sempre, flag vestir só lá), o ARMÁRIO DA ESTALAGEM também
      abre este editor: é o armário de quem está hospedado no hotel
      (morador sem casa ou visitante) — a flag vestir dele é fixa e o
-     editor abre pra quem estiver no interior do hotel. Nas casas
-     nada muda: sem login e fora do hotel, o editor não abre. */
+     editor abre pra quem estiver no interior do hotel.
+     v6.95 — O ARMÁRIO DA CASA COMPRADA ABRE PRO DONO, LOGADO OU
+     NÃO (correção do Rafael: ele apertava o VESTIR dentro da casa
+     dele e NÃO ACONTECIA NADA): a guarda antiga era "sem morador
+     logado e fora do hotel, não abre" — e devolvia em SILÊNCIO,
+     então o botão parecia morto pra quem entrou como visitante
+     (o caminho da amostra e do Modo de Teste). Agora quem está
+     dentro da PRÓPRIA casa comprada (o lugar minhaCasa — que, no
+     aparelho de quem entra, só existe pra casa dele mesmo: ela
+     nasce do save dele em syncCasasCompradas) abre o MESMO
+     editor do hotel, logado ou não; o visitante salva a aparência
+     na chave "visitante" deste aparelho, igual já fazia no hotel
+     (a confirmação já tratava isso). Casa de OUTRO morador (as do
+     registro da vila) segue fechada pra quem não é o dono: lá a
+     flag vestir nem é oferecida. */
   var noHotel = !!(typeof curPlace !== "undefined" && curPlace && curPlace.id === "estalagem");
-  if (!identity && !noHotel) return;
+  var naMinhaCasa = !!(typeof curPlace !== "undefined" && curPlace && (curPlace.minhaCasa || curPlace.enter === "minha-casa"));
+  if (!identity && !noHotel && !naMinhaCasa) return;
   wardrobeMode = true;
   document.getElementById("createEra").textContent = "Vestuário · seu armário";
   document.getElementById("createTitle").textContent = "Trocar de roupa";
@@ -24385,7 +24482,9 @@ function openWardrobeEditor() {
     ? (noHotel
       ? "Olá, " + identity.nome + "! Ajuste o seu personagem no armário da Estalagem Boa Noite: ao salvar, a troca vale na hora e fica guardada no seu @."
       : "Olá, " + identity.nome + "! Ajuste o seu personagem no armário da sua casa: ao salvar, a troca vale na hora e fica guardada no seu @.")
-    : "Olá, viajante! Ajuste o seu personagem no armário da Estalagem Boa Noite: ao salvar, a troca vale na hora e fica guardada neste aparelho.";
+    : (naMinhaCasa
+      ? "Olá, viajante! Ajuste o seu personagem no armário da sua casa: ao salvar, a troca vale na hora e fica guardada neste aparelho."
+      : "Olá, viajante! Ajuste o seu personagem no armário da Estalagem Boa Noite: ao salvar, a troca vale na hora e fica guardada neste aparelho.");
   document.getElementById("createConfirmBtn").textContent = "Salvar e voltar";
   refreshCustomUI(); drawPreview();
   document.getElementById("createChar").classList.remove("hidden");
