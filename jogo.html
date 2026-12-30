@@ -4,6 +4,80 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.104 — QUATRO PEDIDOS DO RAFAEL (2026-12-30, sobre
+         a v6.103): (1) A PLAQUINHA DA CASINHA mostra SÓ O @
+         do dono, sem o nome (drawCasaPlaquinhaDono corta o
+         texto no último "@"). (2) O MARCENEIRO COMPRA O
+         TRONCO DE COQUEIRO a 15 moedas, na mesma tela de
+         venda dos troncos (freixo 12, pinheiro 15): a tabela
+         VENDER_TIPOS centraliza preço/campo/contador e o
+         coqueiro NÃO conta pra missão dos troncos. (3) O
+         BAÚ DA CASA GUARDA ROUPA: o manto e a capa entram
+         como PEÇAS COM COR (bauSanitiza aceita k manto/capa
+         com o campo cor; bauDepositarPeca/bauRetirarPeca) —
+         a pessoa pode ter MAIS DE UM conjunto: o que não
+         está usando mora no baú, com a cor dele, e retirar
+         devolve a peça naquela cor (quem já está com uma
+         peça da mesma com você guarda a atual primeiro:
+         é assim que se troca de conjunto). (4) OS MENUS DE
+         CONSTRUÇÃO DO CARPINTEIRO viraram CARTÕES COMPACTOS
+         no padrão do balcão de Poções (casaCartaoHtml): a
+         plaquinha do lote (comprar/mudar/reconstruir/
+         demolir/ocupado), as missões da casa e o pacote de
+         pregos — fotinha, nome curto, estado numa linha,
+         botãozinho "i" com a informação completa e botão
+         de ação MENOR, só com o custo/ação. REGRA
+         PERMANENTE do Rafael: todo menu de construção novo
+         nasce nesse padrão. -->
+    <!-- v6.103 — O BAÚ DA CASA DE VERDADE, NA VERTICAL
+         (pedido do Rafael, 2026-12-30, sobre a v6.102): o baú
+         de dentro da casa era a caixinha plana genérica dos
+         itens "chest" (retângulo com um fecho dourado), deitado
+         na horizontal (52×36). Agora ele PARECE UM BAÚ DE
+         VERDADE, igual aos da caverna e da mina (a arte do
+         case "bau": corpo de madeira, tampa arqueada, faixas
+         de ferro, cadeado dourado e a fresta de luz quente),
+         e a ORIENTAÇÃO virou: NA VERTICAL, com as extremidades
+         pra cima e pra baixo — o item é 36×52 e o desenho é a
+         arte do baú rotacionada -90° em torno do centro (a
+         tampa arqueada fica voltada pro quarto). O LUGAR é o
+         combinado da v6.98: encostado na PAREDE LESTE, bem
+         abaixo do armário — a borda leste do baú encosta na
+         face interna da parede (774+36 = 810) e o topo segue
+         em y 400. Os outros "chest" decorativos (hotel, quarto)
+         seguem com o desenho antigo. -->
+    <!-- v6.102 — A MISSÃO DO MACHADO NÃO VOLTA NUNCA + A
+         REPOSIÇÃO PELO CAIBRO + O PERGAMINHO NOS ESPECIAIS
+         (desenho final do Rafael, 2026-12-30): (1) O LOOPING:
+         a missão "O Machado de Emberule" reaparecia no painel
+         toda vez que o machado quebrava, porque o pergaminho
+         (receitaMachado) nunca saía do save e a condição do
+         painel só olhava "sem machado + tem receita/caibro".
+         Agora o painel exige !machadoMissaoFeita: completou
+         a missão UMA vez, ela NUNCA mais volta — nem com o
+         machado quebrado, nem com caibro novo no bolso. (2) A
+         REPOSIÇÃO: sem machado, o CAIBRO DE CARVALHO renasce
+         entre os barris do navio naufragado — dá pra pegar
+         outro toda vez que ficar sem machado (a oferta do
+         navio já era "sem caibro, sem machado pronto e sem
+         machado": com a missão fora do painel, pegar o caibro
+         não reabre missão nenhuma). (3) A RECOMPRA na Forja
+         custa 1 CAIBRO + 350 moedas (comprarMachado confere
+         e consome os dois; a fileira da loja mostra o custo
+         completo e se o caibro está no bolso ou esperando no
+         navio). NÃO é missão: nada entra no painel. (4) O
+         PERGAMINHO mora nos ITENS ESPECIAIS da mochila (saiu
+         da grade comum) enquanto a missão está em andamento;
+         entregue na conclusão (o resgate limpa receitaMachado),
+         ele SOME dos especiais. (5) MIGRAÇÃO DE SAVE: a
+         leitura do caderno (pescaSanitiza) apaga o pergaminho
+         de quem já completou a missão ou já tem o machado —
+         save antigo com o pergaminho largado na mochila
+         principal carrega já limpo, como entregue; quem está
+         no meio da missão mantém o pergaminho, agora exibido
+         nos Especiais. Os guardas de re-coleta (baú de pedra,
+         cartão do navio) também olham machadoMissaoFeita:
+         pergaminho entregue não se pega de novo. -->
     <!-- v6.101 — O ALVO TRAVADO DOS MONSTROS E DO CHEFÃO
          (correção do Rafael, 2026-12-30: a Floresta Sombria
          "ainda dá umas travadas" e, entrando no boss COM OUTRA
@@ -3557,7 +3631,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.101</title>
+    <title>Joguinho de Emberule — Amostra v6.104</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -6641,7 +6715,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.101</span></div>
+        <div><span class="ver-badge">v6.104</span></div>
       </div>
     </div>
 
@@ -7305,7 +7379,7 @@
           <span>A Feirinha</span><span>Logo <b>abaixo do campo de treino</b>, subindo a escadinha do <b>mezanino de madeira</b>, fica a <b>Feirinha</b> do reino — um comércio só, com espaço de sobra pra andar: a <b>Barraca de Bugigangas</b> (flechas), a <b>Feira de Alimentos</b> (vende o cesto de peixes), o <b>Barbeiro</b> e a <b>Barraca de Acessórios</b>. No <b>Barbeiro</b>, tudo se paga em <b>moedas</b>: <b>cortes de cabelo</b> — incluindo <b>20 estilos novos</b> (10 de homem e 10 de mulher) que só existem lá —, <b>10 modelos de barba</b> (cavanhaque, barbinha sob o lábio, bigode chinês e mais), <b>cores de cabelo e de barba</b>, <b>10 maquiagens</b> pra elas e <b>10 pinturas de rosto</b> (tribal de índio, cara branca, cara vermelha, caveira e mais). Na <b>Barraca de Acessórios</b> vendem-se os enfeites de vestir: <b>colar de ouro</b>, <b>colar de prata</b>, <b>pingente brilhante</b>, <b>brinco de argola</b>, <b>pulseira</b>, <b>anel com pedra</b>, <b>chapéus</b> de palha e de couro, <b>faixa de cabeça</b>, <b>bandana</b>, <b>lenço</b>, <b>coroa de flores</b>, <b>tiara</b> e <b>broche</b> — comprou, é seu pra sempre: veste e tira quando quiser, e todo mundo na vila vê. Abaixo da Feirinha, o sul da vila é <b>grama aberta</b> — as estradas antigas saíram, ficou só a <b>estrada central</b> descendo pro portão</span>
           <span>Seu progresso</span><span>Logado como morador, <b>todo o seu progresso fica salvo na sua conta</b>: o personagem e a aparência, as moedas, a mochila e os equipamentos conquistados, as mãos equipadas, o nível e o XP de pescador, os recordes, o Livro dos Peixes, os troféus do Dourado e o andamento das missões (o Escudo do Lago e as Encomendas da Kim). Ele <b>acompanha você em qualquer aparelho ou navegador</b> — e no PC também: é só entrar com o seu @ e a sua senha que você continua exatamente de onde parou. Como <b>visitante</b>, sem conta, o progresso fica salvo só neste aparelho</span>
           <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
-          <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa, o <b>Adri</b> faz outro na <b>forja</b> por <b>350 moedas</b>. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
+          <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa (ela <b>não volta nunca</b> ao painel), o <b>Adri</b> faz outro na <b>forja</b> por <b>1 caibro de carvalho + 350 moedas</b>: sem machado, um caibro novo sempre espera entre os barris do navio naufragado, é só ir lá pegar. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>escuridão</b> fechada mesmo de dia e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata valem os seus <b>corações de vida</b> (3, mais os que os corações especiais te derem): monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>meio coração</b> — os corações do topo mostram as frações que restam — (com um piscar de proteção logo depois). E quem veste o <b>manto</b> da Regina (equipado no peitoral, na guia de Armadura) toma só <b>metade</b> de todo esse dano: monstrinho tira <b>1/4</b>, boss tira <b>meio</b> — a <b>capa</b>, peça separada que equipa no slot da capa, é só enfeite e não defende nada, e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a arma de verdade contra os monstros; o <b>machado</b> também fere, mas com <b>metade do dano</b> — ele é ferramenta primeiro, defesa improvisada depois. Sem nenhum dos dois, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. O <b>lobo sombrio</b> morto deixa um <b>Couro de Lobo</b> no chão, e o <b>javali sombrio</b>, um <b>Couro de Javali</b>: encoste pra coletar — eles vão pra mochila. Se os corações zerarem, você cai e <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe — sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta 10 minutos depois — e dizem que o coração dele, todo cheio, fica pra quem lutou… uma vez só pra cada um. Cuidado com os golpes dele — a garra e o pisão tiram <b>um coração inteiro</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. A vida dos monstros e do Guardião é <b>uma só pra todos</b> e só se restaura <b>por completo</b> quando <b>não resta ninguém</b> do lado de lá da ponte: se um morador cai mas <b>outro segue na mata</b>, a vida continua <b>esgotada</b> — e quem voltar encontra o monstro <b>do jeito que o companheiro deixou</b>. Do outro lado da ponte, um <b>cercado arredondado de estacas pontudas com limo</b> fecha a beira do abismo, e no <b>trecho reto da frente</b> dele, bem <b>em cima da trilha</b>, fica um <b>portãozinho de cordas</b> — a única entrada pra clareira do Guardião, com <b>tochinhas acesas na paliçada</b> iluminando a frente do cercado à noite. E a cerca protege de verdade: com o portão fechado, <b>nenhum golpe atravessa a paliçada</b> — o Guardião não alcança quem está do lado de cá, e espadada sua também não acerta ele do lado de lá. Ele só abre com <b>dois moradores</b>, um junto a cada <b>alavanca</b>: empurrada <b>sem ninguém na outra</b>, ela <b>volta sozinha</b> à posição original; com os dois posicionados, ela <b>fica pra trás</b> aguardando — e, quando a segunda é empurrada, o portão <b>levanta pelas cordas</b> e a passagem fica livre.</span>
           <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino. E dá pra <b>demolir</b>: na plaquinha da sua casa, a opção <b>DEMOLIR</b> pede confirmação — demolida, o lote fica <b>livre</b>, <b>sem reembolso</b>, e você volta a <b>nascer no hotel</b>. E o <b>baú</b> só existe <b>depois da casa</b>: comprada a sua, a missão <b>“Construa o seu baú”</b> aparece no painel de <b>Missões</b> e guia você até o <b>Marceneiro</b>, que vende o <b>Baú Nível 1</b> por <b>1.000 moedas</b> no balcão da <b>Marcenaria</b> — antes de ter casa, ele nem aparece pra comprar. Comprado, ele aparece <b>dentro da sua casa</b> com <b>10 espaços</b> pra guardar itens, e o conteúdo <b>fica salvo</b> junto do seu progresso. Se um dia você <b>demolir</b> a casa, o que está guardado no baú <b>não volta</b> pra mochila: tire antes o que quiser levar. O baú fica <b>em espera, salvo com tudo dentro</b>, inacessível enquanto você não tiver casa — e <b>reaparece com todos os itens intactos</b> dentro da próxima casa que você comprar.</span>
@@ -7679,7 +7753,7 @@ function casasSanitiza(v) {
    A lista de chaves mora AQUI (e não no bloco do baú, lá
    embaixo) porque a leitura do save roda antes dele */
 function bauSanitiza(v) {
-  var chaves = ["sword", "axe", "axeR", "madpin", "madcarv", "madcoq", "tabuas", "tabuasPin", "erva", "florazul", "linho", "couroLobo", "couroJavali", "pocaoMeia", "pocaoCheia", "pocaoAgil", "madeira", "flechas"];
+  var chaves = ["sword", "axe", "axeR", "madpin", "madcarv", "madcoq", "tabuas", "tabuasPin", "erva", "florazul", "linho", "couroLobo", "couroJavali", "pocaoMeia", "pocaoCheia", "pocaoAgil", "madeira", "flechas", "manto", "capa"];
   var out = [];
   if (Array.isArray(v)) {
     for (var i = 0; i < v.length && out.length < 10; i++) {
@@ -7687,9 +7761,17 @@ function bauSanitiza(v) {
       if (!s || typeof s !== "object" || chaves.indexOf(s.k) < 0) continue;
       var q = Math.floor(Number(s.q) || 0);
       if (q <= 0) continue;
+      /* v6.104 — MANTO E CAPA entram como PEÇAS COM COR
+         (conjuntos extras): cada espaço guarda a cor da peça
+         no campo cor, e pilhas só se juntam com a MESMA cor */
+      var ehPeca = s.k === "manto" || s.k === "capa";
+      var cor = null;
+      if (ehPeca) {
+        cor = (typeof s.cor === "string" && (MANTO_CORES[s.cor] || s.cor === "branca" || s.cor === "preta")) ? s.cor : "preto";
+      }
       var ja = -1;
-      for (var j = 0; j < out.length; j++) if (out[j].k === s.k) { ja = j; break; }
-      if (ja >= 0) out[ja].q += q; else out.push({ k: s.k, q: q });
+      for (var j = 0; j < out.length; j++) if (out[j].k === s.k && (!ehPeca || (out[j].cor || "preto") === cor)) { ja = j; break; }
+      if (ja >= 0) out[ja].q += q; else out.push(ehPeca ? { k: s.k, q: q, cor: cor } : { k: s.k, q: q });
     }
   }
   while (out.length < 10) out.push(null);
@@ -7930,15 +8012,20 @@ function drawCasaModelo(g, x, y, modeloId) {
   g.strokeStyle = "rgba(46,22,6,.45)"; g.lineWidth = 2;
   g.strokeRect(x + 1, wallTop + 1, w - 2, wallBot - wallTop - 1);
 }
-/* a plaquinha do dono, na frente da casa construída: o nome/@
-   de quem construiu — todo mundo lê de quem é a casa */
+/* a plaquinha do dono, na frente da casa construída —
+   v6.104 (pedido do Rafael): SÓ O @ de quem construiu, sem
+   o nome ("Nome · @x" vira "@x") — todo mundo lê de quem
+   é a casa pelo arroba */
 function drawCasaPlaquinhaDono(g, x, y, dono) {
+  var txt = String(dono || "");
+  var arroba = txt.lastIndexOf("@");
+  if (arroba >= 0) txt = txt.slice(arroba);
   g.fillStyle = "#5d421f"; g.fillRect(x - 2, y, 4, 12);
   g.font = "600 10px Spectral, serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  var tw = Math.min(150, g.measureText(dono).width + 14);
+  var tw = Math.min(150, g.measureText(txt).width + 14);
   g.fillStyle = "rgba(24,16,7,.88)"; rr(g, x - tw / 2, y - 9, tw, 15, 4); g.fill();
   g.strokeStyle = "rgba(224,170,78,.8)"; g.lineWidth = 1; rr(g, x - tw / 2, y - 9, tw, 15, 4); g.stroke();
-  g.fillStyle = "#f3e6c8"; g.fillText(dono, x, y - 1);
+  g.fillStyle = "#f3e6c8"; g.fillText(txt, x, y - 1);
 }
 
 
@@ -10757,7 +10844,7 @@ function questsAtivas() {
     }
     lista.push({ nome: "O Manto da Regina", status: "Em andamento", desc: regDesc, reqs: regReqs });
   }
-  if (!pescaSave.machado && (pescaSave.receitaMachado || pescaSave.cavCaibro || pescaSave.machadoPronto)) {
+  if (!pescaSave.machadoMissaoFeita && !pescaSave.machado && (pescaSave.receitaMachado || pescaSave.cavCaibro || pescaSave.machadoPronto)) {
     var passo, machReqs = [];
     var rqReceita = { ico: RECEITA_SVG, nome: "Pergaminho", tem: pescaSave.receitaMachado ? 1 : 0, precisa: 1 };
     var rqCaibro = { ico: WOOD_SVG, nome: "Caibro de Carvalho", tem: pescaSave.cavCaibro ? 1 : 0, precisa: 1 };
@@ -21230,7 +21317,7 @@ function enterInterior(place) {
     var biB = -1;
     for (var bq2 = 0; bq2 < def.items.length; bq2++) if (def.items[bq2].bauCasa) { biB = bq2; break; }
     var temBau = !!(typeof pescaSave !== "undefined" && pescaSave && pescaSave.bauComprado);
-    if (temBau && biB < 0) def.items.push(I("chest", 758, 400, 52, 36, { label: "Meu baú", acao: "baucasa", btn: "ABRIR", prompt: "Abrir o <b>meu baú</b> — guardar e retirar itens", bauCasa: 1 }));   /* v6.98: o baú mora encostado na PAREDE LESTE (x 758–810, a face interna da parede é x≈810), BEM ABAIXO do armário (que fica no alto, em 640,108) — mesma parede, longe dele */
+    if (temBau && biB < 0) def.items.push(I("chest", 774, 400, 36, 52, { label: "Meu baú", acao: "baucasa", btn: "ABRIR", prompt: "Abrir o <b>meu baú</b> — guardar e retirar itens", bauCasa: 1 }));   /* v6.98: o baú mora encostado na PAREDE LESTE, BEM ABAIXO do armário (que fica no alto, em 640,108) · v6.103: NA VERTICAL (36 de largura × 52 de altura, extremidades pra cima), a borda leste FLUSH na face interna da parede (774+36 = 810), no mesmo lugar combinado — e o desenho é o baú de verdade da caverna, girado (ver drawIntItem, case "chest" com bauCasa) */
     else if (!temBau && biB >= 0) def.items.splice(biB, 1);
   }
   syncExtMusic(); /* entrou num interior: pausa o tema externo, fica a música de dentro */
@@ -21837,7 +21924,7 @@ canvas.addEventListener("pointerdown", function (e) {
   if (hitPlace && (hdPlace < 34 || hdPlace < hd)) hit = hitPlace;
   /* v6.37: tocar no NAVIO NAUFRAGADO com a receita ainda lá dentro
      abre o cartão da receita em vez da ficha do lugar */
-  if (hitPlace && hitPlace.ref && hitPlace.ref.id === "naufragio" && typeof pescaSave !== "undefined" && pescaSave && !pescaSave.receitaMachado && dist(player.x, player.y, hitPlace.ref.x, hitPlace.ref.y) < 150) { abrirReceita("pegar"); return; }
+  if (hitPlace && hitPlace.ref && hitPlace.ref.id === "naufragio" && typeof pescaSave !== "undefined" && pescaSave && !pescaSave.receitaMachado && !pescaSave.machadoMissaoFeita && !pescaSave.machado && dist(player.x, player.y, hitPlace.ref.x, hitPlace.ref.y) < 150) { abrirReceita("pegar"); return; }
   if (hit && dist(player.x, player.y, hit.ref.x, hit.ref.y) < 120) {
     if (dlg) advanceDialogue();
     else if (hit.kind === "enter") enterInterior(hit.ref);
@@ -22161,7 +22248,7 @@ function packItemToque(item) {
   else if (item === "madcarv") showToast("Tronco de Freixo: dos freixos da floresta comum — 3 machadadas derrubam. O Marceneiro paga 12 moedas por ele, no balcão da Marcenaria.", 3600);
   else if (item === "tabuas") showToast("Tábua de Freixo: serrada do tronco de freixo no balcão da Marcenaria (1 tronco vira 2 tábuas). A missão Casa de Tábua de Freixo, do Carpinteiro, pede 50.", 4200);
   else if (item === "tabuasPin") showToast("Tábua de Pinheiro: serrada do tronco de pinheiro no balcão da Marcenaria (1 tronco vira 2 tábuas). A missão Casa de Tábua de Pinheiro, do Carpinteiro, pede 50.", 4200);   /* v6.89 */
-  else if (item === "madcoq") showToast("Tronco de Coqueiro: o coqueiro só cai com o Machado Reforçado.", 4200);
+  else if (item === "madcoq") showToast("Tronco de Coqueiro: o coqueiro só cai com o Machado Reforçado. O Marceneiro paga 15 moedas por ele, no balcão da Marcenaria.", 4200);
   else if (item === "erva") showToast("Erva da floresta: verde, cheirosa e boa pra remédio. A Zoe, da Casa de Cura, vive precisando delas.", 3600);   /* v6.67 */
   else if (item === "florazul") showToast("Flor Célere: a flor azul da Floresta Sombria, colhida antes da ponte. No balcão da Casa de Cura, 10 delas (e 200 moedas) viram a Poção de Agilidade.", 3800);   /* v6.69 */
   else if (item === "linho") showToast("Linho da praia: fibra leve e forte, colhida na areia da costa. A Regina, costureira da Tecelagem, anda precisando dele…", 3600);   /* v6.69 */
@@ -22490,7 +22577,7 @@ var packDrag = null, packDragFim = 0;
    sempre (a mesma lista que a grade antiga montava) */
 function packColetaveisLista() {
   var lista = [];
-  if (pescaSave && pescaSave.receitaMachado) lista.push({ item: "receita", ico: RECEITA_SVG, nome: "Pergaminho", sub: "do machado", qtd: "" });
+  /* v6.102: o PERGAMINHO saiu da grade comum — ele mora nos ITENS ESPECIAIS (renderBackpack, packMissaoItens), como a espada do Magnus e o pacote de pregos */
   if (pescaSave && pescaSave.pedraGolem) lista.push({ item: "pedra", ico: PEDRA_SVG, nome: "Coração", sub: "da Cachoeira", qtd: "" });
   if (pescaSave && pescaSave.dinamite) lista.push({ item: "dinamite", ico: DINAMITE_SVG, nome: "Dinamite", sub: "", qtd: "" });
   if (pescaSave && pescaSave.cavCaibro && !pescaSave.machadoPronto && !pescaSave.machado) lista.push({ item: "caibro", ico: WOOD_SVG, nome: "Caibro", sub: "de carvalho", qtd: "" });
@@ -22767,7 +22854,7 @@ function renderBackpack() {
     }
     if (sid === "axe") {
       det += "<p style=\"font-size:12.5px;color:#cdb287;margin:7px 0 0\">O machado é arma de <b style=\"color:#ffe9ad\">duas mãos</b>: equipado, ele ocupa as duas — o escudo volta pra mochila enquanto ele estiver na mão.</p>"
-        + "<p style=\"font-size:12.5px;color:#cdb287;margin:7px 0 0\">Vida do machado: <b style=\"color:#ffe9ad\">" + (pescaSave.machadoVida != null ? pescaSave.machadoVida : 100) + " de 100 batidas</b> — cada machadada que acerta (árvore, monstro ou o urso da caverna) gasta 1. Quebrou, o Adri faz outro por 350 moedas na forja.</p>";
+        + "<p style=\"font-size:12.5px;color:#cdb287;margin:7px 0 0\">Vida do machado: <b style=\"color:#ffe9ad\">" + (pescaSave.machadoVida != null ? pescaSave.machadoVida : 100) + " de 100 batidas</b> — cada machadada que acerta (árvore, monstro ou o urso da caverna) gasta 1. Quebrou, o Adri faz outro na forja por 1 caibro de carvalho + 350 moedas — sem machado, um caibro novo sempre espera entre os barris do navio naufragado.</p>";
       if (machadoCount() > 1) det += "<p style=\"font-size:12.5px;color:#cdb287;margin:7px 0 0\">Você tem <b style=\"color:#ffe9ad\">" + machadoCount() + " machados</b> — o da vez é o equipado; os outros ficam de reserva na mochila, porque machado <b style=\"color:#ffe9ad\">quebra</b>: quebrou um, equipa o próximo.</p>";
     }
     if (sid === "axeR") {
@@ -22881,6 +22968,7 @@ function renderBackpack() {
      com o viajante (entregou, some daqui na hora) */
   var missaoHtml = '<div class="pack-grid">';
   var temItemMissao = false;
+  if (pescaSave && pescaSave.receitaMachado && !pescaSave.machadoMissaoFeita) { missaoHtml += packCell(RECEITA_SVG, "Pergaminho", "×1", "projeto do machado — pro Adri, na Forja", false); temItemMissao = true; }   /* v6.102: o pergaminho mora AQUI, nos Especiais, só durante a missão; entregue, some */
   if (pescaSave && pescaSave.pregosEspada) { missaoHtml += packCell(ESPADA_MAGNUS_SVG, "Espada de Magnus", "×1", "entregar no Grande Salão", false); temItemMissao = true; }
   if (pescaSave && pescaSave.pacotePregos) { missaoHtml += packCell(PREGOS_SVG, "Pacote de Pregos", "×1", "pro Carpinteiro Rafael", false); temItemMissao = true; }
   missaoHtml += '</div>';
@@ -32319,9 +32407,9 @@ document.getElementById("fpPortaoCard").addEventListener("click", function () { 
 document.getElementById("receitaCard").addEventListener("click", function () { this.classList.remove("show"); cartaoAberto = false; });   /* v6.37: tocar fora do botão fecha o cartão da receita sem pegar */
 document.getElementById("receitaBtn").addEventListener("click", function (e) {
   e.stopPropagation();
-  if (receitaModo === "pegar" && typeof pescaSave !== "undefined" && pescaSave && !pescaSave.receitaMachado) {
+  if (receitaModo === "pegar" && typeof pescaSave !== "undefined" && pescaSave && !pescaSave.receitaMachado && !pescaSave.machadoMissaoFeita && !pescaSave.machado) {
     pescaSave.receitaMachado = true; pescaStore();
-    showToast("Você pegou a RECEITA DO MACHADO! Ela fica na mochila — toque nela pra rever os materiais.", 4200);
+    showToast("Você pegou o PERGAMINHO DO MACHADO! Ele fica nos Itens Especiais da mochila.", 4200);
     coinSound();
   }
   document.getElementById("receitaCard").classList.remove("show");
@@ -33475,7 +33563,7 @@ function machadoDesgastar() {
   showBanner("O machado quebrou!", restam > 0
     ? "Ele aguentou as 100 batidas — mas você tem " + (restam === 1 ? "outro machado" : "mais " + restam + " machados") + " na mochila: equipa ele por lá."
     : (pescaSave.machadoMissaoFeita
-      ? "Ele aguentou as 100 batidas. O Adri faz outro na Forja, por 350 moedas."
+      ? "Ele aguentou as 100 batidas. Sem machado, um caibro novo espera no navio naufragado: com 1 caibro + 350 moedas, o Adri faz outro na Forja."
       : "Ele aguentou as 100 batidas e se acabou."), 4400);
 }
 /* v6.97 — A ÁRVORE DA VILA NÃO CORTA (pedido do Rafael): a
@@ -34063,7 +34151,7 @@ function cavRachaduraAcao() {
 }
 function cavAbrirBau() {
   if (typeof pescaSave === "undefined" || !pescaSave) return;
-  if (pescaSave.receitaMachado || pescaSave.machadoPronto || pescaSave.machado) { showToast("O baú de pedra está vazio.", 2600); return; }
+  if (pescaSave.receitaMachado || pescaSave.machadoPronto || pescaSave.machado || pescaSave.machadoMissaoFeita) { showToast("O baú de pedra está vazio.", 2600); return; }
   /* v6.58 — A INVERSÃO: o baú de pedra guarda agora o PERGAMINHO
      do projeto do machado (o caibro foi pro navio). A cerimônia
      do item novo de sempre: o barulhinho do baú abrindo, a
@@ -34836,7 +34924,12 @@ function mantoSvg() {
    flui atrás, na cor da regra da Regina) — dois itens, dois
    desenhos */
 function mantoPecaSvg() {
-  var cor = (typeof pescaSave !== "undefined" && pescaSave && MANTO_CORES[pescaSave.reginaMantoCor]) || "#4a4a55";
+  return mantoPecaSvgDe(typeof pescaSave !== "undefined" && pescaSave ? pescaSave.reginaMantoCor : null);
+}
+/* v6.104: o manto de UMA COR qualquer (a do baú, por
+   exemplo) — o desenho é o mesmo da peça vestida */
+function mantoPecaSvgDe(corNome) {
+  var cor = MANTO_CORES[corNome] || "#4a4a55";
   return "<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\">"
     + "<path d=\"M17 9 h14 C34 21 35 33 34 44 L14 44 C13 33 14 21 17 9 Z\" fill=\"" + cor + "\" stroke=\"rgba(0,0,0,.4)\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>"
     + "<path d=\"M24 12 V41\" stroke=\"rgba(255,255,255,.18)\" stroke-width=\"1.6\"/>"
@@ -34846,7 +34939,12 @@ function mantoPecaSvg() {
     + "</svg>";
 }
 function capaSvg() {
-  var capa = (typeof capaCorHex === "function") ? capaCorHex() : "#23232a";
+  return capaSvgDe((typeof capaCorNome === "function") ? capaCorNome() : null);
+}
+/* v6.104: a capa de UMA COR qualquer (a do baú) — mesmo
+   desenho da peça vestida, na cor pedida */
+function capaSvgDe(corNome) {
+  var capa = MANTO_CORES[corNome] || (corNome === "branca" ? "#f2ede2" : "#23232a");
   var simStroke = (capa === "#f2ede2" || capa === "#e3b83c" || capa === "#e58bb1") ? "#7a5410" : "#e8c268";   /* v6.82: a estampa acompanha a cor da peça — contorno escuro em pano claro, dourado em pano escuro */
   return "<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\">"
     + "<path d=\"M17 8 C14 20 13 32 14.5 43 C18 41 21 44 24 43 C27 44 30 41 33.5 43 C35 32 34 20 31 8 Z\" fill=\"" + capa + "\" stroke=\"rgba(0,0,0,.35)\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>"
@@ -37627,6 +37725,44 @@ function drawIntItem(c, it, t) {
       c.strokeStyle = "#96622f"; c.beginPath(); c.arc(cx, cy, w / 2 - 13, 0, 7); c.stroke();
       break;
     case "crate": case "chest":
+      if (it.bauCasa) {
+        /* v6.103 — O BAÚ DA CASA DE VERDADE, NA VERTICAL (pedido
+           do Rafael, 2026-12-30): nada da caixinha plana dos
+           outros "chest" — o baú da casa usa a MESMA arte do
+           baú da caverna/mina (o case "bau": corpo de madeira,
+           tampa ARQUEADA, faixas de ferro e cadeado dourado),
+           desenhada ROTACIONADA -90° em torno do centro do
+           item: o baú fica de comprido ao longo da parede
+           leste, com as EXTREMIDADES PRA CIMA e pra baixo
+           (vertical), e a tampa arqueada voltada pro quarto
+           (oeste). No referencial girado, a largura do desenho
+           é a ALTURA do item (52) e a altura do desenho é a
+           LARGURA do item (36) */
+        shadow();
+        c.save();
+        c.translate(cx, cy); c.rotate(-Math.PI / 2);
+        (function () {
+          var bw = h, bh = w, lx = -bw / 2, ly = -bh / 2, lcx = 0;
+          /* corpo + tampa arqueada (a arte fechada do case "bau") */
+          c.fillStyle = "#8a6a38"; rr(c, lx, ly + 12, bw, bh - 12, 4); c.fill();
+          c.fillStyle = "#96622f";
+          c.beginPath(); c.moveTo(lx, ly + 14); c.quadraticCurveTo(lcx, ly - 8, lx + bw, ly + 14); c.closePath(); c.fill();
+          c.fillStyle = "#7a5a30"; c.fillRect(lx, ly + 13, bw, 3);
+          /* fresta de luz quente escapando da tampa */
+          c.fillStyle = "rgba(245,197,66," + (0.55 + 0.3 * Math.sin(t * 2.6 + cx)).toFixed(3) + ")";
+          c.fillRect(lx + 3, ly + 15.4, bw - 6, 1.8);
+          /* faixas de ferro ao longo do corpo */
+          c.fillStyle = "#3f3a33"; c.fillRect(lx + 8, ly + 2, 6, bh - 4); c.fillRect(lx + bw - 14, ly + 2, 6, bh - 4);
+          c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(lx + 8, ly + 2, 2, bh - 4); c.fillRect(lx + bw - 14, ly + 2, 2, bh - 4);
+          /* cadeado dourado */
+          c.fillStyle = "#d99b35"; rr(c, lcx - 5, ly + 15, 10, 9, 2); c.fill();
+          c.strokeStyle = "#8a5f14"; c.lineWidth = 1.8;
+          c.beginPath(); c.arc(lcx, ly + 15, 3.6, Math.PI, 0); c.stroke();
+          c.fillStyle = "#171008"; c.beginPath(); c.arc(lcx, ly + 19, 1.6, 0, 7); c.fill();
+        })();
+        c.restore();
+        break;
+      }
       shadow(); c.fillStyle = "#8a6a38"; rr(c, x, y, w, h, 4); c.fill();
       c.strokeStyle = "#54380f"; c.lineWidth = 3; rr(c, x + 2, y + 2, w - 4, h - 4, 3); c.stroke();
       c.fillStyle = "#e0aa4e"; c.fillRect(cx - 4, cy - 5, 8, 10);
@@ -37913,7 +38049,7 @@ function drawIntItem(c, it, t) {
       /* v6.40: o baú da CAVERNA (bauCav) abre pelo item dele —
          v6.58: o item dele agora é o PERGAMINHO (receitaMachado);
          o da mina segue abrindo pela tocha, como sempre */
-      var bauAberto = (typeof pescaSave !== "undefined") && !!pescaSave && (it.bauCav ? (pescaSave.receitaMachado || pescaSave.machadoPronto || pescaSave.machado) : !!pescaSave.tocha);
+      var bauAberto = (typeof pescaSave !== "undefined") && !!pescaSave && (it.bauCav ? (pescaSave.receitaMachado || pescaSave.machadoPronto || pescaSave.machado || pescaSave.machadoMissaoFeita) : !!pescaSave.tocha);
       if (bauAberto) {
         /* tampa levantada pra trás */
         c.fillStyle = "#6e4f24"; rr(c, x + 2, y - 13, w - 4, 15, 5); c.fill();
@@ -39097,7 +39233,7 @@ function drawInteriorWorld(now) {
       : nearest.ref.acao === "bau"
         ? (torchUnlocked() ? "Baú aberto e vazio" : "Tem algo escondido lá dentro…")
         : nearest.ref.acao === "balcao"
-          ? "O Marceneiro compra troncos aqui: freixo 12 · pinheiro 15 moedas"
+          ? "O Marceneiro compra troncos aqui: freixo 12 · pinheiro 15 · coqueiro 15 moedas"
           : "";
     drawLabel(ctx, nearest.ref.x + nearest.ref.w / 2 + ox, nearest.ref.y + oy - 12, nearest.ref.label || "", iaSub, false);
   } else if (nearest && nearest.kind === "exit") {
@@ -41476,7 +41612,8 @@ function pescaLoad() {
        instante do corte; o respawn de 5 min deriva dele).
        Saves antigos não têm nada disso: tudo nasce zerado */
     machado: !!d.machado,
-    receitaMachado: !!d.receitaMachado,
+    /* v6.102 — MIGRAÇÃO DO PERGAMINHO: quem já completou a missão (ou já tem o machado, que é a mesma conclusão pela regra da linha machadoMissaoFeita abaixo) carrega SEM o pergaminho — ele foi entregue e some do save ao carregar; no meio da missão, ele fica e aparece nos Itens Especiais */
+    receitaMachado: !!d.receitaMachado && !d.machadoMissaoFeita && !d.machado,
     cavColar: !!d.cavColar,
     cavPedra: !!d.cavPedra,
     /* v6.40 — A CADEIA NOVA da caverna: a PEDRA BRILHANTE do
@@ -41965,7 +42102,7 @@ var ITEMGET_INFO = {
   tocha: { pose: "tocha", svg: function () { return WEAPON_INFO.torch.svg; }, titulo: "Você achou a TOCHA!", desc: "Estava escondida no baú da mina. Agora ela é sua pra sempre — equipe na mochila, com o selo DA MINA." },
   /* v6.58 — A INVERSÃO: o baú de pedra da caverna guarda o
      PERGAMINHO, e o CAIBRO mora no navio naufragado */
-  pergaminho: { pose: "pergaminho", svg: function () { return RECEITA_SVG; }, titulo: "Você achou o PERGAMINHO!", desc: "Guardado no baú de pedra da salinha secreta: um pergaminho antigo com o projeto de um machado — 1 caibro de carvalho e aço forjado. Ele fica na sua mochila; toque nele pra rever os materiais." },
+  pergaminho: { pose: "pergaminho", svg: function () { return RECEITA_SVG; }, titulo: "Você achou o PERGAMINHO!", desc: "Guardado no baú de pedra da salinha secreta: um pergaminho antigo com o projeto de um machado — 1 caibro de carvalho e aço forjado. Ele fica guardado nos Itens Especiais da sua mochila, até ser entregue na Forja." },
   caibroNavio: { pose: "caibro", svg: function () { return WOOD_SVG; }, titulo: "Você achou o CAIBRO DE CARVALHO!", desc: "Estava entre os barris do navio naufragado: um caibro de carvalho inteiro, seco e firme. Madeira assim pede mãos que trabalham com fogo — o ferreiro vai saber o que fazer com ele." },
   /* v6.59 — A CERIMÔNIA SAIU DOS BAÚS (pedido do Rafael): TODO
      item especial ganho em missão ganha a mesma cerimônia. O
@@ -42088,6 +42225,10 @@ var shopSellSel = null, shopSellQtd = "1";
 /* v6.70: qual poção do balcão está com a descrição completa
    aberta pelo botãozinho "i" (null = nenhuma) */
 var shopPocaoInfo = null;
+/* v6.104: qual cartão de CONSTRUÇÃO (lote/missões/pregos do
+   Carpinteiro) está com a informação completa aberta pelo
+   botãozinho "i" — o mesmo padrão das poções */
+var shopCasaInfo = null;
 /* v6.88: a guia aberta da FORJA — "compra" ou "restauracao";
    toda visita ao Ferreiro começa na COMPRA (openShop reseta) */
 var shopForjaTab = "compra";
@@ -42096,6 +42237,7 @@ function openShop(kind) {
   shopKind = kind; shopOpen = true; shopMsg = null;
   if (kind === "marcenaria") { shopSellSel = null; shopSellQtd = "1"; }   /* v6.64: cada visita ao balcão começa com a seleção e a quantidade fresquinhas */
   if (kind === "pocoes") { shopPocaoInfo = null; }   /* v6.70: cada visita ao balcão de poções começa com as descrições fechadas */
+  if (kind === "lote" || kind === "casaMissao" || kind === "pregos") { shopCasaInfo = null; }   /* v6.104: os cartões de construção também abrem com o "i" fechado */
   if (kind === "forja") { shopForjaTab = "compra"; }   /* v6.88: cada visita ao Ferreiro começa na guia COMPRA */
   if (kind === "barbeiro") { shopBarbeiroTab = "cabelo"; }   /* v6.91: cada visita ao Barbeiro começa na guia CABELO */
   shopPreview = null;   /* v6.93: toda loja abre sem item provado — os quadrinhos mostram o personagem atual até tocar num item */
@@ -42391,9 +42533,12 @@ var MACHADO_PRECO = 350;
 function comprarMachado() {
   if (!pescaSave) return { ok: false, jaTem: false, falta: 0 };
   if (!pescaSave.machadoMissaoFeita) return { ok: false, bloqueado: true, falta: 0 };
+  /* v6.102 — A RECOMPRA CUSTA 1 CAIBRO + 350 MOEDAS (desenho final do Rafael): sem machado, um caibro novo espera entre os barris do navio naufragado; traz ele no bolso E as moedas, e o Adri forja outro. NÃO é missão — é custo de loja, cobrado aqui no clique */
+  if (!pescaSave.cavCaibro) return { ok: false, jaTem: false, semCaibro: true, falta: 0 };
   if ((pescaSave.moedas || 0) < MACHADO_PRECO) return { ok: false, jaTem: false, falta: MACHADO_PRECO - (pescaSave.moedas || 0) };
-  /* v6.79: a compra COBRA as moedas, mas o machado NÃO entra aqui — quem entrega é a CERIMÔNIA do item novo (machadoCompraEntregar, no OK do cartão), igual ao resgate */
+  /* v6.79: a compra COBRA (as moedas E o caibro), mas o machado NÃO entra aqui — quem entrega é a CERIMÔNIA do item novo (machadoCompraEntregar, no OK do cartão), igual ao resgate */
   pescaSave.moedas -= MACHADO_PRECO;
+  pescaSave.cavCaibro = false;
   pescaStore(); refreshEquipUI();
   return { ok: true, jaTem: false, falta: 0 };
 }
@@ -42515,7 +42660,7 @@ function sellRowHtml(tipo, svg, nome, tem, preco, sel) {
 }
 /* v6.64: a prévia do total ao lado da caixinha de quantidade */
 function sellTotalTxt() {
-  var preco = shopSellSel === "pinheiro" ? 15 : 12;
+  var preco = shopSellSel === "freixo" ? 12 : 15;   /* v6.104: pinheiro E coqueiro valem 15; freixo, 12 */
   var n = parseInt(shopSellQtd, 10);
   if (!isFinite(n) || n < 1) return "digita quantos quer vender";
   return "= <b>" + (n * preco) + " moedas</b> por " + n + (n === 1 ? " tronco" : " troncos");
@@ -42525,12 +42670,23 @@ function sellTotalTxt() {
    inválido devolve {erro:"invalida"} e quantidade MAIOR que
    o estoque devolve {erro:"falta", tem} — nos dois casos a
    venda NÃO acontece e nada muda no save */
+/* v6.104 — O MARCENEIRO COMPRA COQUEIRO TAMBÉM (pedido do
+   Rafael): tronco de coqueiro a 15 moedas, na mesma tela —
+   a tabela por tipo centraliza preço, campo do save e o
+   contador da missão dos troncos (o coqueiro NÃO conta pra
+   ela: a missão segue pedindo freixo e pinheiro) */
+var VENDER_TIPOS = {
+  freixo: { campo: "madCarvalho", preco: 12, nome: "Tronco de Freixo", vend: "vendFreixo" },
+  pinheiro: { campo: "madPinheiro", preco: 15, nome: "Tronco de Pinheiro", vend: "vendPinheiro" },
+  coqueiro: { campo: "madCoqueiro", preco: 15, nome: "Tronco de Coqueiro", vend: null }
+};
 function venderTronco(tipo, qtdOuTodos) {
   if (!pescaSave) return null;
-  var ehPin = tipo === "pinheiro";
-  var preco = ehPin ? 15 : 12;
-  var tem = ehPin ? (pescaSave.madPinheiro || 0) : (pescaSave.madCarvalho || 0);
-  var nomeT = ehPin ? "Tronco de Pinheiro" : "Tronco de Freixo";
+  var vt = VENDER_TIPOS[tipo];
+  if (!vt) return null;
+  var preco = vt.preco;
+  var tem = pescaSave[vt.campo] || 0;
+  var nomeT = vt.nome;
   if (tem <= 0) return null;
   var qtd;
   if (qtdOuTodos === "todos") qtd = tem;
@@ -42540,8 +42696,8 @@ function venderTronco(tipo, qtdOuTodos) {
     if (qtd > tem) return { erro: "falta", nome: nomeT, tem: tem };
   }
   var ganho = qtd * preco;
-  if (ehPin) { pescaSave.madPinheiro -= qtd; pescaSave.vendPinheiro = (pescaSave.vendPinheiro || 0) + qtd; }
-  else { pescaSave.madCarvalho -= qtd; pescaSave.vendFreixo = (pescaSave.vendFreixo || 0) + qtd; }
+  pescaSave[vt.campo] -= qtd;
+  if (vt.vend) pescaSave[vt.vend] = (pescaSave[vt.vend] || 0) + qtd;
   pescaSave.moedas = (pescaSave.moedas || 0) + ganho;
   var missaoFeita = false;
   if (!pescaSave.troncosMissaoFeita && (pescaSave.vendFreixo || 0) >= 100 && (pescaSave.vendPinheiro || 0) >= 5) {
@@ -42558,7 +42714,7 @@ function venderTronco(tipo, qtdOuTodos) {
     pescaSave.machadoReforcadoDesbloqueado = true;
   }
   pescaStore();
-  return { qtd: qtd, ganho: ganho, nome: ehPin ? "Tronco de Pinheiro" : "Tronco de Freixo", missaoFeita: missaoFeita, recompensaReforcado: missaoFeita };
+  return { qtd: qtd, ganho: ganho, nome: nomeT, missaoFeita: missaoFeita, recompensaReforcado: missaoFeita };
 }
 /* v6.79 — A CERIMÔNIA DA RECOMPENSA DOS TRONCOS: com a
    missão cumprida e a recompensa PENDENTE, apresenta o
@@ -42706,13 +42862,16 @@ function demolirCasaConfirmar() {
    flechas, madeira) e as ARMAS CONTÁVEIS (espadas, machados
    e machados reforçados, pelas contagens deles). Itens
    ÚNICOS e de missão (escudo, arco, tocha, pergaminho,
-   pedra, dinamite, caibro, manto e capa) NÃO entram no baú:
-   são conquistas de mão e de guia própria */
+   pedra, dinamite e caibro) NÃO entram no baú: são
+   conquistas de mão e de guia própria. EXCEÇÃO da v6.104
+   (pedido do Rafael): o MANTO e a CAPA entram como PEÇAS
+   COM COR — conjuntos extras guardados pra trocar o que
+   se está usando (bauDepositarPeca/bauRetirarPeca) */
 var BAU_PRECO = 1000, BAU_ESPACOS = 10;
 var BAU_SVG = "<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 22 C8 13 15 8 24 8 C33 8 40 13 40 22 L40 24 L8 24 Z\" fill=\"#8a5a2b\" stroke=\"#54380f\" stroke-width=\"1.8\"/><rect x=\"8\" y=\"24\" width=\"32\" height=\"15\" rx=\"2\" fill=\"#a06a33\" stroke=\"#54380f\" stroke-width=\"1.8\"/><path d=\"M15 10.5 V39 M33 10.5 V39\" stroke=\"#6e6e6e\" stroke-width=\"3\"/><rect x=\"20.5\" y=\"21\" width=\"7\" height=\"9\" rx=\"1.4\" fill=\"#e0aa4e\" stroke=\"#7c5518\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"25.4\" r=\"1.5\" fill=\"#54380f\"/></svg>";
 var BAU_CAMPOS = { madpin: "madPinheiro", madcarv: "madCarvalho", madcoq: "madCoqueiro", tabuas: "tabuasFreixo", tabuasPin: "tabuasPinheiro", erva: "ervas", florazul: "floresAzuis", linho: "linho", couroLobo: "couroLobo", couroJavali: "couroJavali", pocaoMeia: "pocaoMeia", pocaoCheia: "pocaoCheia", pocaoAgil: "pocaoAgil", madeira: "madeira", flechas: "flechas" };
 var BAU_ARMAS = { sword: 1, axe: 1, axeR: 1 };
-function bauGuardavel(key) { return !!(BAU_CAMPOS[key] || BAU_ARMAS[key]); }
+function bauGuardavel(key) { return !!(BAU_CAMPOS[key] || BAU_ARMAS[key] || key === "manto" || key === "capa"); }   /* v6.104: manto e capa TAMBÉM guardam — como peças com cor (conjuntos extras) */
 function bauSlots() {
   if (!pescaSave) return [];
   if (!Array.isArray(pescaSave.bauItens)) pescaSave.bauItens = bauSanitiza(null);
@@ -42723,6 +42882,8 @@ function bauQtd(key) {
   if (key === "sword") return swordCount();
   if (key === "axe") return machadoCount();
   if (key === "axeR") return machadoReforcadoCount();
+  if (key === "manto") return pescaSave.manto ? 1 : 0;   /* v6.104: a peça que a pessoa TEM (uma de cada vez no corpo/mochila; os extras moram no baú) */
+  if (key === "capa") return pescaSave.capa ? 1 : 0;
   return pescaSave[BAU_CAMPOS[key]] || 0;
 }
 function bauSomar(key, delta) {
@@ -42733,7 +42894,9 @@ function bauSomar(key, delta) {
   else pescaSave[BAU_CAMPOS[key]] = Math.max(0, (pescaSave[BAU_CAMPOS[key]] || 0) + delta);
   if (BAU_ARMAS[key] && delta < 0) { if (typeof applyHands === "function") applyHands(); if (typeof refreshEquipUI === "function") refreshEquipUI(); }
 }
-function bauItemVisual(key) {
+function bauItemVisual(key, cor) {
+  if (key === "manto") return { ico: mantoPecaSvgDe(cor || (pescaSave && pescaSave.reginaMantoCor)), nome: "Manto" };   /* v6.104: a fotinha da peça na COR guardada */
+  if (key === "capa") return { ico: capaSvgDe(cor || (typeof capaCorNome === "function" ? capaCorNome() : null)), nome: "Capa" };
   if (WEAPON_INFO[key]) return { ico: WEAPON_INFO[key].svg, nome: WEAPON_INFO[key].nome };
   var mapa = {
     madpin: { ico: PINHEIRO_SVG, nome: "Tronco de Pinheiro" }, madcarv: { ico: WOOD_SVG, nome: "Tronco de Freixo" },
@@ -42784,6 +42947,7 @@ function bauSelecionar(lado, ref) {
 }
 function bauDepositar(key, tudo) {
   if (!pescaSave || !pescaSave.bauComprado || !bauGuardavel(key)) return;
+  if (key === "manto" || key === "capa") { bauDepositarPeca(key); return; }   /* v6.104: peça de roupa tem fluxo próprio (cor + sai do corpo) */
   var tem = bauQtd(key);
   if (tem <= 0) { renderShop(); return; }
   var slots = bauSlots(), i, alvo = -1, livre = -1;
@@ -42799,10 +42963,56 @@ function bauDepositar(key, tudo) {
   shopMsg = { txt: "Guardado no baú: <b>" + n + "× " + bauItemVisual(key).nome + "</b>." };
   renderShop();
 }
+/* v6.104 — GUARDAR A PEÇA DE ROUPA (pedido do Rafael): o
+   manto/capa que a pessoa tem vai pro baú COM A COR dele,
+   pra ela poder ter MAIS DE UM conjunto: o que não está
+   usando mora no baú, em vez de andar tudo com ela. A peça
+   sai do corpo (desveste junto) e o espaço dela no baú
+   guarda a cor — retirar devolve a peça naquela cor */
+function bauDepositarPeca(key) {
+  var ehManto = key === "manto";
+  if (!(ehManto ? pescaSave.manto : pescaSave.capa)) { renderShop(); return; }
+  var cor = ehManto ? (pescaSave.reginaMantoCor || "preto") : capaCorNome();
+  var slots = bauSlots(), i, alvo = -1, livre = -1;
+  for (i = 0; i < slots.length; i++) { if (slots[i] && slots[i].k === key && (slots[i].cor || "preto") === cor) { alvo = i; break; } }
+  if (alvo < 0) { for (i = 0; i < slots.length; i++) { if (!slots[i]) { livre = i; break; } } }
+  if (alvo < 0 && livre < 0) { shopMsg = { erro: true, txt: "O baú está <b>cheio</b>: os " + BAU_ESPACOS + " espaços já guardam outros itens. Retire alguma coisa pra abrir espaço." }; renderShop(); return; }
+  var idx = alvo >= 0 ? alvo : livre;
+  if (slots[idx]) slots[idx].q += 1; else slots[idx] = { k: key, q: 1, cor: cor };
+  if (ehManto) { pescaSave.manto = false; pescaSave.mantoVestido = false; }
+  else { pescaSave.capa = false; pescaSave.capaVestida = false; }
+  pescaStore();
+  if (typeof refreshEquipUI === "function") refreshEquipUI();
+  shopMsg = { txt: "Guardado no baú: <b>" + (ehManto ? "Manto" : "Capa") + "</b> (" + cor + ")." };
+  renderShop();
+}
+/* v6.104 — RETIRAR A PEÇA DE ROUPA: volta pra pessoa NA
+   COR GUARDADA, desvestida (ela veste pela guia Armadura).
+   Quem já está com uma peça da mesma no corpo NÃO retira
+   outra: guarda a atual primeiro — é assim que se troca
+   de conjunto */
+function bauRetirarPeca(idx, s) {
+  var ehManto = s.k === "manto";
+  if (ehManto ? pescaSave.manto : pescaSave.capa) {
+    showToast("Você já está com " + (ehManto ? "um manto" : "uma capa") + " com você — guarde o atual no baú pra trocar de conjunto.", 3400);
+    renderShop(); return;
+  }
+  var slots = bauSlots();
+  var cor = s.cor || "preto";
+  s.q -= 1;
+  if (s.q <= 0) slots[idx] = null;
+  if (ehManto) { pescaSave.manto = true; pescaSave.mantoVestido = false; pescaSave.reginaMantoCor = cor; }
+  else { pescaSave.capa = true; pescaSave.capaVestida = false; pescaSave.reginaCapaCor = cor; }
+  pescaStore();
+  if (typeof refreshEquipUI === "function") refreshEquipUI();
+  shopMsg = { txt: "De volta com você: <b>" + (ehManto ? "Manto" : "Capa") + "</b> (" + cor + ") — vista pela guia Armadura da mochila." };
+  renderShop();
+}
 function bauRetirar(idx, tudo) {
   if (!pescaSave || !pescaSave.bauComprado) return;
   var slots = bauSlots(), s = slots[idx];
   if (!s) { renderShop(); return; }
+  if (s.k === "manto" || s.k === "capa") { bauRetirarPeca(idx, s); return; }   /* v6.104: peça de roupa tem fluxo próprio */
   var n = tudo ? s.q : 1;
   var nome = bauItemVisual(s.k).nome;
   s.q -= n;
@@ -42934,6 +43144,27 @@ function serrarPinheiro(tudo) {
   renderShop();
 }
 
+/* ================================================================
+   v6.104 — O CARTÃO COMPACTO DE CONSTRUÇÃO (REGRA PERMANENTE
+   do Rafael): todo menu de construção segue o padrão do
+   balcão de Poções — cartão enxuto com a FOTINHA do item,
+   o NOME CURTO, uma linha curta de estado, o botãozinho
+   "i" com a INFORMAÇÃO COMPLETA (abre embaixo do cartão)
+   e o botão de ação MENOR, só com o custo/ação. Nada de
+   botãozão com parágrafo dentro: texto comprido mora
+   atrás do "i" */
+function casaCartaoHtml(chave, thumb, nome, curto, detalhe, botao) {
+  var aberta = shopCasaInfo === chave;
+  var h = "<div class=\"shop-row poc-row\">"
+    + "<span class=\"sr-thumb poc-thumb\">" + thumb + "</span>"
+    + "<div class=\"poc-main\"><div class=\"sr-name\">" + nome + "</div>"
+    + "<div class=\"sr-meta poc-short\">" + curto + "</div></div>"
+    + "<button class=\"poc-info\" type=\"button\" data-casa-info=\"" + chave + "\" aria-label=\"Informação completa\" aria-expanded=\"" + (aberta ? "true" : "false") + "\">i</button>"
+    + (botao || "") + "</div>";
+  if (aberta && detalhe) h += "<div class=\"poc-detail\">" + detalhe + "</div>";
+  return h;
+}
+function casaNomeCurto(mid) { return CASA_MISSOES[mid].titulo.replace(/^Casa de /, ""); }
 function renderShop() {
   var body = document.getElementById("shopBody"), title = document.getElementById("shopTitle");
   if (!body || !title) return;
@@ -43025,7 +43256,7 @@ function renderShop() {
        v6.58: as origens inverteram — a RECEITA (o pergaminho)
        vem do baú de pedra da caverna da cachoeira, e o CAIBRO
        vem do navio naufragado */
-    if (!pescaSave.machado) {
+    if (!pescaSave.machado && !pescaSave.machadoMissaoFeita) {
       if (pescaSave.machadoPronto) {
         html += "<div class=\"shop-row\">"
           + "<span class=\"sr-thumb\">" + machadoThumbSvg() + "</span>"
@@ -43052,15 +43283,17 @@ function renderShop() {
        missão, tenha o viajante nenhum, um ou vários na
        mochila, a 350 moedas cada (MACHADO_PRECO), sem carimbo
        de esgotado e sem limite além das moedas */
-    if (pescaSave.machadoMissaoFeita && !pescaSave.machadoPronto && !(pescaSave.receitaMachado && pescaSave.cavCaibro)) {
+    if (pescaSave.machadoMissaoFeita && !pescaSave.machadoPronto) {
       var machN = machadoCount();
+      var temCaibro102 = !!pescaSave.cavCaibro;
       html += "<div class=\"shop-row\">"
         + "<span class=\"sr-thumb\">" + machadoThumbSvg() + "</span>"
         + "<div><div class=\"sr-name\">Machado de Emberule — novo</div>"
         + "<div class=\"sr-meta\">" + (machN > 0
-          ? "Você tem <b>" + machN + (machN === 1 ? " machado" : " machados") + "</b> — e ele <b>quebra com o uso</b>: um de reserva na mochila nunca é demais · " + MACHADO_PRECO + " moedas"
-          : "O seu se acabou? O Adri faz outro igual: aço forjado da casa, cabo novo, <b>vida cheia (100 batidas)</b> · " + MACHADO_PRECO + " moedas") + "</div></div>"
-        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-comprar=\"machado\">Comprar · " + MACHADO_PRECO + "</button></div>";
+          ? "Você tem <b>" + machN + (machN === 1 ? " machado" : " machados") + "</b> — e ele <b>quebra com o uso</b>: um de reserva na mochila nunca é demais"
+          : "O seu se acabou? O Adri faz outro igual: aço forjado da casa, cabo novo, <b>vida cheia (100 batidas)</b>")
+          + " · Custa <b>1 Caibro de Carvalho + " + MACHADO_PRECO + " moedas</b> — caibro: <b>" + (temCaibro102 ? "no seu bolso ✓" : "faltando — sem machado, um caibro novo espera entre os barris do <b>navio naufragado</b>") + "</b></div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-comprar=\"machado\">Comprar · 1 caibro + " + MACHADO_PRECO + "</button></div>";
     }
     /* v6.74 — O MACHADO REFORÇADO NA FORJA: a oferta SÓ EXISTE
        pra quem já ganhou o da recompensa (missão dos troncos
@@ -43164,20 +43397,23 @@ function renderShop() {
        missão dos troncos no rodapé */
     title.textContent = "Marcenaria — Balcão de Troncos";
     html += shopSaldoHtml("");
-    var tf = pescaSave.madCarvalho || 0, tp = pescaSave.madPinheiro || 0;
-    if (tf > 0 || tp > 0) {
+    var tf = pescaSave.madCarvalho || 0, tp = pescaSave.madPinheiro || 0, tc = pescaSave.madCoqueiro || 0;
+    if (tf > 0 || tp > 0 || tc > 0) {
       /* v6.64 — O FLUXO DO RAFAEL: toca na fotinha pra
          SELECIONAR o tronco, digita a QUANTIDADE na caixinha
          e aperta VENDER (ou VENDER TUDO, que esvazia o estoque
          do item selecionado). A seleção se ajeita sozinha: se
          o item escolhido acabou, ela pula pro outro */
-      if (shopSellSel !== "freixo" && shopSellSel !== "pinheiro") shopSellSel = tf > 0 ? "freixo" : "pinheiro";
-      if (shopSellSel === "freixo" && tf <= 0) shopSellSel = "pinheiro";
-      if (shopSellSel === "pinheiro" && tp <= 0) shopSellSel = "freixo";
-      var selTem = shopSellSel === "pinheiro" ? tp : tf;
-      var selPreco = shopSellSel === "pinheiro" ? 15 : 12;
+      /* v6.104: o COQUEIRO entrou na roda (15 moedas) — a
+         seleção cai pra qualquer tipo com estoque, na ordem
+         freixo → pinheiro → coqueiro */
+      var temDe = { freixo: tf, pinheiro: tp, coqueiro: tc };
+      if (!VENDER_TIPOS[shopSellSel] || (temDe[shopSellSel] || 0) <= 0) shopSellSel = tf > 0 ? "freixo" : (tp > 0 ? "pinheiro" : "coqueiro");
+      var selTem = temDe[shopSellSel] || 0;
+      var selPreco = VENDER_TIPOS[shopSellSel].preco;
       if (tf > 0) html += sellRowHtml("freixo", WOOD_SVG, "Tronco de Freixo", tf, 12, shopSellSel === "freixo");
       if (tp > 0) html += sellRowHtml("pinheiro", PINHEIRO_SVG, "Tronco de Pinheiro", tp, 15, shopSellSel === "pinheiro");
+      if (tc > 0) html += sellRowHtml("coqueiro", COQUEIRO_SVG, "Tronco de Coqueiro", tc, 15, shopSellSel === "coqueiro");
       html += "<div class=\"sell-bar\">"
         + "<label class=\"sell-lab\" for=\"sellQtd\">Quantidade</label>"
         + "<input class=\"sell-input\" id=\"sellQtd\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"" + selTem + "\" step=\"1\" value=\"" + String(shopSellQtd).replace(/[^0-9]/g, "") + "\">"
@@ -43187,7 +43423,7 @@ function renderShop() {
         + "<button class=\"shop-btn\" type=\"button\" data-vender-tudo=\"1\">Vender tudo · " + (selTem * selPreco) + "</button>"
         + "</div></div>";
     }
-    if (!tf && !tp) html += "<p class=\"fish-empty\">Você não tem tronco nenhum pra vender agora. Corte <b>freixo</b> na floresta comum (3 machadadas) e <b>pinheiro</b> na Floresta Proibida (5), colete os troncos do chão e traga pra cá.</p>";
+    if (!tf && !tp && !tc) html += "<p class=\"fish-empty\">Você não tem tronco nenhum pra vender agora. Corte <b>freixo</b> na floresta comum (3 machadadas), <b>pinheiro</b> na Floresta Proibida (5) e <b>coqueiro</b> na praia, com o Machado Reforçado — colete os troncos do chão e traga pra cá.</p>";
     /* v6.86: A SERRA — tronco de freixo vira TÁBUA DE FREIXO
        (a missão da casa pede 50; serrar é de graça) */
     html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + TABUA_SVG + "<span class=\"sr-qtd\">×" + (pescaSave.tabuasFreixo || 0) + "</span></span>"
@@ -43248,13 +43484,13 @@ function renderShop() {
     for (iB = 0; iB < slotsB.length; iB++) {
       var sB = slotsB[iB];
       if (!sB) { html += "<div class=\"bau-slot vazio\"></div>"; continue; }
-      var vB = bauItemVisual(sB.k);
-      html += "<button class=\"bau-slot" + (bauSel && bauSel.lado === "bau" && bauSel.idx === iB ? " sel" : "") + "\" type=\"button\" data-bau-slot=\"" + iB + "\" aria-label=\"" + vB.nome + "\"><span class=\"pc-ico\">" + vB.ico + "</span><span class=\"pc-qtd\">×" + sB.q + "</span></button>";
+      var vB = bauItemVisual(sB.k, sB.cor);
+      html += "<button class=\"bau-slot" + (bauSel && bauSel.lado === "bau" && bauSel.idx === iB ? " sel" : "") + "\" type=\"button\" data-bau-slot=\"" + iB + "\" aria-label=\"" + vB.nome + (sB.cor ? " " + sB.cor : "") + "\"><span class=\"pc-ico\">" + vB.ico + "</span><span class=\"pc-qtd\">×" + sB.q + "</span></button>";
     }
     html += "</div></div>";
     if (bauInvAberto) {
       html += "<div class=\"bau-lado\"><div class=\"bau-grid\">";
-      var invKeys = ["sword", "axe", "axeR"].concat(Object.keys(BAU_CAMPOS)).filter(function (kB) { return bauQtd(kB) > 0; });
+      var invKeys = ["sword", "axe", "axeR"].concat(Object.keys(BAU_CAMPOS)).concat(["manto", "capa"]).filter(function (kB) { return bauQtd(kB) > 0; });   /* v6.104: o manto e a capa que a pessoa tem aparecem pra guardar também */
       invKeys.forEach(function (kB) {
         var vB2 = bauItemVisual(kB);
         html += "<button class=\"bau-slot" + (bauSel && bauSel.lado === "inv" && bauSel.key === kB ? " sel" : "") + "\" type=\"button\" data-inv-slot=\"" + kB + "\" aria-label=\"" + vB2.nome + "\"><span class=\"pc-ico\">" + vB2.ico + "</span><span class=\"pc-qtd\">×" + bauQtd(kB) + "</span></button>";
@@ -43278,21 +43514,19 @@ function renderShop() {
     } else {
       var oc86 = casaOcupante(L86.id);
       if (oc86 && !oc86.meu) {
-        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(oc86.modelo) + "</span><div><div class=\"sr-name\">" + casaModelo(oc86.modelo).nome + "</div><div class=\"sr-meta\">Casa de <b>" + oc86.dono + "</b></div></div></div>";
-        html += "<p class=\"fish-hint\">Este lote já tem dono: <b>" + oc86.dono + "</b> construiu aqui. Um lote ocupado <b>não aceita outra casa</b> — procure um lote <b>vazio</b> no bairro, a leste do lago.</p>";
+        html += casaCartaoHtml("lote-ocupado", casaThumbSvg(oc86.modelo), casaNomeCurto(oc86.modelo), "Casa de outro morador", "Esta é a casa de <b>" + oc86.dono + "</b>, no <b>Lote " + L86.n + "</b>. Um lote ocupado <b>não aceita outra casa</b> — procure um lote <b>vazio</b> no bairro, a leste do lago.", "");
       } else if (oc86 && oc86.meu) {
         /* v6.93 — A PLAQUINHA DA MINHA CASA: a TROCA DE MODELO
            mora aqui — todo modelo LIBERADO diferente do atual
            pode reconstruir a casa neste mesmo lote, pelo preço
            dele; o bloqueado mostra a missão que o libera */
-        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(oc86.modelo) + "</span><div><div class=\"sr-name\">" + casaModelo(oc86.modelo).nome + "</div><div class=\"sr-meta\">A <b>sua casa</b>, no <b>Lote " + L86.n + "</b> — é aqui que você nasce ao entrar no reino.</div></div><span class=\"sell-check\">Sua casa</span></div>";
-        html += "<p class=\"fish-hint\"><b>Trocar o modelo:</b> liberou outro modelo nas missões do Carpinteiro? Reconstrua a sua casa aqui mesmo, pelo preço do modelo novo — por fora e por dentro ela vira o modelo escolhido. Pra <b>mudar de lote</b>, é só comprar numa plaquinha de lote <b>vazio</b>: pagando de novo, a casa muda pra lá e este lote fica livre.</p>";
+        html += casaCartaoHtml("lote-minha", casaThumbSvg(oc86.modelo), casaNomeCurto(oc86.modelo), "Sua casa · Lote " + L86.n, "A <b>sua casa</b>, no <b>Lote " + L86.n + "</b> — é aqui que você nasce ao entrar no reino. <b>Trocar o modelo:</b> liberou outro modelo nas missões do Carpinteiro? Reconstrua a sua casa aqui mesmo, pelo preço do modelo novo — por fora e por dentro ela vira o modelo escolhido. Pra <b>mudar de lote</b>, é só comprar numa plaquinha de lote <b>vazio</b>: pagando de novo, a casa muda pra lá e este lote fica livre.", "");
         /* v6.96 — DEMOLIR A CASA (pedido do Rafael): a opção
            mora aqui, no painel da PRÓPRIA casa — abre a
            confirmação SIM/NÃO (#demolirCasaPopup); no SIM, a
            casa some, o lote fica livre e o nascimento volta
            pro hotel, SEM reembolso */
-        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(oc86.modelo) + "</span><div><div class=\"sr-name\">Demolir a casa</div><div class=\"sr-meta\">A casa sai do <b>Lote " + L86.n + "</b>, o lote fica <b>livre</b> pra outro morador e você volta a <b>nascer no hotel</b>. <b>Sem reembolso.</b></div></div><button class=\"shop-btn sr-buy\" type=\"button\" data-casa-demolir=\"1\">DEMOLIR</button></div>";
+        html += casaCartaoHtml("lote-demolir", casaThumbSvg(oc86.modelo), "Demolir a casa", "Lote " + L86.n + " · sem reembolso", "A casa sai do <b>Lote " + L86.n + "</b>, o lote fica <b>livre</b> pra outro morador e você volta a <b>nascer no hotel</b>. <b>Sem reembolso.</b>", "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" data-casa-demolir=\"1\">DEMOLIR</button>");
         Object.keys(CASA_MODELOS).forEach(function (mid) {
           var m86 = CASA_MODELOS[mid];
           var lib86 = casaModeloLiberado(mid);
@@ -43302,14 +43536,15 @@ function renderShop() {
           if (mid === oc86.modelo) meta86 += " · <b>é o modelo atual da sua casa</b>";
           else if (!lib86) meta86 += " · <b>bloqueado</b> — a missão pede <b>" + ms86.precisa + "× " + ms86.item + "</b> entregues ao Carpinteiro" + (casaMissaoDesbloqueada(mid) ? "" : " (e ela abre ao concluir a missão <b>" + CASA_MISSOES[ms86.depende].titulo + "</b>)");
           else if (falta86) meta86 += " · faltam " + (m86.preco - (pescaSave.moedas || 0)) + " moedas";
-          html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(mid) + "</span>"
-            + "<div><div class=\"sr-name\">" + m86.nome + "</div>"
-            + "<div class=\"sr-meta\">" + meta86 + "</div></div>"
-            + (mid === oc86.modelo
-              ? "<button class=\"shop-btn sr-buy\" type=\"button\" disabled>Atual</button>"
+          /* v6.104: cartão compacto — nome curto, estado numa
+             linha, o resto atrás do "i" e o botão só com o preço */
+          var curto86 = m86.curto + (mid === oc86.modelo ? " · modelo atual" : (!lib86 ? " · bloqueado" : (falta86 ? " · faltam " + (m86.preco - (pescaSave.moedas || 0)) + " moedas" : "")));
+          html += casaCartaoHtml("lote:" + mid, casaThumbSvg(mid), casaNomeCurto(mid), curto86, meta86 + " <b>Reconstruir:</b> a casa vira este modelo por fora e por dentro, neste mesmo lote.",
+            mid === oc86.modelo
+              ? "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Atual</button>"
               : (lib86
-                ? "<button class=\"shop-btn sr-buy\" type=\"button\" data-casa-comprar=\"" + mid + "\"" + (falta86 ? " disabled" : "") + ">Reconstruir · " + m86.preco + "</button>"
-                : "<button class=\"shop-btn sr-buy\" type=\"button\" disabled>Bloqueado</button>")) + "</div>";
+                ? "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" data-casa-comprar=\"" + mid + "\"" + (falta86 ? " disabled" : "") + " aria-label=\"Reconstruir por " + m86.preco + " moedas\">" + m86.preco + "</button>"
+                : "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Bloqueado</button>"));
         });
       } else if (minhaCasaLote()) {
         /* v6.93 — LOTE VAZIO, CASA EM OUTRO LOTE: a MUDANÇA DE
@@ -43325,12 +43560,11 @@ function renderShop() {
           var meta86 = m86.curto;
           if (!lib86) meta86 += " · <b>bloqueado</b> — a missão pede <b>" + ms86.precisa + "× " + ms86.item + "</b> entregues ao Carpinteiro" + (casaMissaoDesbloqueada(mid) ? "" : " (e ela abre ao concluir a missão <b>" + CASA_MISSOES[ms86.depende].titulo + "</b>)");
           else if (falta86) meta86 += " · faltam " + (m86.preco - (pescaSave.moedas || 0)) + " moedas";
-          html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(mid) + "</span>"
-            + "<div><div class=\"sr-name\">" + m86.nome + "</div>"
-            + "<div class=\"sr-meta\">" + meta86 + "</div></div>"
-            + (lib86
-              ? "<button class=\"shop-btn sr-buy\" type=\"button\" data-casa-comprar=\"" + mid + "\"" + (falta86 ? " disabled" : "") + ">Mudar pra cá · " + m86.preco + "</button>"
-              : "<button class=\"shop-btn sr-buy\" type=\"button\" disabled>Bloqueado</button>") + "</div>";
+          var curto86 = m86.curto + (!lib86 ? " · bloqueado" : (falta86 ? " · faltam " + (m86.preco - (pescaSave.moedas || 0)) + " moedas" : ""));
+          html += casaCartaoHtml("lote:" + mid, casaThumbSvg(mid), casaNomeCurto(mid), curto86, meta86 + " <b>Mudar pra cá:</b> a casa nasce neste lote e o lote antigo fica livre pra outro morador.",
+            lib86
+              ? "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" data-casa-comprar=\"" + mid + "\"" + (falta86 ? " disabled" : "") + " aria-label=\"Mudar pra cá por " + m86.preco + " moedas\">" + m86.preco + "</button>"
+              : "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Bloqueado</button>");
         });
       } else {
         /* v6.89 — A COMPRA É POR MODELO: cada casa tem a SUA
@@ -43355,12 +43589,11 @@ function renderShop() {
           var meta86 = m86.curto;
           if (!lib86) meta86 += " · <b>bloqueado</b> — a missão pede <b>" + ms86.precisa + "× " + ms86.item + "</b> entregues ao Carpinteiro" + (casaMissaoDesbloqueada(mid) ? "" : " (e ela abre ao concluir a missão <b>" + CASA_MISSOES[ms86.depende].titulo + "</b>)");
           else if (falta86) meta86 += " · faltam " + (m86.preco - (pescaSave.moedas || 0)) + " moedas";
-          html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(mid) + "</span>"
-            + "<div><div class=\"sr-name\">" + m86.nome + "</div>"
-            + "<div class=\"sr-meta\">" + meta86 + "</div></div>"
-            + (lib86
-              ? "<button class=\"shop-btn sr-buy\" type=\"button\" data-casa-comprar=\"" + mid + "\"" + (falta86 ? " disabled" : "") + ">Comprar · " + m86.preco + "</button>"
-              : "<button class=\"shop-btn sr-buy\" type=\"button\" disabled>Bloqueado</button>") + "</div>";
+          var curto86 = m86.curto + (!lib86 ? " · bloqueado" : (falta86 ? " · faltam " + (m86.preco - (pescaSave.moedas || 0)) + " moedas" : ""));
+          html += casaCartaoHtml("lote:" + mid, casaThumbSvg(mid), casaNomeCurto(mid), curto86, meta86 + " <b>Comprar:</b> a casa nasce na hora neste lote, vista por todo mundo na vila — e é dentro dela que você passa a nascer ao entrar no reino.",
+            lib86
+              ? "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" data-casa-comprar=\"" + mid + "\"" + (falta86 ? " disabled" : "") + " aria-label=\"Comprar por " + m86.preco + " moedas\">" + m86.preco + "</button>"
+              : "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Bloqueado</button>");
         });
         html += "<p class=\"fish-hint\">Uma casa por morador. Depois de comprar, a porta do lote é a sua entrada — e é dentro dela que você nasce ao entrar no reino.</p>";
       }
@@ -43373,9 +43606,9 @@ function renderShop() {
     html += shopSaldoHtml("");
     var etapa90 = pregosEtapa();
     if (etapa90 === "feita") {
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + PREGOS_SVG + "</span><div><div class=\"sr-name\">Pacote de Pregos</div><div class=\"sr-meta\">Entregue e conferido. As <b>quatro missões das casas</b> estão abertas — fale comigo de novo pra vê-las.</div></div><span class=\"sell-check\">Completo</span></div>";
+      html += casaCartaoHtml("pregos", PREGOS_SVG, "Pacote de Pregos", "Entregue · missões abertas", "Entregue e conferido. As <b>quatro missões das casas</b> estão abertas — fale comigo de novo pra vê-las.", "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Completo</button>");
     } else {
-      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + PREGOS_SVG + "<span class=\"sr-qtd\">×" + (pescaSave.pacotePregos ? 1 : 0) + "</span></span><div><div class=\"sr-name\">Pacote de Pregos</div><div class=\"sr-meta\">" + (etapa90 === "levar" ? "O pacote está <b>com você</b> — é só entregar aqui embaixo." : "Ainda não entregue — as obras das casas esperam por ele.") + "</div></div>" + (etapa90 === "levar" ? "" : "") + "</div>";
+      html += casaCartaoHtml("pregos", PREGOS_SVG + "<span class=\"sr-qtd\">×" + (pescaSave.pacotePregos ? 1 : 0) + "</span>", "Pacote de Pregos", etapa90 === "levar" ? "O pacote está com você" : "Ainda não entregue", etapa90 === "levar" ? "O pacote está <b>com você</b> — é só entregar aqui embaixo." : "Ainda não entregue — as obras das casas esperam por ele.", "");
       if (etapa90 === "inicio") {
         html += "<p class=\"fish-hint\">“Pra liberar as obras das casas, eu preciso de um <b>pacote de pregos dos bons</b> — e prego bom não se acha em balcão nenhum deste reino. Prego de verdade <b>nasce do ferro</b>… e o ferro anda <b>ocupado com encomenda importante, de gente grande</b>. Conversa pela vila, viajante: <b>quem trabalha o ferro</b> sabe onde essa história começa.”</p>";
       } else if (etapa90 === "entregar") {
@@ -43383,7 +43616,7 @@ function renderShop() {
       } else if (etapa90 === "avisar") {
         html += "<p class=\"fish-hint\">“Dizem que a lâmina já achou o dono. Então falta pouco: quem forjou prometeu algo <b>em troca do correio</b>… e ferreiro de palavra <b>paga o que promete</b>.”</p>";
       } else if (etapa90 === "levar") {
-        html += "<div class=\"sell-bar\"><div class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-pregos-entregar=\"1\">Entregar o pacote de pregos</button></div></div>";
+        html += "<div class=\"sell-bar\"><div class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-pregos-entregar=\"1\">Entregar</button></div></div>";
         html += "<p class=\"fish-hint\">É esse o pacote! Entrega aqui e eu libero as <b>quatro missões das casas</b> — as duas de tronco primeiro.</p>";
       }
     }
@@ -43396,20 +43629,24 @@ function renderShop() {
     title.textContent = "Carpinteiro Rafael — As Missões da Casa";
     html += shopSaldoHtml("");
     var e87 = pescaSave.casaEntregue || {};
-    function linhaCasa(ico, nome, tem, entregue, precisa) {
-      return "<div class=\"shop-row\"><span class=\"sr-thumb\">" + ico + "<span class=\"sr-qtd\">×" + tem + "</span></span><div><div class=\"sr-name\">" + nome + "</div><div class=\"sr-meta\">Você tem <b>" + tem + "</b> · entregue <b>" + entregue + "/" + precisa + "</b></div></div>" + (entregue >= precisa ? "<span class=\"sell-check\">Completo</span>" : "") + "</div>";
-    }
+    /* v6.104: as missões viraram CARTÕES COMPACTOS (padrão
+       das poções): fotinha, nome curto do material, o
+       progresso numa linha e o resto atrás do "i" */
     CASA_MISSOES_ORDEM.forEach(function (mid) {
       var ms87 = CASA_MISSOES[mid];
       if (casaMissaoFeita(mid)) {
-        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(mid) + "</span><div><div class=\"sr-name\">" + ms87.titulo + "</div><div class=\"sr-meta\">Missão cumprida — este modelo está <b>liberado pra comprar</b> na plaquinha de um lote vazio, a leste do lago.</div></div><span class=\"sell-check\">Completo</span></div>";
+        html += casaCartaoHtml("missao:" + mid, casaThumbSvg(mid), casaNomeCurto(mid), "Missão cumprida · liberado", "Missão cumprida — este modelo está <b>liberado pra comprar</b> na plaquinha de um lote vazio, a leste do lago.", "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Completo</button>");
       } else if (casaMissaoDesbloqueada(mid)) {
-        html += linhaCasa(casaMissaoIco(mid), ms87.item + " — " + ms87.titulo, pescaSave[ms87.campo] || 0, e87[mid] || 0, ms87.precisa);
+        var tem87 = pescaSave[ms87.campo] || 0, ent87 = e87[mid] || 0;
+        var det87 = "Missão <b>" + ms87.titulo + "</b>: entregue <b>" + ent87 + "/" + ms87.precisa + "</b> de <b>" + ms87.item + "</b> — você tem <b>" + tem87 + "</b> com você. O botão <b>Entregar</b>, aqui embaixo, passa pro Carpinteiro o que você tiver, até fechar a conta.";
+        if (mid === "freixoTabua") det87 += " <b>Tábuas de freixo</b> se serram dos troncos no balcão da Marcenaria (1 tronco → 2 tábuas).";
+        if (mid === "pinheiroTabua") det87 += " <b>Tábuas de pinheiro</b> se serram dos troncos no balcão da Marcenaria (1 tronco → 2 tábuas).";
+        html += casaCartaoHtml("missao:" + mid, casaMissaoIco(mid) + "<span class=\"sr-qtd\">×" + tem87 + "</span>", ms87.item, "entregue " + ent87 + "/" + ms87.precisa + " · você tem " + tem87, det87, "");
       } else {
-        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaMissaoIco(mid) + "</span><div><div class=\"sr-name\">" + ms87.titulo + "</div><div class=\"sr-meta\">Missão <b>fechada</b> por enquanto: ela abre quando você concluir a missão <b>" + CASA_MISSOES[ms87.depende].titulo + "</b>.</div></div><span class=\"sell-check\">Fechada</span></div>";
+        html += casaCartaoHtml("missao:" + mid, casaMissaoIco(mid), casaNomeCurto(mid), "Missão fechada", "Missão <b>fechada</b> por enquanto: ela abre quando você concluir a missão <b>" + CASA_MISSOES[ms87.depende].titulo + "</b>.", "<button class=\"shop-btn sr-buy poc-buy\" type=\"button\" disabled>Fechada</button>");
       }
     });
-    html += "<div class=\"sell-bar\"><div class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-casa-entregar=\"1\">Entregar o material</button></div></div>";
+    html += "<div class=\"sell-bar\"><div class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-casa-entregar=\"1\">Entregar</button></div></div>";
     html += "<p class=\"fish-hint\">O Carpinteiro recebe o que você tiver do material de cada missão <b>aberta</b>, até fechar a conta dela. <b>Tábuas</b> se serram dos troncos no balcão da Marcenaria (1 tronco → 2 tábuas). Missão cumprida, o modelo dela libera pra comprar na <b>plaquinha</b> de um lote vazio.</p>";
   } else if (shopKind === "barbeiro") {
     /* v6.93 — O BARBEIRO DA FEIRINHA, no padrão do ARMÁRIO:
@@ -43647,6 +43884,17 @@ function renderShop() {
       initAudio();
       var t = btn.getAttribute("data-pocao-info");
       shopPocaoInfo = (shopPocaoInfo === t) ? null : t;
+      talkSound();
+      renderShop();
+    });
+  });
+  /* v6.104: o botãozinho "i" dos cartões de construção — o
+     mesmo gesto das poções, pros painéis do Carpinteiro */
+  body.querySelectorAll("[data-casa-info]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      initAudio();
+      var t = btn.getAttribute("data-casa-info");
+      shopCasaInfo = (shopCasaInfo === t) ? null : t;
       talkSound();
       renderShop();
     });
@@ -43923,8 +44171,11 @@ function renderShop() {
           return;
         } else if (rm.jaTem) {
           shopMsg = { erro: true, txt: "Você já tem este equipamento." };
+        } else if (rm.semCaibro) {
+          shopMsg = { warn: true, txt: "Falta o <b>Caibro de Carvalho</b>: machado novo custa <b>1 caibro + " + MACHADO_PRECO + " moedas</b>. Sem machado, um caibro novo espera entre os barris do <b>navio naufragado</b>, na praia — pega ele e volta aqui." };
+          pluck(160, 0.14, 0.1, "sawtooth");
         } else {
-          shopMsg = { warn: true, txt: "Moedas insuficientes: <b>faltam " + rm.falta + " moedas</b> pro machado. Venda troncos pro Marceneiro, na Marcenaria, ou peixes na Feira de Alimentos." };
+          shopMsg = { warn: true, txt: "Moedas insuficientes: <b>faltam " + rm.falta + " moedas</b> pro machado (o caibro você já tem). Venda troncos pro Marceneiro, na Marcenaria, ou peixes na Feira de Alimentos." };
           pluck(160, 0.14, 0.1, "sawtooth");
         }
       }
@@ -43955,7 +44206,7 @@ function renderShop() {
          só entra na mochila no OK do cartão */
       closeShop();
       iniciarItemGet("machado", function () {
-        pescaSave.machado = true; pescaSave.machados = Math.max(machadoCount(), 1); pescaSave.machadoPronto = false; pescaSave.machadoVida = 100; pescaSave.machadoMissaoFeita = true; pescaStore();   /* v6.63: a contagem nasce junto (1 machado) */
+        pescaSave.machado = true; pescaSave.machados = Math.max(machadoCount(), 1); pescaSave.machadoPronto = false; pescaSave.machadoVida = 100; pescaSave.machadoMissaoFeita = true; pescaSave.receitaMachado = false; pescaStore();   /* v6.63: a contagem nasce junto (1 machado) · v6.102: o pergaminho foi ENTREGUE — some dos Itens Especiais na conclusão da missão */
         /* v6.86: concluir a PRIMEIRA missão abre a SEGUNDA na
            hora — a da casa, com o mesmo Carpinteiro */
         setTimeout(function () { showToast("📦 Nova missão aberta: O PACOTE DE PREGOS — antes das casas, o Carpinteiro Rafael tem um pedido. Fale com ele!", 5600); }, 2600);   /* v6.90 */
