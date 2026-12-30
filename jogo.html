@@ -4,6 +4,88 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.97 — O PERFIL DO BARBEIRO refeito (review do Rafael
+         + as diretrizes da pesquisa dele, 2026-12-30; NÃO
+         publicada: só a amostra): as vistas de LADO (leste/oeste)
+         de TODOS os itens do barbeiro foram refeitas seguindo as
+         referências da frente — mesma altura de topo e de olho,
+         um olho só deslocado pra frente, nariz de um pixelzinho
+         de relevo, trás da cabeça mais redondo com o cabelo
+         cobrindo mais atrás. (1) CABELO: some o CAROÇO NA TESTA
+         do corte curto (um segundo recorte sobe a linha do cabelo
+         na frente, curva suave seguindo a silhueta, sem pixels
+         soltos) e os recortes de "pele" do perfil usam a COR DO
+         ROSTO (faceCor/faceBase): com pintura de corpo inteiro o
+         rosto de perfil CONTINUA pintado. (2) BARBA DE PERFIL:
+         some o bloco que cobria a frente da cara — agora é uma
+         FAIXA FINA acompanhando a mandíbula (função faixa() em
+         drawBeard), poucos pixels; os modelos longos só pendem
+         abaixo do queixo. (3) PINTURA/MAQUIAGEM DE PERFIL:
+         marcas PARCIAIS e leves que continuam no perfil — a
+         faixa tribal e a máscara não dão mais a volta na cabeça
+         inteira, a cara VERMELHA aparece de lado (a base do rosto
+         já vem vermelha; sobrancelha no tom escuro da própria
+         cor, sem preto pesado) e as demais artes de perfil
+         seguem parciais como já eram. Norte e sul não mudaram.
+         v6.96 — O LAGO IRREGULAR, DEMOLIR A CASA E O BAÚ
+         (pedidos do Rafael, 2026-12-30; NÃO publicada: só a
+         amostra):
+         (1) O LAGO DA VILA SAIU DA ELIPSE: era o último lago
+         em forma geométrica perfeita (elipse 240×170). Agora
+         ele tem o FORMATO IRREGULAR dos outros lagos do jogo
+         (FLAKE, POND, FP_LAKE): um polígono orgânico de 16
+         pontas (LAKE.pts), com lóbulos, pontas e reentrâncias,
+         na MESMA área de sempre (centro 1600,950; a margem
+         leste segue parando antes da trilha, x 1900). É UMA
+         fonte só de verdade: desenho (buildGround), areia
+         (LAKE_SAND, o contorno +24px), colisão (LAKE_MID, o
+         contorno +10px, com o vão do píer livre como sempre),
+         navegação (pointWater), flechas (arrowHit, via
+         pointWater) e minimapa leem TODOS do contorno novo.
+         O barquinho ancorado do nordeste recuou 20px pra
+         oeste pra não encostar na margem nova.
+         (2) DEMOLIR A CASA: no painel da plaquinha da PRÓPRIA
+         casa entrou a opção DEMOLIR — abre a confirmação
+         #demolirCasaPopup (SIM/NÃO, no padrão do Excluir).
+         No SIM: a casa SAI do save (pescaSave.casas), o lote
+         fica LIVRE pra outro morador, a chave antiga
+         emberule_casa_ é apagada, a sala é avisada
+         (casaAnunciarSala) e o nascimento volta a ser o
+         HOTEL (é o resolvedor único da v6.95: sem casa
+         comprada, nasce no hotel). SEM REEMBOLSO — nenhuma
+         moeda volta (o Rafael não pediu reembolso).
+         (3) O BAÚ NÍVEL 1 DO MARCENEIRO: à venda no balcão
+         da Marcenaria por 1.000 moedas — 10 ESPAÇOS de
+         armazenamento. Comprando, ele APARECE DENTRO DA
+         CASA de quem comprou (item injetado na entrada do
+         interior minha-casa, ao lado da mesa) e abre o
+         painel do baú (shopKind "baucasa"): guardar e
+         retirar itens da mochila (contadores e armas
+         contáveis; itens únicos de missão não entram). O
+         conteúdo mora no save (pescaSave.bauItens,
+         sanitizado na leitura) — sai e volta, os itens
+         continuam no baú. Sem casa, não compra: o baú mora
+         dentro da casa. Demoliu a casa, o baú e o conteúdo
+         NÃO se perdem: ele reaparece na próxima casa.
+         (4) NÍVEIS SINCRONIZADOS COM O REGISTRO VIVO
+         (habitantes.json, 2026-12-30): a tabela MORADORES e
+         os lv dos NPCS foram atualizados pros níveis oficiais
+         (Adri 16, Rafael 23, Kimberling 21, Mateus 12, Caio
+         Magalhães 7, Patrícia 6, Gustavo Joner 6, Carlos
+         Hunter 6, Adriano Brito 6, Geelison 5, Thiago Costa 4,
+         Zoe 4, Bruno 3, Gabriel 3, e os demais do registro);
+         entraram no registro do jogo Regina (Costureira LV 4),
+         Oswaldo (LV 2), Fruta Drama e Lumens Company (LV 1),
+         que faltavam. E o nível EXIBIDO prefere o registro:
+         meuLv() e a plaquinha leem de MORADORES antes do lv
+         que vem do login/sala — era esse lv defasado que
+         mostrava o Rafael LV 6.
+         (5) PLAQUINHA NO FORMATO FINAL: duas linhas — em
+         CIMA, "LV n - Cargo" (o cargo REAL do registro:
+         Aldeão mostra Aldeão, Carpinteiro mostra Carpinteiro;
+         mudou o cargo no registro, muda na plaquinha);
+         embaixo, o @. Sem registro (visitante), uma linha
+         só com o @, como sempre. -->
     <!-- v6.95 — O NASCIMENTO E O ARMÁRIO DA CASA, DE VERDADE
          (o Rafael testou de novo e os dois seguiam quebrados,
          2026-12-30; NÃO publicada: só a amostra). A CAUSA dos
@@ -3369,7 +3451,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.95</title>
+    <title>Joguinho de Emberule — Amostra v6.97</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -4416,7 +4498,7 @@
       }
       /* o popup do convidado NÃO é modal: sem véu, sem travar o jogo —
          ele flutua no centro e o convidado aceita, recusa ou ignora */
-      #convitePopup, #damaDesistirPopup, #trucoConvitePopup, #trucoDesistirPopup, #jgConvitePopup, #jgDesistirPopup, #sairMenuPopup, #excluirItemPopup, #entregaPopup {
+      #convitePopup, #damaDesistirPopup, #trucoConvitePopup, #trucoDesistirPopup, #jgConvitePopup, #jgDesistirPopup, #sairMenuPopup, #excluirItemPopup, #entregaPopup, #demolirCasaPopup {
         display: none; position: fixed; z-index: 14;
         left: 50%; top: 50%; transform: translate(-50%, -50%);
         width: min(92vw, 380px); padding: 20px 22px 18px; text-align: center;
@@ -4424,9 +4506,9 @@
         border: 1px solid rgba(224,170,78,.85); border-radius: 14px;
         box-shadow: 0 24px 70px rgba(0,0,0,.7), inset 0 0 60px rgba(224,170,78,.06);
       }
-      #convitePopup.show, #damaDesistirPopup.show, #trucoConvitePopup.show, #trucoDesistirPopup.show, #jgConvitePopup.show, #jgDesistirPopup.show, #sairMenuPopup.show, #excluirItemPopup.show, #entregaPopup.show { display: block; animation: conviteIn .18s ease; }
+      #convitePopup.show, #damaDesistirPopup.show, #trucoConvitePopup.show, #trucoDesistirPopup.show, #jgConvitePopup.show, #jgDesistirPopup.show, #sairMenuPopup.show, #excluirItemPopup.show, #entregaPopup.show, #demolirCasaPopup.show { display: block; animation: conviteIn .18s ease; }
       @keyframes conviteIn { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-      #convitePopupTexto, #damaDesistirTexto, #trucoConvitePopupTexto, #trucoDesistirTexto, #jgConvitePopupTexto, #jgDesistirTexto, #sairMenuTexto, #excluirItemTexto { font-size: 18px; line-height: 1.45; margin: 0; color: #f3e6c8; }
+      #convitePopupTexto, #damaDesistirTexto, #trucoConvitePopupTexto, #trucoDesistirTexto, #jgConvitePopupTexto, #jgDesistirTexto, #sairMenuTexto, #excluirItemTexto, #demolirCasaTexto { font-size: 18px; line-height: 1.45; margin: 0; color: #f3e6c8; }
       /* v6.78 — A CONFIRMAÇÃO DE ENTREGA DE MISSÃO: formato EXATO do Rafael — título, os ícones dos itens com as quantidades e só os botões SIM/NÃO, sem nada a mais */
       #entregaTitulo { font-family: "Cinzel", serif; font-weight: 700; font-size: 19px; letter-spacing: .04em; color: #f5d78a; margin: 0 0 14px; }
       .entrega-itens { display: flex; gap: 18px; justify-content: center; align-items: flex-start; margin: 0 0 16px; }
@@ -6392,7 +6474,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.95</span></div>
+        <div><span class="ver-badge">v6.97</span></div>
       </div>
     </div>
 
@@ -6668,6 +6750,15 @@
       <div class="convite-popup-btns">
         <button class="big-btn" id="excluirItemOk">EXCLUIR</button>
         <button class="ghost-btn" id="excluirItemCancelar">CANCELAR</button>
+      </div>
+    </div>
+
+    <!-- v6.96 — a CONFIRMAÇÃO DO DEMOLIR A CASA (pedido do Rafael): apertar DEMOLIR na plaquinha da própria casa NÃO demole direto — pergunta antes com SIM/NÃO, no mesmo padrão do Excluir; no SIM a casa some, o lote fica livre e o nascimento volta pro hotel, SEM reembolso -->
+    <div id="demolirCasaPopup" role="dialog" aria-label="Confirmar demolição da casa">
+      <p id="demolirCasaTexto">Demolir a sua casa?</p>
+      <div class="convite-popup-btns">
+        <button class="big-btn" id="demolirCasaSim">SIM</button>
+        <button class="ghost-btn" id="demolirCasaNao">NÃO</button>
       </div>
     </div>
 
@@ -7050,7 +7141,7 @@
           <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> vem <b>numa missão que vem aí</b> — por enquanto ele não aparece pra ninguém, mas as flechas já se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa, o <b>Adri</b> faz outro na <b>forja</b> por <b>350 moedas</b>. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — e ela <b>crava por 3 segundos</b> onde bater. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>nevoeiro</b> baixo e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata valem os seus <b>corações de vida</b> (3, mais os que os corações especiais te derem): monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>meio coração</b> — os corações do topo mostram as frações que restam — (com um piscar de proteção logo depois). E quem veste o <b>manto</b> da Regina (equipado no peitoral, na guia de Armadura) toma só <b>metade</b> de todo esse dano: monstrinho tira <b>1/4</b>, boss tira <b>meio</b> — a <b>capa</b>, peça separada que equipa no slot da capa, é só enfeite e não defende nada, e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a arma de verdade contra os monstros; o <b>machado</b> também fere, mas com <b>metade do dano</b> — ele é ferramenta primeiro, defesa improvisada depois. Sem nenhum dos dois, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. O <b>lobo sombrio</b> morto deixa um <b>Couro de Lobo</b> no chão, e o <b>javali sombrio</b>, um <b>Couro de Javali</b>: encoste pra coletar — eles vão pra mochila. Se os corações zerarem, você cai e <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe — sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta 10 minutos depois — e dizem que o coração dele, todo cheio, fica pra quem lutou… uma vez só pra cada um. Cuidado com os golpes dele — a garra e o pisão tiram <b>um coração inteiro</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. A vida dos monstros e do Guardião é <b>uma só pra todos</b> e só se restaura <b>por completo</b> quando <b>não resta ninguém</b> do lado de lá da ponte: se um morador cai mas <b>outro segue na mata</b>, a vida continua <b>esgotada</b> — e quem voltar encontra o monstro <b>do jeito que o companheiro deixou</b>. Do outro lado da ponte, um <b>cercado arredondado de estacas pontudas com limo</b> fecha a beira do abismo, e no <b>trecho reto da frente</b> dele, bem <b>em cima da trilha</b>, fica um <b>portãozinho de cordas</b> — a única entrada pra clareira do Guardião, com <b>tochinhas acesas na paliçada</b> iluminando a frente do cercado à noite. E a cerca protege de verdade: com o portão fechado, <b>nenhum golpe atravessa a paliçada</b> — o Guardião não alcança quem está do lado de cá, e espadada sua também não acerta ele do lado de lá. Ele só abre com <b>dois moradores</b>, um junto a cada <b>alavanca</b>: empurrada <b>sem ninguém na outra</b>, ela <b>volta sozinha</b> à posição original; com os dois posicionados, ela <b>fica pra trás</b> aguardando — e, quando a segunda é empurrada, o portão <b>levanta pelas cordas</b> e a passagem fica livre.</span>
-          <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino.</span>
+          <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino. E dá pra <b>demolir</b>: na plaquinha da sua casa, a opção <b>DEMOLIR</b> pede confirmação — demolida, o lote fica <b>livre</b>, <b>sem reembolso</b>, e você volta a <b>nascer no hotel</b>. No balcão da <b>Marcenaria</b>, o Marceneiro vende o <b>Baú Nível 1</b> por <b>1.000 moedas</b>: ele aparece <b>dentro da sua casa</b> com <b>10 espaços</b> pra guardar itens — e o conteúdo <b>fica salvo</b> junto do seu progresso.</span>
           <span>Chat da vila</span><span>Na vila online, o botão <b>💬</b>, no canto inferior esquerdo, abre o <b>chat de texto da sala</b>: escreva e toque em Enviar (até 200 caracteres por mensagem). Ou abra <b>Mensagens prontas</b> e toque numa frase pra enviar direto, sem digitar. E durante a <b>pesca</b>, esse mesmo botão vira um botão <b>branco de falar</b> na coluna da direita, abaixo do botão da mochilinha, bem longe da caixa de texto do chat (que abre na metade de cima da tela e nunca fica tampada pelo botão) — a função é a mesma. Quando alguém fala, além da mensagem na janelinha, aparece um <b>balãozinho de fala sobre a cabeça do personagem</b> de quem escreveu, por <b>7 segundos</b> — ou até a pessoa mandar outra mensagem, que troca o balão na hora. O balão só aparece pra quem está <b>vendo aquele personagem na tela</b>; quem está longe só lê a mensagem no histórico do chat. O histórico guarda as últimas mensagens <b>só desta sessão</b>: fechou o jogo, apagou</span>
           <span>Dia e noite</span><span>O <b>relógio do reino</b> anda sozinho: um dia inteiro de Emberule dura <b>20 minutos</b> — 15 de dia (0h às 12h do reino) e 5 de noite (12h às 24h), alternando sem parar enquanto você joga. À noite cai uma <b>escuridão limpa e uniforme</b> sobre o mapa — sem névoa e sem lavagem embaçada — e só as <b>janelas, postes, a forja e as fogueiras</b> clareiam, cada uma <b>recortando</b> o escuro ao redor: dentro do recorte o cenário aparece nítido e legível, fora dele é escuro limpo. A <b>tocha</b> do viajante clareia bem pros lados, abrindo um recorte largo em volta dele. Amanhecer e entardecer são graduais. <b>Dentro dos lugares, a noite não entra:</b> tochinhas de parede mantêm cada interior aceso e quente, igual ao dia — e uma tochinha gêmea clareia a porta de cada lugar, por fora. À noite, os <b>moradores se recolhem</b>: a rua fica vazia; de manhã, todos voltam pros seus lugares</span>
         </div>
@@ -7115,7 +7206,7 @@ var NPCS = [
      dele; ao amanhecer, levanta e volta pra bigorna. Falar
      com ele é lá dentro (intInfoDe, no padrão da Zoe) — e a
      missão do pacote de pregos fala com ele lá também */
-  { id: "torriske", name: "Torriske", role: "Erudito da Forja", lv: null,
+  { id: "torriske", name: "Torriske", role: "Erudito da Forja", lv: 1,   /* v6.96: níveis sincronizados com o registro vivo (habitantes.json, 2026-12-30) */
     x: 1330, y: 292, tunic: "#5d4a7a", trim: "#3c2f52", hair: "#6b4a2a", skin: "#e8b98a", glasses: true,
     lines: [
       "Torriske, erudito da forja. Eu estudo o ferro antes de ele virar lâmina.",
@@ -7126,42 +7217,42 @@ var NPCS = [
      DENTRO da Casa de Cura, como a funcionária que circula pelo
      hospital (HOSP_STAFF) — e é lá dentro que se fala com ela
      (findInteriorNearest + intInfoDe, com a missão das ervas) */
-  { id: "patricia", name: "Patrícia", role: "Oráculo", lv: 4,
+  { id: "patricia", name: "Patrícia", role: "Oráculo", lv: 6,   /* v6.96: registro vivo */
     x: 1592, y: 288, tunic: "#4a2f6b", trim: "#2c1c42", hair: "#241433", skin: "#e8b98a", hood: true,
     lines: [
       "Eu já sabia que você viria hoje, viajante. As visões não mentem.",
       "Sou Patrícia, o Oráculo de Emberule. Eu vejo os fios do que ainda não aconteceu.",
       "Vejo... olhos na escuridão vigiando a vila. E um segredo guardado a sete chaves. Cuide-se."
     ] },
-  { id: "kimberling", name: "Kimberling", role: "Taverneira", lv: 3,
+  { id: "kimberling", name: "Kimberling", role: "Taverneira", lv: 21,   /* v6.96: registro vivo */
     x: 1330, y: 578, tunic: "#a33327", trim: "#6e211a", hair: "#d9a441", skin: "#f0c193", dress: true,
     lines: [
       "Senta, viajante! Kimberling, da Taverna do Ember Dourado.",
       "É aqui que o reino inteiro se encontra no fim do dia: comida quente, história boa e hidromel gelado.",
       "Quem conta a melhor história da noite não paga a caneca. Tradição da casa."
     ] },
-  { id: "daniele", name: "Daniele", role: "Estalajadeira", lv: null,
+  { id: "daniele", name: "Daniele", role: "Estalajadeira", lv: 1,   /* v6.96: registro vivo */
     x: 1226, y: 872, stay: true, tunic: "#2f6b6b", trim: "#1d4545", hair: "#4a2c14", skin: "#d9a06b", dress: true,
     lines: [
       "Procurando um quarto? Sou a Daniele, da estalagem.",
       "Tem cama limpa, sopa quente e telhado firme — que eu mesma conferi junto com o Rafael.",
       "Viajante que dorme bem acorda pronto pra virar morador. Pensa nisso."
     ] },
-  { id: "leonardo", name: "Leonardo", role: "Minerador", lv: null,
+  { id: "leonardo", name: "Leonardo", role: "Minerador", lv: 1,   /* v6.96: registro vivo */
     x: 252, y: 274, tunic: "#7a6a4f", trim: "#54492f", hair: "#333333", skin: "#c98d5f", miner: true,
     lines: [
       "Leonardo, minerador. Desculpa a poeira — saí da mina agora há pouco.",
       "É de lá que sai o minério de ferro que alimenta a forja do Adri.",
       "A mina é funda, viajante. E ultimamente... tem barulho onde não devia ter."
     ] },
-  { id: "gustavo", name: "Gustavo Joner", role: "Ladino", lv: null,
+  { id: "gustavo", name: "Gustavo Joner", role: "Ladino", lv: 6,   /* v6.96: registro vivo */
     x: 374, y: 296, tunic: "#2c2c33", trim: "#17171c", hair: "#101010", skin: "#d9a06b", hood: true,
     lines: [
       "...Você não me viu aqui. Gustavo. Só Gustavo.",
       "Eu me movo pelas sombras do reino — e as sombras me contam coisas.",
       "Dizem que uma pantera ronda a mina à noite. Bobagem... provavelmente."
     ] },
-  { id: "mateus", name: "Mateus", role: "Pescador", lv: null,
+  { id: "mateus", name: "Mateus", role: "Pescador", lv: 12,   /* v6.96: registro vivo */
     /* v3.1: o Mateus ficava parado BEM no começo da ponte do píer do lago
        (1415,951), no meio da travessia — agora ele pesca da areia, ao sul
        da entrada da ponte, fora da faixa de passagem */
@@ -7171,35 +7262,35 @@ var NPCS = [
       "Esse lago alimenta metade da vila. A outra metade finge que não gosta de peixe.",
       "Um dia eu ainda pego o lobo-do-mar que vive lá no fundo. Pode anotar."
     ] },
-  { id: "hunter", name: "Carlos Hunter", role: "Caçador", lv: 5,
+  { id: "hunter", name: "Carlos Hunter", role: "Caçador", lv: 6,   /* v6.96: registro vivo */
     x: 1020, y: 772, tunic: "#3f6030", trim: "#2a4220", hair: "#241708", skin: "#c98d5f", hood: true, bow: true,
     lines: [
       "Hunter. Caçador do reino. Você pisa leve, viajante... gostei.",
       "Eu patrulho a mata e garanto que nada estranho chegue perto da vila.",
       "Se ouvir um rugido vindo dos lados da mina, não é urso. Corre pra praça e me chama."
     ] },
-  { id: "geelison", name: "Geelison", role: "Mestre Escudeiro", lv: null,
+  { id: "geelison", name: "Geelison", role: "Mestre Escudeiro", lv: 5,   /* v6.96: registro vivo */
     x: 620, y: 1270, stay: true, tunic: "#5d6b7a", trim: "#39434e", hair: "#1d1d22", skin: "#d9a06b",
     lines: [
       "Geelison, mestre escudeiro. É neste campo que o reino aprende a se defender.",
       "Dois escudos, viajante: um pro golpe que você vê, outro pro que você não vê.",
       "Quer treinar? Pegue um escudo e entre na roda. Aqui ninguém fica parado."
     ] },
-  { id: "jose", name: "José Celestino", role: "Tecelão", lv: null,
+  { id: "jose", name: "José Celestino", role: "Tecelão", lv: 1,   /* v6.96: registro vivo */
     x: 700, y: 812, stay: true, tunic: "#8a6a9e", trim: "#5d466e", hair: "#3a3a3a", skin: "#d9a06b",
     lines: [
       "José Celestino, tecelão. É desta oficina que saem os panos e as velas de Emberule.",
       "Tear não perdoa pressa: fio torto hoje é vela rasgada amanhã.",
       "Se o reino quer barcos maiores, vai precisar de velas maiores. Estamos tecendo."
     ] },
-  { id: "newton", name: "Newton Ferreira", role: "Tecelão", lv: null,
+  { id: "newton", name: "Newton Ferreira", role: "Tecelão", lv: 1,   /* v6.96: registro vivo */
     x: 756, y: 828, stay: true, tunic: "#6b7a9e", trim: "#46526e", hair: "#241708", skin: "#c98d5f",
     lines: [
       "Newton Ferreira, tecelão. Eu cuido dos rolos de tecido e das velas penduradas.",
       "Cada pano que sai daqui carrega o peso do reino: vela de barco, tenda, estandarte.",
       "Passa na carpintaria depois — tábua e tecido juntos levantam qualquer barco."
     ] },
-  { id: "sarah", name: "Sarah Mickaelly", role: "Apotecária", lv: null,
+  { id: "sarah", name: "Sarah Mickaelly", role: "Apotecária", lv: 1,   /* v6.96: registro vivo — a Sarah é Aldeã no registro; o ofício de Apotecária é o pedido dela, ainda não é cargo */
     x: 560, y: 985, tunic: "#7a9a4d", trim: "#4c6128", hair: "#5d3418", skin: "#f0c193", dress: true,
     lines: [
       "Sarah, apotecária. Cuido das ervas que a Zoe usa nos curativos.",
@@ -7412,6 +7503,29 @@ var COQUEIRO_SVG = "<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\
 function casasSanitiza(v) {
   var out = {};
   if (v && typeof v === "object") for (var k in v) { if (lotePorId(k) && CASA_MODELOS[v[k]]) out[k] = v[k]; }
+  return out;
+}
+/* v6.96 — O CONTEÚDO DO BAÚ na leitura do save: os 10 espaços
+   (null = vazio; {k, q} = a pilha guardada) — só entram chaves
+   guardáveis de verdade e quantidades inteiras positivas;
+   pilhas repetidas do mesmo item se juntam num espaço só.
+   A lista de chaves mora AQUI (e não no bloco do baú, lá
+   embaixo) porque a leitura do save roda antes dele */
+function bauSanitiza(v) {
+  var chaves = ["sword", "axe", "axeR", "madpin", "madcarv", "madcoq", "tabuas", "tabuasPin", "erva", "florazul", "linho", "couroLobo", "couroJavali", "pocaoMeia", "pocaoCheia", "pocaoAgil", "madeira", "flechas"];
+  var out = [];
+  if (Array.isArray(v)) {
+    for (var i = 0; i < v.length && out.length < 10; i++) {
+      var s = v[i];
+      if (!s || typeof s !== "object" || chaves.indexOf(s.k) < 0) continue;
+      var q = Math.floor(Number(s.q) || 0);
+      if (q <= 0) continue;
+      var ja = -1;
+      for (var j = 0; j < out.length; j++) if (out[j].k === s.k) { ja = j; break; }
+      if (ja >= 0) out[ja].q += q; else out.push({ k: s.k, q: q });
+    }
+  }
+  while (out.length < 10) out.push(null);
   return out;
 }
 /* v6.89 — AS QUATRO MISSÕES DA CASA (reestruturação do
@@ -7676,8 +7790,30 @@ function drawCasaPlaquinhaDono(g, x, y, dono) {
    sem descasamento de centro/raio entre as duas formas. Desenho
    (buildGround), navegação (pointWater), colisão (collide) e minimapa
    leem TODOS destas constantes. Margem leste nova: a areia termina em
-   x 1864, com 36px de grama antes da trilha vertical (x 1900). */
-var LAKE = { cx: 1600, cy: 950, rx: 240, ry: 170, ring: 24 };
+   x 1864, com 36px de grama antes da trilha vertical (x 1900).
+   v6.96 — O LAGO FICOU IRREGULAR (pedido do Rafael: "faltou
+   fazer o lago com formas irregulares"): a elipse perfeita
+   SAIU. O contorno agora é o polígono orgânico LAKE.pts (16
+   pontas, lóbulos e reentrâncias), na mesma área da elipse
+   antiga — a margem leste nova para em x ~1856 de areia,
+   ainda antes da trilha (x 1900). A AREIA (LAKE_SAND) e a
+   COLISÃO (LAKE_MID) derivam do contorno, empurradas pra
+   fora a partir do centróide, como nos outros lagos. */
+var LAKE = { cx: 1600, cy: 950, ring: 24, pts: [
+  [1510, 800], [1592, 784], [1668, 798], [1726, 820], [1790, 862], [1832, 946],
+  [1814, 1014], [1768, 1062], [1682, 1106], [1596, 1116], [1512, 1108], [1440, 1064],
+  [1392, 1006], [1362, 946], [1374, 888], [1446, 850]
+] };
+var LAKE_SAND = LAKE.pts.map(function (p) {
+  var dx = p[0] - LAKE.cx, dy = p[1] - LAKE.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+  return [Math.round(LAKE.cx + dx * (1 + LAKE.ring / d)), Math.round(LAKE.cy + dy * (1 + LAKE.ring / d))];
+});
+/* a água que BLOQUEIA o passo: o contorno empurrado só 10px
+   pra fora (a folga do corpo do personagem na linha d'água) */
+var LAKE_MID = LAKE.pts.map(function (p) {
+  var dx = p[0] - LAKE.cx, dy = p[1] - LAKE.cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+  return [Math.round(LAKE.cx + dx * (1 + 10 / d)), Math.round(LAKE.cy + dy * (1 + 10 / d))];
+});
 /* v5.63 — O LAGO DA CACHOEIRA, no fundo da Floresta: formato
    IRREGULAR de lago natural (pedido do Rafael) — nada de elipse
    certinha: o contorno é um polígono orgânico de 18 pontas, com
@@ -9723,7 +9859,10 @@ function camSnap() {
    v3.6: a senha NÃO é conferida no cliente e nenhum hash de senha fica nesta página.
    O login chama o servidor de autenticação (POST /login) e só entra com a resposta ok:true dele.
    ============================================================ */
-var MORADORES = {"dri_ps3087":{"nome":"Adri","cargo":"Ferreiro","lv":1},"rafael_lopes.__":{"nome":"Rafael Lopes","cargo":"Carpinteiro","lv":6},"arildocaiado":{"nome":"Arildo Caiado","cargo":"Carpinteiro","lv":1},"kimberlingjunor":{"nome":"Kimberling Junor","cargo":"Taverneira","lv":3},"thiagocostadiniz":{"nome":"Thiago Costa","cargo":"Ferreiro","lv":3},"leonard_izaque":{"nome":"Leonardo","cargo":"Aldeão","lv":1},"aleco._z":{"nome":"Alex Silva","cargo":"Mercador","lv":3},"carloshunterofc":{"nome":"Carlos Hunter","cargo":"Caçador","lv":5},"victoormanooo":{"nome":"Victor Mano","cargo":"Cordoeiro","lv":1},"marcioluizluiz":{"nome":"Marcio Luiz","cargo":"Canteiro","lv":1},"o_nid_kat_msm":{"nome":"Nid","cargo":"Aldeão","lv":1},"celestino3212":{"nome":"José Celestino","cargo":"Tecelão","lv":1},"serverzer.0":{"nome":"Servidor 0 • RPG animado","cargo":"Aldeão","lv":1},"jairo388xd":{"nome":"Jairo","cargo":"Aldeão","lv":1},"jenilpsf":{"nome":"Jeniffer Lopes","cargo":"Aldeão","lv":1},"ygorbatistacoxinha":{"nome":"Ygor Batista (coxinha)","cargo":"Carpinteiro","lv":1},"leusobatista":{"nome":"Leuso Batista","cargo":"Fazendeiro","lv":1},"cayn_segen":{"nome":"Cayn Segen","cargo":"Aldeão","lv":1},"patricia._.souzah":{"nome":"Patrícia Souza","cargo":"Oráculo","lv":4},"gustavojoner":{"nome":"Gustavo Joner","cargo":"Ladino","lv":4},"carloscoroneloficial":{"nome":"Carlos Coronel","cargo":"Caçador","lv":1},"danielelopes.jp":{"nome":"danielelopes.jp","cargo":"Estalajadeira","lv":1},"suelipastore.0411":{"nome":"Susumerlyn","cargo":"Aldeão","lv":1},"newtonfelipeferreira":{"nome":"Newton Felipe Ferreira","cargo":"Tecelão","lv":1},"antunes_antony":{"nome":"Antony Antunes","cargo":"Taverneiro","lv":2},"srah_soares":{"nome":"Sarah Mickaelly","cargo":"Aldeão","lv":1},"azazel_erebo":{"nome":"Azazel erebo","cargo":"Aldeão","lv":1},"blader__gg":{"nome":"Geelison","cargo":"Mestre Escudeiro","lv":3},"talysonsilva_15":{"nome":"Talyson Silva","cargo":"Erudito da Forja","lv":1},"atos_do_espirito_santo_":{"nome":"Lucas / Estudos Bíblicos","cargo":"Aldeão","lv":1},"danilodegnis":{"nome":"Danilo Mateus","cargo":"Soldado","lv":1},"adrianoluisbrito":{"nome":"Adriano Brito","cargo":"Soldado","lv":1},"zoe_ambiental":{"nome":"Zoe_ambiental","cargo":"Curandeira","lv":3},"suuh1105":{"nome":"Anne Suellen","cargo":"Aldeão","lv":1},"tiago.alcantara87":{"nome":"Tiago Santiago","cargo":"Aldeão","lv":1},"mmatias_p":{"nome":"Mateus Matias","cargo":"Pescador","lv":3},"renesilva255":{"nome":"Rene Silva","cargo":"Soldado","lv":1},"adriano_massoca":{"nome":"Sergio Adriano Massoca","cargo":"Soldado","lv":1},"ismael.s.lima":{"nome":"Ismael Souza Lima","cargo":"Soldado","lv":1},"racingnov":{"nome":"Nova Racing","cargo":"Aldeão","lv":1},"c9.av41":{"nome":"C9","cargo":"Aldeão","lv":1},"oficial.gustavosodre":{"nome":"Gustavo Sodre","cargo":"Especialista em Contenção","lv":4},"lucassilva5902_":{"nome":"Lucas Silva","cargo":"Aldeão","lv":1},"aleexandjr":{"nome":"Alexandre","cargo":"Soldado","lv":2},"davisousaa5":{"nome":"Davi Sousa renosto minozzo","cargo":"Aldeão","lv":1},"jovem_catolico_a_r":{"nome":"Samuel Vaz","cargo":"Aldeão","lv":1},"ale.xand.ye":{"nome":"Alê","cargo":"Aldeão","lv":1},"magalhaes_xyz":{"nome":"Caio Magalhães","cargo":"Explorador Mercenário","lv":3},"willame_de_almeida":{"nome":"Willame Almeida","cargo":"Aldeão","lv":1},"dominusworkshop":{"nome":"Hudson Martins","cargo":"Patrulheiro","lv":4},"jhpilan":{"nome":"Jorge Henrique","cargo":"Aldeão","lv":1},"billysniperjoe":{"nome":"Billy Joe","cargo":"Aldeão","lv":1},"saulocabral":{"nome":"Saulo Cabral","cargo":"Aldeão","lv":1},"pz_elias.bernardes":{"nome":"Elias Bernardes","cargo":"Aldeão","lv":1},"dani.2013lopes":{"nome":"Daniel L Feitosa","cargo":"Aldeão","lv":1},"brunodesousa711":{"nome":"Bruno De Sousa Silva","cargo":"Domador de Feras","lv":1},"gabriel_magalhaaeess":{"nome":"Gabriel Magalhães","cargo":"Carpinteiro","lv":2},"yeshuaeos12":{"nome":"Yeshua e os 12 | MMORPG 2D","cargo":"Aldeão","lv":1},"amelianaguymi2842":{"nome":"Amelia Katleia Granado","cargo":"Aldeão","lv":1},"dayselene__":{"nome":"Dayse Torres","cargo":"Aldeão","lv":1},"murilo_brum_1998":{"nome":"Murilo","cargo":"Aldeão","lv":1},"marialuizaborgeslima":{"nome":"Maria Luiza Borges Lima","cargo":"Aldeão","lv":1},"borgesmarileneborges":{"nome":"Marilene Borges","cargo":"Aldeão","lv":1},"ronildo.moreira.758":{"nome":"Moreira","cargo":"Aldeão","lv":1},"menina004":{"nome":"Fabíola R. do Nascimento","cargo":"Aldeão","lv":1},"md4237232":{"nome":"Maria Aparecida De Jesus","cargo":"Aldeão","lv":1},"angeoles20_04":{"nome":"angeoles2004","cargo":"Aldeão","lv":1}};
+/* v6.96 — NÍVEIS SINCRONIZADOS COM O REGISTRO VIVO (habitantes.json,
+   atualizado em 2026-12-30): a tabela abaixo é a cópia do registro
+   dentro do jogo — plaquinha, ficha e o fallback do login leem dela */
+var MORADORES = {"dri_ps3087":{"nome":"Adri","cargo":"Ferreiro","lv":16},"rafael_lopes.__":{"nome":"Rafael Lopes","cargo":"Carpinteiro","lv":23},"arildocaiado":{"nome":"Arildo Caiado","cargo":"Carpinteiro","lv":1},"kimberlingjunor":{"nome":"Kimberling Junor","cargo":"Taverneira","lv":21},"thiagocostadiniz":{"nome":"Thiago Costa","cargo":"Ferreiro","lv":4},"leonard_izaque":{"nome":"Leonardo","cargo":"Aldeão","lv":1},"aleco._z":{"nome":"Alex Silva","cargo":"Mercador","lv":3},"carloshunterofc":{"nome":"Carlos Hunter","cargo":"Caçador","lv":6},"victoormanooo":{"nome":"Victor Mano","cargo":"Cordoeiro","lv":1},"marcioluizluiz":{"nome":"Marcio Luiz","cargo":"Canteiro","lv":1},"o_nid_kat_msm":{"nome":"Nid","cargo":"Aldeão","lv":1},"celestino3212":{"nome":"José Celestino","cargo":"Tecelão","lv":1},"serverzer.0":{"nome":"Servidor 0 • RPG animado","cargo":"Aldeão","lv":1},"jairo388xd":{"nome":"Jairo","cargo":"Aldeão","lv":1},"jenilpsf":{"nome":"Jeniffer Lopes","cargo":"Aldeão","lv":1},"ygorbatistacoxinha":{"nome":"Ygor Batista (coxinha)","cargo":"Carpinteiro","lv":1},"leusobatista":{"nome":"Leuso Batista","cargo":"Fazendeiro","lv":1},"cayn_segen":{"nome":"Cayn Segen","cargo":"Aldeão","lv":1},"patricia._.souzah":{"nome":"Patrícia Souza","cargo":"Oráculo","lv":6},"gustavojoner":{"nome":"Gustavo Joner","cargo":"Ladino","lv":6},"carloscoroneloficial":{"nome":"Carlos Coronel","cargo":"Caçador","lv":1},"danielelopes.jp":{"nome":"danielelopes.jp","cargo":"Estalajadeira","lv":1},"suelipastore.0411":{"nome":"Susumerlyn","cargo":"Aldeão","lv":1},"newtonfelipeferreira":{"nome":"Newton Felipe Ferreira","cargo":"Tecelão","lv":1},"antunes_antony":{"nome":"Antony Antunes","cargo":"Taverneiro","lv":2},"srah_soares":{"nome":"Sarah Mickaelly","cargo":"Aldeão","lv":1},"azazel_erebo":{"nome":"Azazel erebo","cargo":"Aldeão","lv":1},"blader__gg":{"nome":"Geelison","cargo":"Mestre Escudeiro","lv":5},"talysonsilva_15":{"nome":"Talyson Silva","cargo":"Erudito da Forja","lv":1},"atos_do_espirito_santo_":{"nome":"Lucas / Estudos Bíblicos","cargo":"Aldeão","lv":1},"danilodegnis":{"nome":"Danilo Mateus","cargo":"Soldado","lv":1},"adrianoluisbrito":{"nome":"Adriano Brito","cargo":"Soldado","lv":6},"zoe_ambiental":{"nome":"Zoe_ambiental","cargo":"Curandeira","lv":4},"suuh1105":{"nome":"Anne Suellen","cargo":"Aldeão","lv":1},"tiago.alcantara87":{"nome":"Tiago Santiago","cargo":"Aldeão","lv":1},"mmatias_p":{"nome":"Mateus Matias","cargo":"Pescador","lv":12},"renesilva255":{"nome":"Rene Silva","cargo":"Soldado","lv":1},"adriano_massoca":{"nome":"Sergio Adriano Massoca","cargo":"Soldado","lv":1},"ismael.s.lima":{"nome":"Ismael Souza Lima","cargo":"Soldado","lv":1},"racingnov":{"nome":"Nova Racing","cargo":"Aldeão","lv":1},"c9.av41":{"nome":"C9","cargo":"Aldeão","lv":1},"oficial.gustavosodre":{"nome":"Gustavo Sodre","cargo":"Especialista em Contenção","lv":4},"lucassilva5902_":{"nome":"Lucas Silva","cargo":"Aldeão","lv":1},"aleexandjr":{"nome":"Alexandre","cargo":"Soldado","lv":2},"davisousaa5":{"nome":"Davi Sousa renosto minozzo","cargo":"Aldeão","lv":1},"jovem_catolico_a_r":{"nome":"Samuel Vaz","cargo":"Aldeão","lv":1},"ale.xand.ye":{"nome":"Alê","cargo":"Aldeão","lv":1},"magalhaes_xyz":{"nome":"Caio Magalhães","cargo":"Explorador Mercenário","lv":7},"willame_de_almeida":{"nome":"Willame Almeida","cargo":"Aldeão","lv":1},"dominusworkshop":{"nome":"Hudson Martins","cargo":"Patrulheiro","lv":4},"jhpilan":{"nome":"Jorge Henrique","cargo":"Aldeão","lv":1},"billysniperjoe":{"nome":"Billy Joe","cargo":"Aldeão","lv":1},"saulocabral":{"nome":"Saulo Cabral","cargo":"Aldeão","lv":1},"pz_elias.bernardes":{"nome":"Elias Bernardes","cargo":"Aldeão","lv":1},"dani.2013lopes":{"nome":"Daniel L Feitosa","cargo":"Aldeão","lv":1},"brunodesousa711":{"nome":"Bruno De Sousa Silva","cargo":"Domador de Feras","lv":3},"gabriel_magalhaaeess":{"nome":"Gabriel Magalhães","cargo":"Carpinteiro","lv":3},"yeshuaeos12":{"nome":"Yeshua e os 12 | MMORPG 2D","cargo":"Aldeão","lv":1},"amelianaguymi2842":{"nome":"Amelia Katleia Granado","cargo":"Aldeão","lv":1},"dayselene__":{"nome":"Dayse Torres","cargo":"Aldeão","lv":1},"murilo_brum_1998":{"nome":"Murilo","cargo":"Aldeão","lv":1},"marialuizaborgeslima":{"nome":"Maria Luiza Borges Lima","cargo":"Aldeão","lv":1},"borgesmarileneborges":{"nome":"Marilene Borges","cargo":"Aldeão","lv":1},"ronildo.moreira.758":{"nome":"Moreira","cargo":"Aldeão","lv":1},"menina004":{"nome":"Fabíola R. do Nascimento","cargo":"Aldeão","lv":1},"md4237232":{"nome":"Maria Aparecida De Jesus","cargo":"Aldeão","lv":1},"angeoles20_04":{"nome":"angeoles2004","cargo":"Aldeão","lv":1},"regina_daher":{"nome":"Regina","cargo":"Costureira","lv":4},"oswaldo_tot":{"nome":"Oswaldo","cargo":"Aldeão","lv":2},"frutadrama46":{"nome":"Fruta Drama","cargo":"Aldeão","lv":1},"lumens.company":{"nome":"Lumens Company","cargo":"Aldeão","lv":1}};
 /* v3.2 — PALETA ÚNICA de cores (15 cores): a MESMA paleta aparece em
    TODOS os itens do editor (cabelo, roupa, calça e sapato), na criação
    e no armário-vestuário. Inclui as 4 cores padrão do personagem, pra
@@ -10613,14 +10752,11 @@ var boat = { x: 1700, y: 951, dir: 1 };   /* v3.3: barquinho ancorado AO LADO da
 var sailing = false;                      /* true = personagem está no barco */
 var boardAnim = 0;                        /* 0..1 progresso da animação de embarque */
 var boardFrom = null;
-/* ÁREA NAVEGÁVEL = ÁGUA VISÍVEL, exatamente (v3.3): só a elipse do lago
-   novo (constantes LAKE — centro 1600,950 · 240x170, a mesma do desenho
-   e da colisão). A antiga saída pro mar em trapézio foi apagada com o
+/* ÁREA NAVEGÁVEL = ÁGUA VISÍVEL, exatamente (v3.3; v6.96: o
+   contorno IRREGULAR LAKE.pts, o mesmo do desenho e da colisão).
+   A antiga saída pro mar em trapézio foi apagada com o
    lago velho: o barco NÃO avança sobre areia nem grama em nenhum ponto. */
-function pointWater(x, y) {
-  var ex = (x - LAKE.cx) / LAKE.rx, ey = (y - LAKE.cy) / LAKE.ry;
-  return ex * ex + ey * ey <= 1;
-}
+function pointWater(x, y) { return pointInPoly(x, y, LAKE.pts); }
 function boatFree(x, y) {
   var pts = [[0, 0], [19, 0], [-19, 0], [0, 11], [0, -11], [19, 11], [19, -11], [-19, 11], [-19, -11]];
   for (var i = 0; i < pts.length; i++) if (!pointWater(x + pts[i][0], y + pts[i][1])) return false;
@@ -12987,16 +13123,21 @@ function noisePassVila(g) {
     }
   }
   /* 4) franja orgânica na margem do LAGO: pintinhas de areia e de
-     grama espalhadas com o raio tremido pelo ruído em volta do anel
-     de areia — a elipse perfeita ganha borda de praia de verdade
+     grama espalhadas com tremida em volta do anel de areia —
+     v6.96: elas agora caminham pelo CONTORNO IRREGULAR da areia
+     (LAKE_SAND), sorteadas ao longo do perímetro dele (antes
+     giravam na elipse antiga)
      (o que cai dentro do anel é coberto pela areia desenhada depois) */
   var lrnd = mulberry32(24680);
+  var lseg = [], ltot = 0;
+  for (var li = 0; li < LAKE_SAND.length; li++) { var la = LAKE_SAND[li], lb = LAKE_SAND[(li + 1) % LAKE_SAND.length]; var ll2 = Math.hypot(lb[0] - la[0], lb[1] - la[1]); lseg.push(ll2); ltot += ll2; }
   for (var a2 = 0; a2 < 260; a2++) {
-    var ang = (a2 / 260) * Math.PI * 2;
-    var wob = fbm(Math.cos(ang) * 2.2 + 60, Math.sin(ang) * 2.2 + 17, 3);
-    var rr2 = 1 + (wob - 0.5) * 0.16 + lrnd() * 0.10;
-    var ex = LAKE.cx + Math.cos(ang) * (LAKE.rx + LAKE.ring) * rr2;
-    var ey = LAKE.cy + Math.sin(ang) * (LAKE.ry + LAKE.ring) * rr2;
+    var alvo = lrnd() * ltot, si9 = 0;
+    while (si9 < lseg.length - 1 && alvo > lseg[si9]) { alvo -= lseg[si9]; si9++; }
+    var pa = LAKE_SAND[si9], pb = LAKE_SAND[(si9 + 1) % LAKE_SAND.length];
+    var fr9 = lseg[si9] > 0 ? alvo / lseg[si9] : 0;
+    var ex = pa[0] + (pb[0] - pa[0]) * fr9 + (lrnd() - 0.5) * 14;
+    var ey = pa[1] + (pb[1] - pa[1]) * fr9 + (lrnd() - 0.5) * 10;
     g.fillStyle = lrnd() > 0.45 ? "rgba(217,192,138,.5)" : "rgba(120,160,80,.45)";
     g.fillRect(Math.floor(ex / 4) * 4, Math.floor(ey / 4) * 4, 4, 4);
     if (lrnd() > 0.6) {
@@ -13561,34 +13702,33 @@ function buildGround() {
 
   /* lago na borda leste (v3.3 — REFEITO DO ZERO): margem de areia, água
      em camadas, píer de tábuas, barquinhos e o estaleiro na margem norte.
-     A ÁGUA é uma única elipse fechada (constantes LAKE: 1600,950 ·
-     240x170) e a AREIA é DERIVADA dela — a MESMA elipse, mesmo centro,
-     com os dois raios aumentados do mesmo anel uniforme de 24px: anel
-     de largura igual no contorno inteiro, leste incluído (a areia
-     termina em x 1864; a trilha vertical começa em x 1900). Do lago
-     antigo não sobrou nada: nem a elipse 265x185, nem o trapézio da
-     saída pro mar, nem mancha extra de areia ou de água. */
+     v6.96: A ÁGUA é o CONTORNO IRREGULAR LAKE.pts e a AREIA é
+     DERIVADA dele (LAKE_SAND: o mesmo polígono empurrado 24px
+     pra fora, vértice a vértice) — o anel acompanha cada lóbulo
+     e reentrância do contorno, leste incluído (a areia termina
+     em x ~1856; a trilha vertical começa em x 1900). */
   g.fillStyle = "#d9c08a";
-  g.beginPath(); g.ellipse(LAKE.cx, LAKE.cy, LAKE.rx + LAKE.ring, LAKE.ry + LAKE.ring, 0, 0, 7); g.fill();
-  /* pintinhas da areia RECORTADAS pela elipse da areia: nada de grão
-     de areia fora do anel, em nenhum ponto do contorno */
+  polyPath(g, LAKE_SAND); g.fill();
+  /* pintinhas da areia RECORTADAS pelo contorno da areia: nada de
+     grão de areia fora do anel, em nenhum ponto do contorno */
   g.save();
-  g.beginPath(); g.ellipse(LAKE.cx, LAKE.cy, LAKE.rx + LAKE.ring, LAKE.ry + LAKE.ring, 0, 0, 7); g.clip();
-  speckle(g, LAKE.cx - LAKE.rx - LAKE.ring, LAKE.cy - LAKE.ry - LAKE.ring, (LAKE.rx + LAKE.ring) * 2, (LAKE.ry + LAKE.ring) * 2, ["rgba(150,120,70,.35)", "rgba(255,244,200,.4)"], 170, rnd, 4);
+  polyPath(g, LAKE_SAND); g.clip();
+  speckle(g, LAKE.cx - 270, LAKE.cy - 200, 540, 400, ["rgba(150,120,70,.35)", "rgba(255,244,200,.4)"], 170, rnd, 4);
   g.restore();
-  var lg = g.createRadialGradient(LAKE.cx, LAKE.cy, 24, LAKE.cx, LAKE.cy, 238);
+  var lg = g.createRadialGradient(LAKE.cx, LAKE.cy, 24, LAKE.cx, LAKE.cy, 250);
   lg.addColorStop(0, "#5fb2e8"); lg.addColorStop(0.65, "#3f8fd2"); lg.addColorStop(1, "#2f6fb4");
   g.fillStyle = lg;
-  g.beginPath(); g.ellipse(LAKE.cx, LAKE.cy, LAKE.rx, LAKE.ry, 0, 0, 7); g.fill();
+  polyPath(g, LAKE.pts); g.fill();
   /* margem do lago bem marcada — contorno contínuo da água */
-  g.strokeStyle = "rgba(24,74,120,.55)"; g.lineWidth = 3;
-  g.beginPath(); g.ellipse(LAKE.cx, LAKE.cy, LAKE.rx, LAKE.ry, 0, 0, 7); g.stroke();
+  g.strokeStyle = "rgba(24,74,120,.55)"; g.lineWidth = 3; g.lineJoin = "round";
+  polyPath(g, LAKE.pts); g.stroke();
   g.strokeStyle = "rgba(255,255,255,.20)"; g.lineWidth = 1.4;
-  g.beginPath(); g.ellipse(LAKE.cx, LAKE.cy, LAKE.rx - 8, LAKE.ry - 7, 0, 0, 7); g.stroke();
-  /* brilhos da água RECORTADOS pela elipse: nada de ponto azul
-     fora do contorno da água */
+  polyPath(g, scaledPoly(LAKE.pts, LAKE.cx, LAKE.cy, 0.96)); g.stroke();
+  g.lineJoin = "miter";
+  /* brilhos da água RECORTADOS pelo contorno: nada de ponto azul
+     fora da água */
   g.save();
-  g.beginPath(); g.ellipse(LAKE.cx, LAKE.cy, LAKE.rx, LAKE.ry, 0, 0, 7);
+  polyPath(g, LAKE.pts);
   g.clip();
   speckle(g, 1400, 810, 400, 280, ["rgba(255,255,255,.20)", "rgba(20,60,120,.18)"], 120, rnd, 4);
   g.restore();
@@ -13636,7 +13776,7 @@ function buildGround() {
       g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(bx + 3, by - 12, 17, 2);
     }
   }
-  boat(1650, 1000, true); boat(1768, 876, false);
+  boat(1650, 1000, true); boat(1748, 876, false);   /* v6.96: o barquinho do nordeste recuou 20px pra oeste — no contorno irregular novo, a margem leste ali passa em x ~1797 e o casco antigo roçava a areia */
   /* estaleiro: armação de troncos com o casco de um barco em construção
      (v2.5: recuado pra y 764 — faixa de terra seca entre ele e o píer) */
   (function () {
@@ -15885,12 +16025,26 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
     return;
   }
   if (dir === "left" || dir === "right") {
-    /* perfil: cabelo atrás e no topo, rosto recortado por cima */
+    /* v6.97 — O PERFIL refeito nas diretrizes do Rafael (pesquisa
+       de pixel art): mesmas linhas de referência da frente (topo da
+       cabeça e olho na mesma altura), UM olho só deslocado pra
+       frente, nariz de um pixelzinho de relevo, a parte de TRÁS da
+       cabeça mais redonda com o cabelo cobrindo mais atrás, e o
+       cabelo seguindo a silhueta numa curva suave. DUAS correções
+       concretas: (1) some o CAROÇO NA TESTA do corte curto — um
+       segundo recorte de pele sobe a linha do cabelo na frente,
+       afinando a massa que pendia sobre a testa; (2) os recortes de
+       "pele" usam a COR DO ROSTO (faceCor): com pintura de corpo
+       inteiro (cara vermelha/branca/caveira) o rosto de perfil
+       CONTINUA pintado — era o recorte em o.skin que apagava a
+       pintura de lado */
+    var faceCor = (o.paint === "branca" || o.paint === "caveira") ? "#f1ebdd" : o.paint === "vermelha" ? "#c23b2e" : o.skin;
     c.fillStyle = hair;
     c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.8, 0, 7); c.fill();
-    c.fillStyle = o.skin; c.beginPath(); c.arc(x + sgn * 3.2, hy + 1.2, 5.8, 0, 7); c.fill();
+    c.fillStyle = faceCor; c.beginPath(); c.arc(x + sgn * 3.2, hy + 1.2, 5.8, 0, 7); c.fill();
+    c.beginPath(); c.arc(x + sgn * 4.9, hy - 3.1, 3.3, 0, 7); c.fill();   /* o recorte da testa: sem caroço */
     c.fillStyle = "#241708"; c.fillRect(x + sgn * 5, hy - 0.4, 2, 2.6);
-    c.fillStyle = o.skin; c.fillRect(x + sgn * 7.8, hy + 1.6, 2, 2.4);
+    c.fillStyle = faceCor; c.fillRect(x + sgn * 7.9, hy + 1.7, 1.7, 2.2);   /* nariz: um relevo só */
     if (style === "longo") {
       c.fillStyle = hair; c.fillRect(x - sgn * 10.4, hy - 3, 4.6, 22);
       c.beginPath(); c.arc(x - sgn * 8.1, hy + 19, 2.6, 0, 7); c.fill();
@@ -15931,18 +16085,18 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
          ENTRADA na têmpora (recorte de pele no alto da testa, sem cara
          de touca) e a costeleta curta desce na frente da orelha,
          acompanhando o rosto */
-      c.fillStyle = o.skin; c.beginPath(); c.arc(x + sgn * 5.6, hy - 4.6, 3.1, 0, 7); c.fill();
+      c.fillStyle = faceCor; c.beginPath(); c.arc(x + sgn * 5.6, hy - 4.6, 3.1, 0, 7); c.fill();
       c.fillStyle = hair; c.fillRect(x + (sgn > 0 ? 0.9 : -2.9), hy - 0.6, 2, 3.8);
     } else if (style === "moicano") {
       /* v3.9.1: MOICANO de perfil refeito — o lado da cabeça é RASPADO
          (some o cabelo da base: volta a pele, e olho/nariz são
          redesenhados por cima) e a crista vira uma lâmina espetada
          correndo de frente a trás sobre o topo da cabeça */
-      c.fillStyle = o.skin; c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.8, 0, 7); c.fill();
+      c.fillStyle = faceCor; c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.8, 0, 7); c.fill();
       c.fillStyle = "#241708";
       c.fillRect(x + sgn * 3.6, hy - 1, 2.1, 2.7);
       c.fillRect(x + sgn * 5, hy - 0.4, 2, 2.6);
-      c.fillStyle = o.skin; c.fillRect(x + sgn * 7.8, hy + 1.6, 2, 2.4);
+      c.fillStyle = faceCor; c.fillRect(x + sgn * 7.9, hy + 1.7, 1.7, 2.2);
       /* v3.9.2: a crista de perfil ganha PRESENÇA de moicano de
          verdade — corre o topo inteiro da cabeça, da testa à nuca,
          com os picos na altura dos espetos de frente (antes era um
@@ -15971,7 +16125,7 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
       c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 3.8);
     } else if (style === "repartido") {
       c.fillStyle = hair; c.fillRect(x - sgn * 9.4, hy - 3, 3.6, 10);
-      c.fillStyle = o.skin; c.fillRect(x - sgn * 1.4, hy - 9.2, 1.5, 4.4);
+      c.fillStyle = faceCor; c.fillRect(x - sgn * 1.4, hy - 9.2, 1.5, 4.4);
     } else if (style === "cacheado" || style === "cacheadoF") {
       /* v6.91: cacheado de perfil — cachinhos pelo topo inteiro */
       c.fillStyle = hair;
@@ -15991,17 +16145,17 @@ function drawHairStyle(c, x, hy, dir, sgn, o) {
     } else if (style === "afro" || style === "afroF") {
       /* v6.91: afro de perfil — a nuvem cobre a cabeça inteira */
       c.fillStyle = hair; c.beginPath(); c.arc(x - sgn * 1, hy - 3, style === "afro" ? 12.2 : 11.2, 0, 7); c.fill();
-      c.fillStyle = o.skin; c.beginPath(); c.arc(x + sgn * 3.4, hy + 0.8, 5.4, 0, 7); c.fill();
+      c.fillStyle = faceCor; c.beginPath(); c.arc(x + sgn * 3.4, hy + 0.8, 5.4, 0, 7); c.fill();
       c.fillStyle = "#241708"; c.fillRect(x + sgn * 5.2, hy - 0.6, 2, 2.6);
-      c.fillStyle = o.skin; c.fillRect(x + sgn * 7.8, hy + 1.6, 2, 2.4);
+      c.fillStyle = faceCor; c.fillRect(x + sgn * 7.9, hy + 1.7, 1.7, 2.2);
       c.fillStyle = light; c.beginPath(); c.arc(x - sgn * 4.4, hy - 9.4, 3.2, 0, 7); c.fill();
     } else if (style === "coroa") {
       /* v6.91: coroa de perfil — repinta a pele (o topo é calvo,
          no molde do moicano) e o cabelo fica só atrás e embaixo */
-      c.fillStyle = o.skin; c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.8, 0, 7); c.fill();
+      c.fillStyle = faceCor; c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.8, 0, 7); c.fill();
       c.beginPath(); c.arc(x + sgn * 3.2, hy + 1.2, 5.8, 0, 7); c.fill();
       c.fillStyle = "#241708"; c.fillRect(x + sgn * 5, hy - 0.4, 2, 2.6);
-      c.fillStyle = o.skin; c.fillRect(x + sgn * 7.8, hy + 1.6, 2, 2.4);
+      c.fillStyle = faceCor; c.fillRect(x + sgn * 7.9, hy + 1.7, 1.7, 2.2);
       c.fillStyle = hair; c.fillRect(x - sgn * 9.6, hy - 1, 3.8, 8.6);
       c.beginPath(); c.arc(x - sgn * 2.2, hy - 2.4, 7.9, Math.PI * 0.55, Math.PI * 0.95); c.lineTo(x - sgn * 2.2, hy - 2.4); c.fill();
     } else if (style === "raboM" || style === "raboAlto") {
@@ -16346,33 +16500,47 @@ function drawBeard(c, x, hy, dir, sgn, o) {
   var longa = o.beard === "longa";
   var st = o.beard;
   if (dir === "left" || dir === "right") {
-    /* perfil: a barba mora na frente do rosto, do queixo pra baixo */
-    var bx = sgn > 0 ? x + 1.6 : x - 7.1;
+    /* v6.97 — A BARBA DE PERFIL refeita na diretriz do Rafael:
+       FAIXA FINA acompanhando a MANDÍBULA, poucos pixels, sem
+       tampar o rosto — some o bloco antigo que cobria a frente
+       inteira da cara. FR(dx,...) desenha espelhado a partir do
+       centro, dx medido pra frente do rosto; faixa(prof) é a faixa
+       da mandíbula, da costeleta ao queixo, com a profundidade
+       prof; os modelos longos só pendem ABAIXO do queixo */
     c.fillStyle = col;
-    /* v6.91: os modelos novos de perfil */
-    if (st === "soLabio") { c.fillRect(sgn > 0 ? bx + 2.4 : bx + 0.8, hy + 4.6, 2.6, 2.6); return; }
-    if (st === "bigode") { c.fillRect(bx + 0.4, hy + 0.8, 5, 2.2); return; }
-    if (st === "bigodeChines") {
-      c.fillRect(bx + 0.4, hy + 0.8, 5, 2.2);
-      c.fillRect(sgn > 0 ? bx + 4.2 : bx - 0.4, hy + 2.6, 1.7, 11.4);
-      return;
+    function FR(dx, y, w, h) { c.fillRect(sgn > 0 ? x + dx : x - dx - w, y, w, h); }
+    function faixa(prof) {
+      c.beginPath();
+      c.moveTo(x - sgn * 1.6, hy + 2.4);
+      c.quadraticCurveTo(x + sgn * 3.2, hy + 6.4, x + sgn * 7.9, hy + 4);
+      c.lineTo(x + sgn * 7.4, hy + 4 + prof);
+      c.quadraticCurveTo(x + sgn * 3, hy + 6.4 + prof, x - sgn * 1.6, hy + 2.4 + prof * 0.7);
+      c.closePath(); c.fill();
     }
+    if (st === "soLabio") { FR(5.2, hy + 5.4, 2.6, 2.4); return; }
+    if (st === "bigode") { FR(4, hy + 1.1, 3.9, 2); return; }
+    if (st === "bigodeChines") { FR(4, hy + 1.1, 3.9, 2); FR(6.9, hy + 2.8, 1.6, 11.2); return; }
     if (st === "costeletas") { c.fillRect(x - sgn * 0.4 - 1.5, hy + 0.2, 3, 6.6); return; }
     if (st === "cavanhaque" || st === "redonda") {
-      c.fillRect(bx + 0.4, hy + 0.8, 5, 2);                       /* o bigode */
-      c.beginPath(); c.arc(bx + 2.75, hy + 6.8, st === "redonda" ? 3.1 : 2.7, 0, 7); c.fill();
-      c.fillRect(bx + 1.6, hy + 2.6, 2.3, 3.4);                   /* a ligação bigode–queixo */
+      FR(4, hy + 1.1, 3.9, 1.9);                                   /* o bigode, fininho */
+      c.beginPath(); c.arc(x + sgn * 4.9, hy + 6.6, st === "redonda" ? 3 : 2.6, 0, 7); c.fill();   /* o tufo do queixo */
+      FR(4.6, hy + 2.8, 1.8, 2.6);                                 /* a ligação bigode–queixo */
       return;
     }
-    var alt = st === "cheia" ? 10.5 : st === "pontuda" ? 15 : longa ? 13.5 : 6;
-    c.fillRect(bx, hy + 1.6, 5.5, alt);
     if (st === "pontuda") {
-      c.beginPath(); c.moveTo(bx, hy + 16.4); c.lineTo(bx + 5.5, hy + 16.4); c.lineTo(bx + 2.75, hy + 21.4); c.closePath(); c.fill();
-    } else {
-      c.beginPath(); c.arc(bx + 2.75, hy + alt + 1.6, 2.75, 0, 7); c.fill();
+      faixa(3.4);
+      c.beginPath(); c.moveTo(x + sgn * 1.8, hy + 8.6); c.lineTo(x + sgn * 7.2, hy + 8.2); c.lineTo(x + sgn * 4.6, hy + 19.5); c.closePath(); c.fill();
+      c.fillStyle = light; FR(2.6, hy + 6.4, 1.6, 6);
+      return;
     }
-    c.fillStyle = dark;
-    c.fillRect(sgn > 0 ? bx + 3.6 : bx, hy + 1.6, 1.9, alt - 2);
+    if (st === "cheia") { faixa(4.6); c.fillStyle = light; FR(1.8, hy + 4.6, 1.7, 4.6); return; }
+    if (longa) {
+      faixa(4.2);
+      c.beginPath(); c.moveTo(x + sgn * 1.4, hy + 8.8); c.lineTo(x + sgn * 7.3, hy + 8.4); c.lineTo(x + sgn * 6.4, hy + 15.8); c.quadraticCurveTo(x + sgn * 3.4, hy + 17.4, x + sgn * 2.2, hy + 15.8); c.closePath(); c.fill();
+      c.fillStyle = light; FR(2.4, hy + 6.2, 1.7, 7);
+      return;
+    }
+    faixa(2.8);   /* curta: só a faixinha rente à mandíbula */
     return;
   }
   /* de frente: costeletas + queixo cobertos, boca livre no meio */
@@ -16488,7 +16656,10 @@ function drawFaceArtPerfil(c, x, hy, o, sgn) {
   }
   /* ---- as PINTURAS, de perfil ---- */
   if (paint === "tribal") {
-    c.fillStyle = "#c23b2e"; c.fillRect(x - 8.2, hy - 6.2, 16.4, 2.3);
+    /* v6.97: a faixa da testa de perfil é PARCIAL (só a metade da
+       frente/têmpora) — marca leve que continua, sem dar a volta
+       na cabeça inteira */
+    c.fillStyle = "#c23b2e"; c.fillRect(sgn > 0 ? x + 0.5 : x - 8.7, hy - 6.2, 8.2, 2.3);
     c.fillStyle = "#26221d";
     for (var ts = 0; ts < 3; ts++) {
       c.save(); c.translate(x + sgn * 4.6, hy + 1.6 + ts * 1.9); c.rotate(sgn * 0.5); c.fillRect(-2.6, -0.75, 5.2, 1.5); c.restore();
@@ -16506,7 +16677,9 @@ function drawFaceArtPerfil(c, x, hy, o, sgn) {
     c.beginPath(); c.ellipse(x + sgn * 4.5, hy + 1.9, 2.5, 1.7, sgn * 0.4, 0, 7); c.fill();
     c.fillStyle = "#26221d"; c.beginPath(); c.arc(x + sgn * 2.1, hy + 0.1, 0.85, 0, 7); c.fill();
   } else if (paint === "mascara") {
-    c.fillStyle = "#2c3a55"; c.fillRect(x - 8.4, hy - 3, 16.8, 4.8);
+    /* v6.97: a máscara de perfil cobre só a frente do rosto (do
+       meio pra frente), não a cabeça inteira */
+    c.fillStyle = "#2c3a55"; c.fillRect(sgn > 0 ? x - 2.5 : x - 8.5, hy - 3, 11, 4.8);
     c.fillStyle = "#f4f1ea"; c.beginPath(); c.ellipse(x + sgn * 4.4, hy - 0.5, 2.2, 1.5, 0, 0, 7); c.fill();
     c.fillStyle = "#241708"; R(x + sgn * 4.6, hy - 0.4, 1.9, 2.4);
   } else if (paint === "coracao") {
@@ -16540,7 +16713,11 @@ function drawFaceArtPerfil(c, x, hy, o, sgn) {
     c.beginPath(); c.ellipse(x + sgn * 4.4, hy - 0.2, 2.4, 1.6, 0, 0, 7); c.fill();
     c.fillStyle = "#d96a7a"; R(x + sgn * 7.7, hy + 4.3, 2, 1.6);
   } else if (paint === "vermelha") {
-    c.fillStyle = "#26221d"; R(x + sgn * 3.8, hy - 3.6, 4, 1.3);
+    /* v6.97: a cara vermelha de perfil AGORA aparece — o rosto
+       inteiro já vem vermelho da base (faceCor no recorte do
+       cabelo); aqui só a sobrancelha no tom escuro da própria cor
+       (contorno seletivo, sem preto pesado) e o brilho leve */
+    c.fillStyle = "#5f1f16"; R(x + sgn * 3.8, hy - 3.6, 4, 1.3);
     c.fillStyle = "rgba(255,255,255,.28)"; c.beginPath(); c.arc(x + sgn * 2.2, hy - 4.4, 2.8, 0, 7); c.fill();
   }
   /* ---- as MAQUIAGENS, de perfil ---- */
@@ -17546,7 +17723,8 @@ function drawPerson(c, x, y, o) {
   /* v6.91: a PINTURA DE ROSTO de corpo inteiro (cara branca,
      cara vermelha, caveira) troca a cor da pele do rosto — o
      resto das artes desenha por cima, em drawFaceArt */
-  c.fillStyle = o.paint === "branca" || o.paint === "caveira" ? "#f1ebdd" : o.paint === "vermelha" ? "#c23b2e" : o.skin;
+  var faceBase = o.paint === "branca" || o.paint === "caveira" ? "#f1ebdd" : o.paint === "vermelha" ? "#c23b2e" : o.skin;   /* v6.97: a cor do rosto (com pintura) guardada pra reusar no nariz/recortes de perfil */
+  c.fillStyle = faceBase;
   c.beginPath(); c.arc(x, hy, 8.4, 0, 7); c.fill();
   if (dir === "up") {
     /* de costas: cabelo/capuz cobre a cabeça inteira, sem rosto */
@@ -17568,12 +17746,12 @@ function drawPerson(c, x, y, o) {
     /* perfil: um olho só, narizinho, cabelo atrás e no topo */
     c.fillStyle = "#241708";
     c.fillRect(x + sgn * 3.6, hy - 1, 2.1, 2.7);
-    c.fillStyle = o.skin;
-    c.fillRect(x + sgn * 7.6, hy + 1.4, 2.2, 2.6); /* nariz */
+    c.fillStyle = faceBase;   /* v6.97: o nariz usa a cor do rosto (com pintura, ele continua pintado) e é um relevo só */
+    c.fillRect(x + sgn * 7.9, hy + 1.7, 1.7, 2.2); /* nariz */
     if (o.hood) {
       c.fillStyle = o.tunic;
       c.beginPath(); c.arc(x - sgn * 1.6, hy - 1.6, 9.2, 0, 7); c.fill();
-      c.fillStyle = o.skin; c.beginPath(); c.arc(x + sgn * 3.4, hy + 0.6, 5.6, 0, 7); c.fill();
+      c.fillStyle = faceBase; c.beginPath(); c.arc(x + sgn * 3.4, hy + 0.6, 5.6, 0, 7); c.fill();
       c.fillStyle = "#241708"; c.fillRect(x + sgn * 5.2, hy - 0.6, 2, 2.6);
       c.fillStyle = o.tunic; c.fillRect(x - sgn * 10, hy - 2, 4.4, 12);
     } else if (o.strawhat) {
@@ -19671,34 +19849,60 @@ function drawPeixinhoDourado(c, cx, cy, w) {
    LV 1–20 BRANCO · 21–50 AZULZINHO · 51–100 DOURADO ·
    acima de 100 ROXINHO destacado */
 function lvCor(lv) { return lv > 100 ? "#c77dff" : lv > 50 ? "#f5c542" : lv > 20 ? "#7cc4ee" : "#ffffff"; }
-function meuLv() { return (identity && typeof identity.lv === "number") ? identity.lv : 0; }
+function meuLv() {
+  /* v6.96: o REGISTRO VIVO manda no nível — a cópia dele no
+     jogo (MORADORES) vence o lv que veio do login, que era a
+     fonte defasada (o Rafael aparecia LV 6 sendo LV 23) */
+  if (identity && identity.at && typeof MORADORES !== "undefined") {
+    var chLv = String(identity.at).replace(/^@+/, "").toLowerCase();
+    if (MORADORES[chLv] && MORADORES[chLv].lv) return MORADORES[chLv].lv;
+  }
+  return (identity && typeof identity.lv === "number") ? identity.lv : 0;
+}
 function drawMoradorLabel(c, x, y, at, n, lv) {
   c.save();
-  c.font = "700 12.5px Spectral, serif";
   var atS = at || "";
-  /* v6.36: o LEVEL do morador entra na plaquinha, junto do @
-     ("@ · LV n"), na cor da faixa dele (lvCor). Sem level
-     (visitante sem login, ou remoto de cliente antigo que não
-     manda o campo), a plaquinha é a de sempre: só o @ */
-  var lvS = (typeof lv === "number" && lv > 0) ? ("LV " + Math.floor(lv)) : "";
+  /* v6.96 — O FORMATO FINAL DA PLAQUINHA (pedido do Rafael,
+     que substitui o "@ · LV n" da v6.36): DUAS linhas —
+     em CIMA, "LV n - Cargo" (o nível na cor da faixa, o cargo
+     em creme); embaixo, o @ em dourado. O CARGO é o do
+     REGISTRO (MORADORES, pela chave do @): é o cargo REAL da
+     pessoa no reino — mudou o cargo no registro, a plaquinha
+     mostra o cargo novo. O nível também é o do REGISTRO
+     quando ele tem a pessoa (a sala pode trazer lv defasado
+     de cliente antigo); sem registro, vale o da chamada.
+     Sem nível nem cargo (visitante sem login), a plaquinha
+     é a de sempre: uma linha só, com o @ */
+  var chave = atS.replace(/^@+/, "").toLowerCase();
+  var reg = (typeof MORADORES !== "undefined" && chave && MORADORES[chave]) ? MORADORES[chave] : null;
+  /* v6.96: o nível do REGISTRO vence o da chamada — a sala
+     pode trazer o lv defasado de um cliente antigo, e quem
+     manda é o registro vivo */
+  var lvN = (reg && reg.lv) ? reg.lv : ((typeof lv === "number" && lv > 0) ? Math.floor(lv) : 0);
+  var cargoS = reg ? (reg.cargo || "") : "";
+  var lvS = lvN > 0 ? ("LV " + lvN) : "";
+  c.font = "700 12.5px Spectral, serif";
   var atW = c.measureText(atS).width;
-  var sepW = lvS ? c.measureText(" · ").width : 0;
   var lvW = lvS ? c.measureText(lvS).width : 0;
-  var w = atW + sepW + lvW + 18, h = 20;
+  var sepW = (lvS && cargoS) ? c.measureText(" - ").width : 0;
+  var cargoW = cargoS ? c.measureText(cargoS).width : 0;
+  var topW = lvW + sepW + cargoW;
+  var temTopo = topW > 0;
+  var w = Math.max(atW, topW) + 18, h = temTopo ? 36 : 20;
   c.fillStyle = "rgba(20,13,6,.85)";
   rr(c, x - w / 2, y - h, w, h, 7); c.fill();
   c.strokeStyle = "rgba(224,170,78,.5)"; c.lineWidth = 1.1;
   rr(c, x - w / 2, y - h, w, h, 7); c.stroke();
-  c.textAlign = "left";
-  c.fillStyle = "#f5d78a"; c.font = "700 12.5px Spectral, serif";
-  var tx = x - (atW + sepW + lvW) / 2;
-  c.fillText(atS, tx, y - 6);
-  if (lvS) {
-    c.fillStyle = "rgba(245,215,138,.7)";
-    c.fillText(" · ", tx + atW, y - 6);
-    c.fillStyle = lvCor(lv);
-    c.fillText(lvS, tx + atW + sepW, y - 6);
+  if (temTopo) {
+    var tx = x - topW / 2;
+    c.textAlign = "left";
+    if (lvS) { c.fillStyle = lvCor(lvN); c.fillText(lvS, tx, y - 21); tx += lvW; }
+    if (lvS && cargoS) { c.fillStyle = "rgba(243,230,200,.75)"; c.fillText(" - ", tx, y - 21); tx += sepW; }
+    if (cargoS) { c.fillStyle = "#f3e6c8"; c.fillText(cargoS, tx, y - 21); }
   }
+  c.textAlign = "center";
+  c.fillStyle = "#f5d78a";
+  c.fillText(atS, x, y - 6);
   c.restore();
 }
 
@@ -20802,6 +21006,18 @@ function enterInterior(place) {
   casaTemaAtual = (place.minhaCasa && place.modelo && CASA_TEMAS[place.modelo])
     ? { modelo: place.modelo, wall: CASA_TEMAS[place.modelo].wall, floor: CASA_TEMAS[place.modelo].floor, tabua: !!CASA_MODELOS[place.modelo].tabua }
     : null;
+  /* v6.96 — O BAÚ COMPRADO APARECE DENTRO DA CASA (especificação
+     do Rafael): quem comprou o Baú Nível 1 no Marceneiro tem o
+     baú dele aqui dentro, ao lado da mesa — o item é injetado
+     na entrada (e some se a posse sumir, ex.: reset do MOD),
+     no mesmo molde das tochinhas de parede acima */
+  if (place.minhaCasa) {
+    var biB = -1;
+    for (var bq2 = 0; bq2 < def.items.length; bq2++) if (def.items[bq2].bauCasa) { biB = bq2; break; }
+    var temBau = !!(typeof pescaSave !== "undefined" && pescaSave && pescaSave.bauComprado);
+    if (temBau && biB < 0) def.items.push(I("chest", 498, 322, 52, 36, { label: "Meu baú", acao: "baucasa", btn: "ABRIR", prompt: "Abrir o <b>meu baú</b> — guardar e retirar itens", bauCasa: 1 }));
+    else if (!temBau && biB >= 0) def.items.splice(biB, 1);
+  }
   syncExtMusic(); /* entrou num interior: pausa o tema externo, fica a música de dentro */
   returnSpot = { x: player.x, y: player.y };
   /* v2.2.3 — SPAWN AUDITADO: cada interior declara seu próprio ponto de
@@ -21478,7 +21694,7 @@ window.addEventListener("touchstart", function (e) {
   for (var i = 0; i < e.changedTouches.length; i++) {
     var t = e.changedTouches[i];
     if (t.clientX < window.innerWidth * 0.55 && t.clientY > window.innerHeight * 0.35 && !joy.active
-      && !(t.target && t.target.closest && t.target.closest("#chatPanel, #chatBtn, .overlay, #sairMenuPopup, #excluirItemPopup, #entregaPopup, #convitePopup"))) { /* v3.9: toque no chat não vira joystick · v6.76: toque que NASCE dentro de qualquer painel/overlay/popup também não — nada de toque preso de painel vazando pro movimento */
+      && !(t.target && t.target.closest && t.target.closest("#chatPanel, #chatBtn, .overlay, #sairMenuPopup, #excluirItemPopup, #entregaPopup, #convitePopup, #demolirCasaPopup"))) { /* v3.9: toque no chat não vira joystick · v6.76: toque que NASCE dentro de qualquer painel/overlay/popup também não — nada de toque preso de painel vazando pro movimento */
       joy.active = true; joy.id = t.identifier; joy.bx = t.clientX; joy.by = t.clientY; joy.dx = 0; joy.dy = 0;
       joyBase.style.left = (t.clientX - 55) + "px"; joyBase.style.top = (t.clientY - 55) + "px";
       joyStick.style.left = (t.clientX - 24) + "px"; joyStick.style.top = (t.clientY - 24) + "px";
@@ -22935,6 +23151,9 @@ document.getElementById("sairMenuCancelar").addEventListener("click", function (
 /* v6.75: os botões da confirmação do EXCLUIR — EXCLUIR confirma a exclusão; CANCELAR fecha e o item fica na mochila */
 document.getElementById("excluirItemOk").addEventListener("click", function () { initAudio(); excluirItemConfirmar(); });
 document.getElementById("excluirItemCancelar").addEventListener("click", function () { initAudio(); excluirItemFechar(); talkSound(); });
+/* v6.96: os botões da confirmação do DEMOLIR — SIM demole a casa de verdade; NÃO fecha e a casa fica de pé */
+document.getElementById("demolirCasaSim").addEventListener("click", function () { initAudio(); demolirCasaConfirmar(); });
+document.getElementById("demolirCasaNao").addEventListener("click", function () { initAudio(); demolirCasaFechar(); talkSound(); });
 if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { resize(); });
 document.getElementById("helpClose").addEventListener("click", function () {
   joyReset(); /* v6.76 */
@@ -23138,6 +23357,7 @@ document.getElementById("playBtn").addEventListener("click", function () {
   lakeQuestSync(); /* v4.6: o objetivo mostra o estado da missão O Escudo do Lago ao entrar na vila */
 });
 
+/* ================================================================
 
 /* ============================================================
    v3.0 — LOGIN DE MORADOR (validação local por SHA-256) e, só no
@@ -35910,12 +36130,13 @@ function drawFpBoss(c, x, y, t) {
 
 function collide(px, py) {
   if (!interiorOpen) {
-    /* v3.3 — ÁGUA DO LAGO NOVO: bloqueio EXATO na elipse da água (as
-       mesmas constantes LAKE do desenho e da navegação), expandida de
-       10px pro corpo do personagem parar com o pé na linha d'água —
-       igual ao comportamento dos retângulos. O vão do píer fica livre:
+    /* v3.3 — ÁGUA DO LAGO NOVO: bloqueio EXATO na água (as
+       mesmas constantes LAKE do desenho e da navegação).
+       v6.96: o teste é no CONTORNO IRREGULAR expandido de 10px
+       (LAKE_MID), pro corpo do personagem parar com o pé na
+       linha d'água — igual ao comportamento dos retângulos. O vão do píer fica livre:
        a ponte é caminhável de ponta a ponta. Fora do vão, nem um passo
-       dentro da água; na areia (fora da elipse) não há bloqueio nenhum.
+       dentro da água; na areia (fora da água) não há bloqueio nenhum.
        v3.9.2 — o vão é o retângulo EXATO da madeira desenhada (deque
        y 928–974, ponta x 1652) e o teste é feito com a SOLA DO
        SAPATO do personagem (py + 15, onde o sprite pisa) nas bordas
@@ -35925,10 +36146,7 @@ function collide(px, py) {
        ponta e ele passava do limite pra baixo e pra frente,
        pisando no lago além da ponte. */
     var inPierGap = (py + 15) > PIER_GAP_Y0 && (py + 15) < PIER_GAP_Y1 && px <= PIER_TIP_X - 11;
-    if (!inPierGap) {
-      var lex = (px - LAKE.cx) / (LAKE.rx + 10), ley = (py - LAKE.cy) / (LAKE.ry + 10);
-      if (lex * lex + ley * ley < 1) return true;
-    }
+    if (!inPierGap && pointInPoly(px, py, LAKE_MID)) return true;
     /* v5.63 — ÁGUA DO LAGO DA CACHOEIRA (na Floresta): NÃO bloqueia
        mais — é o LAGO NADÁVEL do Rafael: entra-se pela margem, nada
        dentro do contorno irregular (pointFLake) e sai-se pela
@@ -40100,9 +40318,9 @@ function drawMinimap() {
   TRAILS.forEach(function (t) { mm.fillRect(mx(t[0]), t[1] * sy, t[2] * sx, t[3] * sy); });
   mm.fillStyle = "#9b8f7d"; mm.fillRect(mx(746), 486 * sy, 268 * sx, 268 * sy);
   /* v3.3: o minimapa desenha o lago NOVO com a mesma forma do mundo —
-     anel de areia derivado da elipse da água (constantes LAKE) */
-  mm.fillStyle = "#d9c08a"; mm.beginPath(); mm.ellipse(mx(LAKE.cx), LAKE.cy * sy, (LAKE.rx + LAKE.ring) * sx, (LAKE.ry + LAKE.ring) * sy, 0, 0, 7); mm.fill();
-  mm.fillStyle = "#3f6f8e"; mm.beginPath(); mm.ellipse(mx(LAKE.cx), LAKE.cy * sy, LAKE.rx * sx, LAKE.ry * sy, 0, 0, 7); mm.fill();
+     v6.96: anel de areia e água no CONTORNO IRREGULAR (LAKE_SAND/LAKE.pts) */
+  mm.fillStyle = "#d9c08a"; mm.beginPath(); LAKE_SAND.forEach(function (p, i) { var X = mx(p[0]), Y = p[1] * sy; if (i) mm.lineTo(X, Y); else mm.moveTo(X, Y); }); mm.closePath(); mm.fill();
+  mm.fillStyle = "#3f6f8e"; mm.beginPath(); LAKE.pts.forEach(function (p, i) { var X = mx(p[0]), Y = p[1] * sy; if (i) mm.lineTo(X, Y); else mm.moveTo(X, Y); }); mm.closePath(); mm.fill();
   mm.fillStyle = "#c9a86a";
   [[660, 64, 440, 216], [1480, 96, 224, 150], [1150, 96, 236, 156], [140, 60, 260, 176],
    [110, 396, 236, 156], [1246, 386, 244, 160], [110, 830, 244, 160], [1130, 690, 230, 156],
@@ -41016,6 +41234,10 @@ function pescaLoad() {
        entrega da MISSÃO DA CASA, a liberação dela, as TÁBUAS DE
        FREIXO (serradas na Marcenaria) e os TRONCOS DE COQUEIRO */
     casas: casasSanitiza(d.casas),
+    /* v6.96: o BAÚ NÍVEL 1 do Marceneiro — a posse e os 10
+       espaços com o conteúdo guardado (sai e volta, fica) */
+    bauComprado: !!d.bauComprado,
+    bauItens: bauSanitiza(d.bauItens),
     casaEntregue: casaEntregueSanitiza(d.casaEntregue),
     casaLiberada: !!d.casaLiberada,
     /* v6.90 — A MISSÃO DO PACOTE DE PREGOS: a espada do
@@ -41584,6 +41806,7 @@ function runIntAcao(it) {
   if (it.acao === "bau") { abrirBauMina(); return; }
   if (it.acao === "rachadura") { cavRachaduraAcao(); return; }   /* v6.40: a rachadura da parede de cima — olhar ou detonar com a dinamite */
   if (it.acao === "baucaverna") { cavAbrirBau(); return; }    /* v6.58: o baú de pedra com o PERGAMINHO do projeto do machado */
+  if (it.acao === "baucasa") { openShop("baucasa"); return; }   /* v6.96: o baú comprado, dentro da casa — guardar e retirar itens */
 }
 
 /* ---------- as telas de comércio (feira, barraca e forja) ---------- */
@@ -42150,6 +42373,155 @@ function comprarCasaLote(modeloId) {
   renderShop();
 }
 /* ================================================================
+   v6.96 — DEMOLIR A CASA (pedido do Rafael): a opção DEMOLIR
+   mora no painel da plaquinha da PRÓPRIA casa (renderShop,
+   shopKind "lote") e NÃO demole direto — abre a confirmação
+   #demolirCasaPopup (SIM/NÃO, no padrão do Excluir). No SIM:
+   a casa sai do registro da compra (pescaSave.casas), o
+   mundo se ajeita (syncCasasCompradas tira casa, porta e
+   sólido), a chave antiga emberule_casa_ é apagada, a sala
+   é avisada (quem está online vê a casa sumir e o lote
+   liberar) e o nascimento volta a ser o HOTEL — é o
+   resolvedor único da v6.95: sem casa comprada no save,
+   nasce no hotel. SEM REEMBOLSO: nenhuma moeda volta.
+   O baú comprado e o conteúdo dele NÃO se perdem na
+   demolição: moram no save, fora do registro da casa — ele
+   reaparece dentro da próxima casa que a pessoa comprar */
+var demolirPendente = null;   /* o loteId aguardando o SIM */
+function demolirCasaAbrir() {
+  var loteId = minhaCasaLote();
+  if (!loteId || !shopLote || shopLote.id !== loteId) return;
+  demolirPendente = loteId;
+  var L = lotePorId(loteId), oc = casaOcupante(loteId);
+  document.getElementById("demolirCasaTexto").innerHTML = "Demolir a sua casa, a <b>" + (oc ? casaModelo(oc.modelo).nome : "casa") + "</b> do <b>Lote " + (L ? L.n : "?") + "</b>? A casa some, o lote fica <b>livre</b> pra outro morador e você volta a <b>nascer no hotel</b>. Isso <b>não tem volta</b> e <b>não devolve moedas</b>.";
+  document.getElementById("demolirCasaPopup").classList.add("show");
+  talkSound();
+}
+function demolirCasaFechar() {
+  demolirPendente = null;
+  document.getElementById("demolirCasaPopup").classList.remove("show");
+}
+function demolirCasaConfirmar() {
+  var loteId = demolirPendente;
+  demolirCasaFechar();
+  if (!loteId || !pescaSave || !pescaSave.casas || !pescaSave.casas[loteId]) { closeShop(); return; }
+  var L = lotePorId(loteId);
+  delete pescaSave.casas[loteId];
+  pescaStore();
+  syncCasasCompradas();
+  try {
+    if (typeof identity !== "undefined" && identity && identity.at) {
+      localStorage.removeItem("emberule_casa_" + String(identity.at).replace(/^@+/, "").toLowerCase());
+    }
+  } catch (e) {}
+  if (typeof casaAnunciarSala === "function") casaAnunciarSala();
+  closeShop();
+  showBanner("Casa demolida", "Lote " + (L ? L.n : "?") + " livre · você volta a nascer no hotel", 4200);
+  showToast("Casa demolida: o lote ficou livre e você volta a nascer no hotel. Sem reembolso.", 4600);
+  talkSound();
+}
+/* ================================================================
+   v6.96 — O BAÚ NÍVEL 1 DO MARCENEIRO (especificação do
+   Rafael): compra no BALCÃO DA MARCENARIA por 1.000 moedas;
+   é o baú NÍVEL 1, com 10 ESPAÇOS de armazenamento;
+   comprando, ele JÁ APARECE dentro da casa de quem comprou
+   (a injeção do item mora em enterInterior, no interior
+   minha-casa); serve pra GUARDAR ITENS dentro dele, e o
+   conteúdo SALVA junto do save (pescaSave.bauItens,
+   sanitizado em pescaLoad — sai e volta, os itens
+   continuam no baú). Sem casa, não compra: o baú mora
+   dentro da casa. Guardáveis: os itens de CONTAGEM da
+   mochila (troncos, tábuas, plantas, couros, poções,
+   flechas, madeira) e as ARMAS CONTÁVEIS (espadas, machados
+   e machados reforçados, pelas contagens deles). Itens
+   ÚNICOS e de missão (escudo, arco, tocha, pergaminho,
+   pedra, dinamite, caibro, manto e capa) NÃO entram no baú:
+   são conquistas de mão e de guia própria */
+var BAU_PRECO = 1000, BAU_ESPACOS = 10;
+var BAU_SVG = "<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 22 C8 13 15 8 24 8 C33 8 40 13 40 22 L40 24 L8 24 Z\" fill=\"#8a5a2b\" stroke=\"#54380f\" stroke-width=\"1.8\"/><rect x=\"8\" y=\"24\" width=\"32\" height=\"15\" rx=\"2\" fill=\"#a06a33\" stroke=\"#54380f\" stroke-width=\"1.8\"/><path d=\"M15 10.5 V39 M33 10.5 V39\" stroke=\"#6e6e6e\" stroke-width=\"3\"/><rect x=\"20.5\" y=\"21\" width=\"7\" height=\"9\" rx=\"1.4\" fill=\"#e0aa4e\" stroke=\"#7c5518\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"25.4\" r=\"1.5\" fill=\"#54380f\"/></svg>";
+var BAU_CAMPOS = { madpin: "madPinheiro", madcarv: "madCarvalho", madcoq: "madCoqueiro", tabuas: "tabuasFreixo", tabuasPin: "tabuasPinheiro", erva: "ervas", florazul: "floresAzuis", linho: "linho", couroLobo: "couroLobo", couroJavali: "couroJavali", pocaoMeia: "pocaoMeia", pocaoCheia: "pocaoCheia", pocaoAgil: "pocaoAgil", madeira: "madeira", flechas: "flechas" };
+var BAU_ARMAS = { sword: 1, axe: 1, axeR: 1 };
+function bauGuardavel(key) { return !!(BAU_CAMPOS[key] || BAU_ARMAS[key]); }
+function bauSlots() {
+  if (!pescaSave) return [];
+  if (!Array.isArray(pescaSave.bauItens)) pescaSave.bauItens = bauSanitiza(null);
+  return pescaSave.bauItens;
+}
+function bauQtd(key) {
+  if (!pescaSave) return 0;
+  if (key === "sword") return swordCount();
+  if (key === "axe") return machadoCount();
+  if (key === "axeR") return machadoReforcadoCount();
+  return pescaSave[BAU_CAMPOS[key]] || 0;
+}
+function bauSomar(key, delta) {
+  if (!pescaSave || !delta) return;
+  if (key === "sword") { pescaSave.espadas = Math.max(0, (pescaSave.espadas || 0) + delta); pescaSave.espada = pescaSave.espadas > 0; }
+  else if (key === "axe") { pescaSave.machados = Math.max(0, (pescaSave.machados || 0) + delta); pescaSave.machado = pescaSave.machados > 0; }
+  else if (key === "axeR") { pescaSave.machadosReforcados = Math.max(0, (pescaSave.machadosReforcados || 0) + delta); pescaSave.machadoReforcado = pescaSave.machadosReforcados > 0; }
+  else pescaSave[BAU_CAMPOS[key]] = Math.max(0, (pescaSave[BAU_CAMPOS[key]] || 0) + delta);
+  if (BAU_ARMAS[key] && delta < 0) { if (typeof applyHands === "function") applyHands(); if (typeof refreshEquipUI === "function") refreshEquipUI(); }
+}
+function bauItemVisual(key) {
+  if (WEAPON_INFO[key]) return { ico: WEAPON_INFO[key].svg, nome: WEAPON_INFO[key].nome };
+  var mapa = {
+    madpin: { ico: PINHEIRO_SVG, nome: "Tronco de Pinheiro" }, madcarv: { ico: WOOD_SVG, nome: "Tronco de Freixo" },
+    madcoq: { ico: COQUEIRO_SVG, nome: "Tronco de Coqueiro" }, tabuas: { ico: TABUA_SVG, nome: "Tábua de Freixo" },
+    tabuasPin: { ico: TABUA_PIN_SVG, nome: "Tábua de Pinheiro" }, erva: { ico: ERVA_SVG, nome: "Erva" },
+    florazul: { ico: FLOR_SVG, nome: "Flor Célere" }, linho: { ico: LINHO_SVG, nome: "Linho" },
+    couroLobo: { ico: COURO_LOBO_SVG, nome: "Couro de Lobo" }, couroJavali: { ico: COURO_JAVALI_SVG, nome: "Couro de Javali" },
+    pocaoMeia: { ico: POCAO_MEIA_SVG, nome: "Poção de Cura (meio frasco)" }, pocaoCheia: { ico: POCAO_CHEIA_SVG, nome: "Poção de Cura (frasco cheio)" },
+    pocaoAgil: { ico: POCAO_AGIL_SVG, nome: "Poção de Agilidade" }, madeira: { ico: WOOD_SVG, nome: "Madeira" },
+    flechas: { ico: ARROW_SVG, nome: "Flechas" }
+  };
+  return mapa[key] || { ico: WOOD_SVG, nome: key };
+}
+function comprarBau() {
+  if (!pescaSave) return;
+  if (pescaSave.bauComprado) { shopMsg = { erro: true, txt: "Você já tem o <b>Baú Nível 1</b> — ele está dentro da sua casa." }; renderShop(); return; }
+  if (!minhaCasaLote()) { shopMsg = { erro: true, txt: "O baú mora <b>dentro da sua casa</b> — e você ainda não tem casa. Compre a sua num lote do bairro a leste do lago, que o baú ganha o lugar dele." }; renderShop(); return; }
+  if ((pescaSave.moedas || 0) < BAU_PRECO) { shopMsg = { erro: true, txt: "Moedas insuficientes: o <b>Baú Nível 1</b> custa " + BAU_PRECO + " e você tem " + (pescaSave.moedas || 0) + "." }; renderShop(); return; }
+  pescaSave.moedas -= BAU_PRECO;
+  pescaSave.bauComprado = true;
+  pescaSave.bauItens = bauSanitiza(pescaSave.bauItens);
+  pescaStore();
+  if (typeof coinSound === "function") coinSound();
+  shopMsg = { txt: "🗝️ <b>O baú é seu!</b> O <b>Baú Nível 1</b> (" + BAU_ESPACOS + " espaços) já está <b>dentro da sua casa</b>, ao lado da mesa — encoste nele e aperte ABRIR pra guardar e retirar os seus itens. O que ficar dentro dele <b>fica salvo</b> junto do seu progresso." };
+  showBanner("Baú Nível 1 comprado!", "Ele já está dentro da sua casa", 3400);
+  renderShop();
+}
+function bauDepositar(key, tudo) {
+  if (!pescaSave || !pescaSave.bauComprado || !bauGuardavel(key)) return;
+  var tem = bauQtd(key);
+  if (tem <= 0) { renderShop(); return; }
+  var slots = bauSlots(), i, alvo = -1, livre = -1;
+  for (i = 0; i < slots.length; i++) { if (slots[i] && slots[i].k === key) { alvo = i; break; } }
+  if (alvo < 0) { for (i = 0; i < slots.length; i++) { if (!slots[i]) { livre = i; break; } } }
+  if (alvo < 0 && livre < 0) { shopMsg = { erro: true, txt: "O baú está <b>cheio</b>: os " + BAU_ESPACOS + " espaços já guardam outros itens. Retire alguma coisa pra abrir espaço." }; renderShop(); return; }
+  var n = tudo ? tem : 1;
+  var idx = alvo >= 0 ? alvo : livre;
+  if (slots[idx]) slots[idx].q += n; else slots[idx] = { k: key, q: n };
+  bauSomar(key, -n);
+  pescaStore();
+  if (typeof refreshEquipUI === "function") refreshEquipUI();
+  shopMsg = { txt: "Guardado no baú: <b>" + n + "× " + bauItemVisual(key).nome + "</b>." };
+  renderShop();
+}
+function bauRetirar(idx, tudo) {
+  if (!pescaSave || !pescaSave.bauComprado) return;
+  var slots = bauSlots(), s = slots[idx];
+  if (!s) { renderShop(); return; }
+  var n = tudo ? s.q : 1;
+  var nome = bauItemVisual(s.k).nome;
+  s.q -= n;
+  if (s.q <= 0) slots[idx] = null;
+  bauSomar(s.k, n);
+  pescaStore();
+  if (typeof refreshEquipUI === "function") refreshEquipUI();
+  shopMsg = { txt: "De volta pra mochila: <b>" + n + "× " + nome + "</b>." };
+  renderShop();
+}
+/* ================================================================
    v6.90 — OS PASSOS DA MISSÃO DO PACOTE DE PREGOS
    ================================================================ */
 /* a cerimônia armada pela conversa com o Ferreiro: quando a
@@ -42543,7 +42915,47 @@ function renderShop() {
       + "<button class=\"shop-btn\" type=\"button\" data-serrar-pin=\"1\"" + ((pescaSave.madPinheiro || 0) > 0 ? "" : " disabled") + ">Serrar 1 tronco</button>"
       + "<button class=\"shop-btn\" type=\"button\" data-serrar-pin=\"tudo\"" + ((pescaSave.madPinheiro || 0) > 0 ? "" : " disabled") + ">Serrar tudo · " + ((pescaSave.madPinheiro || 0) * 2) + " tábuas</button>"
       + "</div></div>";
+    /* v6.96 — O BAÚ NÍVEL 1 (especificação do Rafael): 1.000
+       moedas, 10 espaços, aparece dentro da casa de quem
+       comprou e o conteúdo salva junto do save */
+    if (pescaSave.bauComprado) {
+      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\"><b>Já é seu</b> — ele está dentro da sua casa, com <b>10 espaços</b> pra guardar itens. O conteúdo fica salvo junto do seu progresso.</div></div><span class=\"sell-check\">Comprado</span></div>";
+    } else {
+      var bauSemCasa = !minhaCasaLote();
+      var bauFalta = Math.max(0, BAU_PRECO - (pescaSave.moedas || 0));
+      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + BAU_SVG + "</span><div><div class=\"sr-name\">Baú Nível 1</div><div class=\"sr-meta\"><b>10 espaços</b> pra guardar itens <b>dentro da sua casa</b> — comprando, ele aparece lá dentro, e o conteúdo fica <b>salvo</b> junto do seu progresso." + (bauSemCasa ? " <b>Você ainda não tem casa</b>: o baú mora dentro dela — compre a sua num lote do bairro a leste do lago primeiro." : (bauFalta > 0 ? " Faltam <b>" + bauFalta + "</b> moedas." : "")) + "</div></div>"
+        + "<button class=\"shop-btn sr-buy\" type=\"button\" data-bau-comprar=\"1\"" + ((bauSemCasa || bauFalta > 0) ? " disabled" : "") + ">Comprar · " + BAU_PRECO + "</button></div>";
+    }
     html += "<p class=\"fish-hint\">Missão dos troncos — vendidos ao Marceneiro: <b>freixo " + Math.min(pescaSave.vendFreixo || 0, 100) + "/100</b> · <b>pinheiro " + Math.min(pescaSave.vendPinheiro || 0, 5) + "/5</b>" + (pescaSave.troncosMissaoFeita ? " · <b>cumpida! Recompensa entregue: o Machado Reforçado (200 batidas) — e ele agora está à venda na Forja por 600 moedas.</b>" : " · <b>Recompensa: um Machado Reforçado de presente (200 batidas, o dobro do comum).</b>") + "</p>"; /* v6.74 */
+  } else if (shopKind === "baucasa") {
+    /* v6.96 — O PAINEL DO BAÚ DA CASA: os 10 espaços dele e,
+       embaixo, o que está na mochila e dá pra guardar */
+    title.textContent = "Meu Baú — Nível 1";
+    html += shopSaldoHtml("");
+    var slotsB = bauSlots(), usadosB = 0, iB;
+    for (iB = 0; iB < slotsB.length; iB++) if (slotsB[iB]) usadosB++;
+    html += "<p class=\"fish-hint\">O seu baú, dentro da sua casa: <b>" + usadosB + "/" + BAU_ESPACOS + " espaços</b> ocupados. O que ficar guardado aqui <b>fica salvo</b> junto do seu progresso — sai e volta, continua no baú.</p>";
+    for (iB = 0; iB < slotsB.length; iB++) {
+      var sB = slotsB[iB];
+      if (!sB) { html += "<div class=\"shop-row\"><span class=\"sr-thumb\"></span><div><div class=\"sr-name\">Espaço " + (iB + 1) + "</div><div class=\"sr-meta\">Vazio</div></div></div>"; continue; }
+      var vB = bauItemVisual(sB.k);
+      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + vB.ico + "<span class=\"sr-qtd\">×" + sB.q + "</span></span><div><div class=\"sr-name\">" + vB.nome + "</div><div class=\"sr-meta\">Guardado no baú: <b>" + sB.q + "</b></div></div>"
+        + "<span class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-bau-ret=\"" + iB + "\">Retirar 1</button>"
+        + (sB.q > 1 ? "<button class=\"shop-btn\" type=\"button\" data-bau-ret-tudo=\"" + iB + "\">Retirar tudo</button>" : "") + "</span></div>";
+    }
+    html += "<p class=\"fish-hint\"><b>Guardar da mochila:</b></p>";
+    var algumB = false;
+    ["sword", "axe", "axeR"].concat(Object.keys(BAU_CAMPOS)).forEach(function (kB) {
+      var qB = bauQtd(kB);
+      if (qB <= 0) return;
+      algumB = true;
+      var vB2 = bauItemVisual(kB);
+      var cheioB = usadosB >= BAU_ESPACOS && !slotsB.some(function (s) { return s && s.k === kB; });
+      html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + vB2.ico + "<span class=\"sr-qtd\">×" + qB + "</span></span><div><div class=\"sr-name\">" + vB2.nome + "</div><div class=\"sr-meta\">Na mochila: <b>" + qB + "</b>" + (cheioB ? " · o baú está cheio" : "") + "</div></div>"
+        + "<span class=\"sell-btns\"><button class=\"shop-btn\" type=\"button\" data-bau-dep=\"" + kB + "\"" + (cheioB ? " disabled" : "") + ">Guardar 1</button>"
+        + (qB > 1 ? "<button class=\"shop-btn\" type=\"button\" data-bau-dep-tudo=\"" + kB + "\"" + (cheioB ? " disabled" : "") + ">Guardar tudo</button>" : "") + "</span></div>";
+    });
+    if (!algumB) html += "<p class=\"fish-empty\">Nada guardável na mochila agora: troncos, tábuas, plantas, couros, poções, flechas, madeira e as armas contáveis (espadas e machados) são o que o baú aceita.</p>";
   } else if (shopKind === "lote") {
     /* v6.86 — A PLAQUINHA DO LOTE: é aqui que a casa se escolhe
        e se compra — a FOTO de cada modelo com o PREÇO */
@@ -42564,6 +42976,12 @@ function renderShop() {
            dele; o bloqueado mostra a missão que o libera */
         html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(oc86.modelo) + "</span><div><div class=\"sr-name\">" + casaModelo(oc86.modelo).nome + "</div><div class=\"sr-meta\">A <b>sua casa</b>, no <b>Lote " + L86.n + "</b> — é aqui que você nasce ao entrar no reino.</div></div><span class=\"sell-check\">Sua casa</span></div>";
         html += "<p class=\"fish-hint\"><b>Trocar o modelo:</b> liberou outro modelo nas missões do Carpinteiro? Reconstrua a sua casa aqui mesmo, pelo preço do modelo novo — por fora e por dentro ela vira o modelo escolhido. Pra <b>mudar de lote</b>, é só comprar numa plaquinha de lote <b>vazio</b>: pagando de novo, a casa muda pra lá e este lote fica livre.</p>";
+        /* v6.96 — DEMOLIR A CASA (pedido do Rafael): a opção
+           mora aqui, no painel da PRÓPRIA casa — abre a
+           confirmação SIM/NÃO (#demolirCasaPopup); no SIM, a
+           casa some, o lote fica livre e o nascimento volta
+           pro hotel, SEM reembolso */
+        html += "<div class=\"shop-row\"><span class=\"sr-thumb\">" + casaThumbSvg(oc86.modelo) + "</span><div><div class=\"sr-name\">Demolir a casa</div><div class=\"sr-meta\">A casa sai do <b>Lote " + L86.n + "</b>, o lote fica <b>livre</b> pra outro morador e você volta a <b>nascer no hotel</b>. <b>Sem reembolso.</b></div></div><button class=\"shop-btn sr-buy\" type=\"button\" data-casa-demolir=\"1\">DEMOLIR</button></div>";
         Object.keys(CASA_MODELOS).forEach(function (mid) {
           var m86 = CASA_MODELOS[mid];
           var lib86 = casaModeloLiberado(mid);
@@ -42805,6 +43223,24 @@ function renderShop() {
   body.querySelectorAll("[data-casa-comprar]").forEach(function (btn) {
     btn.addEventListener("click", function () { initAudio(); comprarCasaLote(btn.getAttribute("data-casa-comprar")); });
   });
+  body.querySelectorAll("[data-casa-demolir]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); demolirCasaAbrir(); });
+  });   /* v6.96: o DEMOLIR da plaquinha da própria casa — abre a confirmação SIM/NÃO */
+  body.querySelectorAll("[data-bau-comprar]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); comprarBau(); });
+  });   /* v6.96: a compra do Baú Nível 1 no balcão da Marcenaria */
+  body.querySelectorAll("[data-bau-dep]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauDepositar(btn.getAttribute("data-bau-dep"), false); });
+  });
+  body.querySelectorAll("[data-bau-dep-tudo]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauDepositar(btn.getAttribute("data-bau-dep-tudo"), true); });
+  });
+  body.querySelectorAll("[data-bau-ret]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauRetirar(parseInt(btn.getAttribute("data-bau-ret"), 10), false); });
+  });
+  body.querySelectorAll("[data-bau-ret-tudo]").forEach(function (btn) {
+    btn.addEventListener("click", function () { initAudio(); bauRetirar(parseInt(btn.getAttribute("data-bau-ret-tudo"), 10), true); });
+  });   /* v6.96: guardar/retirar itens no painel do baú da casa */
   body.querySelectorAll("[data-casa-entregar]").forEach(function (btn) {
     btn.addEventListener("click", function () { initAudio(); entregarCasaMissao(); });
   });
