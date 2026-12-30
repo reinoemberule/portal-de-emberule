@@ -4,6 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.101 — O ALVO TRAVADO DOS MONSTROS E DO CHEFÃO
+         (correção do Rafael, 2026-12-30: a Floresta Sombria
+         "ainda dá umas travadas" e, entrando no boss COM OUTRA
+         PESSOA, "ficou bem bugado" — o palpite dele era o
+         certo: "ele tá ficando perdido em quem atacar... ele
+         tem que ir em um, depois em outro, mas não pode ficar
+         perdido assim — o mesmo para os outros monstros").
+         A CAUSA: a escolha de alvo de fpSimMonstros e de
+         fpSimBoss era refeita DO ZERO a cada passo da
+         simulação (60×/s), sempre "quem está mais perto NESTE
+         instante". Com dois moradores a distâncias parecidas,
+         o "mais perto" trocava dezenas de vezes por segundo:
+         monstro e Guardião ficavam virando de um pro outro
+         sem fechar distância em nenhum — vibração no lugar,
+         perseguição que não anda, telegraph mirando um e o
+         corpo andando pro outro: a sensação de jogo travado
+         e bugado justamente na luta em dupla. A CURA é o
+         COMPROMISSO DE ALVO (a trava de aggro dos RPGs):
+         (1) cada monstro e o chefão guardam QUEM estão
+         caçando (alvoId — as listas de jogadores da zona
+         ganharam o id de cada um: o meu @ e o @ dos remotos
+         da sala); (2) o alvo travado só é largado quando ele
+         some da zona, morre (renasce na Casa de Cura, fora da
+         lista), entra na zona segura da plaquinha, fica do
+         outro lado da cerca ou foge além da COLEIRA (320px
+         nos monstros — a aquisição segue nos 175px de
+         sempre: ele só COMEÇA a caçar quem chega a 175, mas
+         quem já caça ele persegue até o fim da coleira antes
+         de desistir); (3) a troca por um alvo "mais perto"
+         só acontece com a trava vencida (1,6s nos monstros,
+         2,2s no chefão) E o outro a MENOS DA METADE da
+         distância do alvo atual — com distâncias parecidas,
+         ninguém rouba o alvo de ninguém: ele vai em um,
+         termina com ele, depois vai no outro, como pedido.
+         A trava é estado SÓ da simulação do dono da zona
+         (não viaja no fio: o fio segue levando posição e
+         vida, e quem não é dono desliza pro estado do dono
+         como sempre — com o alvo estável, o estado para de
+         pular de um lado pro outro e o deslize nos outros
+         aparelhos fica liso junto). Respawn e reset de zona
+         vazia nascem sem alvo. NENHUMA outra regra muda:
+         dano, mordida e recuação, telegraph e mira congelada
+         do chefão, cerca, plaquinha — tudo igual. -->
     <!-- v6.97 — O PERFIL DO BARBEIRO refeito (review do Rafael
          + as diretrizes da pesquisa dele, 2026-12-30; NÃO
          publicada: só a amostra): as vistas de LADO (leste/oeste)
@@ -3514,7 +3557,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.100</title>
+    <title>Joguinho de Emberule — Amostra v6.101</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -6598,7 +6641,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.100</span></div>
+        <div><span class="ver-badge">v6.101</span></div>
       </div>
     </div>
 
@@ -32483,7 +32526,7 @@ function fpGarraDentro(px, py, ax, ay, dx, dy) {
   return ex * ex + ey * ey <= FP_GARRA_LARG * FP_GARRA_LARG;
 }
 var fpMonstros = [];
-var fpBoss = { x: FP_TEMPLE.cx, y: FP_TEMPLE.cy, tx: FP_TEMPLE.cx, ty: FP_TEMPLE.cy, hp: FP_BOSS_HP, vivo: true, dir: "down", face: 1, walk: 0, atkFase: 0, atkT: 0, atkCd: 0, atkId: 0, hitT: 0, respawnEm: 0, atkTipo: "garra", atkDur: 0.6, lungeDx: 0, lungeDy: 1, stompFxAte: 0, mirX: FP_TEMPLE.cx, mirY: FP_TEMPLE.cy, mirDx: 0, mirDy: 1 }; /* v6.20: atkTipo/atkDur/lunge = a coreografia nova dos golpes (telegrafa erguendo os braços → investida da garra, ou pisão com tremida); stompFxAte = o instante até onde o desenho mostra o impacto do pisão no chão · v6.21: mirX/mirY/mirDx/mirDy = a MIRA congelada no instante do telegraph (a posição dele e o rumo do setor vermelho) — é contra ELA que o dano da garra resolve, e é ela que o desenho mostra até o golpe cair */
+var fpBoss = { x: FP_TEMPLE.cx, y: FP_TEMPLE.cy, tx: FP_TEMPLE.cx, ty: FP_TEMPLE.cy, hp: FP_BOSS_HP, vivo: true, dir: "down", face: 1, walk: 0, atkFase: 0, atkT: 0, atkCd: 0, atkId: 0, hitT: 0, respawnEm: 0, atkTipo: "garra", atkDur: 0.6, lungeDx: 0, lungeDy: 1, stompFxAte: 0, mirX: FP_TEMPLE.cx, mirY: FP_TEMPLE.cy, mirDx: 0, mirDy: 1, alvoId: null, alvoT: 0 }; /* v6.101: alvoId/alvoT = a TRAVA DE ALVO do chefão — quem ele está caçando e o tempo mínimo de compromisso com essa presa (ver fpSimBoss) · v6.20: atkTipo/atkDur/lunge = a coreografia nova dos golpes (telegrafa erguendo os braços → investida da garra, ou pisão com tremida); stompFxAte = o instante até onde o desenho mostra o impacto do pisão no chão · v6.21: mirX/mirY/mirDx/mirDy = a MIRA congelada no instante do telegraph (a posição dele e o rumo do setor vermelho) — é contra ELA que o dano da garra resolve, e é ela que o desenho mostra até o golpe cair */
 var fpInvAte = 0;
 var fpBloqueioAte = 0;   /* v6.73: o relógio do BLOQUEIO de escudo — separado do fpInvAte de propósito: a piscada da invencibilidade (fpInvencivelAgora, que lê o fpInvAte) é SÓ do dano; bloquear NÃO pode acender esse relógio, senão o personagem pisca igual ao dano (correção do Rafael) */
 /* v6.31: a recarga do contato do chefão (fpBossToqueCd, da v6.28) SAIU junto com o dano de contato passivo — o chefão não fere mais por encostar (ver fpUpdate) */
@@ -32546,20 +32589,20 @@ function fpSouDono(zona) { return fpDono(zona) === fpMeuId(); }
    pools fixos, preenchidos no lugar (uma pool por zona: mata e
    caverna nunca são lidas no mesmo passo) */
 var fpPoolM = [], fpPoolC = [], fpListaM = [], fpListaC = [];
-for (var fpp = 0; fpp < 16; fpp++) { fpPoolM.push({ x: 0, y: 0 }); fpPoolC.push({ x: 0, y: 0 }); }
+for (var fpp = 0; fpp < 16; fpp++) { fpPoolM.push({ x: 0, y: 0, id: "" }); fpPoolC.push({ x: 0, y: 0, id: "" }); }   /* v6.101: o pontinho da pool ganhou o ID de quem é (o meu @ ou o @ do remoto na sala) — é ele que a TRAVA DE ALVO dos monstros e do chefão compara pra não trocar de presa a cada passo (ver fpSimMonstros/fpSimBoss) */
 function fpJogadoresNaMata() {
   var n = 0, p;
-  if (fpNaArea()) { p = fpPoolM[n]; p.x = player.x; p.y = player.y; fpListaM[n++] = p; }
+  if (fpNaArea()) { p = fpPoolM[n]; p.x = player.x; p.y = player.y; p.id = fpMeuId(); fpListaM[n++] = p; }
   if (sala.ativa) for (var k in sala.remotos) { if (n >= fpPoolM.length) break; var r = sala.remotos[k];
-    if (!r.local && r.x > FP_AREA.x0 && r.x < FP_AREA.x1 && r.y > FP_AREA.y0 && r.y < FP_AREA.y1) { p = fpPoolM[n]; p.x = r.x; p.y = r.y; fpListaM[n++] = p; } }
+    if (!r.local && r.x > FP_AREA.x0 && r.x < FP_AREA.x1 && r.y > FP_AREA.y0 && r.y < FP_AREA.y1) { p = fpPoolM[n]; p.x = r.x; p.y = r.y; p.id = r.u; fpListaM[n++] = p; } }
   fpListaM.length = n;
   return fpListaM;
 }
 function fpJogadoresNoTemplo() {
   var n = 0, p;
-  if (fpNoTemplo()) { p = fpPoolC[n]; p.x = player.x; p.y = player.y; fpListaC[n++] = p; }
+  if (fpNoTemplo()) { p = fpPoolC[n]; p.x = player.x; p.y = player.y; p.id = fpMeuId(); fpListaC[n++] = p; }
   if (sala.ativa) for (var k in sala.remotos) { if (n >= fpPoolC.length) break; var r = sala.remotos[k];
-    if (!r.local && r.x > FP_TEMPLE.x0 && r.x < FP_TEMPLE.x1 && r.y > FP_TEMPLE.y0 && r.y < FP_TEMPLE.y1) { p = fpPoolC[n]; p.x = r.x; p.y = r.y; fpListaC[n++] = p; } }
+    if (!r.local && r.x > FP_TEMPLE.x0 && r.x < FP_TEMPLE.x1 && r.y > FP_TEMPLE.y0 && r.y < FP_TEMPLE.y1) { p = fpPoolC[n]; p.x = r.x; p.y = r.y; p.id = r.u; fpListaC[n++] = p; } }
   fpListaC.length = n;
   return fpListaC;
 }
@@ -32772,7 +32815,7 @@ function fpResetMonstros() {
    reset é silencioso) */
 function fpResetBoss(avisar) {
   if (!fpBoss.vivo || fpBoss.hp >= FP_BOSS_HP) return false;
-  fpBoss.hp = FP_BOSS_HP; fpBoss.atkFase = 0; fpBoss.atkCd = 0; fpBoss.danoFrac = 0;
+  fpBoss.hp = FP_BOSS_HP; fpBoss.atkFase = 0; fpBoss.atkCd = 0; fpBoss.danoFrac = 0; fpBoss.alvoId = null; fpBoss.alvoT = 0;   /* v6.101: o reset da zona vazia também solta a trava de alvo */
   if (fpSouDono("templo")) fpEnviarBoss();   /* o coração leva o reset pra sala inteira */
   if (avisar) showToast("Sem ninguém na arena, o Guardião Enraizado se enraizou de novo — a vida dele se restaurou por completo.", 5200);
   return true;
@@ -32850,7 +32893,7 @@ function fpMonstroNovo(def, i) {
   var st = FP_MONSTER_STATS[def.tipo];
   return { id: i, tipo: def.tipo, hx: def.hx, hy: def.hy, x: def.hx, y: def.hy, tx: def.hx, ty: def.hy,
     hp: st.hp, maxHp: st.hp, vivo: true, respawnEm: 0, dir: "down", face: 1, walk: 0, moving: false,
-    wait: Math.random() * 2, wt: 0, wx: def.hx, wy: def.hy, meuAtkCd: 0, hitT: 0, atkCdS: 0, recT: 0, mordeT: 0 }; /* v6.13: atkCdS/recT = o ciclo morde-e-recua da simulação do dono · v6.14: mordeT = o tempo de contato da mordida (ver fpSimMonstros) */
+    wait: Math.random() * 2, wt: 0, wx: def.hx, wy: def.hy, meuAtkCd: 0, hitT: 0, atkCdS: 0, recT: 0, mordeT: 0, alvoId: null, alvoT: 0 }; /* v6.13: atkCdS/recT = o ciclo morde-e-recua da simulação do dono · v6.14: mordeT = o tempo de contato da mordida (ver fpSimMonstros) · v6.101: alvoId/alvoT = a TRAVA DE ALVO — quem ele está caçando e o tempo mínimo de compromisso com essa presa (ver fpSimMonstros) */
 }
 FP_MONSTER_DEFS.forEach(function (d, i) { fpMonstros.push(fpMonstroNovo(d, i)); });
 
@@ -35120,17 +35163,43 @@ function fpSimMonstros(dt, now) {
   var jogadores = fpJogadoresNaMata();
   fpMonstros.forEach(function (m) {
     var st = FP_MONSTER_STATS[m.tipo];
-    if (!m.vivo) { if (now >= m.respawnEm) { m.vivo = true; m.hp = m.maxHp; m.x = m.hx; m.y = m.hy; m.tx = m.x; m.ty = m.y; } return; }
+    if (!m.vivo) { if (now >= m.respawnEm) { m.vivo = true; m.hp = m.maxHp; m.x = m.hx; m.y = m.hy; m.tx = m.x; m.ty = m.y; m.alvoId = null; m.alvoT = 0; } return; }   /* v6.101: renasce sem alvo — a trava nasce limpa */
     var alvo = null, ad = 1e9;
     /* v6.23 — A ZONA SEGURA DA PLAQUINHA: jogador dentro do
        raio da placa NÃO é alvo — o monstro nem persegue nem
        entra em modo de ataque contra ele (ele segue vagando
        pela mata, como se ninguém estivesse ali) */
-    jogadores.forEach(function (j) { if (fpZonaSeguraPlaca(j.x, j.y)) return; if (fpCercaSepara(m.x, m.y, j.x, j.y)) return; var d = dist(m.x, m.y, j.x, j.y); if (d < ad) { ad = d; alvo = j; } });   /* v6.40: monstro também não enxerga através da cerca do cercado */
+    /* v6.101 — A TRAVA DE ALVO (correção do Rafael: com dois
+       moradores na mata o monstro "ficava perdido em quem
+       atacar"): até a v6.100 o alvo era SIMPLESMENTE o mais
+       perto, re-escolhido a cada passo (60×/s) — com os dois
+       a distâncias parecidas, o "mais perto" trocava sem
+       parar e o monstro vibrava entre um e outro sem fechar
+       distância em nenhum. AGORA ele TRAVA em quem escolheu
+       (m.alvoId) e só larga quando o alvo some da zona,
+       morre, entra na plaquinha, fica atrás da cerca ou foge
+       além da COLEIRA de 320px (a aquisição segue em 175px:
+       ele só COMEÇA a caçar quem chega a 175, mas quem ele
+       já caça, ele persegue até o fim da coleira antes de
+       desistir). A troca por outro mais perto só acontece
+       com a trava vencida (1,6s) E o outro a menos da
+       METADE da distância do alvo atual — distância parecida
+       não rouba alvo de ninguém: ele vai em um, termina com
+       ele, depois vai no outro */
+    if (m.alvoT > 0) m.alvoT -= dt;
+    var mTrav = null, mTd = 1e9, mPerto = null, mPd = 1e9;
+    jogadores.forEach(function (j) { if (fpZonaSeguraPlaca(j.x, j.y)) return; if (fpCercaSepara(m.x, m.y, j.x, j.y)) return; var d = dist(m.x, m.y, j.x, j.y); if (m.alvoId !== null && j.id === m.alvoId) { mTrav = j; mTd = d; } if (d < mPd) { mPd = d; mPerto = j; } });   /* v6.40: monstro também não enxerga através da cerca do cercado */
+    if (mTrav && mTd <= 320) {
+      alvo = mTrav; ad = mTd;
+      if (m.alvoT <= 0 && mPerto !== mTrav && mPd < mTd * 0.5) { alvo = mPerto; ad = mPd; m.alvoId = mPerto.id; m.alvoT = 1.6; }   /* a troca rara e decidida: trava vencida e o outro MUITO mais perto */
+    } else if (mPerto && mPd < 175) {
+      alvo = mPerto; ad = mPd;
+      if (m.alvoId !== mPerto.id) { m.alvoId = mPerto.id; m.alvoT = 1.6; }   /* aquisição (ou reaquisição): trava nova neste alvo */
+    } else if (!mTrav) m.alvoId = null;   /* o alvo travado sumiu da zona: esquece — o próximo que chegar a 175 vira o alvo */
     m.moving = false;
     if (m.atkCdS > 0) m.atkCdS -= dt;
     if (!alvo && m.recT > 0) m.recT = 0; /* v6.13: sem alvo por perto, a recuação não fica pendurada pro próximo encontro */
-    if (alvo && ad < 175 && m.recT > 0) {
+    if (alvo && m.recT > 0) {   /* v6.101: sem o teto de 175 — com a trava, o alvo vale até a coleira de 320 (a recuação só nasce colada, logo depois da mordida) */
       /* v6.13 — A RECUAÇÃO DA MORDIDA: mordeu, o monstro RECUA
          por 0,55s (de costas pro viajante, a 72% da velocidade de
          perseguição) em vez de ficar colado mordendo sem parar.
@@ -35142,7 +35211,7 @@ function fpSimMonstros(dt, now) {
       m.face = (alvo.x - m.x) < 0 ? -1 : 1; /* recua SEM tirar os olhos da presa */
       m.dir = Math.abs(rvx) > Math.abs(rvy) ? (rvx > 0 ? "left" : "right") : (rvy > 0 ? "up" : "down");
       m.walk += dt * 9; m.moving = true;
-    } else if (alvo && ad < 175) {
+    } else if (alvo) {   /* v6.101: idem — persegue/morde o alvo TRAVADO enquanto ele estiver dentro da coleira */
       if (ad > 27) {
         m.mordeT = 0;
         var vx = (alvo.x - m.x) / ad, vy = (alvo.y - m.y) / ad;
@@ -35296,12 +35365,32 @@ function fpBossTelegrafar(tipo, tx, ty) {
 function fpSimBoss(dt, now) {
   var b = fpBoss;
   if (!b.vivo) {
-    if (b.respawnEm && Date.now() >= b.respawnEm) { b.vivo = true; b.hp = FP_BOSS_HP; b.x = FP_TEMPLE.cx; b.y = FP_TEMPLE.cy; b.tx = FP_TEMPLE.cx; b.ty = FP_TEMPLE.cy; fpBossToquei = false; fpEnviarBoss(); } /* v6.13: o respawnEm nasce de Date.now (fpBossMorrer) — a comparação é com Date.now, não com o now do requestAnimationFrame (relógios diferentes: na v6.11 o boss nunca renasceria por esta simulação) */
+    if (b.respawnEm && Date.now() >= b.respawnEm) { b.vivo = true; b.hp = FP_BOSS_HP; b.x = FP_TEMPLE.cx; b.y = FP_TEMPLE.cy; b.tx = FP_TEMPLE.cx; b.ty = FP_TEMPLE.cy; b.alvoId = null; b.alvoT = 0; fpBossToquei = false; fpEnviarBoss(); } /* v6.101: renasce sem alvo — a trava nasce limpa */ /* v6.13: o respawnEm nasce de Date.now (fpBossMorrer) — a comparação é com Date.now, não com o now do requestAnimationFrame (relógios diferentes: na v6.11 o boss nunca renasceria por esta simulação) */
     return;
   }
   var jogadores = fpJogadoresNoTemplo();
   var alvo = null, ad = 1e9;
-  jogadores.forEach(function (j) { if (fpCercaSepara(b.x, b.y, j.x, j.y)) return; var d = dist(b.x, b.y, j.x, j.y); if (d < ad) { ad = d; alvo = j; } });   /* v6.40: o Guardião nem enxerga quem está do outro lado da cerca fechada — não persegue nem telegrafa contra o bolsão */
+  /* v6.101 — O CHEFÃO TAMBÉM TRAVA O ALVO (a mesma correção
+     dos monstros, ver fpSimMonstros): era o "bugado" do
+     relato do Rafael — entrando na arena COM OUTRA PESSOA,
+     o "mais perto neste instante" trocava a cada passo e o
+     Guardião vibrava entre os dois, virando pra um e pra
+     outro sem fechar em nenhum. Agora ele TRAVA em quem
+     escolheu (b.alvoId) enquanto o alvo estiver na arena e
+     visível (a cerca segue escondendo quem está no bolsão);
+     a troca por outro mais perto só acontece com a trava
+     vencida (2,2s) E o outro a menos da METADE da distância
+     do alvo atual — ele vai em um, termina com ele, depois
+     vai no outro, como o Rafael pediu */
+  if (b.alvoT > 0) b.alvoT -= dt;
+  var bTrav = null, bTd = 1e9, bPerto = null, bPd = 1e9;
+  jogadores.forEach(function (j) { if (fpCercaSepara(b.x, b.y, j.x, j.y)) return; var d = dist(b.x, b.y, j.x, j.y); if (b.alvoId !== null && j.id === b.alvoId) { bTrav = j; bTd = d; } if (d < bPd) { bPd = d; bPerto = j; } });   /* v6.40: o Guardião nem enxerga quem está do outro lado da cerca fechada — não persegue nem telegrafa contra o bolsão */
+  if (bTrav) {
+    alvo = bTrav; ad = bTd;
+    if (b.alvoT <= 0 && bPerto !== bTrav && bPd < bTd * 0.5) { alvo = bPerto; ad = bPd; b.alvoId = bPerto.id; b.alvoT = 2.2; }   /* a troca rara e decidida: trava vencida e o outro MUITO mais perto */
+  } else if (bPerto) {
+    alvo = bPerto; ad = bPd; b.alvoId = bPerto.id; b.alvoT = 2.2;   /* aquisição: trava nova neste alvo */
+  } else b.alvoId = null;   /* arena vazia de alvo visível: esquece a trava */
   if (b.atkCd > 0) b.atkCd -= dt;
   if (b.atkFase === 2) {
     /* v6.20 — A INVESTIDA: telegrafou a garra, agora ele VEM
