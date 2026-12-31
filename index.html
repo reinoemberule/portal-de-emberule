@@ -145,6 +145,7 @@
   .tag.recr{background:var(--accent-bg);border-color:var(--gold2);color:var(--gold-dark);font-weight:800}
   .tag.recr.zero{background:var(--panel2);border-color:var(--line);color:var(--muted);font-weight:700}
   .recr-num{font-family:"Cinzel",serif;color:var(--gold-dark);font-size:17px}
+  .recr-link{background:none;border:0;padding:2px 6px;margin:-2px -6px;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
   /* Composição do poder no cartão do morador */
   .power{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
   .power b{color:var(--ink)}
@@ -306,7 +307,7 @@
        troque o texto de #ultima-atualizacao (e o atributo datetime) pela
        data/hora da rodada, no formato "20 de dezembro de 2026, às 11:10". -->
   <div class="update-strip" aria-label="Atualização do portal">
-    <span class="u-item">🕐 <b>Última atualização:</b> <time id="ultima-atualizacao" datetime="2026-12-30T22:05:00-03:00">30 de dezembro de 2026, às 22:05</time></span>
+    <span class="u-item">🕐 <b>Última atualização:</b> <time id="ultima-atualizacao" datetime="2026-12-31T11:48:00-03:00">31 de dezembro de 2026 às 11:48</time></span>
     <span class="u-item">⏳ <b>Próxima atualização em:</b> <span class="u-count" id="countdown" aria-live="off">--:--:--</span></span>
     <span class="u-item">📅 <b>Próxima atualização:</b> 22:05 (horário de São Paulo)</span>
     <p class="u-note">Além do horário fixo das 22:05, o Portal também é atualizado minutos depois de cada capítulo novo publicado no reino.</p>
@@ -348,7 +349,7 @@
       <a class="btn" href="https://www.instagram.com/reinoemberule/" target="_blank" rel="noopener">⚔️ Ir para o reino no Instagram</a>
       <a class="btn ghost" href="#missoes" data-goto="missoes">Ver as missões de hoje</a>
     </div>
-    <p class="note">Ranking e números atualizados em <strong>30 de dezembro de 2026</strong>, a partir do Livro de Interações do reino. Curtidas — nos vídeos ou nos comentários — <strong>não contam pontos</strong>. Poder individual = nível (LV). Rafael Lopes, o Carpinteiro, segue no topo com o LV 23. A vila soma 116 moradores e o Poder do Reino é 235, com 514 comentários registrados, 484 deles válidos. No ranking de comentários, Caio Magalhães, o Thorgar, o Corvo, segue na liderança, com 58 válidos — e também lidera a parcial da semana, com 19 desde domingo, seguido pela Costureira Regina Célia, com 14. E a Taverneira Kimberling Junor levantou uma teoria que arrepiou a vila: e se a Estátua sempre foi um selo, posto no fundo da floresta para aprisionar uma criatura sombria? Por enquanto, é só teoria de moradora — nada confirmado nos Anais.</p>
+    <p class="note">Ranking e números atualizados em <strong>31 de dezembro de 2026</strong>, a partir do Livro de Interações do reino. Curtidas — nos vídeos ou nos comentários — <strong>não contam pontos</strong>. Poder individual = nível (LV). Rafael Lopes, o Carpinteiro, segue no topo com o LV 23. A vila soma 116 moradores e o Poder do Reino é 235, com 514 comentários registrados, 484 deles válidos. No ranking de comentários, Caio Magalhães, o Thorgar, o Corvo, segue na liderança, com 58 válidos — e também lidera a parcial da semana, com 19 desde domingo, seguido pela Costureira Regina Célia, com 14. E a Taverneira Kimberling Junor levantou uma teoria que arrepiou a vila: e se a Estátua sempre foi um selo, posto no fundo da floresta para aprisionar uma criatura sombria? Por enquanto, é só teoria de moradora — nada confirmado nos Anais. E hoje, 31 de dezembro, estreou o Capítulo 12, “O Jardim e o Livro do Corvo”: o jardim da Estátua floresceu, o Codex Corvus chegou às mãos do Magnus — e a vila decide nos comentários: <strong>ABRIR ou GUARDAR</strong> o mapa dos caminhos esquecidos?</p>
     <div class="legend-box" aria-label="Legenda: o que cada cor de comentário significa">
       <h2>🎨 O que cada cor significa?</h2>
       <p class="legend-intro">Cada comentário é lido pela vigia e ganha um selo. A cor nunca aparece sozinha: ela vem sempre com <strong>ícone + nome</strong>, então ninguém precisa decorar nada.</p>
@@ -430,10 +431,11 @@
             <tr><td class="pos">4º</td><td class="who"><b>Patrícia Souza</b><span>@patricia._.souzah</span></td><td class="hide-m">Oráculo</td><td class="num hide-m"><span class="lv">LV 6</span></td><td class="num total-num">10</td><td class="num"><span class="prize">+1 nível</span></td></tr>
             <tr><td class="pos">5º</td><td class="who"><b>Kimberling Junor</b><span>@kimberlingjunor</span></td><td class="hide-m">Taverneira</td><td class="num hide-m"><span class="lv">LV 21</span></td><td class="num total-num">9</td><td class="num"><span class="prize">+1 nível</span></td></tr>
             <tr><td class="pos">6º</td><td class="who"><b>Carlos Hunter</b><span>@carloshunterofc</span></td><td class="hide-m">Caçador</td><td class="num hide-m"><span class="lv">LV 6</span></td><td class="num total-num">5</td><td class="num"><span class="prize">+1 nível</span></td></tr>
-            <tr><td class="pos">7º</td><td class="who"><b>Mateus Matias</b><span>@mmatias_p</span></td><td class="hide-m">Pescador</td><td class="num hide-m"><span class="lv">LV 12</span></td><td class="num total-num">5</td><td class="num"><span class="prize">+1 nível</span></td></tr>
+            <tr><td class="pos">6º</td><td class="who"><b>Mateus Matias</b><span>@mmatias_p</span></td><td class="hide-m">Pescador</td><td class="num hide-m"><span class="lv">LV 12</span></td><td class="num total-num">5</td><td class="num"><span class="prize">+1 nível</span></td></tr>
             <tr><td class="pos">8º</td><td class="who"><b>Gustavo Sodre</b><span>@oficial.gustavosodre</span></td><td class="hide-m">Especialista em Contenção</td><td class="num hide-m"><span class="lv">LV 4</span></td><td class="num total-num">4</td><td class="num"><span class="prize">+1 nível</span></td></tr>
             <tr><td class="pos">9º</td><td class="who"><b>Zoe_ambiental</b><span>@zoe_ambiental</span></td><td class="hide-m">Curandeira</td><td class="num hide-m"><span class="lv">LV 4</span></td><td class="num total-num">3</td><td class="num"><span class="prize">+1 nível</span></td></tr>
-            <tr><td class="pos">10º</td><td class="who"><b>Adri</b><span>@dri_ps3087</span></td><td class="hide-m">Ferreiro</td><td class="num hide-m"><span class="lv">LV 16</span></td><td class="num total-num">3</td><td class="num"><span class="prize">+1 nível</span></td></tr>
+            <tr><td class="pos">9º</td><td class="who"><b>Adri</b><span>@dri_ps3087</span></td><td class="hide-m">Ferreiro</td><td class="num hide-m"><span class="lv">LV 16</span></td><td class="num total-num">3</td><td class="num"><span class="prize">+1 nível</span></td></tr>
+            <tr><td class="pos">9º</td><td class="who"><b>Rafael Lopes</b><span>@rafael_lopes.__</span></td><td class="hide-m">Carpinteiro</td><td class="num hide-m"><span class="lv">LV 23</span></td><td class="num total-num">3</td><td class="num"><span class="prize">+1 nível</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -656,10 +658,15 @@
     <div class="paper">
       <div class="paper-head">
         <h3>📰 O Arauto de Emberule</h3>
-        <p>Edição de 30 de dezembro de 2026 · “Tudo o que a vila precisa saber, antes do sino da taverna.”</p>
+        <p>Edição de 31 de dezembro de 2026 · “Tudo o que a vila precisa saber, antes do sino da taverna.”</p>
       </div>
       <article class="news">
-        <div class="when">Mais recente · 30 de dezembro</div>
+        <div class="when">Mais recente · 31 de dezembro</div>
+        <h4>Estreou o Capítulo 12: “O Jardim e o Livro do Corvo”</h4>
+        <p>Estreou hoje, 31 de dezembro, no Instagram o Capítulo 12 de Emberule. A vila votou e as <strong>flores venceram</strong>: o jardim ao redor da Estátua, sobre a base de madeira dela, floresceu — e as ervas de cura ganharam canteiro próprio ao lado da Casa de Cura. Fica o registro: o aldeão Lumens abandonou o reino e foi <strong>banido</strong> de Emberule. Ao cair da noite, o Thorgar trouxe ao Magnus o <strong>Codex Corvus</strong>, o Livro do Corvo, e o mapa dos caminhos esquecidos — e o Magnus guardou os dois em silêncio, sem anunciar nada. Na praça, a Kimberling soltou a teoria dela: e se a Estátua sempre foi um selo, segurando alguma coisa presa na floresta? É <strong>teoria de moradora, não confirmada</strong> — a Oráculo @patricia._.souzah ouviu e não confirmou nada, só sorriu. E agora, moradores: <strong>ABRIR ou GUARDAR</strong> o mapa dos caminhos esquecidos? Para assistir: <a href="https://www.instagram.com/reel/DhndhSZpBwz/" target="_blank" rel="noopener">Capítulo 12 no Instagram ↗</a></p>
+      </article>
+      <article class="news">
+        <div class="when">30 de dezembro</div>
         <h4>Quatorze nomes novos no portão: Emberule chega a 116 moradores e Poder 235</h4>
         <p>O portão não parou desde a última atualização: catorze aldeões cruzaram a entrada e entraram nos Anais — Jan Carlos (@jaan.carrlos), Izabel Cristina De Sousa Gonçalves (@izabelcristinadesouzag), Ana_Claudia (@ana_claudiaz45), Rogério Burlacenko (@rogerioburlacenko), Alê Mdp (@ale_antonio_90), Hélio Júnior (@heliosan95), Eliane Mota Ferreira (@motaferreiraeliane), Ana Luisa Souza (@lunatella45), Enorion fã clube (@enorionfanclub), rosa luna (@rosaluna419), Hilda Oliveiira (@hildaoliveiira), musico nerd (@henrique_satriany), Jair Sidnei Constâncio (@jairsidneic) e Ricardo Yoshikawa (@ricardoyoshikawa68). Com eles, a vila soma <strong>116 moradores</strong> e o Poder do Reino subiu a <strong>235</strong>. E nos comentários, a Taverneira Kimberling Junor (@kimberlingjunor) soltou uma teoria que deixou a vila de orelha em pé: e se a Estátua sempre foi um selo, posto há séculos no fundo da floresta para aprisionar uma criatura sombria — e, ao ser movida para a praça, o selo começou a se quebrar? É <strong>teoria de moradora</strong>, registrada como tal: nada disso está confirmado nos Anais… ainda.</p>
       </article>
@@ -871,7 +878,7 @@
         <select id="book-jump" aria-label="Ir para uma parte do livro"></select>
         <button type="button" class="pg-btn ghosty" id="book-idx">☰ Índice</button>
       </div>
-      <p class="note">Dica: no celular, deslize o dedo sobre a página para virar. Os Capítulos 1 a 8 estão todos neste livro — e o Capítulo 11, “A Árvore-Coração”, estreou hoje no Instagram e já está aqui.</p>
+      <p class="note">Dica: no celular, deslize o dedo sobre a página para virar. Os Capítulos 1 a 8 e o Capítulo 11 estão neste livro — e o Capítulo 12, “O Jardim e o Livro do Corvo”, estreou hoje, 31 de dezembro, no Instagram e já está aqui.</p>
     </div>
   </section>
 
@@ -921,7 +928,7 @@
 
   <footer>
     <p class="rule">“Em Emberule, ninguém é figurante: cada comentário move a história, cada morador tem nome, ofício e lugar nos Anais.”</p>
-    <p>Portal de Emberule · Página do jogo de comunidade <a href="https://www.instagram.com/reinoemberule/" target="_blank" rel="noopener">@reinoemberule</a> no Instagram · Dados de 30/12/2026</p>
+    <p>Portal de Emberule · Página do jogo de comunidade <a href="https://www.instagram.com/reinoemberule/" target="_blank" rel="noopener">@reinoemberule</a> no Instagram · Dados de 31/12/2026</p>
   </footer>
 </div>
 
@@ -1058,12 +1065,12 @@ function total(m){return validOf(m)}
    RECRUTAS[handle sem @] = [{n:nome, h:handle, d:"AAAA-MM-DD HH:MM:SS" (entrada), s:situação}]
    Entrada: campo entrada/entrou_em/data_entrada/d do recruta, quando existir no registro.
    Situação: campo situacao do recruta, quando existir; senão, derivada — "saiu" se o registro
-   marca a saída; caso contrário, comparando a entrada com a data dos dados (30/12/2026):
+   marca a saída; caso contrário, comparando a entrada com a data dos dados (31/12/2026):
    30 dias ou mais = "consolidado", menos de 30 = "provacao", sem data registrada = "reino".
    s: "provacao" = ainda nos primeiros 30 dias · "consolidado" = bônus firme após 30 dias · "reino" = segue no reino · "saiu" = deixou o reino */
 var RECRUTAS={};
 (function(){
-  var REF=new Date(2026,11,30);
+  var REF=new Date(2026,11,31);
   function chaveRecrutador(rp){
     if(rp===null||rp===undefined||rp==="")return "";
     if(typeof rp==="number"){var alvo=MORADORES[rp];return alvo?cmtKey(alvo.handle):""}
@@ -1148,7 +1155,7 @@ function renderRank(){
     return '<tr'+(m.pos===1?' class="top1"':'')+'><td class="pos">'+(m.pos<=3?medals[m.pos-1]+" ":"")+m.pos+'º</td>'
       +'<td class="who"><b>'+esc(displayName(m))+'</b><span>'+esc(m.handle)+'</span></td>'
       +'<td class="hide-m">'+esc(m.cargo)+'</td><td class="num hide-m"><span class="lv">LV '+(m.lv||1)+'</span></td>'
-      +'<td class="num val-num">'+total(m)+'</td><td class="num">'+m.c+'</td><td class="num recr-num" title="Convocação em Cadeia: '+recr(m)+(recr(m)===1?' morador recrutado':' moradores recrutados')+'">'+recr(m)+'</td></tr>';
+      +'<td class="num val-num">'+total(m)+'</td><td class="num">'+m.c+'</td><td class="num recr-num" title="Convocação em Cadeia: '+recr(m)+(recr(m)===1?' morador recrutado':' moradores recrutados')+'">'+(recr(m)>0?'<button type="button" class="recr-link recr-btn" data-handle="'+esc(m.handle)+'" aria-haspopup="dialog" title="Ver quem '+esc(m.nome)+' trouxe para o reino">'+recr(m)+'</button>':recr(m))+'</td></tr>';
   }).join("");
   rankEmpty.style.display=list.length?"none":"block";
 }
@@ -1199,7 +1206,7 @@ function renderMor(){
 document.getElementById("q-mor").addEventListener("input",renderMor);
 sel.addEventListener("change",renderMor);
 renderMor();
-/* Comentários do morador (Livro de Interações, 30/12/2026 — do mais recente ao mais antigo) */
+/* Comentários do morador (Livro de Interações, 31/12/2026 — do mais recente ao mais antigo) */
 var MESES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 function fmtData(d){
   var p=String(d).split(" "),dt=p[0].split("-"),hm=(p[1]||"").slice(0,5);
@@ -1311,10 +1318,14 @@ function closeRecrutas(){
   document.body.style.overflow="";
   if(recrLastFocus)recrLastFocus.focus();
 }
+rankBody.addEventListener("click",function(e){
+  var t=e.target;
+  while(t&&t!==rankBody){if(t.classList&&t.classList.contains("recr-btn")){openRecrutas(t.getAttribute("data-handle"),t);return}t=t.parentNode}
+});
 document.getElementById("recr-close").addEventListener("click",closeRecrutas);
 recrModal.addEventListener("click",function(e){if(e.target===recrModal)closeRecrutas()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!recrModal.hidden)closeRecrutas()});
-/* O Livro de Emberule — páginas (capa, índice, Capítulos 1 a 8 e fecho). */
+/* O Livro de Emberule — páginas (capa, índice, Capítulos 1 a 8, 11, 12 e fecho). */
 var LIVRO=[
  {k:"capa",img:"assets/livro/capa.webp",alt:"Mapa do mundo de Emberule em pixel art: a floresta e a vila ao centro, o rio, o deserto, o pântano, as montanhas e o vulcão com seu dragão"},
  {k:"indice"},
@@ -1376,10 +1387,15 @@ var LIVRO=[
  {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"O Domador lê a mata",img:"assets/livro/cap11-3.webp",alt:"Pixel art de Bruno de Sousa Silva, o Domador de Feras, lendo os rastros na mata e guiando as feras para longe dos espíritos, com um filhote por perto",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["Bruno de Sousa Silva leu os rastros na mata e guiou as feras pra longe, distraindo os espíritos no momento decisivo. Um filhote se perdeu no caminho… mas voltou. Quase."]},
  {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"A Árvore-Coração",img:"assets/livro/cap11-4.webp",alt:"Pixel art da Árvore-Coração pulsando com um coração de luz dourada no tronco, com Geelison segurando o espírito luminoso com os dois escudos e o Carpinteiro Rafael descendo o machado de ferro frio bem no coração dela",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["No coração da floresta, a árvore pulsava ligada aos espíritos. Geelison segurou o espírito com os dois escudos, e o Carpinteiro Rafael desceu o machado de ferro frio bem no coração dela."]},
  {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"O silêncio da floresta",img:"assets/livro/cap11-5.webp",alt:"Pixel art dos espíritos da floresta se apagando um a um na mata de Emberule, que volta a dormir em silêncio",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["A ligação se partiu. Os espíritos se apagaram um a um, e a mata de Emberule dormiu em silêncio pela primeira vez em muitos dias."]},
- {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"A Estátua na praça",img:"assets/livro/cap11-6.webp",alt:"Pixel art da Estátua Mística erguida na praça de Emberule, com jardim ao redor, cerquinha de troncos pontudos e o pano costurado pela Regina sobre a base, cercada pelos moradores da vila",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["Como a vila votou, a Estátua Mística foi erguida NA PRAÇA: jardim ao redor, cerquinha de troncos pontudos feita pelo Rafael e o pano costurado pela Regina guardando ela — dando boas-vindas a quem chega ao reino."]},
+ {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"A Estátua na praça",img:"assets/livro/cap11-6.webp",alt:"Pixel art da Estátua Mística erguida na praça de Emberule, com jardim ao redor, sobre a base de madeira, com o pano costurado pela Regina, cercada pelos moradores da vila",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["Como a vila votou, a Estátua Mística foi erguida NA PRAÇA: jardim ao redor, base de madeira feita pelo Rafael e o pano costurado pela Regina guardando ela — dando boas-vindas a quem chega ao reino."]},
  {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"Um nome sussurrado",img:"assets/livro/cap11-7.webp",alt:"Pixel art da Oráculo Patrícia Souza sorrindo em silêncio na vila, ao ouvir o nome Gaia sussurrado baixinho",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["Um nome novo correu baixinho pela vila: Gaia… A Oráculo @patricia._.souzah ouviu — e só sorriu, sem confirmar nada."]},
  {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"A barraca vazia",img:"assets/livro/cap11-8.webp",alt:"Pixel art da barraca vazia do Thorstein ao amanhecer, com o arco encostado do lado de fora e ninguém por perto",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["Ao amanhecer, a barraca do Thorstein estava vazia, só o arco encostado. Ninguém viu ele sair — e ninguém sabe pra onde foi."]},
  {k:"pagina",cap:"Capítulo 11 · A Árvore-Coração",titulo:"O segredo da mina",img:"assets/livro/cap11-9.webp",alt:"Pixel art da taverna de Emberule: Kimberling apertando o Gustavo Joner pelo segredo da mina, entre as mesas e canecas da vila",link:"https://www.instagram.com/reel/Dhg5akwuRxr/",paras:["Na taverna, a Kimberling apertou o Gustavo Joner pelo segredo da mina: Éter, Orichalcum ou Mythril? Ele não contou — nem o tamanho do segredo.","E agora a palavra é da vila: o que plantamos primeiro no jardim da Estátua? Comenta FLORES, ERVAS ou ÁRVORE no capítulo: a opção mais apoiada floresce na praça!"]},
+ {k:"pagina",cap:"Capítulo 12 · O Jardim e o Livro do Corvo",titulo:"O jardim floresceu",img:"assets/livro/cap12-1.webp",alt:"Ilustração da praça de Emberule: a Estátua de mãos postas sobre a base de madeira, cercada pelo jardim de flores recém-plantado, com Kimberling e Regina plantando e o Carpinteiro terminando a base",link:"https://www.instagram.com/reel/DhndhSZpBwz/",paras:["Moradores de Emberule! O jardim da Estátua floresceu. E um livro antigo, de capa negra, chegou à vila…", "Vocês votaram, e as flores venceram! Kimberling e Regina plantaram o jardim ao redor da Estátua, enquanto o Carpinteiro terminava a base de madeira dela."]},
+ {k:"pagina",cap:"Capítulo 12 · O Jardim e o Livro do Corvo",titulo:"O canteiro das ervas de cura",img:"assets/livro/cap12-2.webp",alt:"Ilustração da Casa de Cura de Emberule, metade madeira e metade estufa de vidro: Zoe plantando as mudas de ervas no canteiro ao lado e Mateus trazendo um broto que brilha num vaso de barro",link:"https://www.instagram.com/reel/DhndhSZpBwz/",paras:["E as ervas de cura ganharam canteiro próprio, ao lado da Casa de Cura. A Zoe plantou cada muda, e o Mateus trouxe um broto que brilha, em honra à Árvore-Coração.", "Na forja, o Adri seguiu martelando sem parar. A vila em festa, e a forja trabalhando como se nada tivesse acontecido.", "Os aldeões ajudaram como puderam: balde pra lá, vaso pra cá, e um regador que molhou mais o dono do que as flores. E fica registrado: o aldeão Lumens abandonou o reino e foi banido de Emberule."]},
+ {k:"pagina",cap:"Capítulo 12 · O Jardim e o Livro do Corvo",titulo:"O Livro do Corvo",img:"assets/livro/cap12-3.webp",alt:"Ilustração noturna no Grande Salão: Thorgar, o Corvo, de capa de penas negras, apontando o mapa dos caminhos esquecidos sobre a mesa, com o Codex Corvus de capa negra ao lado e Magnus ouvindo em silêncio à luz de vela",link:"https://www.instagram.com/reel/DhndhSZpBwz/",paras:["Ao cair da noite, o Thorgar procurou o Magnus a sós. Trouxe o Codex Corvus, o Livro do Corvo, e um mapa de caminhos que ninguém mais lembra. Magnus ouviu em silêncio… e guardou os dois, sem anunciar nada a ninguém."]},
+ {k:"pagina",cap:"Capítulo 12 · O Jardim e o Livro do Corvo",titulo:"A teoria do selo",img:"assets/livro/cap12-4.webp",alt:"Ilustração da praça de Emberule: Kimberling contando sua teoria diante da Estátua florida sobre a base de madeira, enquanto a Oráculo @patricia._.souzah, de véu escuro, ouve em silêncio",link:"https://www.instagram.com/reel/DhndhSZpBwz/",paras:["Na praça, a Kimberling soltou a teoria dela: e se a Estátua sempre foi um selo, segurando alguma coisa presa na floresta? É teoria de moradora, não confirmada. A Oráculo @patricia._.souzah ouviu… e não confirmou nada. Só sorriu."]},
+ {k:"pagina",cap:"Capítulo 12 · O Jardim e o Livro do Corvo",titulo:"Abrir ou guardar?",img:"assets/livro/cap12-5.webp",alt:"Ilustração da vila de Emberule vista de cima, cercada pela paliçada de madeira no meio da floresta, com a Estátua florida no centro da praça, as casas ao redor e o lago ao lado",link:"https://www.instagram.com/reel/DhndhSZpBwz/",paras:["O mapa dos caminhos esquecidos está nas mãos do Magnus. E agora, moradores: abrimos esse mapa, ou guardamos o segredo?", "Comenta ABRIR ou GUARDAR no capítulo: a decisão é de vocês!"]},
  {k:"fim"}
 ];
 var LIVRO_IDX=[
@@ -1391,7 +1407,8 @@ var LIVRO_IDX=[
  {n:6,t:"Capítulo 6 — Olhos na Escuridão",s:"20 de dezembro de 2026 · 8 páginas · já no ar no Instagram",p:35},
  {n:7,t:"Capítulo 7 — A Muralha de Geelison",s:"21 de dezembro de 2026 · 6 páginas · já no ar no Instagram",p:43},
  {n:8,t:"Capítulo 8 — O Arco do Hunter e a Marcha da Estátua",s:"22 de dezembro de 2026 · 6 páginas · já no ar no Instagram",p:49},
- {n:11,t:"Capítulo 11 — A Árvore-Coração",s:"28 de dezembro de 2026 · 9 páginas · já no ar no Instagram",p:55}
+ {n:11,t:"Capítulo 11 — A Árvore-Coração",s:"28 de dezembro de 2026 · 9 páginas · já no ar no Instagram",p:55},
+ {n:12,t:"Capítulo 12 — O Jardim e o Livro do Corvo",s:"31 de dezembro de 2026 · 5 páginas · já no ar no Instagram",p:64}
 ];
 var livroPag=0;
 var bookFrame=document.getElementById("book-frame"),bookPrev=document.getElementById("book-prev"),bookNext=document.getElementById("book-next"),bookCount=document.getElementById("book-count"),bookBar=document.getElementById("book-bar"),bookJump=document.getElementById("book-jump");
@@ -1415,7 +1432,7 @@ function renderLivro(){
   }else if(p.k==="fim"){
     h='<div class="book-page"><div class="body"><div class="book-cap">O Livro de Emberule</div><h3>Continua…</h3>'
       +'<p>A história de Emberule continua nos comentários da vila: cada capítulo novo que nasce no Instagram ganha páginas neste livro.</p>'
-      +'<div class="lock-box"><p>📖 Os <strong>Capítulos 1 a 8</strong> estão todos neste livro — do Capítulo 1, A Fundação, ao <strong>Capítulo 8 — O Arco do Hunter e a Marcha da Estátua</strong>, que estreou hoje no Instagram e já ganhou páginas aqui.</p></div>'
+      +'<div class="lock-box"><p>📖 Os <strong>Capítulos 1 a 8, o 11 e o 12</strong> estão neste livro — do Capítulo 1, A Fundação, ao <strong>Capítulo 12 — O Jardim e o Livro do Corvo</strong>, que estreou hoje, 31 de dezembro, no Instagram e já ganhou páginas aqui.</p></div>'
       +'<p style="margin-top:14px"><a class="btn" href="https://www.instagram.com/reinoemberule/" target="_blank" rel="noopener">⚔️ Acompanhar o reino no Instagram</a></p>'
       +'</div></div>';
   }else{
