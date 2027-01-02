@@ -4,6 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.136 — O AMBIENTE DA FLORESTA SOMBRIA, PROFISSIONAL
+         (pedido do Rafael, 2027-01-02: "eu quero tirar aquele
+         som da floresta sombria de gritos etc, é muito zuado e
+         feio" + "preciso de algo mais profissional" +
+         "corujas, grilos e trovões ao longe e vento é o
+         suficiente"). O arquivo antigo (MODELO 5 "MATA VIVA",
+         com sapos e brilhos de espírito que liam como gritos)
+         SAIU. No lugar, um ambiente novo de 90s em loop
+         perfeito, mixado em camadas: VENTO nos pinheiros
+         (grave nos troncos + copa farfalhando nas rajadas),
+         GRILOS espaçados em cinco vozes panoramizadas,
+         CORUJAS distantes (três chamados em 90s, com eco da
+         mata) e TROVÕES ao longe (só o ronco grave rolando,
+         sem estalo). Nada de grito, sapo ou uivo. Mesmo
+         asset, mesmo mecanismo e mesmo teto (FP_AMB_MAX =
+         0,30); o ?v=6136 no caminho força o aparelho a baixar
+         o arquivo novo sem servir o antigo do cache. Portal
+         intocado. -->
     <!-- v6.135 — O MACHADO DESCANSA NAS COSTAS (pedido do
          Rafael, 2027-01-02: "quero a mesma animação com o
          machado, mais de 5 segundos sem usar ele descansa
@@ -4318,7 +4336,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.135</title>
+    <title>Joguinho de Emberule — Amostra v6.136</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -7528,7 +7546,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.135</span></div>
+        <div><span class="ver-badge">v6.136</span></div>
       </div>
     </div>
 
@@ -13590,12 +13608,13 @@ function syncForestAmb() {
 /* v6.26 — A MÚSICA DA TRAVESSIA PRO CHEFÃO (ITEM B; escolha do
    Rafael entre as 10 prévias: a faixa 02 "Tambores da
    Tempestade", assets/boss-tambores.mp3) e o AMBIENTE DA MATA
-   SOMBRIA (ITEM C: assets/ambiente-floresta-sombria.mp3, 60s em
-   loop perfeito, já masterizada baixa — RMS ≈ −25 dBFS;
-   v6.28: o arquivo era a V2 — espíritos em destaque, sem sons
-   altos — substituindo a v1 no mesmo asset, mesmo mecanismo;
-   v6.30: o arquivo é o MODELO 5 "MATA VIVA", no mesmo asset e
-   com o mesmo mecanismo — só o conteúdo do arquivo mudou). As duas
+   SOMBRIA (ITEM C: assets/ambiente-floresta-sombria.mp3 em
+   loop perfeito, masterizada baixa; v6.28: o arquivo era a V2;
+   v6.30: virou o MODELO 5 "MATA VIVA"; v6.136: o Rafael achou
+   aquele som feio, "de gritos", e o arquivo foi refeito do
+   zero, profissional e só com o que ele pediu — vento nos
+   pinheiros, grilos espaçados, corujas distantes com eco e
+   trovões ao longe, 90s de loop, mesmo asset e mecanismo). As duas
    faixas dividem a Floresta Proibida pela PONTE DE CORDAS, no
    mesmo espírito da tempestade em estágios da v6.23 (alvo por
    posição + rampa, nada de corte seco):
@@ -13687,8 +13706,8 @@ function syncBossMusica() {
     else { try { bossMusAudio.volume = clamp(target, 0, 1); } catch (e) {} } /* sem WebAudio, o .volume é o que há (desktop obedece) */
   }
 }
-var FP_AMB_MAX = 0.30; /* o teto CONSERVADOR do ambiente da mata sombria — v6.30: o arquivo é o MODELO 5 "MATA VIVA" (grilos, sapos, coruja e vento; espíritos só em brilhos raros), no mesmo asset e com o mesmo teto: fundo, nunca protagonista */
-var fpAmbTrack = { file: "assets/ambiente-floresta-sombria.mp3", audio: null, source: null, gain: null, zeroAt: 0 };
+var FP_AMB_MAX = 0.30; /* o teto CONSERVADOR do ambiente da mata sombria — v6.136: arquivo novo e profissional (vento, grilos, corujas distantes e trovões ao longe; sem gritos nem sapos), no mesmo asset e com o mesmo teto: fundo, nunca protagonista */
+var fpAmbTrack = { file: "assets/ambiente-floresta-sombria.mp3?v=6136", audio: null, source: null, gain: null, zeroAt: 0 }; /* v6.136: o ?v=6136 força baixar o ambiente novo, sem o antigo do cache */
 function fpAntesDaPonte() {
   if (!fpNaArea()) return false;
   if (fpDepoisDoAbismo()) return false;
