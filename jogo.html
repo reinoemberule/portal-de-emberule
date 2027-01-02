@@ -4,6 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.137 — O PERSONAGEM NA CAMA, UM POUCO MENOR
+         (pedido do Rafael, 2027-01-02: "quero os personagem
+         na cama um pouco menor, parece que na cama eles ficam
+         mais cumprido rsrs"). A pose deitada (o.lie da
+         drawPerson) esticava o boneco pelo comprimento
+         inteiro da cama, bem mais comprido que ele em pé.
+         Agora quem deita encolhe um pouco: o corpo sob a
+         coberta, os pezinhos e a cabeça desenham ~18% mais
+         curtos e ~10% mais estreitos, ancorados na cabeça —
+         ela segue repousando no mesmo lugar do travesseiro
+         (o travesseiro, que é da cama, não encolhe) e os pés
+         param antes da pézeira, com sobra de cama no pé.
+         Vale pra todo mundo que deita: o jogador, os
+         moradores do online, o Geelison no leito, o Adri e o
+         Rafael dormindo. Em pé, sentado e o resto do jogo
+         intocados. Portal intocado. -->
     <!-- v6.136 — O AMBIENTE DA FLORESTA SOMBRIA, PROFISSIONAL
          (pedido do Rafael, 2027-01-02: "eu quero tirar aquele
          som da floresta sombria de gritos etc, é muito zuado e
@@ -4336,7 +4352,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.136</title>
+    <title>Joguinho de Emberule — Amostra v6.137</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -7546,7 +7562,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.136</span></div>
+        <div><span class="ver-badge">v6.137</span></div>
       </div>
     </div>
 
@@ -18900,12 +18916,28 @@ function drawPerson(c, x, y, o) {
      da cor da cama com os pezinhos de fora na ponta sul, e um "Z"
      de sono sobe devagar. É uma pose própria, legível de longe:
      ninguém confunde com alguém em pé no meio da cama. Vale pro
-     jogador local e pros remotos (o.lie vem do relay "lie/deitado") */
+     jogador local e pros remotos (o.lie vem do relay "lie/deitado").
+     v6.137 (pedido do Rafael: na cama eles ficavam "mais
+     cumprido"): o PERSONAGEM deitado encolhe um pouco — a
+     coberta, os pezinhos e a cabeça desenham numa escala
+     menor (0,90 na largura × 0,82 no comprimento, ancorada
+     no centro da cabeça, y − 37), então a cabeça segue no
+     mesmo lugar do travesseiro e o corpo para bem antes da
+     pézeira, sem esticar pela cama inteira. O travesseiro é
+     da cama e não encolhe; o "Z" do sono também fica como
+     estava */
   if (o.lie) {
     var lieBob = Math.sin((o.idle || 0) * 1.7) * 0.8; /* respiração quieta */
     /* travesseiro sob a cabeça */
     c.fillStyle = "#e6e0cc"; rr(c, x - 17, y - 47, 34, 21, 6); c.fill();
     c.fillStyle = "rgba(0,0,0,.13)"; rr(c, x - 17, y - 30, 34, 4, 2); c.fill();
+    /* v6.137: daqui até a cabeça, tudo na escala menor do
+       deitado — ancorada no centro da cabeça pra ela não
+       sair do travesseiro */
+    c.save();
+    c.translate(x, y - 37);
+    c.scale(0.90, 0.82);
+    c.translate(-x, -(y - 37));
     /* coberta: cobre o corpo do pescoço aos tornozelos */
     c.fillStyle = "#a33327"; rr(c, x - 19, y - 27 + lieBob * 0.3, 38, 60, 8); c.fill();
     c.fillStyle = "rgba(255,235,200,.20)"; rr(c, x - 19, y - 27 + lieBob * 0.3, 38, 7, 3); c.fill();
@@ -18923,6 +18955,7 @@ function drawPerson(c, x, y, o) {
     c.beginPath(); c.moveTo(x + 2.2, lhy + 0.6); c.lineTo(x + 5.2, lhy + 0.6); c.stroke();
     c.lineCap = "butt";
     if (o.beard && o.beard !== "sem") drawBeard(c, x, lhy, "down", sgn, o);
+    c.restore(); /* v6.137: fim da escala menor do deitado */
     /* o sono subindo: dois "z" que flutuam e somem */
     var zPh = ((o.idle || 0) * 0.45) % 1;
     c.fillStyle = "rgba(245,215,138," + (0.85 * (1 - zPh)).toFixed(3) + ")";
