@@ -4,6 +4,41 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.139 — AS FALHAS DA ENTRADA DA FLORESTA, TAMPADAS
+         (pedido do Rafael, 2027-01-02, com foto: "tem uma
+         falha na entrada da floresta aqui consegue passar e
+         precisa tampar" + "mais pra baixo na entrada entre a
+         praia e a floresta tambem, precisa fechar mais a
+         entrada" + "se o personagem vier por baixo ele entra
+         direto"). (1) CANTO NOROESTE: a cerca norte da
+         Floresta nascia em x 40 e a paliçada oeste em x 0 —
+         sobrava uma fresta de ~40px entre as duas por onde
+         dava pra descer da encruzilhada pra dentro da mata
+         contornando a portaria. A cerca agora encosta na
+         paliçada (desenho e colisão de x 0 até o vão do
+         portão): a fresta fechou, a entrada oficial segue a
+         mesma. (2) ENTRADA DA PRAIA: o vão da trilha da
+         costa era largo demais (y 4190–4400, ~210px) — vindo
+         por baixo, pelo sul da restinga, entrava direto
+         longe do soldado. O vão estreitou pra y 4248–4348
+         (~100px), centrado na trilha (que cruza em y ~4295)
+         e colado no soldado da trilha: desenho da paliçada,
+         sólidos e a trava da portaria da costa acompanham
+         as bocas novas. A passagem segue folgada pra quem
+         está apto e a saída segue livre. Portal intocado. -->
+    <!-- v6.138 — A METADE DE CORAÇÃO SÓ APARECE QUANDO É PEGA
+         (pedido do Rafael, 2027-01-02: "tira a metade de
+         coração do inventário de coração do chefe, ele só
+         aparece no inventário quando for pego"). As duas
+         metades — a Parte de Coração do fundo da mina
+         (v6.113) e a Outra Metade da cova 22 (v6.119) —
+         NÃO aparecem mais apagadas na seção Corações de
+         chefe da aba de Itens Especiais, entregando nome e
+         lugar antes da hora. Sem spoiler: cada metade só
+         entra no inventário DEPOIS de pega, acesa e com o
+         ♥, do mesmo jeito de sempre. O Guardião apagado e
+         as sombras "?" dos outros chefes ficam como estavam.
+         Portal intocado. -->
     <!-- v6.137 — O PERSONAGEM NA CAMA, UM POUCO MENOR
          (pedido do Rafael, 2027-01-02: "quero os personagem
          na cama um pouco menor, parece que na cama eles ficam
@@ -4352,7 +4387,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.137</title>
+    <title>Joguinho de Emberule — Amostra v6.139</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -5093,7 +5128,7 @@
       .esp-boss { position: relative; }
       .esp-boss canvas { display: block; margin: 0 auto; width: 54px; height: 62px; }
       .esp-boss.apagado canvas { filter: brightness(.42) saturate(.55); }
-      .esp-boss.apagado .pc-ico svg { filter: brightness(.42) saturate(.55); } /* v6.113: o registro do miniboss da mina, apagado até pegar a parte de coração */
+      .esp-boss.apagado .pc-ico svg { filter: brightness(.42) saturate(.55); } /* v6.113; v6.138: as metades de coração não aparecem mais apagadas — só entram no inventário depois de pegas */
       .esp-boss .esp-sombra {
         display: grid; place-items: center; height: 62px;
         font-family: "Cinzel", serif; font-weight: 900; font-size: 30px; color: #8a7a55;
@@ -7562,7 +7597,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.137</span></div>
+        <div><span class="ver-badge">v6.139</span></div>
       </div>
     </div>
 
@@ -9006,7 +9041,7 @@ var FLAKE_SAND = FLAKE.pts.map(function (p) {
    oeste livre da praca da encruzilhada. A agua do mar
    BLOQUEIA como a do lago da vila (nao e nadavel); a areia e
    a restinga sao chao livre. A cerca oeste da Floresta (dois
-   solidos em x -24, com o vao y 4190-4400) impede a costa de
+   solidos em x -24, com o vao y 4248-4348 desde a v6.139) impede a costa de
    virar atalho pra dentro da mata: entrar na Floresta segue
    sendo SO com espada e escudo conferidos — pela portaria do
    norte OU pelo vão da costa, onde o SOLDADO DA TRILHA replica
@@ -9426,8 +9461,8 @@ var SOLDADO_COSTA = BIOME_SOLDIERS[BIOME_SOLDIERS.length - 1]; /* v5.91: o solda
 SOLIDS.push({ x: 3160, y: 2480, w: 40, h: 3120 });         /* leste da encruzilhada (v5.63: idem) */
 SOLIDS.push({ x: X_MIN, y: 5560, w: WW, h: 40 });          /* v5.86: fundo do mundo, na largura expandida inteira */
 SOLIDS.push({ x: X_MIN, y: 2480, w: 40, h: 3120 });        /* v5.86: a borda oeste nova, no fundo do mar */
-SOLIDS.push({ x: -24, y: 3320, w: 24, h: 870 });           /* v5.86: divisa oeste da Floresta, trecho norte (até a boca norte do vão da trilha da costa) */
-SOLIDS.push({ x: -24, y: 4400, w: 24, h: 1160 });          /* v5.87: divisa oeste da Floresta, trecho sul — a boca sul do vão DESCEU de 4330 pra 4400: o vão da trilha da costa ficou LARGO (y 4190–4400, ~210px), passagem folgada sem encostar em nenhum dos dois trechos (correção do Rafael: a passagem perto do Acampamento estava bloqueando) */
+SOLIDS.push({ x: -24, y: 3320, w: 24, h: 928 });           /* v6.139: divisa oeste da Floresta, trecho norte — desceu até y 4248, estreitando o vão da trilha da costa (ver o trecho sul) · v5.86: até a boca norte do vão da trilha da costa */
+SOLIDS.push({ x: -24, y: 4348, w: 24, h: 1212 });          /* v6.139: divisa oeste da Floresta, trecho sul — a boca sul do vão SUBIU de 4400 pra 4348 e a norte desceu pra 4248: o vão da trilha da costa estreitou de ~210px pra ~100px, centrado na trilha (cruza em y ~4295) e colado no soldado — vindo por baixo, pelo sul da restinga, não entra mais direto longe dele (pedido do Rafael). A clareira da saída segue mantendo as árvores longe, então a passagem não bloqueia como na v5.86 */
 /* v5.62 — MATA FECHADA ao sul da Montanha e do Vulcão: os dois biomas
    seguem terminando em y 4240 (picos e cone desenhados lá); daí pra
    baixo, até o fundo do mundo, é um blocão de mata intransponível —
@@ -9451,7 +9486,7 @@ SOLIDS.push({ x: 1282, y: 5500, w: 1918, h: 100 });        /* v6.11: faixa sul d
    portão (x 238–362) é fechado pela REGRA DA PORTARIA em collide —
    sem espada e escudo conquistados (e sem a conversa de apto), o
    vão colide como parede */
-SOLIDS.push({ x: 40, y: 3304, w: 198, h: 32 });   /* v5.86: RESTAURADA a cerca oeste original da Floresta (x 40, como antes da costa) — a divisa oeste da mata agora é a cerca nova em x -24/0, fora da Floresta */
+SOLIDS.push({ x: 0, y: 3304, w: 238, h: 32 });   /* v6.139: a cerca norte ENCOSTA na paliçada oeste (x 0) — antes nascia em x 40 e sobrava uma fresta de ~40px entre a cerca e a paliçada por onde dava pra entrar na Floresta contornando a portaria (foto do Rafael) · v5.86: RESTAURADA a cerca oeste original da Floresta (como antes da costa) — a divisa oeste da mata é a cerca nova em x -24/0, fora da Floresta */
 SOLIDS.push({ x: 362, y: 3304, w: 888, h: 32 });
 SOLIDS.push({ x: 1250, y: 3304, w: 32, h: 1356 });         /* v6.11: lateral leste da floresta, trecho norte (até a boca norte do vão da entrada da Floresta Proibida) */
 SOLIDS.push({ x: 1250, y: 4760, w: 32, h: 800 });          /* v6.11: lateral leste da floresta, trecho sul — o VÃO y 4660–4760 nesta cerca é a porta da FLORESTA PROIBIDA: ABERTA nesta versão, sem trava nenhuma (ordem expressa do Rafael; a trava vem em rodada futura) */
@@ -10331,7 +10366,7 @@ var F_TRAILS = [
   [[612, 4212], [480, 4240], [360, 4270], [302, 4292], [240, 4254], [198, 4208]], /* trilha da cachoeira → (atravessa a mata) → Acampamento */
   [[880, 3526], [888, 3560], [900, 3600]],                             /* clareira escondida do norte → emenda na trilha do Mirante */
   [[452, 4900], [492, 5052], [518, 5176], [540, 5280], [596, 5372], [690, 5452], [792, 5496], [862, 5518]], /* estrada da Árvore Ancestral → contorna o Morro pelo oeste/sul → base da CORDA do Morro (v5.64) */
-  [[198, 4208], [150, 4280], [96, 4306], [30, 4292], [-60, 4306], [-130, 4332], [-168, 4352]] /* v5.87 — TRILHA DA COSTA (ENCURTADA, correção do Rafael): nasce no Acampamento (198,4208), sai pelo VÃO OESTE da Floresta (o vão ALARGADO y 4190–4400 da divisa), cruza a restinga e PARA bem no COMECINHO DA AREIA (x -168, onde a areia começa) — o trecho que corria POR CIMA da areia, descendo a praia, SAIU: na areia não tem caminho nenhum, anda-se livre por ela */
+  [[198, 4208], [150, 4280], [96, 4306], [30, 4292], [-60, 4306], [-130, 4332], [-168, 4352]] /* v5.87 — TRILHA DA COSTA (ENCURTADA, correção do Rafael): nasce no Acampamento (198,4208), sai pelo VÃO OESTE da Floresta (o vão y 4248–4348 da divisa, estreitado na v6.139), cruza a restinga e PARA bem no COMECINHO DA AREIA (x -168, onde a areia começa) — o trecho que corria POR CIMA da areia, descendo a praia, SAIU: na areia não tem caminho nenhum, anda-se livre por ela */
 ];
 function trailDist(px, py, line) {
   var m = 1e9;
@@ -16193,8 +16228,8 @@ function buildGround() {
     palisadeH(X_MIN, W, H - 38);               /* v5.86: cerca do fundo do mundo, na largura expandida inteira, sem portão */
     palisadeV(0, 2480, 10);                    /* v5.86: oeste da VILA — só até a borda sul da vila (o trecho antigo que descia pela costa saiu: a costa agora é área nova, fora da paliçada) */
     palisadeV(0, H, X_MIN + 10);               /* v5.87: a borda OESTE nova do mundo, no fundo do mar — a lateral INTEIRA */
-    palisadeV(3320, 4190, -16);                /* v5.86: a divisa oeste da Floresta, trecho norte — cerca de troncos em x ~0 com o vão da trilha da costa */
-    palisadeV(4400, H - 38, -16);              /* v5.87: a divisa oeste da Floresta, trecho sul (o vão y 4190–4400 acompanha os sólidos) */
+    palisadeV(3320, 4248, -16);                /* v6.139: a divisa oeste da Floresta, trecho norte — desceu até a boca norte nova do vão estreitado da trilha da costa */
+    palisadeV(4348, H - 38, -16);              /* v6.139: a divisa oeste da Floresta, trecho sul (o vão y 4248–4348 acompanha os sólidos) */
     palisadeV(0, H, W - 38);                   /* leste */
     PALISADE_TOWERS.forEach(function (t) { watchTower(t[0], t[1]); });
     /* v5.62: as folhas do portão sul NÃO são mais pintadas no chão —
@@ -16900,7 +16935,7 @@ function buildGround() {
     g.restore();
 
     /* --- cercas das divisas dos biomas (linha y 3312, com os vãos dos portões) --- */
-    fence(40, 3312, 238, 3312); fence(362, 3312, 1456, 3312);   /* v5.86: a cerca norte da Floresta de volta ao traçado original (nasce em x 40) */
+    fence(10, 3312, 238, 3312); fence(362, 3312, 1456, 3312);   /* v6.139: a cerca norte nasce encostada na paliçada oeste (x 10, sobre os troncos dela) — a fresta do canto noroeste fechou no desenho e na colisão · v5.86: a cerca norte da Floresta de volta ao traçado original */
     fence(1580, 3312, 1929, 3312); fence(2053, 3312, 2402, 3312);
     fence(2526, 3312, 2875, 3312); fence(2999, 3312, 3160, 3312);
 
@@ -25820,12 +25855,13 @@ function renderBackpack() {
         return '<div class="pack-cell esp-boss zero"><span class="esp-sombra"><svg viewBox="0 0 48 48" width="46" height="54" aria-hidden="true"><path d="M24 4 L30 12 L38 10 L36 20 L40 30 L34 44 L28 38 L24 46 L20 38 L14 44 L8 30 L12 20 L10 10 L18 12 Z" fill="#0a0a0c"/></svg>?</span><span class="pc-name">Coração do Chefe</span><span class="pc-sub">' + bn[0] + '</span></div>';
       }).join("")
     + '</div>';
-  /* v6.113: o registro do MINIBOSS DA MINA entra junto dos
-     chefes — aceso quando a parte de coração dele já foi pega */
-  chefesHtml = chefesHtml.replace(/<\/div>$/, '<div class="pack-cell esp-boss' + (pescaSave && pescaSave.coracaoMina ? '' : ' apagado') + '"><span class="pc-ico">' + CORACAO_COMUM_SVG + '</span><span class="pc-name">Parte de Coração</span><span class="pc-sub">do fundo da mina</span>' + (pescaSave && pescaSave.coracaoMina ? '<span class="pc-qtd">♥</span>' : '') + '</div></div>');
-  /* v6.119: o registro da OUTRA METADE entra junto — aceso
-     quando a cova 22 já foi escavada (uma vez só) */
-  chefesHtml = chefesHtml.replace(/<\/div>$/, '<div class="pack-cell esp-boss' + (pescaSave && pescaSave.coracaoCova22 ? '' : ' apagado') + '"><span class="pc-ico">' + CORACAO_COMUM_SVG + '</span><span class="pc-name">Outra Metade</span><span class="pc-sub">da cova 22</span>' + (pescaSave && pescaSave.coracaoCova22 ? '<span class="pc-qtd">♥</span>' : '') + '</div></div>');
+  /* v6.138 (pedido do Rafael): as METADES de coração NÃO
+     aparecem apagadas no registro dos chefes — sem spoiler.
+     A parte do miniboss da mina (v6.113) e a outra metade da
+     cova 22 (v6.119) só entram no inventário DEPOIS de pegas,
+     acesas e com o ♥, como sempre */
+  if (pescaSave && pescaSave.coracaoMina) chefesHtml = chefesHtml.replace(/<\/div>$/, '<div class="pack-cell esp-boss"><span class="pc-ico">' + CORACAO_COMUM_SVG + '</span><span class="pc-name">Parte de Coração</span><span class="pc-sub">do fundo da mina</span><span class="pc-qtd">♥</span></div></div>');
+  if (pescaSave && pescaSave.coracaoCova22) chefesHtml = chefesHtml.replace(/<\/div>$/, '<div class="pack-cell esp-boss"><span class="pc-ico">' + CORACAO_COMUM_SVG + '</span><span class="pc-name">Outra Metade</span><span class="pc-sub">da cova 22</span><span class="pc-qtd">♥</span></div></div>');
   document.getElementById("packChefes").innerHTML = chefesHtml;
   var espCv = document.getElementById("espBossFloresta");
   if (espCv && typeof drawFpBoss === "function") {
@@ -41022,7 +41058,7 @@ function collide(px, py) {
       if (fdx * fdx + fdy * fdy < player.r * player.r) return true;
     }
     /* v5.91 — PORTARIA DA TRILHA DA COSTA (pedido do Rafael): o vão
-       oeste da Floresta (x −24–0, y 4190–4400), por onde a trilha da
+       oeste da Floresta (x −24–0, y 4248–4348 desde a v6.139), por onde a trilha da
        costa cruza a divisa, NÃO é mais passagem livre pra dentro:
        o soldado da trilha vigia a boca do vão e REPLICA a regra da
        portaria — a MESMA aptidão (florestaLiberada: conversa +
@@ -41035,7 +41071,7 @@ function collide(px, py) {
        linha no outro sentido e nunca é barrado, nem no meio da
        travessia. Sem esta trava, a costa virava atalho pra dentro
        da Floresta pulando a portaria */
-    if (!florestaLiberada() && player.x <= -2 && px > -2 && py > 4190 - player.r && py < 4400 + player.r) return true;
+    if (!florestaLiberada() && player.x <= -2 && px > -2 && py > 4248 - player.r && py < 4348 + player.r) return true;   /* v6.139: a trava acompanha o vão estreitado (y 4248–4348) */
   }
   if (interiorOpen && curInt) {
     /* interiores: a lista é pequena (os móveis do cômodo) — varredura direta, como sempre */
