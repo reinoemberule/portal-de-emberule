@@ -4,6 +4,55 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <!-- v6.118 — 5 SEGUNDOS SEM ATIRAR = ARCO NAS COSTAS
+         (correção pedida pelo Rafael, 2027-01-02: "faltou se
+         ficar por 5 segundo sem atirar flechas ele colocar o
+         arco nas costas, isso quando equipado"). A regra da
+         v6.116 só contava PARADO — andando, o relógio zerava
+         a cada passo e o arco nunca ia pras costas. Agora o
+         relógio conta com o arco EQUIPADO, andando ou parado:
+         equipou ou atirou, ele fica na mão relaxada com as
+         pontas na horizontal (v6.117); passaram 5 segundos sem
+         atirar flecha, ele coloca o arco cruzado nas costas e
+         FICA lá, andando ou parado, até atirar de novo — o tiro
+         ergue direto pra mira e recomeça a contagem. A diagonal
+         das costas abriu um pouco (backAng) pra as duas pontas
+         despontarem além do ombro e do quadril também de frente
+         e de perfil, e o estado segue viajando pra sala no ap2
+         (bw), então quem está junto no online vê o mesmo.
+         E A PEGADA É NA MADEIRA (pedido do Rafael na mesma
+         conversa): em vez de pegar na corda, a mão segura o
+         arco pela empunhadura de madeira, na mesma posição —
+         a geometria do arco foi recentrada pra empunhadura
+         morar no meio da barriga de madeira (bowC), com a
+         corda atrás dela, então na mão relaxada, na mira e na
+         ida pras costas os dedos envolvem a madeira e a corda
+         fica livre, do outro lado. Portal intocado. -->
+    <!-- v6.117 — AS PONTAS DO ARCO NA HORIZONTAL, MÃO RELAXADA
+         (correção pedida pelo Rafael, 2027-01-02): na mão, o
+         arco não fica mais em pé ao lado do corpo — ele DEITA,
+         com as duas PONTAS NA HORIZONTAL e a barriga pra
+         baixo, pendurado da mão RELAXADA ao lado do quadril,
+         dedos frouxos sobre a empunhadura e o braço quase
+         reto, balançando com o passo ao andar. Vale de frente,
+         de costas e de perfil, pro jogador e pros moradores
+         online. O resto não muda: parado 5 segundos sem
+         atirar ele ainda vai pras costas (v6.116) e o tiro
+         ergue o arco da mão relaxada pra mira de sempre.
+         Portal intocado. -->
+    <!-- v6.116 — O ARCO NAS COSTAS DEPOIS DE 5 SEGUNDOS
+         (pedido do Rafael, 2027-01-02): com o arco equipado,
+         ANDANDO ele fica virado PRA BAIXO NA MÃO, ao lado do
+         corpo, balançando com o passo. PARADO por 5 segundos
+         sem atirar, o personagem coloca o arco NAS COSTAS,
+         cruzado na diagonal, com transição animada da mão
+         até as costas. Andar ou atirar traz o arco de volta
+         pra mão (e o tiro sai da pose de mira de sempre,
+         mesmo partindo das costas). O estado viaja pra sala
+         no campo ap2 da posição (bw: 0 sem arco, 1 na mão,
+         2 nas costas), então quem está junto no online vê o
+         arco na mão pra baixo andando e nas costas parado,
+         dentro e fora dos interiores. Portal intocado. -->
     <!-- v6.115 — O BONECO POR CIMA DOS TERRENOS (correção pedida
          pelo Rafael, 2027-01-02): no Cemitério Escondido, o
          personagem passava POR BAIXO dos terrenos dos lotes —
@@ -3881,7 +3930,7 @@
     <meta name="apple-mobile-web-app-title" content="Reino Emberule" />
     <meta name="application-name" content="Reino Emberule" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>Joguinho de Emberule — Amostra v6.115</title>
+    <title>Joguinho de Emberule — Amostra v6.118</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -7024,7 +7073,7 @@
           <button class="ghost-btn" id="introHelpBtn">Ajuda</button>
           <button class="ghost-btn" id="aboutBtn">Sobre</button>
         </div>
-        <div><span class="ver-badge">v6.115</span></div>
+        <div><span class="ver-badge">v6.118</span></div>
       </div>
     </div>
 
@@ -7704,7 +7753,7 @@
           <span>A Feirinha</span><span>Logo <b>abaixo do campo de treino</b>, subindo a escadinha do <b>mezanino de madeira</b>, fica a <b>Feirinha</b> do reino — um comércio só, com espaço de sobra pra andar: a <b>Barraca de Bugigangas</b> (flechas), a <b>Feira de Alimentos</b> (vende o cesto de peixes), o <b>Barbeiro</b> e a <b>Barraca de Acessórios</b>. No <b>Barbeiro</b>, tudo se paga em <b>moedas</b>: <b>cortes de cabelo</b> — incluindo <b>20 estilos novos</b> (10 de homem e 10 de mulher) que só existem lá —, <b>10 modelos de barba</b> (cavanhaque, barbinha sob o lábio, bigode chinês e mais), <b>cores de cabelo e de barba</b>, <b>10 maquiagens</b> pra elas e <b>10 pinturas de rosto</b> (tribal de índio, cara branca, cara vermelha, caveira e mais). Na <b>Barraca de Acessórios</b> vendem-se os enfeites de vestir: <b>colar de ouro</b>, <b>colar de prata</b>, <b>pingente brilhante</b>, <b>brinco de argola</b>, <b>pulseira</b>, <b>anel com pedra</b>, <b>chapéus</b> de palha e de couro, <b>faixa de cabeça</b>, <b>bandana</b>, <b>lenço</b>, <b>coroa de flores</b>, <b>tiara</b> e <b>broche</b> — comprou, é seu pra sempre: veste e tira quando quiser, e todo mundo na vila vê. Abaixo da Feirinha, o sul da vila é <b>grama aberta</b> — as estradas antigas saíram, ficou só a <b>estrada central</b> descendo pro portão</span>
           <span>Seu progresso</span><span>Logado como morador, <b>todo o seu progresso fica salvo na sua conta</b>: o personagem e a aparência, as moedas, a mochila e os equipamentos conquistados, as mãos equipadas, o nível e o XP de pescador, os recordes, o Livro dos Peixes, os troféus do Dourado e o andamento das missões (o Escudo do Lago e as Encomendas da Kim). Ele <b>acompanha você em qualquer aparelho ou navegador</b> — e no PC também: é só entrar com o seu @ e a sua senha que você continua exatamente de onde parou. Como <b>visitante</b>, sem conta, o progresso fica salvo só neste aparelho</span>
           <span>Campo de Treinamento</span><span>No <b>Campo de Treino</b>, ao sul da praça, o <b>Geelison</b> comanda <b>4 minijogos</b> de toque: <b>Tiro ao Alvo</b> (arco: o alvo atravessa o campo e acelera ao longo da partida — à direita, a BARRA DE FORÇA sobe e desce sem parar: aperte o botão FORÇA pra travar a barra e definir a força do tiro; com a força travada, o arqueiro puxa o arco e você mira com o ANALÓGICO da esquerda, que inclina o arqueiro pra direção apontada, e SOLTA o analógico pra atirar com a força travada; com pouca força a flecha cai antes, e o alvo continua andando enquanto ela voa. Centro dourado 10, anéis do meio 5, borda 2, em 10 flechas), <b>Espada no Boneco</b> (espada: o boneco é todo de madeira — poste, cabeça redonda e braços de troncos — e os pontos fracos dele acendem um de cada vez, na cabeça, nos braços e no tronco; toque no ponto aceso o mais rápido que conseguir, porque acertar rápido vale mais: 5 com o ponto recém-aceso, 3 no meio do tempo, 1 no fim, com bônus de combo a cada 5; a cada golpe o boneco vai rachando e, no fim dos 45 segundos, ele quebra de vez), <b>Defesa com Escudo</b> (escudo: o botão retangular compacto no canto esquerdo da tela move o boneco — aperte ou segure a metade esquerda ou a metade direita pra andar naquele sentido, solte pra parar — visto de costas na parte de baixo da tela, segurando o escudo redondo à frente do corpo, e bloquear o que cai — pedra, flecha, tronco e bomba agora caem como desenhos detalhados, no mesmo estilo das artes do campo — o tronco bloqueado é rebatido de volta e se desfaz em estilhaços no ar, a flecha fica cravada na borda do escudo por 2 segundos e a pedra quebra no escudo; quando cair uma bomba, aperte o botão de empurrar — o medalhão do escudo com a bomba, no canto direito da tela — e o boneco empurra a bomba de volta com o escudo pra ela explodir no meio da tela — 3 vidas) e <b>Circuito de Agilidade</b> (sem equipamento: setas ◀ ▶ no canto esquerdo da tela trocam de faixa e o botão PULAR no canto direito pula — 3 tropeços encerram). <b>Regra do aluguel:</b> se você <b>não tem</b> o equipamento do treino, aluga o do campo por <b>2 moedas</b> por sessão — o alugado é só de treino, fica no campo e <b>não</b> vira posse (a posse continua vindo do lago, da forja e das missões); se você <b>já tem o seu</b>, treinar é <b>grátis</b>; o circuito é sempre grátis. Sem moedas pro aluguel, o treino não começa. Cada minijogo guarda seu <b>recorde pessoal</b> no seu @, salvo junto do resto do progresso. E treinar <b>não</b> dá nível nem Poder do reino — igual à pesca, é prática e recorde</span>
-          <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> ninguém sabe onde dorme — corre pela vila que um <b>baú antigo</b> só aparece pra quem derruba o que guarda a clareira da Floresta Proibida (selo <b>DO GUARDIÃO</b>), e as flechas se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa (ela <b>não volta nunca</b> ao painel), o <b>Adri</b> faz outro na <b>forja</b> por <b>1 caibro de carvalho + 350 moedas</b>: sem machado, um caibro novo sempre espera entre os barris do navio naufragado, é só ir lá pegar. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — ela <b>crava por 3 segundos</b> onde bater, e flecha que acerta <b>monstro, chefão ou o urso da caverna</b> fere de verdade — sem atirar, o arco descansa na mão pra baixo, ao lado do corpo, e só sobe pra mira no ataque. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
+          <span>Equipamentos</span><span>Na <b>borda direita da tela</b> fica uma <b>setinha</b>: toque nela pra abrir a <b>gaveta rápida</b> — 5 quadradinhos que <b>espelham a primeira fileira da mochila</b> (a fileira do <b>CORPO</b>, de contorno amarelo): o que estiver nela aparece na gaveta, <b>no mesmo espaço</b>, pronto pra equipar na hora, sem abrir a mochila; tirou o item da primeira fileira, ele some da gaveta na hora. No fim da gaveta fica o ícone da <b>mochila</b>. A mochila é uma <b>grade de 3 fileiras × 5 quadradinhos</b> com as armas e os itens que você coleta pelo mapa, cada um com a imagem e a quantidade — e dá pra <b>arrastar os itens de um quadradinho pro outro</b> pra reorganizar do seu jeito (a arrumação fica salva): a <b>primeira fileira</b> é o <b>CORPO</b> — é ela que a gaveta rápida da tela espelha — e os <b>outros dez espaços</b> são a <b>mochila</b> de verdade, o guardado. No topo da mochila há duas abas: <b>Mochila</b> e <b>Pesca</b> — os itens de pesca moram na aba deles e não ocupam os 15 espaços da grade. Na tela de equipar, o seu personagem aparece no meio, com os espaços da <b>arma (mão direita)</b> e do <b>escudo (mão esquerda)</b>. E atenção: <b>equipamento não se nasce com ele — se conquista</b>. Você começa de <b>mãos livres</b>, e uma arma <b>só aparece na mochila depois que você a conquista</b> — antes disso, ela não aparece de jeito nenhum: nem ícone, nem cadeado, nem dica. As conquistas: a <b>espada</b> está <b>à venda na forja</b> por <b>500 moedas</b> (conquistada, ganha o selo <b>DA FORJA</b>); a <b>tocha</b> está <b>escondida num baú dentro da mina</b>, no canto noroeste (selo <b>DA MINA</b>); o <b>arco</b> ninguém sabe onde dorme — corre pela vila que um <b>baú antigo</b> só aparece pra quem derruba o que guarda a clareira da Floresta Proibida (selo <b>DO GUARDIÃO</b>), e as flechas se compram na barraca da Feirinha; e o <b>escudo</b> é o único do jogo, no <b>fundo do lago</b> — resgate na <b>missão da pesca</b> (30 m) pra ele aparecer na mochila, com o selo <b>DO LAGO</b>. E o <b>machado</b>… o machado é <b>segredo</b>: corre pela vila que um <b>caibro de carvalho</b> dorme onde o mar quebrou um navio, e que <b>nem toda parede é só parede</b>. O resto o reino não conta — descubra (selo <b>DA CAVERNA</b>). Com o machado equipado (nas duas mãos), dá pra <b>cortar árvores</b>: o <b>freixo</b> da floresta comum cai com <b>3 machadadas</b> e o <b>pinheiro</b> da Floresta Proibida com <b>5</b> — cada batida soa na madeira e a queda tem o barulho dela. A árvore cai, fica só o toco, e ela cresce de volta em <b>5 minutos</b>; cada árvore derrubada deixa um <b>tronco no chão</b>: encoste nele pra coletar o <b>Tronco de Freixo</b> ou o <b>Tronco de Pinheiro</b>. O machado tem <b>vida de 100 batidas</b>: gastou, ele <b>quebra</b> — e, com a missão do machado completa (ela <b>não volta nunca</b> ao painel), o <b>Adri</b> faz outro na <b>forja</b> por <b>1 caibro de carvalho + 350 moedas</b>: sem machado, um caibro novo sempre espera entre os barris do navio naufragado, é só ir lá pegar. E tem o <b>Machado Reforçado</b>: <b>cabo escuro de pinheiro</b> e <b>lâmina com desenho forjado gravado</b> — ele é a <b>recompensa</b> de vender <b>100 troncos de freixo e 5 de pinheiro</b> pro Marceneiro, dura <b>200 batidas</b> (o dobro do comum) e, depois que você ganha o seu, o Adri vende outro na forja por <b>600 moedas</b> — e machado é <b>consumível</b>: dá pra comprar <b>quantos quiser</b> e guardar de reserva na mochila. Tronco se vende pro <b>Marceneiro</b>, no <b>balcão da Marcenaria</b>: <b>12 moedas</b> o de freixo, <b>15</b> o de pinheiro — e vender <b>100 de freixo e 5 de pinheiro</b> é a missão dos troncos, no painel de Missões. O machado também serve de defesa improvisada na Floresta Proibida, com <b>metade do dano</b> da espada. <b>Regras das mãos:</b> as mãos são <b>fixas por tipo</b> — a mão <b>direita</b> é a da <b>ARMA</b> e a <b>esquerda</b> é a do <b>ESCUDO</b>. Na mão da arma vai <b>uma</b> arma de uma mão por vez: a <b>espada</b> ou a <b>tocha</b> (equipar uma tira a outra). O <b>escudo</b> vai sempre na mão esquerda e combina com a espada ou com a tocha: dá pra ter <b>espada + escudo</b> ou <b>tocha + escudo</b>. O <b>machado</b> e o <b>arco</b> são armas de <b>duas mãos</b>: equipar um deles ocupa as duas mãos — o escudo e a outra arma voltam pra mochila enquanto ele estiver equipado. Pra equipar, toque na arma na mochila (ou na gaveta rápida); toque de novo (ou no espaço da mão) pra guardar. E equipamento único <b>não se pega duas vezes</b>: quem já tem, ao tentar pegar de novo, vê o aviso em vermelho <b>“Você já tem este equipamento.”</b> — no lago, o anzol passa direto pelo escudo de quem já o tem. O botão <b>ATACAR</b> fica embaixo, no canto do polegar: a espada desfere um <b>corte em arco</b> rápido, com o braço acompanhando a lâmina, pro lado que ele está virado; o arco <b>lança a flecha de verdade a partir do arco</b> — ela <b>crava por 3 segundos</b> onde bater, e flecha que acerta <b>monstro, chefão ou o urso da caverna</b> fere de verdade — com o arco equipado, ele fica <b>deitado na mão relaxada, com as pontas na horizontal e a pegada na madeira</b> (não na corda); passados <b>5 segundos sem atirar flecha</b> — andando ou parado — ele coloca o arco nas <b>costas</b> e <b>continua nas costas andando</b>: só volta pra mão quando <b>atirar</b>, erguendo pra mira no ataque. Com o escudo equipado, segure <b>ESCUDO</b> pra se defender — mas defender e atacar <b>não combinam</b>: de escudo levantado, o ataque fica <b>bloqueado</b>, e ao atacar a defesa cai. A <b>tocha</b> equipada acende de verdade: a chama ilumina ao redor do viajante e, à noite, abre um recorte largo e nítido na escuridão em volta dele. E a espadada tem <b>ritmo</b>: entre um golpe e outro há uma pausinha — cerca de <b>0,45 s</b> (nunca golpe contínuo, sem pausa). E respeite os moradores: <b>flechada ou espadada que acerta um NPC</b> faz ele soltar um <b>balãozinho de reclamação</b> sobre a cabeça — e quem estiver por perto na vila online vê a mesma reclamação. Os botões de <b>falar/entrar</b> aparecem no alto da tela quando há algo por perto</span>
           <span>Moradores online</span><span>Logado com seu personagem, você entra na <b>vila online</b> e vê os outros moradores de verdade, andando pela vila com a plaquinha do @ — e agora as <b>ações deles também aparecem</b>: a <b>espadada</b> em arco, a <b>flecha voando e cravando</b> no ponto exato onde parou, o <b>escudo levantado</b> e a <b>tocha acesa</b> de cada um. E vale <b>dentro das casas e dos lugares</b> também: quem entra no mesmo interior vê os outros moradores lá dentro. É só presença e visualização — sem dano e sem disputa</span>
           <span>Floresta Proibida</span><span>A leste da floresta, depois da paliçada, fica a <b>Floresta Proibida</b>: pinheiros escuros, <b>escuridão</b> fechada mesmo de dia e, no fundo da área, um <b>abismo irregular</b> que serpenteia pela mata de ponta a ponta e só se cruza por uma <b>ponte de cordas</b>. Do outro lado do abismo fica o planalto da <b>clareira da toca</b>: uma clareira ampla, cercada por um anel fechado de pinheiros, com um <b>laguinho</b> de praia de areia e rochas encostado na borda — ele é <b>raso</b>: dá pra atravessar andando por dentro dele. A entrada está <b>aberta</b>: no caminho, chegue perto da <b>plaquinha</b> e <b>aperte a ação (VER)</b> pra ver o que espera lá dentro — ela não abre sozinha — e perto dela <b>nenhum monstro ataca</b>. Quem ronda a mata são os <b>espíritos da floresta</b>: eles flutuam pelas clareiras e <b>perseguem</b> quem chega perto; lobos e javalis sombrios aparecem só de vez em quando. Dentro da mata valem os seus <b>corações de vida</b> (3, mais os que os corações especiais te derem, até o limite de <b>20</b> — dez na fileira de cima, dez na de baixo): monstrinho que encosta (espírito, lobo ou javali sombrio) tira <b>meio coração</b> — os corações do topo mostram as frações que restam — (com um piscar de proteção logo depois). E quem veste o <b>manto</b> da Regina (equipado no peitoral, na guia de Armadura) toma só <b>metade</b> de todo esse dano: monstrinho tira <b>1/4</b>, boss tira <b>meio</b> — a <b>capa</b>, peça separada que equipa no slot da capa, é só enfeite e não defende nada, e com o <b>escudo levantado de frente</b> pro monstro o golpe é bloqueado. A <b>espada</b> é a arma de verdade contra os monstros; o <b>machado</b> também fere, mas com <b>metade do dano</b> — ele é ferramenta primeiro, defesa improvisada depois. Sem nenhum dos dois, o ataque não causa dano. Monstro derrotado se dissipa e renasce depois de um tempo. O <b>lobo sombrio</b> morto deixa um <b>Couro de Lobo</b> no chão, e o <b>javali sombrio</b>, um <b>Couro de Javali</b>: encoste pra coletar — eles vão pra mochila. Se os corações zerarem, o tempo desacelera, a arma escapa da sua mão e uma <b>frase antiga do reino</b> aparece enquanto você tomba — e então você <b>acorda deitado numa cama da Casa de Cura</b>, na vila, aos cuidados da Zoe, sem perder nada. No meio da clareira mora o <b>Guardião Enraizado</b>, um monstro esguio de <b>raízes e cipós</b> com um espírito de luz amarela habitando dentro dele — um chefão de vida enorme feito pra ser enfrentado <b>em grupo</b>: a vida dele é a mesma pra todos na clareira, cada espadada de qualquer morador conta — e quando ele cai, volta 10 minutos depois — e dizem que o coração dele, todo cheio, fica pra quem lutou — e que das raízes dele caem <b>coisas antigas</b>, que um <b>baú</b> surge na clareira quando ele cai, e que quem vence sai de lá <b>mais forte</b> do que entrou… uma vez só pra cada um: quem já pegou a recompensa e mata de novo não recebe item nenhum outra vez, e o baú surge <b>aberto e vazio</b>. Cuidado com os golpes dele — a garra e o pisão tiram <b>um coração inteiro</b> cada (encostar no corpo dele não machuca: só os golpes dele ferem): ele <b>ergue os braços</b> antes de investir com as garras, e o <b>pisão</b> dele faz o chão tremer. Os golpes dele desenham uma <b>marca vermelha</b> no chão antes de cair — e só acertam quem estiver <b>dentro</b> da marca: saiu dela, o golpe passa raspando. Mas atenção: o <b>pisão</b> dele <b>nem o escudo segura</b> — dentro da marca, o jeito é sair dela. <b>Espíritos</b> rondam <b>soltos</b> pela clareira, atrapalhando a luta, e a <b>tempestade</b> aperta aos poucos conforme você avança: leve na mata, mais forte sobre a ponte, cheia na clareira. A vida dos monstros e do Guardião é <b>uma só pra todos</b> e só se restaura <b>por completo</b> quando <b>não resta ninguém</b> do lado de lá da ponte: se um morador cai mas <b>outro segue na mata</b>, a vida continua <b>esgotada</b> — e quem voltar encontra o monstro <b>do jeito que o companheiro deixou</b>. Do outro lado da ponte, um <b>cercado arredondado de estacas pontudas com limo</b> fecha a beira do abismo, e no <b>trecho reto da frente</b> dele, bem <b>em cima da trilha</b>, fica um <b>portãozinho de cordas</b> — a única entrada pra clareira do Guardião, com <b>tochinhas acesas na paliçada</b> iluminando a frente do cercado à noite. E a cerca protege de verdade: com o portão fechado, <b>nenhum golpe atravessa a paliçada</b> — o Guardião não alcança quem está do lado de cá, e espadada sua também não acerta ele do lado de lá. Ele só abre com <b>dois moradores</b>, um junto a cada <b>alavanca</b>: empurrada <b>sem ninguém na outra</b>, ela <b>volta sozinha</b> à posição original; com os dois posicionados, ela <b>fica pra trás</b> aguardando — e, quando a segunda é empurrada, o portão <b>levanta pelas cordas</b> e a passagem fica livre.</span>
           <span>Lotes e casas</span><span>A <b>leste do lago</b> fica o <b>Bairro dos Lotes</b>: terrenos de exatamente o tamanho de uma casa, cada um com a <b>plaquinha numerada</b> na frente. As casas são <b>quatro missões</b> do reino, e elas só abrem depois da <b>missão do machado</b> — e de um pedido que vem antes delas: a <b>Missão do Pacote de Pregos</b>, em que o <b>Carpinteiro Rafael</b> pede um pacote de pregos e dá <b>só pistas</b> de como conseguir um (prego bom não se compra em balcão…). Entregue o pacote, as quatro se abrem: cada modelo tem a <b>sua própria missão</b> com o Carpinteiro — entregar <b>50 unidades</b> do material dele. De início só as <b>duas de tronco</b> estão abertas: <b>50 troncos de freixo</b> liberam a casa de tronco de freixo, e <b>50 troncos de pinheiro</b>, a de tronco de pinheiro. Concluir a de tronco de uma madeira <b>abre a missão de tábuas dela</b>: <b>50 tábuas de freixo</b> ou <b>50 tábuas de pinheiro</b> (as tábuas se serram dos troncos no <b>balcão da Marcenaria</b>, 1 tronco → 2 tábuas). O <b>coqueiro</b> virou árvore cortável, com o mesmo renascimento das outras — mas ele é duro: <b>só o Machado Reforçado (200 batidas) corta</b>; com o machado comum, a batida nem arranha e o aviso explica. Modelo liberado pela missão dele, é ir ao bairro, achar um lote <b>vazio</b> e comprar na <b>plaquinha dele</b> — nela aparecem a <b>foto e o preço</b> dos quatro modelos: <b>tronco serrado claro de freixo, 1.000 moedas</b>; <b>tábua clara de freixo, 2.000</b>; <b>tronco de pinheiro escuro, 2.500</b>; <b>tábua de pinheiro escura, 3.500</b> — e o modelo ainda não liberado aparece <b>bloqueado</b>, com a missão que o libera. É <b>uma casa por morador</b>, e ela vale pra <b>vila inteira</b>: todo mundo vê a casa de pé, a plaquinha da frente mostra <b>de quem ela é</b> e lote ocupado <b>não aceita outra construção</b>. Quem constrói nasce dentro da própria casa ao entrar no reino. E dá pra <b>demolir</b>: na plaquinha da sua casa, a opção <b>DEMOLIR</b> pede confirmação — demolida, o lote fica <b>livre</b>, <b>sem reembolso</b>, e você volta a <b>nascer no hotel</b>. E o <b>baú</b> só existe <b>depois da casa</b>: comprada a sua, a missão <b>“Construa o seu baú”</b> aparece no painel de <b>Missões</b> e guia você até o <b>Marceneiro</b>, que vende o <b>Baú Nível 1</b> por <b>1.000 moedas</b> no balcão da <b>Marcenaria</b> — antes de ter casa, ele nem aparece pra comprar. Comprado, ele aparece <b>dentro da sua casa</b> com <b>10 espaços</b> pra guardar itens, e o conteúdo <b>fica salvo</b> junto do seu progresso. Se um dia você <b>demolir</b> a casa, o que está guardado no baú <b>não volta</b> pra mochila: tire antes o que quiser levar. O baú fica <b>em espera, salvo com tudo dentro</b>, inacessível enquanto você não tiver casa — e <b>reaparece com todos os itens intactos</b> dentro da próxima casa que você comprar.</span>
@@ -10119,6 +10168,7 @@ var entsBuf = []; /* v6.15: o array reutilizável da ordenação por Y do desenh
 var qualityScale = 1, qEmaMs = 16.7, qLastAdj = 0, qGoodT = 0;
 
 var player = { x: 880, y: 1086, r: 13, dir: "up", moving: false, walk: 0, stepT: 0, atkT: 0, atkCd: 0, atkDur: 0.20, shieldUp: false, shieldRaise: 0,
+  bowIdleT: 0, bowBackK: 0, bowBackAlvo: 0, /* v6.118: relógio sem atirar flecha com o arco equipado (andando ou parado) + progresso (0 mão relaxada · 1 costas) e alvo da transição do arco */
   atkHand: "main", nextHand: "main", /* v3.9.2: mão do golpe atual / da próxima vez (duas espadas alternadas) */
   sit: null, sitBench: null, /* v5.10: banco em que está sentado (Salão) e o banco recém-desocupado (graca de colisão pra levantar e sair andando) */
   lie: null, lieBed: null, /* v5.19: cama em que está DEITADO (casas dos moradores) e a cama recém-desocupada (graça de colisão, mesma estratégia do sitBench) */
@@ -10376,9 +10426,19 @@ function gearSave() {
    avisa a sala quando a tocha acende/apaga (os outros veem a chama) */
 function applyHands() {
   var torchAntes = equip.torch;
+  var bowAntes = equip.bow;
   gearSanitize();
   gearSave();
   refreshEquipUI();
+  /* v6.116: equipou o arco, ele nasce NA MÃO pra baixo e o
+     relógio dos 5 segundos começa do zero; guardou, o estado
+     zera. A troca avisa a sala na hora (posição com o ap2 novo),
+     pra quem está junto ver o arco aparecer/sumir sem esperar
+     o próximo passo */
+  if (equip.bow !== bowAntes) {
+    player.bowIdleT = 0; player.bowBackK = 0; player.bowBackAlvo = 0;
+    if (typeof sala !== "undefined" && sala && sala.ws && sala.ws.readyState === 1) salaEnviarPos(player.moving);
+  }
   if (equip.torch !== torchAntes && typeof salaEnviarAcao === "function") {
     salaEnviarAcao({ t: "acao", acao: "tocha", dir: player.dir, x: Math.round(player.x), y: Math.round(player.y), ativo: equip.torch });
   }
@@ -10415,6 +10475,7 @@ function clearHand(hand) {
    atual pra o progresso (atkP) sair certo pros dois. */
 var ATK_DUR = 0.28;
 var SWORD_DUR = 0.20, BOW_DUR = 0.28;
+var BOW_BACK_DELAY = 5, BOW_BACK_DUR = 0.45; /* v6.118: 5s sem atirar flecha com o arco equipado (andando ou parado) = arco pras costas; a transição mão↔costas dura ~0,45s */
 /* v5.11 — CADÊNCIA DE GOLPE (pedido do Rafael, pensando nos
    futuros adversários do mapa: nada de espadada apelona sem
    pausa): entre uma espadada e outra há um DELAY de verdade,
@@ -10950,7 +11011,7 @@ function playerOpts(t, withGear) {
     capaCor: (typeof capaCorHex === "function") ? capaCorHex() : "#23232a",
     capaKey: "player"
   };
-  if (withGear) { o.gear = equip; o.shieldUp = player.shieldUp; o.shieldRaise = player.shieldRaise || 0; o.atkP = atkPOf(); o.atkHand = player.atkHand; }
+  if (withGear) { o.gear = equip; o.shieldUp = player.shieldUp; o.shieldRaise = player.shieldRaise || 0; o.atkP = atkPOf(); o.atkHand = player.atkHand; o.bowBackK = player.bowBackK || 0; } /* v6.116: o progresso mão↔costas do arco vai pro desenho */
   return o;
 }
 var moveTarget = null;
@@ -18090,8 +18151,8 @@ function drawPerson(c, x, y, o) {
     var p = (typeof o.atkP === "number") ? o.atkP : -1;
     /* as fases do gesto, dentro do atkP de sempre (0..1).
        v6.112: SEM ATIRAR o arco não fica mais erguido pra
-       frente — ele descansa NA MÃO PRA BAIXO, ao lado do
-       corpo (ver idleBh/idleAng abaixo), e só sobe pra pose
+       frente — ele descansa DEITADO NA MÃO RELAXADA, pontas
+       na horizontal (v6.117; ver idleBh/idleAng abaixo), e só sobe pra pose
        de tiro quando o ataque acontece: raiseK é a ponte
        entre o repouso (0) e a mira (1), então o gesto começa
        erguendo o arco da mão baixa e termina baixando de
@@ -18109,35 +18170,85 @@ function drawPerson(c, x, y, o) {
       if (p >= 0.54) { q = Math.min(1, (p - 0.54) / 0.18); followK = Math.sin(q * Math.PI * 0.5); } /* follow-through da mão */
     }
     var pullK = clamp(pull / 7, 0, 1);
+    /* v6.118 — MÃO RELAXADA × COSTAS: o.bowBackK (0..1) é o
+       progresso da transição entre as duas poses de repouso —
+       0 = arco deitado na mão relaxada, pontas na horizontal
+       (nos primeiros 5s depois de equipar/atirar), 1 = arco
+       cruzado nas costas (5s sem atirar flecha, andando ou
+       parado). Quem avança o progresso é o update (local) e o
+       salaUpdate (remoto); aqui só interpola, com smoothstep,
+       entre mão, costas e mira — atirar partindo das costas
+       ergue o arco direto pra mira, sem salto */
+    var bowBackRaw = clamp(typeof o.bowBackK === "number" ? o.bowBackK : 0, 0, 1);
+    var backK = bowBackRaw * bowBackRaw * (3 - 2 * bowBackRaw);
     /* carregado: balanço com o passo / respiração parado, com
-       atrasinho em relação ao corpo (não é mais peça travada) */
+       atrasinho em relação ao corpo (não é mais peça travada);
+       nas costas o balanço some — o arco vai preso no corpo */
     var sway = 0, bobX = 0, bobY = 0;
     if (p < 0) {
       if (o.moving) { sway = Math.sin(o.walk) * 0.07; bobX = Math.cos(o.walk) * 0.7; bobY = Math.sin(o.walk * 2 + 0.6) * 0.9; }
       else { sway = Math.sin((o.idle || 0) * 1.5) * 0.025; bobY = Math.sin((o.idle || 0) * 1.5 + 0.4) * 0.45; }
+      sway *= (1 - backK); bobX *= (1 - backK); bobY *= (1 - backK);
     }
     var cant = sway + raiseK * 0.05 * (side ? sgn : 1) + kick * 0.09 * (side ? sgn : 1);
     var push = raiseK * 2.4; /* o braço do arco EMPURRA pra frente ao erguer */
     var aimBh = { x: mainH.x + gfx * (3.5 + push), y: mainH.y + gfy * (3.5 + push) - raiseK * (side ? 1.6 : 0) };
-    /* v6.112 — A MÃO EM REPOUSO: pendurada ao lado do corpo,
-       segurando o arco PRA BAIXO, com as pontas na vertical e
-       uma inclinaçãozinha de quem carrega (a ponta de cima
-       pende pra trás); andando, a mão balança com o passo
-       como o outro braço. De frente e de costas o arco fica
-       ao lado direito do corpo, em pé — nada de arco apontado
-       pra frente sem estar atirando */
-    var swingX = (p < 0 && o.moving) ? Math.sin(o.walk) * (side ? sgn * 2.2 : 1.2) : 0;
+    var aimBowC = { x: aimBh.x + gfx * 1.5, y: aimBh.y + gfy * 1.5 }; /* v6.118: bowC é a EMPUNHADURA DE MADEIRA — na mira ela fica encostada na mão que segura, não 4,5px à frente dela (a corda mora atrás, ver o desenho do arco abaixo) */
+    /* v6.117 — A MÃO RELAXADA, PONTAS NA HORIZONTAL (correção
+       do Rafael: em pé ao lado do corpo parecia a mesma coisa
+       de antes). Sem atirar, o arco DEITA na mão: as duas
+       PONTAS NA HORIZONTAL, a corda por cima e a barriga
+       pendurada pra baixo, como quem carrega o arco frouxo
+       pela empunhadura — idleAng = π/2 é exatamente esse
+       deitado (a barriga aponta pra baixo e o eixo das pontas
+       fica na horizontal), em qualquer direção: de frente e
+       de costas as pontas abrem pra esquerda e pra direita na
+       altura do quadril; de perfil, uma ponta pra frente e a
+       outra pra trás. A MÃO fica RELAXADA ao lado do quadril,
+       na mesma altura da mão pendurada do corpo, e a PEGADA É
+       NA MADEIRA (v6.118, pedido do Rafael: nada de pegar na
+       corda): a empunhadura (idleBowC, o meio da barriga de
+       madeira) fica logo abaixo da mão, os dedos frouxos
+       envolvem a madeira (desenhados depois do arco, abaixo)
+       e a corda passa por cima, livre, entre as pontas —
+       separada da mão. Andando, mão e arco balançam com o
+       passo, com só o swayzinho de ±4° pra não virar régua
+       travada — as pontas seguem lendo NA HORIZONTAL */
+    var swingX = (p < 0 && o.moving) ? Math.sin(o.walk) * (side ? sgn * 2.2 : 1.2) * (1 - backK) : 0;
     var idleBh = side
-      ? { x: x + sgn * 6.5 + swingX + bobX, y: byy + 8 + bobY }
-      : { x: x + 11.5 + swingX + bobX, y: byy + 8 + bobY };
-    var bh = { x: idleBh.x + (aimBh.x - idleBh.x) * raiseK, y: idleBh.y + (aimBh.y - idleBh.y) * raiseK };
-    var bowC = { x: bh.x + gfx * 4.5 * raiseK + (side ? sgn * 1.5 : 1.5) * (1 - raiseK),
-                 y: bh.y + gfy * 4.5 * raiseK };
-    var idleAng = side ? baseAng - sgn * 0.45 : -0.35;
-    var dAng = (baseAng + cant) - idleAng;
-    while (dAng > Math.PI) dAng -= Math.PI * 2;
-    while (dAng < -Math.PI) dAng += Math.PI * 2;
-    var ang = idleAng + dAng * raiseK;
+      ? { x: x + sgn * 7 + swingX + bobX, y: byy + 5.5 + bobY }
+      : { x: x + 11.5 + swingX + bobX, y: byy + 5.5 + bobY };
+    var idleBowC = { x: idleBh.x + (side ? sgn * 0.4 : 0.4), y: idleBh.y + 2.2 };
+    var idleAng = Math.PI / 2 + sway;
+    /* v6.116/v6.118 — O ARCO NAS COSTAS: cruzado na diagonal,
+       ponta de cima sobre um ombro e a de baixo no quadril
+       oposto, com a empunhadura de madeira no meio das costas
+       (backBowC — é nela que a mão pega na ida e na volta,
+       nunca na corda, que fica do outro lado da madeira).
+       De frente/costas é a diagonal clássica de arco pendurado,
+       aberta o bastante pras duas pontas despontarem além do
+       ombro e do quadril também de frente; de perfil ele mora
+       ATRÁS do corpo, barriga pra trás e pontas despontando
+       além das costas. A CAMADA de desenho acompanha (ver
+       bowDrawBehind): de costas ele aparece POR CIMA do corpo;
+       de frente/perfil, atrás dele, só as pontas à mostra */
+    var backBowC = side ? { x: x - sgn * 9, y: byy - 2.5 } : { x: x + 3, y: byy - 2.5 };
+    var backBh = { x: backBowC.x, y: backBowC.y };
+    var backAng = side ? (sgn > 0 ? Math.PI - 0.22 : 0.22) : -0.85;
+    function lerpPt(a, b, k) { return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; }
+    function lerpAng(a, b, k) {
+      var d = b - a;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      return a + d * k;
+    }
+    /* repouso da vez (mão↔costas) e daí pra mira, quando atira */
+    var restBh = lerpPt(idleBh, backBh, backK);
+    var restBowC = lerpPt(idleBowC, backBowC, backK);
+    var restAng = lerpAng(idleAng, backAng, backK);
+    var bh = lerpPt(restBh, aimBh, raiseK);
+    var bowC = lerpPt(restBowC, aimBowC, raiseK);
+    var ang = lerpAng(restAng, baseAng + cant, raiseK);
     /* braço com COTOVELO: dois segmentos com o cotovelo fora da
        linha ombro→mão (lift = quanto ele sai, e pra que lado) */
     function bowArm(sh, ha, lift) {
@@ -18151,28 +18262,70 @@ function drawPerson(c, x, y, o) {
       c.lineCap = "butt";
       c.fillStyle = o.skin; c.beginPath(); c.arc(ha.x, ha.y, 2.7, 0, 7); c.fill();
     }
-    /* o braço do arco: cotovelo por baixo, esticando ao erguer */
-    bowArm(mainS, bh, (side ? 3.2 * sgn : -3.2) * (1 - raiseK * 0.55));
+    /* o braço do arco: cotovelo por baixo, esticando ao erguer.
+       v6.116: com o arco JÁ nas costas (transição completa e sem
+       atirar) o braço some daqui e volta a ser o braço de
+       repouso do corpo — ninguém segura arco pendurado nas
+       costas; durante a ida/volta ele acompanha a mão até o
+       arco assentar */
+    /* v6.117: em repouso o braço fica RELAXADO, quase reto
+       pendurado ao lado do corpo (cotovelo só um tiquinho fora
+       da linha, lift ~1); o cotovelo só abre de verdade ao
+       erguer pra mira e ao levar o arco pras costas */
+    var bowLift = (side ? sgn : -1) * (1.05 + raiseK * 0.5 + backK * 1.5 * (1 - raiseK));
+    if (p >= 0 || bowBackRaw < 0.92) bowArm(mainS, bh, bowLift);
     /* o arco FLEXIONANDO: puxada a corda, as pontas vêm pra
-       trás e a barriga achata; solta, a madeira volta sozinha */
+       trás e a madeira curva mais; solta, ela volta sozinha.
+       v6.118 — A PEGADA NA MADEIRA (pedido do Rafael): a
+       geometria é centrada na EMPUNHADURA — a origem (bowC) é
+       o meio da barriga de madeira, onde a mão segura, e a
+       corda mora 6,5px ATRÁS dela, entre as pontas. Antes a
+       empunhadura desenhada caía em cima da linha da corda e
+       parecia que ele carregava o arco pegando na corda; agora
+       mão e dedos envolvem a madeira em todas as poses (mão
+       relaxada, mira e ida pras costas) e a corda fica livre
+       do outro lado. O controle da curva acompanha as pontas
+       pra barriga continuar passando pela origem ao flexionar */
     c.save(); c.translate(bowC.x, bowC.y); c.rotate(ang);
-    var tipBack = pull * 0.38, belly = 15 - pull * 0.6, tipY = 14 - pull * 0.10;
+    var tipBack = pull * 0.38, belly = 6.5 + tipBack * 0.9, tipY = 14 - pull * 0.10;
     c.strokeStyle = "#6e4520"; c.lineWidth = 3.4; c.lineCap = "round";
-    c.beginPath(); c.moveTo(2 - tipBack, -tipY); c.quadraticCurveTo(belly, 0, 2 - tipBack, tipY); c.stroke();
+    c.beginPath(); c.moveTo(-6.5 - tipBack, -tipY); c.quadraticCurveTo(belly, 0, -6.5 - tipBack, tipY); c.stroke();
     c.strokeStyle = "#96622f"; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(2.6 - tipBack, -tipY + 1.6); c.quadraticCurveTo(belly - 1.6, 0, 2.6 - tipBack, tipY - 1.6); c.stroke();
+    c.beginPath(); c.moveTo(-5.9 - tipBack, -tipY + 1.6); c.quadraticCurveTo(belly - 0.6, 0, -5.9 - tipBack, tipY - 1.6); c.stroke();
     c.strokeStyle = "rgba(243,230,200,.92)"; c.lineWidth = 1.1;
-    c.beginPath(); c.moveTo(2 - tipBack, -tipY); c.lineTo(2 - pull, 0); c.lineTo(2 - tipBack, tipY); c.stroke();
+    c.beginPath(); c.moveTo(-6.5 - tipBack, -tipY); c.lineTo(-6.5 - pull, 0); c.lineTo(-6.5 - tipBack, tipY); c.stroke();
     c.fillStyle = "#54380f";
-    c.beginPath(); c.arc(2 - tipBack, -tipY, 1.7, 0, 7); c.fill();
-    c.beginPath(); c.arc(2 - tipBack, tipY, 1.7, 0, 7); c.fill();
-    c.fillRect(-0.6, -3.4, 4.6, 6.8);
-    c.fillStyle = "#8a5f33"; c.fillRect(-0.6, -3.4, 4.6, 1.3); c.fillRect(-0.6, 2.1, 4.6, 1.3);
+    c.beginPath(); c.arc(-6.5 - tipBack, -tipY, 1.7, 0, 7); c.fill();
+    c.beginPath(); c.arc(-6.5 - tipBack, tipY, 1.7, 0, 7); c.fill();
+    c.fillRect(-2.3, -3.4, 4.6, 6.8);
+    c.fillStyle = "#8a5f33"; c.fillRect(-2.3, -3.4, 4.6, 1.3); c.fillRect(-2.3, 2.1, 4.6, 1.3);
     c.lineCap = "butt";
     c.restore();
+    /* v6.117/v6.118 — OS DEDOS FROUXOS DA MÃO RELAXADA: sem
+       atirar e com o arco na mão, a mão aparece POR CIMA da
+       empunhadura DE MADEIRA, drapada e solta — dorso
+       arredondado e três dedinhos pendurados na frente do
+       couro da empunhadura, sem apertar e sem encostar na
+       corda, que passa por cima, separada. Ao levar pras
+       costas ela some junto com a transição (alpha pelo
+       backK); atirando, vale a mão de sempre */
+    if (p < 0 && bowBackRaw < 0.92) {
+      c.save();
+      c.globalAlpha = clamp(1 - backK, 0, 1);
+      c.fillStyle = o.skin;
+      c.beginPath(); c.ellipse(bh.x, bh.y + 0.4, 3.5, 2.7, 0, 0, 7); c.fill();
+      c.strokeStyle = shade(o.skin, 0.72); c.lineWidth = 1.1; c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(bh.x - 1.8, bh.y + 1.2); c.lineTo(bh.x - 1.8, bh.y + 3.4);
+      c.moveTo(bh.x, bh.y + 1.4); c.lineTo(bh.x, bh.y + 3.7);
+      c.moveTo(bh.x + 1.8, bh.y + 1.2); c.lineTo(bh.x + 1.8, bh.y + 3.4);
+      c.stroke();
+      c.lineCap = "butt";
+      c.restore();
+    }
     if (p >= 0) {
       var ca = Math.cos(ang), sa = Math.sin(ang);
-      var nk = { x: bowC.x + (2 - pull) * ca, y: bowC.y + (2 - pull) * sa };
+      var nk = { x: bowC.x + (-6.5 - pull) * ca, y: bowC.y + (-6.5 - pull) * sa }; /* v6.118: o encaixe da flecha é no meio da corda, 6,5px atrás da empunhadura de madeira */
       /* a flecha encaixada, enquanto a corda está puxada */
       if (pull > 0.8 && p < 0.54) {
         c.strokeStyle = "#a9743f"; c.lineWidth = 1.7; c.lineCap = "round";
@@ -18199,7 +18352,7 @@ function drawPerson(c, x, y, o) {
         var grabK = p < 0.16 ? (1 - Math.pow(1 - p / 0.16, 3)) : 1;
         hand = { x: offH.x + (nk.x - offH.x) * grabK, y: offH.y + (nk.y - offH.y) * grabK };
       } else {
-        var anchor = { x: bowC.x + (2 - 7) * ca, y: bowC.y + (2 - 7) * sa };
+        var anchor = { x: bowC.x + (-6.5 - 7) * ca, y: bowC.y + (-6.5 - 7) * sa }; /* v6.118: a âncora da mão da corda acompanha o encaixe novo, atrás da madeira */
         var fx = anchor.x - gfx * 3.4 * followK, fy = anchor.y - 2.6 * followK;
         var retK = p > 0.80 ? (p - 0.80) / 0.20 : 0; retK = retK * retK * (3 - 2 * retK);
         hand = { x: fx + (offH.x - fx) * retK, y: fy + (offH.y - fy) * retK };
@@ -18210,8 +18363,17 @@ function drawPerson(c, x, y, o) {
   }
   /* v6.110: pro NORTE o arco mora ATRÁS do personagem (ver
      drawBowFull acima) — desenhado antes do corpo, igual ao
-     escudo levantado e à espadada nessa direção */
-  if (dir === "up" && o.gear && o.gear.bow) drawBowFull();
+     escudo levantado e à espadada nessa direção.
+     v6.116 — A CAMADA DO ARCO NAS COSTAS: com o arco pendurado
+     (bowBackK perto de 1) a camada INVERTE conforme a vista —
+     de COSTAS (dir "up") ele aparece POR CIMA do corpo, cruzado
+     nas costas; de FRENTE e de PERFIL ele fica atrás do corpo,
+     só as pontas despontando. Na mão (bowBackK perto de 0) vale
+     a regra de sempre. A troca de camada acontece no meio da
+     transição (0,5), quando o arco está cruzando o ombro */
+  var bowBackKDraw = clamp(typeof o.bowBackK === "number" ? o.bowBackK : 0, 0, 1);
+  var bowDrawBehind = !!(o.gear && o.gear.bow && ((dir === "up" && bowBackKDraw < 0.5) || (dir !== "up" && bowBackKDraw >= 0.5)));
+  if (bowDrawBehind) drawBowFull();
   /* v5.8 — DEFESA PRA CIMA no ESTILO APROVADO pelo Rafael (conceito
      de 23/12): com o escudo LEVANTADO virado pra cima, o escudo fica
      ATRÁS do personagem do ponto de vista da tela — do outro lado do
@@ -18972,10 +19134,11 @@ function drawPerson(c, x, y, o) {
     if (shieldRaised && gear.sword && !(dir === "up" && atkP >= 0)) drawSwordHand();
     if (shieldRaised) drawRaisedShield();
     /* v6.110: o arco mora no drawBowFull (começo da drawPerson) —
-       aqui só as direções em que ele fica NA FRENTE do corpo;
-       pro NORTE ele já foi desenhado ANTES do corpo, atrás do
-       personagem, e não se repete aqui */
-    if (gear.bow && dir !== "up") drawBowFull();
+       aqui só quando ele fica NA FRENTE do corpo; quando a camada
+       é a de trás (bowDrawBehind — norte na mão, ou frente/perfil
+       com o arco nas costas, v6.116) ele já foi desenhado ANTES
+       do corpo e não se repete aqui */
+    if (gear.bow && !bowDrawBehind) drawBowFull();
     /* v3.9.2 — DUAS ESPADAS: o golpe é de UMA mão só, ALTERNANDO
        (o.atkHand diz a mão da vez: quem golpeia orbita com a lâmina;
        a outra mão fica em repouso, com a espada dela na mão). Sem
@@ -23101,7 +23264,7 @@ function drawPackPreview() {
     mantoCor: (typeof pescaSave !== "undefined" && pescaSave && MANTO_CORES[pescaSave.reginaMantoCor]) || "#4a4a55",
     capaCor: (typeof capaCorHex === "function") ? capaCorHex() : "#23232a",
     capaKey: "pack",
-    gear: equip, shieldUp: false, atkP: -1, atkHand: "main"
+    gear: equip, shieldUp: false, atkP: -1, atkHand: "main", bowBackK: 0 /* v6.116: na prévia da mochila o arco aparece NA MÃO, mesmo se no mundo ele estiver nas costas */
   });
   g.restore();
 }
@@ -23907,6 +24070,7 @@ function doAttack() {
     }
     pescaSave.flechas--; pescaStore();
     player.atkDur = BOW_DUR; player.atkT = BOW_DUR;
+    player.bowIdleT = 0; player.bowBackAlvo = 0; /* v6.116: atirou — o relógio dos 5s recomeça do tiro e o arco volta pra mão/mira, mesmo partindo das costas */
     /* a flecha nasce DO ARCO, não do centro do boneco: a origem é a posição
        desenhada da mão + arco (mainH + avanço na direção do tiro), já
        deslocada pra frente conforme o lado pra onde ele está virado */
@@ -24812,12 +24976,19 @@ function salaAparencia() {
        junto — e o campo ap2 da posição reforça no meio da
        sessão, no mesmo molde do mt/cp: passou no Barbeiro ou
        vestiu um acessório, a sala inteira vê na hora */
-    maquiagem: custom.maquiagem, pintura: custom.pintura, ac: custom.acessorios };
+    maquiagem: custom.maquiagem, pintura: custom.pintura, ac: custom.acessorios,
+    arco: salaBowEstado() }; /* v6.116: quem entra já anuncia o arco (mão/costas) na aparência */
 }
 /* v6.91: o reforço contínuo da aparência nova (maquiagem +
-   pintura + acessórios vestidos), codificado numa string só */
+   pintura + acessórios vestidos), codificado numa string só.
+   v6.116: o ap2 carrega também o ESTADO DO ARCO (bw: 0 sem arco
+   equipado · 1 na mão relaxada · 2 nas costas) — é o que faz
+   quem está junto ver o arco do outro na mão nos primeiros 5s
+   e nas costas depois disso (v6.118, andando ou parado), sem
+   esperar reconexão */
+function salaBowEstado() { return !equip.bow ? 0 : (player.bowBackAlvo ? 2 : 1); }
 function salaAp2() {
-  try { return JSON.stringify({ mq: custom.maquiagem || "nenhuma", pt: custom.pintura || "nenhuma", ac: custom.acessorios || {} }); }
+  try { return JSON.stringify({ mq: custom.maquiagem || "nenhuma", pt: custom.pintura || "nenhuma", ac: custom.acessorios || {}, bw: salaBowEstado() }); }
   catch (e) { return ""; }
 }
 function salaAp2Aplicar(r, ap2) {
@@ -24829,6 +25000,16 @@ function salaAp2Aplicar(r, ap2) {
     if (typeof d.mq === "string") r.aparencia.maquiagem = d.mq;
     if (typeof d.pt === "string") r.aparencia.pintura = d.pt;
     if (d.ac && typeof d.ac === "object") r.aparencia.ac = d.ac;
+    if (typeof d.bw === "number") { /* v6.118: o arco do remoto (mão/costas) acompanha a posição — pacote repetido no mesmo estado NÃO zera o relógio dos 5s (era o que impedia o espelho de contar com o dono andando); só a TROCA de estado mexe nele: equipou ou atirou (chegou na mão vindo de guardado/costas) recomeça, foi pras costas marca os 5s vencidos */
+      var bowAlvoNovo = d.bw >= 2 ? 1 : 0;
+      if (!r.bowOn && d.bw > 0) r.bowIdleT = 0;
+      else if (r.bowBackAlvo === 1 && bowAlvoNovo === 0) r.bowIdleT = 0;
+      else if (bowAlvoNovo === 1) r.bowIdleT = Math.max(r.bowIdleT || 0, BOW_BACK_DELAY);
+      r.bowOn = d.bw > 0;
+      r.bowBackAlvo = bowAlvoNovo;
+      r.bowAp2Em = performance.now();
+      if (!r.bowOn) { r.bowBackK = 0; r.bowIdleT = 0; }
+    }
   } catch (e) {}
 }
 /* v6.86: o nome da cor do manto/capa EQUIPADOS ("" = sem a peça) */
@@ -24932,6 +25113,7 @@ function salaAddRemoto(j) {
     /* v3.9: estado das AÇÕES do remoto (espadada, escudo, tocha) e o
        balão de fala do chat — tudo só visual, sem dano nem PvP */
     atkT: 0, atkDur: SWORD_DUR, bowT: 0, shieldUp: false, shieldRaise: 0, torchOn: false, /* v3.9.1: bowT = relógio da pose de tiro do remoto */
+    bowOn: !!((j.aparencia && j.aparencia.arco > 0)), bowBackK: (j.aparencia && j.aparencia.arco >= 2) ? 1 : 0, bowBackAlvo: (j.aparencia && j.aparencia.arco >= 2) ? 1 : 0, bowIdleT: 0, /* v6.116: o arco equipado do remoto e se ele está na mão ou nas costas */
     fallT: 0, /* v5.67: relógio do PULO DA CACHOEIRA do remoto — o evento "puloCachoeira" arma WFALL_DUR e a pose de mergulho dura enquanto ele não zera (a posição voa pelo relay, interpolada) */
     tronco: false, /* v5.69: ele está SOBRE O TRONCO da emenda (campo "pt" das posições) — desenha por cima da emenda, no tronco; sem o campo, quem cruza a gruta embaixo ocuparia quase o mesmo ponto e seria desenhado no lugar errado */
     atkHand: "main", atkDual: false, /* v3.9.2: mão da vez e se o golpe é de duas espadas (alternância remota) */
@@ -24954,6 +25136,7 @@ function salaAddRemoto(j) {
        a plaquinha dele fica só com o @, como era antes */
     lv: (typeof j.lv === "number" && j.lv > 0) ? Math.floor(j.lv) : 0
   };
+  if (typeof j.ap2 === "string") salaAp2Aplicar(sala.remotos[j.u], j.ap2); /* v6.116: o estado do arco também vem no anúncio */
 }
 /* v5.99 — REANÚNCIO DA POSE (bug dos convites que o Rafael
    pegou: aceitava o convite, o personagem sentava neste aparelho,
@@ -25163,6 +25346,7 @@ function salaReceberAcao(m) {
     if (nn && typeof m.frase === "string" && m.frase) npcMostrarReclama(nn, m.frase);
   } else if (m.acao === "flecha") {
     r.bowT = BOW_DUR; /* v3.9.1: o remoto também faz a POSE DE TIRO (arco + duas mãos) enquanto a flecha dele voa */
+    r.bowOn = true; r.bowBackAlvo = 0; r.bowIdleT = 0; /* v6.116: atirou — o arco dele volta pra mão e o relógio dos 5s recomeça */
     if (typeof m.x === "number" && typeof m.y === "number" && typeof m.fx === "number" && typeof m.fy === "number") {
       remoteArrows.push({
         x: m.x, y: m.y, fx: m.fx, fy: m.fy,
@@ -25418,6 +25602,7 @@ function salaMesclarRoster(jogadores) {
       if ("pt" in j) ex.tronco = !!j.pt; /* v5.69: o roster também sincroniza quem está sobre a PONTE da cachoeira — campo "pt" */
       if (j.aparencia) { ex.aparencia = j.aparencia; if (typeof j.aparencia.manto === "string") ex.mantoNome = j.aparencia.manto; if (typeof j.aparencia.capa === "string") ex.capaNome = j.aparencia.capa; } /* v6.86: manto/capa do roster atualizam junto */
       if (typeof j.cs === "string") casasRemotasAplicar(j.u, j.cs); /* v6.86: as casas dele, idem */
+      if (typeof j.ap2 === "string") salaAp2Aplicar(ex, j.ap2); /* v6.116: o roster também sincroniza o arco dele (mão/costas) */
     } else {
       salaAddRemoto(j);
     }
@@ -25493,6 +25678,22 @@ function salaUpdate(dt, now) {
         }
       }
     }
+    /* v6.118 — O ARCO DO REMOTO: a transição mão↔costas anima no
+       mesmo ritmo do jogador local, e a regra dos 5s também é
+       espelhada aqui (5s sem atirar flecha com o arco equipado,
+       andando ou parado, o alvo vira as costas; atirar volta
+       pra mão e recomeça a contagem, no evento da flecha). O
+       ap2 da posição dele é a palavra final: enquanto pacote
+       novo chega dizendo "na mão" (bw 1, dono andando), o
+       espelho não passa por cima — ele só levanta o alvo
+       sozinho quando o dono some do radar por mais de 1s
+       (parado, sem pacote novo) e os 5s já venceram */
+    if (r.bowOn) {
+      r.bowIdleT = (r.bowIdleT || 0) + dt;
+      if (r.bowT <= 0 && r.bowIdleT >= BOW_BACK_DELAY && now - (r.bowAp2Em || 0) > 1000) r.bowBackAlvo = 1;
+      var rbVel = dt / (r.bowT > 0 ? 0.18 : BOW_BACK_DUR);
+      r.bowBackK = clamp((r.bowBackK || 0) + clamp((r.bowBackAlvo || 0) - (r.bowBackK || 0), -rbVel, rbVel), 0, 1);
+    } else { r.bowBackK = 0; r.bowIdleT = 0; }
     /* v5.9: o braço que segura o escudo do remoto anima igual ao do
        jogador local (sobe ao defender, desce ao soltar) */
     var shrR = r.shieldRaise || 0, shrRAlvo = r.shieldUp ? 1 : 0;
@@ -38807,6 +39008,34 @@ function update(dt, now) {
     player.stepT += dt;
     if (player.stepT > 0.27) { player.stepT = 0; if (player.swim || player.wade) splashSound(); else stepSound(); } /* v5.63: dentro da água, o passo é splash; em terra, o passo de sempre · v5.64: pisando no riacho raso, splash também · v5.75: na água rasa da CAVERNA, splash também — e na ilhota de areia seca dela, passo seco */
   }
+  /* v6.118 — O ARCO: 5 SEGUNDOS SEM ATIRAR FLECHA = COSTAS
+     (correção do Rafael: a v6.116 só contava parado, andando
+     o relógio zerava e o arco nunca ia pras costas). Com o
+     arco EQUIPADO o relógio corre SEMPRE, andando ou parado,
+     contado do último tiro (ou de quando equipou — applyHands
+     zera): nos primeiros 5 segundos ele fica deitado na mão
+     relaxada, pontas na horizontal (v6.117); aos 5 segundos
+     sem atirar, o alvo vira as COSTAS e a transição
+     (bowBackK, ~0,45s) leva o arco da mão até cruzar nas
+     costas, onde ele FICA, andando ou parado. Só ATIRAR traz
+     de volta pra mão/mira (e recomeça a contagem, no
+     doAttack); guardar o arco zera o estado. Antes de entrar
+     no reino (started falso) não conta. A troca de alvo avisa
+     a sala (posição com o ap2 novo), pra quem está junto ver
+     o arco ir pras costas mesmo com o dono andando */
+  if (!equip.bow) {
+    player.bowIdleT = 0; player.bowBackK = 0; player.bowBackAlvo = 0;
+  } else {
+    if (started) player.bowIdleT = (player.bowIdleT || 0) + dt;
+    else player.bowIdleT = 0;
+    var bowAlvo = (started && player.atkT <= 0 && player.bowIdleT >= BOW_BACK_DELAY) ? 1 : 0;
+    if (bowAlvo !== player.bowBackAlvo) {
+      player.bowBackAlvo = bowAlvo;
+      if (typeof sala !== "undefined" && sala && sala.ws && sala.ws.readyState === 1) salaEnviarPos(player.moving);
+    }
+    var bowVel = dt / (player.atkT > 0 ? 0.18 : BOW_BACK_DUR);
+    player.bowBackK = clamp((player.bowBackK || 0) + clamp(bowAlvo - (player.bowBackK || 0), -bowVel, bowVel), 0, 1);
+  }
   var BW2 = interiorOpen ? intW() : WW, BH2 = interiorOpen ? intH() : H; /* v5.84: a câmera rola pela taverna grande pelo tamanho dela · v5.86: no mundo, a largura é a EXPANDIDA (WW) e a origem é o X_MIN */
   var BX2 = interiorOpen ? 0 : X_MIN; /* v5.86: a origem X da câmera (interior segue em 0) */
   var BY2 = 0;
@@ -41658,6 +41887,10 @@ function drawInteriorWorld(now) {
       if (irm.bowT > 0) {
         irgear = { sword: false, shield: !!irm.shieldUp, bow: true, dual: false, torch: !!irm.torchOn };
         iratkP = clamp((BOW_DUR - irm.bowT) / BOW_DUR, 0, 1);
+      } else if (irm.bowOn) {
+        /* v6.116: o arco equipado do remoto aparece também fora do
+           tiro — na mão relaxada nos primeiros 5s, nas costas depois (v6.118) */
+        irgear = { sword: false, shield: false, bow: true, dual: false, torch: false };
       } else if (irm.atkT > 0 || irm.shieldUp || irm.torchOn) {
         irgear = { sword: irm.atkT > 0 || !!irm.shieldUp, shield: !!irm.shieldUp, bow: false, dual: !!irm.atkDual && irm.atkT > 0, torch: !!irm.torchOn };
         if (irm.atkT > 0) iratkP = clamp((irm.atkDur - irm.atkT) / irm.atkDur, 0, 1);
@@ -41668,7 +41901,7 @@ function drawInteriorWorld(now) {
         pants: iap.calca || "#5a4030", shoes: iap.sapato || "#5a3a22", female: iap.genero === "F",
         moving: irm.movendo, walk: irm.walk, idle: t * 2 + irm.x * 0.013,
         face: irm.dir === "left" ? -1 : (irm.dir === "right" ? 1 : 0), dir: irm.dir,
-        gear: irgear, shieldUp: !!irm.shieldUp, shieldRaise: irm.shieldRaise || 0, atkP: iratkP, atkHand: irm.atkHand,
+        gear: irgear, shieldUp: !!irm.shieldUp, shieldRaise: irm.shieldRaise || 0, atkP: iratkP, atkHand: irm.atkHand, bowBackK: irm.bowBackK || 0,
         manto: !!irm.mantoNome, mantoCor: salaCorNome(irm.mantoNome, "#4a4a55"), /* v6.86: manto e capa do remoto também dentro dos interiores */
         capa: !!irm.capaNome, capaCor: salaCorNome(irm.capaNome, "#23232a"), capaKey: "r" + irm.u,
         sit: !!irm.sentado, /* v5.10: remoto sentado num banco do Salão aparece sentado pra quem está no mesmo interior */
@@ -43069,6 +43302,10 @@ function draw(now) {
            (arco recuado + as duas mãos puxando — a MESMA drawPerson) */
         rgear = { sword: false, shield: !!rm.shieldUp, bow: true, dual: false, torch: !!rm.torchOn };
         ratkP = clamp((BOW_DUR - rm.bowT) / BOW_DUR, 0, 1);
+      } else if (rm.bowOn) {
+        /* v6.116: o arco equipado do remoto aparece também fora do
+           tiro — na mão relaxada nos primeiros 5s, nas costas depois (v6.118) */
+        rgear = { sword: false, shield: false, bow: true, dual: false, torch: false };
       } else if (rm.atkT > 0 || rm.shieldUp || rm.torchOn) {
         /* v3.9.2: dual SÓ durante o golpe (atkDual vem do evento com a
            mão da vez) — fora do golpe o remoto de espada+escudo segue
@@ -43082,7 +43319,7 @@ function draw(now) {
         pants: ap.calca || "#5a4030", shoes: ap.sapato || "#5a3a22", female: ap.genero === "F",
         moving: rm.movendo, walk: rm.walk, idle: t * 2 + rm.x * 0.013,
         face: rm.dir === "left" ? -1 : (rm.dir === "right" ? 1 : 0), dir: rm.dir,
-        gear: rgear, shieldUp: !!rm.shieldUp, shieldRaise: rm.shieldRaise || 0, atkP: ratkP, atkHand: rm.atkHand,
+        gear: rgear, shieldUp: !!rm.shieldUp, shieldRaise: rm.shieldRaise || 0, atkP: ratkP, atkHand: rm.atkHand, bowBackK: rm.bowBackK || 0,
         /* v6.86: MANTO e CAPA do remoto — ele aparece vestido com
            as peças e as cores DELE pra quem olha */
         manto: !!rm.mantoNome, mantoCor: salaCorNome(rm.mantoNome, "#4a4a55"),
